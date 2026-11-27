@@ -2,6 +2,8 @@
 
 Merak 是独立的 Java 任务图执行库。**唯一入口是 `merak.MerakEngine`**，代码构图、JSON 构图和策略节点全部在同一运行时执行，共用参数、结果、超时、取消、线程池和资源回收机制。
 
+源码仓库：[parrot-forest/merak](https://github.com/parrot-forest/merak)。
+
 现有能力的完整分析与全面优化，以及后续完整性修复、动态图与 Agent runtime 的阶段安排、改动位置和验收标准见 [修改执行计划](EXECUTION-PLAN.md)。计划中的待办能力尚未实现，当前能力以本文说明为准。
 
 任务状态和验收证据统一维护在 [项目跟踪](docs/TODO-MASTER.md)，[总任务清单](docs/TASKS.md) 是唯一状态来源。启动本机页面：`python3 tools/progress_tracker.py --root . serve`。

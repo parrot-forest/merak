@@ -1281,7 +1281,7 @@ MERAK_MAVEN_REPOSITORY=/tmp/merak-public-m2 bash tools/verify.sh --offline
 ## 14. GitHub 提交
 
 ### T12-01 将当前独立项目提交到 GitHub
-状态：进行中
+状态：已验证
 实现：将当前独立项目初始化为以项目目录为根的 Git 仓库，使用 zshuo336 <zshuo336@gmail.com> 提交到 https://github.com/parrot-forest/merak.git 的 main 分支，纳入当前代码、测试、文档与跟踪来源。
 验证：提交前检查暂存范围、系统和构建文件排除、来源标识及疑似密钥；推送后核对远端 main 的提交与本地一致。保留已知缺陷及未开始任务状态。
 退出：目标远端已接收提交，身份与文件范围正确，本地和远端提交一致；不会因此关闭原 122 项修改任务。

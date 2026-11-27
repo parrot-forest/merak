@@ -97,6 +97,11 @@
       "repository": "main",
       "path": "docs/TRACKING-VERIFICATION.md"
     },
+    "github-publish": {
+      "name": "GitHub 提交验收报告",
+      "repository": "main",
+      "path": "docs/evidence/github-publish/report.json"
+    },
     "tracking-report": {
       "name": "跟踪系统原始验收报告",
       "repository": "main",

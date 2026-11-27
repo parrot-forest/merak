@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-27T07:11:32.696551+00:00",
+  "success": true,
+  "scope": "仅验收T12-01 GitHub提交，不裁定原122项修改任务或重新执行库回归",
+  "repository": "https://github.com/parrot-forest/merak",
+  "branch": "main",
+  "source_commit": "b34c71dbe3abdae79dc78b1ad297d79918bf958c",
+  "remote_commit": "b34c71dbe3abdae79dc78b1ad297d79918bf958c",
+  "author": "zshuo336 <zshuo336@gmail.com>",
+  "transport": "SSH，使用本机已授权的errord账号密钥",
+  "checks": [
+    {
+      "name": "GitHub main 与本地提交一致",
+      "passed": true
+    },
+    {
+      "name": "作者符合用户指定身份",
+      "passed": true
+    },
+    {
+      "name": "独立仓库根目录为项目目录",
+      "passed": true
+    },
+    {
+      "name": "未纳入构建产物和系统元数据",
+      "passed": true
+    },
+    {
+      "name": "纳入当前源码、测试、文档与跟踪系统",
+      "passed": true
+    },
+    {
+      "name": "来源标识扫描无匹配",
+      "passed": true
+    }
+  ],
+  "tracked_files": 177,
+  "attempts": [
+    {
+      "transport": "HTTPS",
+      "result": "未找到可用凭据，首次推送未完成"
+    },
+    {
+      "transport": "SSH",
+      "result": "已授权账号errord，推送成功"
+    }
+  ],
+  "verified_task_ids": [
+    "T12-01"
+  ]
+}

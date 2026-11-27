@@ -2,9 +2,9 @@
   "schema_version": 1,
   "updated": "2026-11-27（Asia/Shanghai）",
   "scope_change": "完整保留原 122 项修改任务和跟踪验收，按用户要求新增 GitHub 提交 T12-01；不提前关闭原范围。",
-  "headline": "提交当前独立项目到 GitHub",
-  "current_task_id": "T12-01",
-  "current_detail": "正在以 zshuo336 <zshuo336@gmail.com> 提交到 parrot-forest/merak 的 main；完成后继续待办 T00-01。原 122 项修改任务全部未开始。",
+  "headline": "GitHub 提交完成，待建立现有候选基线",
+  "current_task_id": "T00-01",
+  "current_detail": "T12-01 已验证：源码已提交到 parrot-forest/merak 的 main，作者为 zshuo336 <zshuo336@gmail.com>。下一修改任务 T00-01；原 122 项修改任务全部未开始。",
   "boundary": "进度系统建立与产品修改分别验收。原修改任务全部未开始，历史测试与追踪组件测试不代表新计划完成。",
   "queue": [
     "T00-01",
@@ -168,6 +168,17 @@
     }
   ],
   "batches": [
+    {
+      "id": "github-publish",
+      "title": "当前独立项目 GitHub 提交：已验证",
+      "detail": "首次源码提交 b34c71d 已推送到 parrot-forest/merak main，远端哈希、作者和文件范围检查通过；仅验收 T12-01，不代表原修改计划已实施或库回归已重跑。",
+      "repository": "main",
+      "report": "docs/evidence/github-publish/report.json",
+      "document": "github-publish",
+      "task_ids": ["T12-01"],
+      "verified_task_ids": ["T12-01"],
+      "sha256": "25720f675e606f88e8f7c8f552dea1341f899dc9e9846efb10ef2b12d89fab66"
+    },
     {
       "id": "tracker-acceptance",
       "title": "本项目跟踪系统：完整验收通过",
