@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-27T06:46:31.115Z",
+  "success": true,
+  "scope": "本项目进度页与初始离线快照；不裁定引擎修改任务",
+  "checks": [
+    {
+      "name": "本项目 123 项真实任务完整加载",
+      "passed": true
+    },
+    {
+      "name": "初始状态：122 项未开始，跟踪验收 1 项进行中",
+      "passed": true
+    },
+    {
+      "name": "全部七状态可筛选",
+      "passed": true
+    },
+    {
+      "name": "状态筛选：已验证",
+      "passed": true
+    },
+    {
+      "name": "状态筛选：进行中",
+      "passed": true
+    },
+    {
+      "name": "状态筛选：未开始",
+      "passed": true
+    },
+    {
+      "name": "状态筛选：已实现待验证",
+      "passed": true
+    },
+    {
+      "name": "状态筛选：受外部条件阻塞",
+      "passed": true
+    },
+    {
+      "name": "状态筛选：延期",
+      "passed": true
+    },
+    {
+      "name": "状态筛选：不支持",
+      "passed": true
+    },
+    {
+      "name": "阶段筛选：现有能力专项优化 16 项",
+      "passed": true
+    },
+    {
+      "name": "搜索与阶段交叉筛选",
+      "passed": true
+    },
+    {
+      "name": "任务详情保留原计划内容",
+      "passed": true
+    },
+    {
+      "name": "空筛选结果明确展示",
+      "passed": true
+    },
+    {
+      "name": "失败证据关联原修改任务",
+      "passed": true
+    },
+    {
+      "name": "依赖跳转并清除筛选",
+      "passed": true
+    },
+    {
+      "name": "真实失败批次可见",
+      "passed": true
+    },
+    {
+      "name": "文档路由：总任务清单",
+      "passed": true
+    },
+    {
+      "name": "文档路由：完整执行计划",
+      "passed": true
+    },
+    {
+      "name": "文档路由：项目进度与维护说明",
+      "passed": true
+    },
+    {
+      "name": "文档路由：范围与移除记录",
+      "passed": true
+    },
+    {
+      "name": "文档路由：原计划编号映射",
+      "passed": true
+    },
+    {
+      "name": "文档路由：Merak 使用文档",
+      "passed": true
+    },
+    {
+      "name": "文档路由：API 迁移说明",
+      "passed": true
+    },
+    {
+      "name": "文档路由：库测试说明",
+      "passed": true
+    },
+    {
+      "name": "文档路由：历史版本验证记录",
+      "passed": true
+    },
+    {
+      "name": "文档路由：公开依赖说明",
+      "passed": true
+    },
+    {
+      "name": "文档路由：证据范围与失败说明",
+      "passed": true
+    },
+    {
+      "name": "文档路由：超时工厂反例报告",
+      "passed": true
+    },
+    {
+      "name": "文档路由：超时工厂反例原始输出",
+      "passed": true
+    },
+    {
+      "name": "文档路由：跟踪工具自测报告",
+      "passed": true
+    },
+    {
+      "name": "图表实际绘制七状态且非空",
+      "passed": true
+    },
+    {
+      "name": "可见页面按 30 秒计时自动读取进度",
+      "passed": true
+    },
+    {
+      "name": "读取失败保留上次完整状态",
+      "passed": true
+    },
+    {
+      "name": "刷新恢复后告警清除",
+      "passed": true
+    },
+    {
+      "name": "页面宽度 1440 无横向溢出",
+      "passed": true
+    },
+    {
+      "name": "页面宽度 390 无横向溢出",
+      "passed": true
+    },
+    {
+      "name": "页面宽度 320 无横向溢出",
+      "passed": true
+    },
+    {
+      "name": "深色主题生效",
+      "passed": true
+    },
+    {
+      "name": "离线页面可搜索与筛选",
+      "passed": true
+    },
+    {
+      "name": "离线文档从快照打开",
+      "passed": true
+    },
+    {
+      "name": "离线页不请求 API 或外网",
+      "passed": true
+    },
+    {
+      "name": "离线刷新按钮禁用",
+      "passed": true
+    },
+    {
+      "name": "浏览器无脚本错误",
+      "passed": true,
+      "details": []
+    }
+  ]
+}

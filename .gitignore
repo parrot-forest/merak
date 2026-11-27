@@ -1,0 +1,7 @@
+/target/
+/examples/consumer/target/
+/.idea/
+*.iml
+.DS_Store
+__pycache__/
+*.py[cod]

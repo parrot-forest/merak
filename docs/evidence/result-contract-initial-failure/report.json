@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-27T06:43:11.025058+00:00",
+  "success": false,
+  "scope": "现有 target/classes 候选的 timeout 静态工厂反例；未重新构建整个库，不是全量回归",
+  "source": "src/main/java/merak/api/MerakJobResult.java",
+  "source_sha256": "b4dc107b3644cb0482ac606e52f2d9343265c3ff82c70869c5c69b878eafd012",
+  "class_sha256": "12e85a4eac509cafabfeae3b41b800cfc9b2f4922252e0d0e93f2f528e30ad33",
+  "checks": [
+    {
+      "name": "超时结果必须标为 TIMED_OUT",
+      "passed": false
+    },
+    {
+      "name": "读取超时异常必须得到 TimeoutException",
+      "passed": false
+    }
+  ],
+  "process_exit_code": 1,
+  "stages": [
+    {
+      "name": "timeout-result-contract",
+      "exit_code": 1
+    }
+  ],
+  "transcript": "docs/evidence/result-contract-initial-failure/transcript.txt"
+}

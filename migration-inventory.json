@@ -1,0 +1,1079 @@
+{
+  "formatVersion": 2,
+  "mainSourceCount": 103,
+  "testSourceCount": 19,
+  "files": [
+    {
+      "kind": "main",
+      "relativePath": "ApplicationInfo.java",
+      "target": "src/main/java/merak/ApplicationInfo.java",
+      "originalSha256": "a9a08fcb4a4f41c19ed4061b75d70adc17230e6a8648cc4be0e8198a39b90cda",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "ExtData.java",
+      "target": "src/main/java/merak/ExtData.java",
+      "originalSha256": "3086c828747b498bbb4f12c188931d21c90380589f9cc7a72d28503681491861",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "MerakConfigurator.java",
+      "target": "src/main/java/merak/MerakConfigurator.java",
+      "originalSha256": "6d015cde69e46c1723a193c775ff7533b04fe4a90790eaf4b285a1a8bc27a9ea",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "MerakEngine.java",
+      "target": "src/main/java/merak/MerakEngine.java",
+      "originalSha256": "fac0ae99ab86691a10d2573c4fa96b47fbdd7a3b9eb4a8cb59a39e82bfff3379",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "algorithm/graph/JobTaskTricolorMarking.java",
+      "target": "src/main/java/merak/algorithm/graph/JobTaskTricolorMarking.java",
+      "originalSha256": "5a345fb339ded1356b49a4676c8cb9baf9d6c628a336fb9bc6346915d499bbd1",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "algorithm/graph/Tricolor.java",
+      "target": "src/main/java/merak/algorithm/graph/Tricolor.java",
+      "originalSha256": "4494f4de4d2c6cb42a51028783756a8d85b5a4f2f627dde241e60acc64251e1a",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "annotation/AnnotationProcesser.java",
+      "target": "src/main/java/merak/annotation/AnnotationProcesser.java",
+      "originalSha256": "68434c9711a024f49eb967337c83aaab52ea3f7a5dbc8fedfeb6ad3b09883165",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "annotation/RegisterTask.java",
+      "target": "src/main/java/merak/annotation/RegisterTask.java",
+      "originalSha256": "f23b24573c4c438118df7496d47ee88254076f51356be96878047e5460a2ad09",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "api/MerakJob.java",
+      "target": "src/main/java/merak/api/MerakJob.java",
+      "originalSha256": "255976db4bc28f0655a4aada5eaa109fb999a06b69e67774d75c01eeae6f9f04",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "api/MerakJobDSL.java",
+      "target": "src/main/java/merak/api/MerakJobDSL.java",
+      "originalSha256": "3429acd55558b482dea74921728e729a1005135ae6bcd972a63c51ed9f73152e",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "api/MerakJobResourceType.java",
+      "target": "src/main/java/merak/api/MerakJobResourceType.java",
+      "originalSha256": "721416a7603a49981725724a0af3ad0fbadd0dfd1b15ed8048745b957ae6be9d",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "api/MerakJobResult.java",
+      "target": "src/main/java/merak/api/MerakJobResult.java",
+      "originalSha256": "7999932392294d631123e98e3ef18e94f51f132066ac224de44c16a26be53ea7",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "api/MerakStatusInfo.java",
+      "target": "src/main/java/merak/api/MerakStatusInfo.java",
+      "originalSha256": "62490e967504c7cab7318d8f1357d0249d7f033474c7f461b0564a8d5c72e5ca",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "api/MerakStrategyEndTask.java",
+      "target": "src/main/java/merak/api/MerakStrategyEndTask.java",
+      "originalSha256": "821208479e2c2064d3cb7cae266c0f36e454cf0dcaf0fd5dc209955f02b47d4b",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "api/MerakStrategyStartTask.java",
+      "target": "src/main/java/merak/api/MerakStrategyStartTask.java",
+      "originalSha256": "74d63e9c2d6f61850e591081d84556126be26afa3d4aa59bed2b1b26ef54c7ed",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "api/MerakStrategyTask.java",
+      "target": "src/main/java/merak/api/MerakStrategyTask.java",
+      "originalSha256": "3340a0f60294581090b7746535d1f18e328d194f4dd12a320ec3b6329ddd34a0",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "api/MerakTaskContext.java",
+      "target": "src/main/java/merak/api/MerakTaskContext.java",
+      "originalSha256": "b1e9ddd13055bbcc5daae8b89ee8846868919cf4f281f06d2bb696a48776ff2e",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "api/MerakValue.java",
+      "target": "src/main/java/merak/api/MerakValue.java",
+      "originalSha256": "0f18f16720f48783edf5c555fdefddcb8eec451c0b1ac995693427d002f50aed",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "constant/MerakConstant.java",
+      "target": "src/main/java/merak/constant/MerakConstant.java",
+      "originalSha256": "d9192edd2a54a85c9041b79839a4b38de3a93f155b89b856f208b59c1f0fb08e",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/base/BaseBehavior.java",
+      "target": "src/main/java/merak/core/base/BaseBehavior.java",
+      "originalSha256": "24b5423aa15c034eb1f7daab69d019211b6eedc9c7f673f2971561bcb2cde23c",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/base/ValueMap.java",
+      "target": "src/main/java/merak/core/base/ValueMap.java",
+      "originalSha256": "a85cc1c2e90c041c19fffc4c49661782ca23d04fef3d946deacc2b84dcf4b604",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/dag/DAGScheduler.java",
+      "target": "src/main/java/merak/core/dag/DAGScheduler.java",
+      "originalSha256": "5ceec8544fe0473c6582ff00423804b033e99fa5a54817ecd09921ca181c0838",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/dag/DAGSchedulerCreate.java",
+      "target": "src/main/java/merak/core/dag/DAGSchedulerCreate.java",
+      "originalSha256": "22be1b1d489e65c62c5ce7384e946f3e9f4d6cc86e0b26b799945a2d95c13709",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/dag/Dag.java",
+      "target": "src/main/java/merak/core/dag/Dag.java",
+      "originalSha256": "6d2aa2274cdf89a315c1d078657ac3c50608b17cd2e37f1c3c7e068c158ddcc5",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/dag/StaticDAGScheduler.java",
+      "target": "src/main/java/merak/core/dag/StaticDAGScheduler.java",
+      "originalSha256": "63090a703e1be036319d118aa7a246f9f8ef6cef318ad987e9c39f992e77b1ac",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/dag/dynamicDAGScheduler.java",
+      "target": "src/main/java/merak/core/dag/dynamicDAGScheduler.java",
+      "originalSha256": "a523b0dc6417e52e790721cc1a3bb866d0d4fee9f8d8fb687fe5f78dba1c7505",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/dsl/DSLParser.java",
+      "target": "src/main/java/merak/core/dsl/DSLParser.java",
+      "originalSha256": "bd91a6b52f351ceed2bf32f4c02ff8609e38c910c68e4f93065d9362f61fac6c",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/dsl/DSLParserCreate.java",
+      "target": "src/main/java/merak/core/dsl/DSLParserCreate.java",
+      "originalSha256": "30a159c1a4a3634c238635a7cca8570fad0eaa28632eafd23f4a37602aa70978",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/dsl/MerakDSLParser.java",
+      "target": "src/main/java/merak/core/dsl/MerakDSLParser.java",
+      "originalSha256": "527ceeded4a65118bc3e6200a8cb5dd2391dfcfa42890bc741bcd9a0e16c2cc9",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/engine/EngineApi.java",
+      "target": "src/main/java/merak/core/engine/EngineApi.java",
+      "originalSha256": "1edfff3d3e4fc81ba617bf5ba7ef99062df03da9d806137bf1286a816f89907e",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/engine/EngineGuardianActor.java",
+      "target": "src/main/java/merak/core/engine/EngineGuardianActor.java",
+      "originalSha256": "f4f23ac1e2b61f419a97b1035dcd9c934a46e5079cdf0ed02653acae51b5db91",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/engine/FixedTypeResourcePool.java",
+      "target": "src/main/java/merak/core/engine/FixedTypeResourcePool.java",
+      "originalSha256": "695f5836627510220c819d1a1bddca83143f00606c4210677e01263d45bbf102",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/engine/JobResourcePool.java",
+      "target": "src/main/java/merak/core/engine/JobResourcePool.java",
+      "originalSha256": "545d90e593d94f361ed73ef899b88692d889a956f657157a608f61e92890309d",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/engine/MerakActorSystem.java",
+      "target": "src/main/java/merak/core/engine/MerakActorSystem.java",
+      "originalSha256": "d4811fdd771a24897866b99fbf42c0edf935a6351703dde0aba8119294b1caf0",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/engine/MerakBaseJob.java",
+      "target": "src/main/java/merak/core/engine/MerakBaseJob.java",
+      "originalSha256": "fc6a600c9fa6654b9c4dac7fb963f5a95f57102b51199c73d0588e21a1ad7f43",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/engine/MerakJobFactory.java",
+      "target": "src/main/java/merak/core/engine/MerakJobFactory.java",
+      "originalSha256": "901987a11c8ed76f4a28e1c7b2bb9df5c18dae9adb2ccc963fca3f2ea0f4c3c7",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/executor/ExecutorType.java",
+      "target": "src/main/java/merak/core/executor/ExecutorType.java",
+      "originalSha256": "bbdb97cfa8fed4063ee8d084bdc4de1339811db8a979eeb306df99b8e00b67b2",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/executor/JobExecutor.java",
+      "target": "src/main/java/merak/core/executor/JobExecutor.java",
+      "originalSha256": "a150af0760a93a49e39ebf944482676c2aaa0cc9691d80bcea5ee969dc863716",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/executor/JobExecutorBuilder.java",
+      "target": "src/main/java/merak/core/executor/JobExecutorBuilder.java",
+      "originalSha256": "16283e59c4548b28a08d889e0b9adbe7b118ebbca72ea2f9051b54701873b03f",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/executor/ThreadPoolJobExecutor.java",
+      "target": "src/main/java/merak/core/executor/ThreadPoolJobExecutor.java",
+      "originalSha256": "c8c42e3e1076e52ec6de47cad15d89f3744f4cf4450d91ca752f334daa051332",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/executor/actor/ActorGraphMaterializeBuilder.java",
+      "target": "src/main/java/merak/core/executor/actor/ActorGraphMaterializeBuilder.java",
+      "originalSha256": "7128bebf6f63d6522bcd31673ab3ed6286f092c108a7badcbaa09c5a7311ee8e",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/executor/actor/ActorJob.java",
+      "target": "src/main/java/merak/core/executor/actor/ActorJob.java",
+      "originalSha256": "8b6853bdaf57faa691e516c61fc31ec499c79de8561d71fe081104cd35245ce2",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/executor/actor/ActorJobContext.java",
+      "target": "src/main/java/merak/core/executor/actor/ActorJobContext.java",
+      "originalSha256": "72ef733500d1950166c9e8a1edee553f992f667e5748da3a926f4725d3d1df15",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/executor/actor/ActorJobExecutor.java",
+      "target": "src/main/java/merak/core/executor/actor/ActorJobExecutor.java",
+      "originalSha256": "66ed612022d1972579b74bd815161a43440277cc37569c8831a4bf1c4199c592",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/executor/actor/ActorTaskContext.java",
+      "target": "src/main/java/merak/core/executor/actor/ActorTaskContext.java",
+      "originalSha256": "7f22f7aaa1b38e8914bb22f4b32cf740fca43602a6038f385e3c4b89a31d7bb3",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/executor/actor/JobSuperviseActor.java",
+      "target": "src/main/java/merak/core/executor/actor/JobSuperviseActor.java",
+      "originalSha256": "e0a5eddeffabafe515e5536d7c504f375f157809b604762b781ea402dd755a26",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/executor/actor/TaskPipelineActor.java",
+      "target": "src/main/java/merak/core/executor/actor/TaskPipelineActor.java",
+      "originalSha256": "61fd032fc775fdd1bd67742cafe11d865736cd5f006c2d47cd07393c05507ad3",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/executor/actor/TaskPipelineMetadata.java",
+      "target": "src/main/java/merak/core/executor/actor/TaskPipelineMetadata.java",
+      "originalSha256": "d56d3b84cce425f2974fe89f20f455d2466a8cff720b0542924b82826ba367dd",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/executor/actorstream/ActorJobStreamExecutor.java",
+      "target": "src/main/java/merak/core/executor/actorstream/ActorJobStreamExecutor.java",
+      "originalSha256": "2ec29ae92d72ee09507530c09ee4f5358afd65653932d3ce0f703de9e5a87700",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/job/Job.java",
+      "target": "src/main/java/merak/core/job/Job.java",
+      "originalSha256": "2d8319b30967adc418242c95de56af2f3a3b0d55595f210892ca731ea9ab8ecc",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/job/JobContext.java",
+      "target": "src/main/java/merak/core/job/JobContext.java",
+      "originalSha256": "685a34023a280ed73c62037990ecbd086b277055015ca06792d4a132347c22da",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/job/JobHook.java",
+      "target": "src/main/java/merak/core/job/JobHook.java",
+      "originalSha256": "a6a722a39929d712c6971cc66816ba16fe2e675e6eaa8e33342c32c915316662",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/job/JobId.java",
+      "target": "src/main/java/merak/core/job/JobId.java",
+      "originalSha256": "cfa3c7472892f0fcfeb4eb075112320079dc57d23b73f3f92f1316d46f88baf2",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/job/JobInfo.java",
+      "target": "src/main/java/merak/core/job/JobInfo.java",
+      "originalSha256": "d2f5f9db49a278c66e3db4a2e9edd7cbed3b2b6b654089ebd547ae2cf1383a0d",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/job/JobListener.java",
+      "target": "src/main/java/merak/core/job/JobListener.java",
+      "originalSha256": "8d659c75fddc0cff4c8f1beb06a62e066189d554879d6519fb84bb180c6c5683",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/job/JobManager.java",
+      "target": "src/main/java/merak/core/job/JobManager.java",
+      "originalSha256": "66f83874fd80690101ef80f7ab9f63fb6b5a768e7cea85d9f2436641f1b45c36",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/job/JobManagerActor.java",
+      "target": "src/main/java/merak/core/job/JobManagerActor.java",
+      "originalSha256": "6f3ee8f3b567fd45d13edc779bd2d8dc4900718e47380e8b2b8e487897515206",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/job/JobParameter.java",
+      "target": "src/main/java/merak/core/job/JobParameter.java",
+      "originalSha256": "8083bfc068f2bd12ab3abc700497ca95827ee840e1cfd910e9b2b19e831f89d0",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/job/JobResult.java",
+      "target": "src/main/java/merak/core/job/JobResult.java",
+      "originalSha256": "bfa965306d02e7bcf25d62ac84f349c5d4618b52f3771dbc0c70e039b2284518",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/job/JobStatus.java",
+      "target": "src/main/java/merak/core/job/JobStatus.java",
+      "originalSha256": "763d30806cddf44b466f24ab8f85901a07603698131b56665d1a03152311cb7b",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/job/Reporter.java",
+      "target": "src/main/java/merak/core/job/Reporter.java",
+      "originalSha256": "12ec0646c53a7812d35e4a7bb530377867f5fa12a7f369b6f316073d281d8b9d",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/job/SimpleReporter.java",
+      "target": "src/main/java/merak/core/job/SimpleReporter.java",
+      "originalSha256": "d25cf15bc3f7c2f2f390d105c6adc5cc6bad93b8db72b4abdaa09493b586fe14",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/message/ActorJobMessage.java",
+      "target": "src/main/java/merak/core/message/ActorJobMessage.java",
+      "originalSha256": "68590e216fc000dae953a1cca8100339c77dd7bf9d1aadac87e2699393d5c237",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/message/ActorJobSuperviseMessage.java",
+      "target": "src/main/java/merak/core/message/ActorJobSuperviseMessage.java",
+      "originalSha256": "fecb895feaac6d1ebcfcd99934408755e87466f9953334ac0242fc2e86b924f3",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/message/JobManagerMessage.java",
+      "target": "src/main/java/merak/core/message/JobManagerMessage.java",
+      "originalSha256": "42575c2ff1c9a2df3b31399b3f3a1a391d04e0b13ba17416b13827c3c822fce6",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/message/JobReportMessage.java",
+      "target": "src/main/java/merak/core/message/JobReportMessage.java",
+      "originalSha256": "b4810e9895fa4c0aa09aa28f75ddd13181959b032afad29c04bc5a93c051ca8b",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/message/MerakEngineMessage.java",
+      "target": "src/main/java/merak/core/message/MerakEngineMessage.java",
+      "originalSha256": "763614e1847b6aa8ae19e2b14703f5b8ea6209c50bb3fda1ba97bbdd5cc2341b",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/store/StoreApi.java",
+      "target": "src/main/java/merak/core/store/StoreApi.java",
+      "originalSha256": "0305e497268b4058ae057bc1c2dd77ffb596858105e2609becd5e4a5c2a0218a",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/strategy/StrategyLoader.java",
+      "target": "src/main/java/merak/core/strategy/StrategyLoader.java",
+      "originalSha256": "a0ad3ee11dc0af1660474815e71d3a72f037e064c619152ef290660f1b71d41d",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/strategy/StrategyManager.java",
+      "target": "src/main/java/merak/core/strategy/StrategyManager.java",
+      "originalSha256": "bc927067c228d3c48e6eb86563e955f7671a9600088c18e344fb481b5e118ac4",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/task/AbstractTaskNode.java",
+      "target": "src/main/java/merak/core/task/AbstractTaskNode.java",
+      "originalSha256": "0ef6e52dc0ffd8cfc22b388749fe19f784b617c4d26e5670a9a68a7fa71006ef",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/task/ReadyDetector.java",
+      "target": "src/main/java/merak/core/task/ReadyDetector.java",
+      "originalSha256": "ca7f954f067af6f34597bb8c538aa1ac81c8f427c0ba870ba61260d735ddee3f",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/task/SimpleReadyDetector.java",
+      "target": "src/main/java/merak/core/task/SimpleReadyDetector.java",
+      "originalSha256": "5d83cd20c60397bc8d94ba50e8d843dff4f54b5568ba2c75b0255fd88f71e0ba",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/task/Task.java",
+      "target": "src/main/java/merak/core/task/Task.java",
+      "originalSha256": "5e45b68531d42ca62e492352207a351d18984644c5cd2cee7c2bb87e7abc256a",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/task/TaskContext.java",
+      "target": "src/main/java/merak/core/task/TaskContext.java",
+      "originalSha256": "62699eebf54bb2403030834936dd9702b280bcd889c264adc2fb8677c68c144e",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/task/TaskFactory.java",
+      "target": "src/main/java/merak/core/task/TaskFactory.java",
+      "originalSha256": "9df5cbdc3e561c8e31dc407612966e787919dc288bc2064a1d672bd6be804ef6",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/task/TaskId.java",
+      "target": "src/main/java/merak/core/task/TaskId.java",
+      "originalSha256": "cfe1264628176866bd7fb70799dfdd0f63fc0c8ccdf89c3a690665ee74c8e0ad",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/task/TaskInputs.java",
+      "target": "src/main/java/merak/core/task/TaskInputs.java",
+      "originalSha256": "75bd6f46e04a274e579a8b3c2e7cb013111134343f530ec8523006ac24026939",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/task/TaskNode.java",
+      "target": "src/main/java/merak/core/task/TaskNode.java",
+      "originalSha256": "e695d3098659c60e91716babdd5254ba7262320d091001027a3e6a6f56ba72da",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/task/TaskNodeEdge.java",
+      "target": "src/main/java/merak/core/task/TaskNodeEdge.java",
+      "originalSha256": "0a26b161d1326fa57a674dbfdb6c239dddbee38f5c9e23b9ad4bb93359c9dd29",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/task/TaskOutput.java",
+      "target": "src/main/java/merak/core/task/TaskOutput.java",
+      "originalSha256": "57ab232d863a654987610d9476deceaeec5b6759913d3680053e733a7570dc01",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/task/strategy/StrategyEndTask.java",
+      "target": "src/main/java/merak/core/task/strategy/StrategyEndTask.java",
+      "originalSha256": "bd12e758c22a373af2c975646ca1ca42ee7a2f74304f7fcec4b2b303e01a6686",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/task/strategy/StrategyStartTask.java",
+      "target": "src/main/java/merak/core/task/strategy/StrategyStartTask.java",
+      "originalSha256": "0213208f201bebe7c65c6142d3a7cd391b616f305b011ba182106701277f8c83",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/task/strategy/StrategyTask.java",
+      "target": "src/main/java/merak/core/task/strategy/StrategyTask.java",
+      "originalSha256": "80aeb8797e2cfebe1c12854e053502395f6bd296d567bb67ae4e3beb687ab1e8",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/task/systemtask/EndTask.java",
+      "target": "src/main/java/merak/core/task/systemtask/EndTask.java",
+      "originalSha256": "979eb332a656b0177ed7bd9d9121b975376ecc2c7b16f2cdc40e5c906508a448",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/task/systemtask/StartTask.java",
+      "target": "src/main/java/merak/core/task/systemtask/StartTask.java",
+      "originalSha256": "39be22780da0eb05e51813ec44acfa23be49b6db0ea415dabc6ed0bdc6aed3a9",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "core/task/tasknode/SerialPipelineTaskNode.java",
+      "target": "src/main/java/merak/core/task/tasknode/SerialPipelineTaskNode.java",
+      "originalSha256": "a120a97e9efe280c2fa67074fe6fb9166d6ea22caae5f297863ff37a294afca1",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "exception/AlreadyJobException.java",
+      "target": "src/main/java/merak/exception/AlreadyJobException.java",
+      "originalSha256": "91c429f7233d89ff0c4d6ab4db977ce8e227579c53df6fd9c65c870117ece27a",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "exception/AlreadyRegisterTaskException.java",
+      "target": "src/main/java/merak/exception/AlreadyRegisterTaskException.java",
+      "originalSha256": "fde4320b8ce40cc50c09a387d70bb8ba56d5a6a278cbd99b2f82646f500097f8",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "exception/CheckCircleException.java",
+      "target": "src/main/java/merak/exception/CheckCircleException.java",
+      "originalSha256": "57957be97d27851d0fab74b7f9fce8f0711e21dd6287f8612f4f99d74e606a1b",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "exception/CheckException.java",
+      "target": "src/main/java/merak/exception/CheckException.java",
+      "originalSha256": "c53678b1ec05f1078ad4396c32b9db904497e8d4e9156ee457f06424f37d756f",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "exception/CheckNameException.java",
+      "target": "src/main/java/merak/exception/CheckNameException.java",
+      "originalSha256": "c3f0e9a8de001ff4803850b4e90096ad668a1e0299770b07469fcf6e4d4e5dbd",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "exception/JobNotFoundException.java",
+      "target": "src/main/java/merak/exception/JobNotFoundException.java",
+      "originalSha256": "b3cc43e904554f905420bbe48838e2664bb1b1b3dfba411e3d5658f50f055b85",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "exception/JobNotReadyException.java",
+      "target": "src/main/java/merak/exception/JobNotReadyException.java",
+      "originalSha256": "84d4f4a8cfd3e9706d14ae1c4d6a1dc5af29b88e24804fe88fb0b27a6332d7b8",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "exception/JobNotResetException.java",
+      "target": "src/main/java/merak/exception/JobNotResetException.java",
+      "originalSha256": "a10348941fcd0522696b125e61ea7cbcf3ff2a15410c89db383e47eb76ddc7e9",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "exception/TaskpipelineCheckException.java",
+      "target": "src/main/java/merak/exception/TaskpipelineCheckException.java",
+      "originalSha256": "9dc43bfc4ccbd210a511d29eb8c33e3756b27d09f5b392b8a298f3b7d7a95ea0",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "extension/Extension.java",
+      "target": "src/main/java/merak/extension/Extension.java",
+      "originalSha256": "58898f26cd0bb1cc3e7bb92ce1d8807e1d4c8335437e19f07721c07e6b8d09e5",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "metrics/JobTestMetrics.java",
+      "target": "src/main/java/merak/metrics/JobTestMetrics.java",
+      "originalSha256": "9ef0ccf660092bf1377b23abc9970157c0453e521e61236c75074bbad986f1b1",
+      "disposition": "merged",
+      "replacements": [
+        "src/main/java/merak/MerakEngine.java",
+        "src/main/java/merak/internal/ExecutionActors.java",
+        "src/main/java/merak/internal/TaskGraphCompiler.java"
+      ]
+    },
+    {
+      "kind": "main",
+      "relativePath": "metrics/Metrics.java",
+      "target": "src/main/java/merak/metrics/Metrics.java",
+      "originalSha256": "588ef9cde52d5cbf448a84446e9272f5e2e02a9676a4dc91bf9efac93668a47f",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "util/CheckUtil.java",
+      "target": "src/main/java/merak/util/CheckUtil.java",
+      "originalSha256": "5af053e4297d732e4d606f23606905b1313f3d68265d576f8f06b66cedc62fe5",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "util/ClassUtil.java",
+      "target": "src/main/java/merak/util/ClassUtil.java",
+      "originalSha256": "6238bcb186df4b3e83b5b5977593abc340312e34fc97399fa9991a537d702366",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "util/EnumUtil.java",
+      "target": "src/main/java/merak/util/EnumUtil.java",
+      "originalSha256": "9cddaafc192dcd3eccef81a4d7115400bbfc88d38430ffbd2b3aa7fc4f9d43bd",
+      "disposition": "retained"
+    },
+    {
+      "kind": "main",
+      "relativePath": "util/TimeUtil.java",
+      "target": "src/main/java/merak/util/TimeUtil.java",
+      "originalSha256": "c4f762df09a6105acebbcc686c25db6abe405f59b13b3faa5759d5094c5f4f21",
+      "disposition": "retained"
+    },
+    {
+      "kind": "test",
+      "relativePath": "MerakEngineTest.java",
+      "target": "src/test/java/merak/MerakEngineTest.java",
+      "originalSha256": "db21374492bf6162472922aacaa3eaf6dcebc981fad7b717c4d7585002e3cbe0",
+      "disposition": "retained"
+    },
+    {
+      "kind": "test",
+      "relativePath": "MerakJobResultTest.java",
+      "target": "src/test/java/merak/MerakJobResultTest.java",
+      "originalSha256": "c18d0c28fb97ab8b59e8fd15b697577043933d0791f4d6454417d38b7ccd2583",
+      "disposition": "retained"
+    },
+    {
+      "kind": "test",
+      "relativePath": "MerakStrategyTaskTest.java",
+      "target": "src/test/java/merak/MerakStrategyTaskTest.java",
+      "originalSha256": "a3327aa0599740cf5e5d971bacdec148408e89223a6b02ef5fdabf93b0dc90d8",
+      "disposition": "merged",
+      "replacements": [
+        "src/test/java/merak/UnifiedExecutionTest.java"
+      ]
+    },
+    {
+      "kind": "test",
+      "relativePath": "MerakSuiteTest.java",
+      "target": "src/test/java/merak/MerakSuiteTest.java",
+      "originalSha256": "f7d460d28b95ce7764e60dce6d9d516d2be58a375bb251e577963914682dafac",
+      "disposition": "merged",
+      "replacements": [
+        "src/test/java/merak/UnifiedExecutionTest.java"
+      ]
+    },
+    {
+      "kind": "test",
+      "relativePath": "algorithm/graph/JobTaskTricolorMarkingTest.java",
+      "target": "src/test/java/merak/algorithm/graph/JobTaskTricolorMarkingTest.java",
+      "originalSha256": "cf7dafbe3b53c6209c955dcff72dace1a06c911418a587217dea83806ba3d035",
+      "disposition": "retained"
+    },
+    {
+      "kind": "test",
+      "relativePath": "annotation/AnnotationProcesserTest.java",
+      "target": "src/test/java/merak/annotation/AnnotationProcesserTest.java",
+      "originalSha256": "40072e1146725955459a80395d39a622fece5ed10559837e5f991fa260f91622",
+      "disposition": "retained"
+    },
+    {
+      "kind": "test",
+      "relativePath": "base/TestActorContext.java",
+      "target": "src/test/java/merak/base/TestActorContext.java",
+      "originalSha256": "8e2459aea483ac9b668f51cbd24cb0b2a491b8e8f33dd685077f312d259ec5bf",
+      "disposition": "merged",
+      "replacements": [
+        "src/test/java/merak/UnifiedExecutionTest.java"
+      ]
+    },
+    {
+      "kind": "test",
+      "relativePath": "base/TestMainMonitorActor.java",
+      "target": "src/test/java/merak/base/TestMainMonitorActor.java",
+      "originalSha256": "2509701bde09e5fef8afe5136e7f62fc5942fb813d6233d49fde0b2930282657",
+      "disposition": "merged",
+      "replacements": [
+        "src/test/java/merak/UnifiedExecutionTest.java"
+      ]
+    },
+    {
+      "kind": "test",
+      "relativePath": "base/TestStrategyTask.java",
+      "target": "src/test/java/merak/base/TestStrategyTask.java",
+      "originalSha256": "daf452a375ac513fb2c8be0fa6256ad99a578a70f0ba18d3f7a7cab20e9fbfa5",
+      "disposition": "retained"
+    },
+    {
+      "kind": "test",
+      "relativePath": "base/TestTaskPipelines.java",
+      "target": "src/test/java/merak/base/TestTaskPipelines.java",
+      "originalSha256": "04ac13087eba8ff97e1151dc6a487fba58a44aa24cc62ee4ca22a047e5dcb474",
+      "disposition": "retained"
+    },
+    {
+      "kind": "test",
+      "relativePath": "core/executor/actor/ActorJobTest.java",
+      "target": "src/test/java/merak/core/executor/actor/ActorJobTest.java",
+      "originalSha256": "53bbc8fca1eaca5cd1985aef9dbb8ab4eb8884b650324e50a6fe369b5a61a47b",
+      "disposition": "merged",
+      "replacements": [
+        "src/test/java/merak/UnifiedExecutionTest.java"
+      ]
+    },
+    {
+      "kind": "test",
+      "relativePath": "core/job/ValueMapTest.java",
+      "target": "src/test/java/merak/core/job/ValueMapTest.java",
+      "originalSha256": "aff90221ecdb61482eb92ebef8e4763fef375ffaccee7dc40d2fc7e56938d359",
+      "disposition": "retained"
+    },
+    {
+      "kind": "test",
+      "relativePath": "executor/ActorJobExecutorTest.java",
+      "target": "src/test/java/merak/executor/ActorJobExecutorTest.java",
+      "originalSha256": "dda0357f8c8c3d84092e97b400817dd8a6a86884671dbabe1b7923ae19468a2b",
+      "disposition": "merged",
+      "replacements": [
+        "src/test/java/merak/UnifiedExecutionTest.java"
+      ]
+    },
+    {
+      "kind": "test",
+      "relativePath": "executor/JobExecutorBuilderTest.java",
+      "target": "src/test/java/merak/executor/JobExecutorBuilderTest.java",
+      "originalSha256": "5acdbf99fb1a688215e3155588c05eadcb1d3ed00fc8a648483b027dba20dedd",
+      "disposition": "merged",
+      "replacements": [
+        "src/test/java/merak/UnifiedExecutionTest.java"
+      ]
+    },
+    {
+      "kind": "test",
+      "relativePath": "job/JobContextTest.java",
+      "target": "src/test/java/merak/job/JobContextTest.java",
+      "originalSha256": "ab8e81a10d9dcade056aad742caa11b189a10d55379c89a88b0257e26419c901",
+      "disposition": "merged",
+      "replacements": [
+        "src/test/java/merak/UnifiedExecutionTest.java"
+      ]
+    },
+    {
+      "kind": "test",
+      "relativePath": "job/JobInfoTest.java",
+      "target": "src/test/java/merak/job/JobInfoTest.java",
+      "originalSha256": "505ac97ee3bd4d95345061d728b62e4e20683de62d70ecbe15afa4f832136f4b",
+      "disposition": "merged",
+      "replacements": [
+        "src/test/java/merak/UnifiedExecutionTest.java"
+      ]
+    },
+    {
+      "kind": "test",
+      "relativePath": "task/SerialTaskPipelineTest.java",
+      "target": "src/test/java/merak/task/SerialTaskPipelineTest.java",
+      "originalSha256": "ae783551675db34076985e202c6c679edd033530933996b316cf9f8cf07c53a0",
+      "disposition": "retained"
+    },
+    {
+      "kind": "test",
+      "relativePath": "task/TaskFactoryTest.java",
+      "target": "src/test/java/merak/task/TaskFactoryTest.java",
+      "originalSha256": "6ff3792b78db1eeee0832f3c40958a663aab13d386aba9572457a78f2088cb33",
+      "disposition": "retained"
+    },
+    {
+      "kind": "test",
+      "relativePath": "task/strategy/StrategyTaskTest.java",
+      "target": "src/test/java/merak/task/strategy/StrategyTaskTest.java",
+      "originalSha256": "1e54487757b9cb04cd8429077464ebb740cbd2c736b86619871650bcc28e8656",
+      "disposition": "retained"
+    }
+  ],
+  "note": "原始文件已按统一引擎整合；removed 表示旧执行链已删除，功能由 replacements 中的统一组件接管。"
+}

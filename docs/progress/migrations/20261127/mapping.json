@@ -1,0 +1,1369 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-27",
+  "source": "docs/progress/migrations/20261127/EXECUTION-PLAN.source.md",
+  "source_sha256": "e969cf10e8848dd727fe5c7154185e408d7617c8e329395b3d0cf3d8259dda40",
+  "source_tasks": 122,
+  "added_tasks": [
+    {
+      "id": "T11-01",
+      "reason": "用户要求为当前项目建立项目进度跟踪系统"
+    }
+  ],
+  "effort": {
+    "phase_estimate": [
+      77,
+      131
+    ],
+    "task_estimate": [
+      77,
+      143
+    ],
+    "reason": "整数细分区间上限至少1所致；两组口径不相加"
+  },
+  "mapping": [
+    {
+      "source_id": "P0.1",
+      "task_id": "T00-01",
+      "requirement": "对当前源码、制品、依赖树与现有测试结果生成可复核基线，保留来源哈希。",
+      "phase": "P0",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P0.2",
+      "task_id": "T00-02",
+      "requirement": "对齐 134 个文件页和 851 个函数登记，将全部有效行为、占位和缺陷放入能力清单，补上包外 4 个测试文件的取舍说明。",
+      "phase": "P0",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P0.3",
+      "task_id": "T00-03",
+      "requirement": "编写 ADR：唯一状态 owner、结果不可变性、图版本、异步生命周期、join、重试、关闭及持久合同。",
+      "phase": "P0",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P0.4",
+      "task_id": "T00-04",
+      "requirement": "固定当前 API 兼容夹具与中性业务图，包括 11 节点图、混合流水线和默认槽传递。",
+      "phase": "P0",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P0.5",
+      "task_id": "T00-05",
+      "requirement": "将 7 个原反例改成修复后的验收断言；被删除模型的反例对应到新行为，不能只断言类不存在。",
+      "phase": "P0",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P0.6",
+      "task_id": "T00-06",
+      "requirement": "固定可重复测试时钟、可控 executor、故障注入点与测试命名；避免依赖随机 sleep 判定完成。",
+      "phase": "P0",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P0.7",
+      "task_id": "T00-07",
+      "requirement": "建立当前全部源码、继承/生成公开方法、配置、测试和文档清单，按 E01–E16 逐项分析；标明待验证判断。",
+      "phase": "P0",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P0.8",
+      "task_id": "T00-08",
+      "requirement": "重建实际启动、代码图、JSON 图、策略 Dag、成功/失败/超时/取消/关闭调用与消息链，标出线程和共享数据所有权。",
+      "phase": "P0",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P0.9",
+      "task_id": "T00-09",
+      "requirement": "对全部现有 API 和配置建立输入边界、类型、默认值、异常、生命周期、资源及兼容合同，区分声明存在和实际生效。",
+      "phase": "P0",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P0.10",
+      "task_id": "T00-10",
+      "requirement": "对现有普通图及策略图建立性能/分配/资源基线，保留原始结果、环境和重复测量误差，制定优化目标与回归容差。",
+      "phase": "P0",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P0.11",
+      "task_id": "T00-11",
+      "requirement": "产出现有能力、架构分析、逐项登记与优化 backlog，所有发现映射到实施阶段、测试和验收，不只收录 16 项已知缺口。",
+      "phase": "P0",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P0.12",
+      "task_id": "T00-12",
+      "requirement": "审查测试有效性、构建、依赖、示例和文档，列出未被运行验证的能力、潜在兼容变化和需要补充的典型场景。",
+      "phase": "P0",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P1.1",
+      "task_id": "T01-01",
+      "requirement": "修复 `MerakJobResult.timeout()`、JobTimeout 状态、cause、getException 与时间元数据；覆盖工厂和实际引擎两条调用路径。",
+      "phase": "P1",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P1.2",
+      "task_id": "T01-02",
+      "requirement": "将异常元数据与默认结果槽分离，保留失败前成功节点的数据；统一历史静态工厂与运行时工厂的结果合同。",
+      "phase": "P1",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P1.3",
+      "task_id": "T01-03",
+      "requirement": "建立内部不可变终态快照；公共兼容可变方法不得修改其他消费者持有的数据，确定采用冻结或独立视图并记录兼容变化。",
+      "phase": "P1",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P1.4",
+      "task_id": "T01-04",
+      "requirement": "分离策略 Bridge 的祖先视图与局部贡献，验证菱形图、重叠祖先、并行冲突和默认槽的确定性。",
+      "phase": "P1",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P1.5",
+      "task_id": "T01-05",
+      "requirement": "对齐策略代码图与策略 Dag 的参数、ExtData、管理元信息、起止及输入输出钩子；同一上下文所有访问方式指向同一份局部状态。",
+      "phase": "P1",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P1.6",
+      "task_id": "T01-06",
+      "requirement": "消除命名输入到整数输入的碰撞；整数接口只采用明确可验证的映射，存在歧义时拒绝编译。",
+      "phase": "P1",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P1.7",
+      "task_id": "T01-07",
+      "requirement": "编译策略 Dag 时复制结构与工厂定义，禁止闭包读取之后可变的边、pipeline 和共享运行计数；无法复制的自定义节点明确采用每次工厂合同。",
+      "phase": "P1",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P1.8",
+      "task_id": "T01-08",
+      "requirement": "为目前未承接的钩子提供适配或具体不支持错误；不能接收配置后静默忽略。路由和等待的完整功能在 P5 接通。",
+      "phase": "P1",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P1.9",
+      "task_id": "T01-09",
+      "requirement": "修正顺序复用、并发提交、提交与关闭竞态；结果可观察前释放本次提交标记。",
+      "phase": "P1",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P1A.1",
+      "task_id": "T02-01",
+      "requirement": "依据 E01/E02 统一入口前置条件、参数校验、错误分类、默认值、时间单位及溢出处理；验证顺序复用和不合法配置的失败位置。",
+      "phase": "P1A",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P1A.2",
+      "task_id": "T02-02",
+      "requirement": "依据 E03 审计两处图校验与环检测的职责，复用纯校验逻辑，避免持久颜色与重复遍历；验证深图不栈溢出、稀疏 ID 和重复校验。",
+      "phase": "P1A",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P1A.3",
+      "task_id": "T02-03",
+      "requirement": "依据 E04 加入解析资源限制和可定位错误，验证深层配置、极大输入、数字边界、null、未知字段和配置冻结；不因优化放宽白名单。",
+      "phase": "P1A",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P1A.4",
+      "task_id": "T02-04",
+      "requirement": "依据 E05 收敛重复反射、扫描和注册逻辑，按测量决定是否缓存构造器；缓存有清理边界，不强引用已卸载宿主类加载器。",
+      "phase": "P1A",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P1A.5",
+      "task_id": "T02-05",
+      "requirement": "依据 E06 去除有证据的重复任务验证与上下文包装，保留执行前验证、异常收尾和全部有效钩子的调用合同。",
+      "phase": "P1A",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P1A.6",
+      "task_id": "T02-06",
+      "requirement": "依据 E07 优化 Values/ValueMap/Bridge 间转换、重复快照与结果合并；减少复制前先证明线程所有权，不能共享可变 map 换性能。",
+      "phase": "P1A",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P1A.7",
+      "task_id": "T02-07",
+      "requirement": "依据 E08 完成不可变结果或消费者隔离视图、默认槽与异常隔离、多观察者及部分结果验证；统一耗时计算与诊断。",
+      "phase": "P1A",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P1A.8",
+      "task_id": "T02-08",
+      "requirement": "依据 E09 分析调度消息数、节点物化和祖先遍历；采用基准支持的索引/缓存/惰性创建方案，同时限制空间成本和释放时机。",
+      "phase": "P1A",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P1A.9",
+      "task_id": "T02-09",
+      "requirement": "依据 E10 验证线程池、队列、Job 配额、Actor 数和回调执行位置，优化背压与公平性；饱和时不得意外在调用线程执行业务。",
+      "phase": "P1A",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P1A.10",
+      "task_id": "T02-10",
+      "requirement": "依据 E11 补齐启动部分失败、提交/关闭/取消竞争和计时器清理；释放所有自有资源，尊重宿主 executor 所有权。",
+      "phase": "P1A",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P1A.11",
+      "task_id": "T02-11",
+      "requirement": "依据 E12 审查全部占位接口和低层公开类型，对每项选择保留有效合同、合并、弃用或删除，并给出使用者迁移路径。",
+      "phase": "P1A",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P1A.12",
+      "task_id": "T02-12",
+      "requirement": "依据 E13 补充有界诊断与阶段计时，清理线程上下文，控制日志量和敏感值；日志关闭/开启两种情况下检查开销。",
+      "phase": "P1A",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P1A.13",
+      "task_id": "T02-13",
+      "requirement": "依据 E14 提升现有测试断言质量，补缺失成功/失败/边界路径和竞态控制；保证默认测试发现，不用镜像实现测试凑覆盖率。",
+      "phase": "P1A",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P1A.14",
+      "task_id": "T02-14",
+      "requirement": "依据 E15 检查必要依赖、传递版本、插件与宿主共存；有据删除无用依赖并验证 JDK 17/21、sources/Javadoc 和独立消费者。",
+      "phase": "P1A",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P1A.15",
+      "task_id": "T02-15",
+      "requirement": "依据 E16 简化现有常用操作、例子和错误提示，统一类型化与命名 API 说明；每段可运行示例必须实际编译执行。",
+      "phase": "P1A",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P1A.16",
+      "task_id": "T02-16",
+      "requirement": "对每项优化给出相同环境前后结果、功能差异和回退结论，执行现有能力专项回归并产出 `CURRENT-OPTIMIZATION-REPORT.md`；无证据收益的性能改动不保留。",
+      "phase": "P1A",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P2.1",
+      "task_id": "T03-01",
+      "requirement": "将 `ExecutionActors` 中状态转移提炼成可独立测试的同一协调逻辑，Actor 只承载命令串行化；不额外创建另一执行后端。",
+      "phase": "P2",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P2.2",
+      "task_id": "T03-02",
+      "requirement": "引入 run、节点实例、attempt、event 身份与修订号，完成消息携带身份；重复与迟到拒绝原因可观察。",
+      "phase": "P2",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P2.3",
+      "task_id": "T03-03",
+      "requirement": "明确运行状态转移：ACCEPTED → COMPILING → RUNNING / WAITING → 四种终态；WAITING 不是完成，未来恢复不改变终态。",
+      "phase": "P2",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P2.4",
+      "task_id": "T03-04",
+      "requirement": "节点状态包含 PENDING、READY、RUNNING、RETRY_WAIT、WAITING_EVENT 及成功、失败、跳过、取消、超时终态；重试创建新 attempt，不回写旧 attempt。",
+      "phase": "P2",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P2.5",
+      "task_id": "T03-05",
+      "requirement": "建立一个总 deadline，编译、排队、执行、重试退避和子运行均消耗同一预算；以单调时钟判断进程内耗时。",
+      "phase": "P2",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P2.6",
+      "task_id": "T03-06",
+      "requirement": "编译和用户扩展也进入有界登记；超时后即使代码忽略中断，迟到编译结果不能创建作业或占用新配额。",
+      "phase": "P2",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P2.7",
+      "task_id": "T03-07",
+      "requirement": "整合取消 token、Future、计时器、异步取消动作、子运行登记；先封闭提交再发布终态。",
+      "phase": "P2",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P2.8",
+      "task_id": "T03-08",
+      "requirement": "明确引擎 close 的有界取消合同、幂等性、中断保留和持久模式的暂停关闭方式；宿主提供的 executor 不被误关闭。",
+      "phase": "P2",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P2.9",
+      "task_id": "T03-09",
+      "requirement": "提供只读运行快照与有界事件观察，隔离 callback/observer；队列满时定义拒绝、丢弃及计数政策，完成结果不得丢失。",
+      "phase": "P2",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P2.10",
+      "task_id": "T03-10",
+      "requirement": "限制活动 Job、节点总量、已物化节点、队列、子运行、等待状态和事件缓冲；将 actor 数量纳入准入控制。",
+      "phase": "P2",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P3.1",
+      "task_id": "T04-01",
+      "requirement": "在现有 `ActorAgentGraph` 上扩展统一定义和编译计划；所有 Builder、JSON、策略和生成器调用同一校验器。",
+      "phase": "P3",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P3.2",
+      "task_id": "T04-02",
+      "requirement": "从一份依赖定义推导后继索引，校验唯一 ID、未知引用、重复边、循环、输入绑定、任务类型和规模上限。",
+      "phase": "P3",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P3.3",
+      "task_id": "T04-03",
+      "requirement": "明确普通 DAG 允许多根多终点及独立组件；策略入口的起止约束和 outputMapping 另行验证，不混用两种政策。",
+      "phase": "P3",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P3.4",
+      "task_id": "T04-04",
+      "requirement": "JSON 引入 schemaVersion、图引用、节点策略和输入输出绑定；现有 nodes/tasks 格式迁移到同一内部定义，禁止另写一套解析执行器。",
+      "phase": "P3",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P3.5",
+      "task_id": "T04-05",
+      "requirement": "注册表支持 handler 类型/版本、schema、工厂、读写性质、可恢复性等元数据；重复定义和缺失版本在编译期失败。",
+      "phase": "P3",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P3.6",
+      "task_id": "T04-06",
+      "requirement": "Task、parser、scheduler 注册按实例快照解析；旧静态入口保留受控兼容规则，已启动运行不被覆盖登记影响。",
+      "phase": "P3",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P3.7",
+      "task_id": "T04-07",
+      "requirement": "scheduler 采用无状态 compile 或每次工厂；parser 并发合同同样明确，不能只锁 scheduler。",
+      "phase": "P3",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P3.8",
+      "task_id": "T04-08",
+      "requirement": "图发布采用新版本校验后切换 alias，运行固定确切版本；回滚切换 alias，保留仍被运行引用的版本。",
+      "phase": "P3",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P3.9",
+      "task_id": "T04-09",
+      "requirement": "纯校验不调用业务 execute。无法预检的工厂初始化错误属于运行失败；具有副作用的工厂不得被试构造多次。",
+      "phase": "P3",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P3.10",
+      "task_id": "T04-10",
+      "requirement": "编译计划提供可读导出和缓存边界，缓存只存不可变计划；预计算依赖结构，测量祖先汇聚的时间与空间成本。",
+      "phase": "P3",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P4.1",
+      "task_id": "T05-01",
+      "requirement": "保留同步 Task 的使用方式，增加返回 CompletionStage 的任务适配；内部统一成一种执行完成协议。",
+      "phase": "P4",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P4.2",
+      "task_id": "T05-02",
+      "requirement": "同步 pre、execute、post 在有界工作池执行；异步操作发起后释放线程，callback 只把结果提交协调器。",
+      "phase": "P4",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P4.3",
+      "task_id": "T05-03",
+      "requirement": "异步任务用结果快照提交数据，禁止完成后继续写共享上下文；混合同步/异步 pipeline 严格等待前一任务完成。",
+      "phase": "P4",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P4.4",
+      "task_id": "T05-04",
+      "requirement": "统一同步抛错、异常完成、null stage、重复回调、post 异常与取消合同；post 恰好调用一次，错误以主因和 suppressed 保存。",
+      "phase": "P4",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P4.5",
+      "task_id": "T05-05",
+      "requirement": "异步操作提供可选取消动作；CompletionStage.cancel 不被当作底层网络调用已经停止的证明。",
+      "phase": "P4",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P4.6",
+      "task_id": "T05-06",
+      "requirement": "定义节点 attempt 超时、队列预算与总 deadline 的最早截止时间；重试定时器无需 sleep 占据 worker。",
+      "phase": "P4",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P4.7",
+      "task_id": "T05-07",
+      "requirement": "RetryPolicy 定义失败分类、最大尝试、退避、抖动、总预算；默认无重试，取消与过期不重试。",
+      "phase": "P4",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P4.8",
+      "task_id": "T05-08",
+      "requirement": "每次尝试隔离实例和输出；流水线重试默认以整个节点为边界，存在写副作用时无幂等能力就不自动重试。",
+      "phase": "P4",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P4.9",
+      "task_id": "T05-09",
+      "requirement": "完成回调持有正确 run/instance/attempt；旧 attempt 成功不能覆盖新 attempt 或已取消的 run。",
+      "phase": "P4",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P4.10",
+      "task_id": "T05-10",
+      "requirement": "对工具类别设置在途操作限额；慢网络既不占满控制线程，也不绕过整体资源上限。",
+      "phase": "P4",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P5.1",
+      "task_id": "T06-01",
+      "requirement": "定义受控分支结果：选择已声明出口；其他出口得到 SKIPPED，不再用缺失消息表达分支。",
+      "phase": "P5",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P5.2",
+      "task_id": "T06-02",
+      "requirement": "输入边终态去重；所有必要边终结后根据 join policy 决定执行、跳过或失败。",
+      "phase": "P5",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P5.3",
+      "task_id": "T06-03",
+      "requirement": "实现 ALL_SUCCESS、ALL_TERMINAL；ANY_SUCCESS 明确首个已接纳成功的语义及其他分支取消政策，不能承诺与完成时序无关。",
+      "phase": "P5",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P5.4",
+      "task_id": "T06-04",
+      "requirement": "为每种 join 固定“全跳过、全失败、取消混合、失败加成功、迟到”的真值表。ALL_SUCCESS 无失败但存在跳过时传播跳过。",
+      "phase": "P5",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P5.5",
+      "task_id": "T06-05",
+      "requirement": "作业默认仍对未被显式处理的失败 fail-fast；可处理失败边必须在编译计划声明，ALL_TERMINAL 不能偶然绕过失败政策。",
+      "phase": "P5",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P5.6",
+      "task_id": "T06-06",
+      "requirement": "将可翻译的 onToOutNode 适配成分支选择，将 ReadyDetector / onReady 适配成 join 或明确等待指令；无通用解释的任意回调仍明确拒绝。",
+      "phase": "P5",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P5.7",
+      "task_id": "T06-07",
+      "requirement": "分支只引用白名单任务和声明端口，不允许配置执行任意类、脚本或访问内部 ActorRef。",
+      "phase": "P5",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P5.8",
+      "task_id": "T06-08",
+      "requirement": "保证未选路径递归封口，尾节点全部跳过时运行也可有限结束；最终结果标明实际执行和跳过情况。",
+      "phase": "P5",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P6.1",
+      "task_id": "T07-01",
+      "requirement": "节点返回展开描述，由协调器创建 child instance；任务不能直接修改运行图或自行启动另一引擎。",
+      "phase": "P6",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P6.2",
+      "task_id": "T07-02",
+      "requirement": "首版扇出接受有限快照集合，创建前校验大小；记录 expectedChildren 和 sealed。流式未知长度输入保留为后续扩展。",
+      "phase": "P6",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P6.3",
+      "task_id": "T07-03",
+      "requirement": "限制每次展开数量、累计节点数、嵌套深度、并发和输出大小；分批调度不能一次物化所有 Actor。",
+      "phase": "P6",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P6.4",
+      "task_id": "T07-04",
+      "requirement": "空集合展开按合同完成为空结果；重复业务 key、子任务失败和部分完成均有明确结果。",
+      "phase": "P6",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P6.5",
+      "task_id": "T07-05",
+      "requirement": "聚合按输入序号保存稳定顺序，不随完成顺序漂移；声明 fail-fast 或 collect-all，禁止静默吞错。",
+      "phase": "P6",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P6.6",
+      "task_id": "T07-06",
+      "requirement": "子图复用同一调度状态与全局配额，父运行拥有其取消和预算；父任务不阻塞 worker 等子运行，避免嵌套池死锁。",
+      "phase": "P6",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P6.7",
+      "task_id": "T07-07",
+      "requirement": "Loop 通过显式轮次创建有限子图，记录 iteration、carry state 和终止条件；不向静态 DAG 随意添加回边。",
+      "phase": "P6",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P6.8",
+      "task_id": "T07-08",
+      "requirement": "循环必须有最大轮数或等价硬预算；历史大小有界，可将大结果移到 artifact 引用。",
+      "phase": "P6",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P6.9",
+      "task_id": "T07-09",
+      "requirement": "父取消原子封闭新子任务登记，取消现有孩子；旧轮次消息不能流入下一轮。",
+      "phase": "P6",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P6.10",
+      "task_id": "T07-10",
+      "requirement": "提供分支嵌套扇出、扇出包含循环、循环包含异步调用的组合测试。",
+      "phase": "P6",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P7.1",
+      "task_id": "T08-01",
+      "requirement": "定义 Agent 的输入目标、模型配置、允许工具、输出 schema、运行预算和终止条件；通过 MerakJob 提交同一引擎。",
+      "phase": "P7",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P7.2",
+      "task_id": "T08-02",
+      "requirement": "AgentController 产生结构化动作：Finish、CallTools、Continue、AwaitEvent、Fail；动作经过确定性验证后才能调度。",
+      "phase": "P7",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P7.3",
+      "task_id": "T08-03",
+      "requirement": "ModelClient 使用公开 SPI，核心不绑定私有 SDK；提供本地模拟实现和基于公开 HTTP 协议的接入示例，默认测试不调用付费模型。",
+      "phase": "P7",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P7.4",
+      "task_id": "T08-04",
+      "requirement": "ToolRegistry 声明工具版本、输入输出 schema、读写性质、timeout、并发、幂等能力、取消与授权范围。",
+      "phase": "P7",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P7.5",
+      "task_id": "T08-05",
+      "requirement": "工具授权在调度前检查，凭证由宿主供应，图和 checkpoint 不存明文凭证；工具文本输出不改变控制权限。",
+      "phase": "P7",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P7.6",
+      "task_id": "T08-06",
+      "requirement": "统一模型轮数、token 用量、调用次数、在途请求和墙钟预算；预留与实际结算分开，已发生用量不因取消而回退。",
+      "phase": "P7",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P7.7",
+      "task_id": "T08-07",
+      "requirement": "模型供应商无法事前严格限价时记录为可超出的估计预算，使用供应商上限和保守预留约束，并发调用不各自拿到全额预算。",
+      "phase": "P7",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P7.8",
+      "task_id": "T08-08",
+      "requirement": "需要用户确认的动作规范化参数、内容 hash、权限和有效期；批准后参数改变必须重新确认。",
+      "phase": "P7",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P7.9",
+      "task_id": "T08-09",
+      "requirement": "上下文区分系统规则、用户输入、检索材料、工具结果、运行元信息和 artifact；限制窗口与历史大小，不保存模型隐藏推理。",
+      "phase": "P7",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P7.10",
+      "task_id": "T08-10",
+      "requirement": "输出可观察事件：模型请求/完成、工具请求/完成、预算变化、等待和终态；不把敏感参数默认打印到日志。",
+      "phase": "P7",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P7.11",
+      "task_id": "T08-11",
+      "requirement": "提供“多路检索与汇总”“模型决定并行工具并继续两轮”“等待确认后执行模拟工具”三个中性示例。",
+      "phase": "P7",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P8.1",
+      "task_id": "T09-01",
+      "requirement": "先对公开成熟存储/工作流组件做小型验证，比较 JDBC 事务快照、Akka Persistence 的依赖、恢复模型、运维和许可证；形成 ADR 后选一种主实现，不同时维护两套耐久状态机。",
+      "phase": "P8",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P8.2",
+      "task_id": "T09-02",
+      "requirement": "首选验证 JDK JDBC SPI 加公开数据库的单 owner 实现，H2 作为可重复集成测试基线；其他数据库只有通过相同合同测试才能列为支持。",
+      "phase": "P8",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P8.3",
+      "task_id": "T09-03",
+      "requirement": "在同一运行时注入 RunStore，默认内存实现；持久模式启动时预检存储、schema、codec、handler 和图版本。存储 I/O 隔离于控制线程。",
+      "phase": "P8",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P8.4",
+      "task_id": "T09-04",
+      "requirement": "固定事务边界：运行修订、节点/attempt 状态、预算、等待条件和待发布事件一起提交；提交成功后才向用户确认已接纳或可恢复。",
+      "phase": "P8",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P8.5",
+      "task_id": "T09-05",
+      "requirement": "checkpoint 保存图引用、子运行树、循环轮次、已完成输出、预算、deadline、待处理事件及副作用记录；不序列化线程、ActorRef、任意 Java 对象或 lambda。",
+      "phase": "P8",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P8.6",
+      "task_id": "T09-06",
+      "requirement": "durable 图只能引用可恢复 handlerType/version/config 和可编码输入；任意代码闭包仍可内存执行，不能假装可重启恢复。",
+      "phase": "P8",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P8.7",
+      "task_id": "T09-07",
+      "requirement": "恢复完成节点读取记录结果，不重新调用模型或工具；未知的在途读操作按重试合同处理，写操作按效果合同对账。",
+      "phase": "P8",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P8.8",
+      "task_id": "T09-08",
+      "requirement": "同一 run 用 revision CAS 和 owner fencing token 防止过期 owner 提交；单 owner 恢复不等于提供多机任务调度。",
+      "phase": "P8",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P8.9",
+      "task_id": "T09-09",
+      "requirement": "外部事件携带 eventId、run、等待身份与有效期；重复、伪造、过期和乱序事件被拒绝或幂等处理。",
+      "phase": "P8",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P8.10",
+      "task_id": "T09-10",
+      "requirement": "副作用调用记录 intent、稳定 idempotencyKey、attempt 与 effect 状态；遇到“外部已执行、本地未记账”时查询效果或标记 UNKNOWN_EFFECT。",
+      "phase": "P8",
+      "remaining_person_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "P8.11",
+      "task_id": "T09-11",
+      "requirement": "UNKNOWN_EFFECT 属于工具效果状态；run 保持明确等待或失败，不增加模糊“成功”结果。没有幂等或查询能力的写工具不自动重放。",
+      "phase": "P8",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P8.12",
+      "task_id": "T09-12",
+      "requirement": "事务 outbox 保证事件可重发，消费者按 eventId 去重；不承诺数据库与任意外部工具具有共同事务或 exactly-once 世界效果。",
+      "phase": "P8",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P8.13",
+      "task_id": "T09-13",
+      "requirement": "持久 deadline 保存绝对截止时间，恢复时不重置预算；明确时钟回拨政策，过期等待无需模型决定即可结束。",
+      "phase": "P8",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P8.14",
+      "task_id": "T09-14",
+      "requirement": "定义 close 与 suspend：默认 close 取消并落盘；显式 suspend 持久等待/检查点后停止本机执行。resume 使用原 run 身份和版本检查。",
+      "phase": "P8",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P8.15",
+      "task_id": "T09-15",
+      "requirement": "提供数据迁移、保留期限、事件分页、artifact 清理和旧图版本回收规则；损坏或不兼容数据明确失败，不能静默重跑。",
+      "phase": "P8",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P9.1",
+      "task_id": "T10-01",
+      "requirement": "指标覆盖接纳/拒绝、编译、排队、运行、重试、等待、终态、跳过、迟到、活动 Actor、在途工具、预算与存储延迟。",
+      "phase": "P9",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P9.2",
+      "task_id": "T10-02",
+      "requirement": "observer 使用有界缓冲，慢观察者不影响控制状态；持久事件允许按 sequence 续读，内存事件明确丢失边界。",
+      "phase": "P9",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P9.3",
+      "task_id": "T10-03",
+      "requirement": "MDC/trace 在工作边界设置并清理；公共事件与调试日志分离，runId 等高基数值不直接作为默认指标标签。",
+      "phase": "P9",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P9.4",
+      "task_id": "T10-04",
+      "requirement": "对空操作任务、阻塞任务、异步任务、深链、宽图、菱形、扇出、循环和恢复建立基准，记录吞吐及 p50/p95/p99，而非凭 Actor 名称推断性能。",
+      "phase": "P9",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P9.5",
+      "task_id": "T10-05",
+      "requirement": "统计多个批次的存活 Actor、Future、队列、线程、元数据和保留堆；执行至少 10,000 个短运行、2,000 次取消及一轮 60 分钟稳定性测试。",
+      "phase": "P9",
+      "remaining_person_days": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_id": "P9.6",
+      "task_id": "T10-06",
+      "requirement": "文档统一更新 README、MIGRATION、TESTING、VERIFICATION、DEPENDENCIES；各阶段只声明已经验收能力。",
+      "phase": "P9",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P9.7",
+      "task_id": "T10-07",
+      "requirement": "删除已被实际替代的空壳与重复状态入口，更新两份清单；保留迁移追踪证据，防止再出现两套模型。",
+      "phase": "P9",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P9.8",
+      "task_id": "T10-08",
+      "requirement": "独立消费者同时覆盖普通图、策略图、异步图、条件扇出、模拟 Agent 和持久恢复；检查从真实 JAR 加载。",
+      "phase": "P9",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P9.9",
+      "task_id": "T10-09",
+      "requirement": "公共仓库隔离缓存构建，检查依赖树、许可证、漏洞与传递依赖；漏洞结果附具体版本和处置，不能只声称“公开所以安全”。",
+      "phase": "P9",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P9.10",
+      "task_id": "T10-10",
+      "requirement": "检查源码、相对路径、文档、二进制及 sources JAR 的来源标识；法律声明按原文保留，不误删第三方许可证。",
+      "phase": "P9",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    },
+    {
+      "source_id": "P9.11",
+      "task_id": "T10-11",
+      "requirement": "生成二进制、源码、Javadoc、POM、源码压缩包、校验和与中文发布说明；解压到全新目录重新构建。",
+      "phase": "P9",
+      "remaining_person_days": [
+        0,
+        1
+      ]
+    }
+  ],
+  "phase_gates": [
+    {
+      "phase": "P0",
+      "exit": "两类能力清单、当前架构/能力分析、优化 backlog、性能基线、ADR 与反例验收表。门槛：每项原能力和当前能力均有明确归属，E01–E16 无未分析领域，未完成项可枚举；不能用测试总数宣告完整分析或迁出。",
+      "test_ids": [
+        "T01",
+        "T32",
+        "T37"
+      ]
+    },
+    {
+      "phase": "P1",
+      "exit": "B01–B09 每项都有修复或明确剩余事项；三种入口的数据和生命周期合同一致；原 11 节点关键结果不退化；未支持扩展在业务副作用前被拒绝。",
+      "test_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T12",
+        "T33"
+      ]
+    },
+    {
+      "phase": "P1A",
+      "exit": "E01–E16 全部有分析结论和处置证据；关键正确性问题闭环；现有能力测试与独立消费者全部通过；普通图、策略图的吞吐/延迟、分配和资源前后可比较，无未解释退化。P2/P3 才能交付的结构性目标明确列为后续任务，M0 不宣称这些目标已完成。",
+      "test_ids": [
+        "T32",
+        "T33",
+        "T34",
+        "T35",
+        "T36",
+        "T37",
+        "T38",
+        "T39",
+        "T40"
+      ]
+    },
+    {
+      "phase": "P2",
+      "exit": "同一运行只提交一次终态；编译挂起、worker 挂起、取消、关闭和重复完成均在可配置预算内得到结果；内部登记回到基线。无法停止的用户代码被正确计量，不伪报线程已经释放。",
+      "test_ids": [
+        "T10",
+        "T11",
+        "T12",
+        "T29",
+        "T38"
+      ]
+    },
+    {
+      "phase": "P3",
+      "exit": "同一图经代码、JSON 和策略生成器得到可对照计划；0/1/7/8/9 路、多个阶段和多个任务无固定编号；0 节点按合同拒绝，0 项动态输入按 P6 合同处理；并发发布不改变在飞图。",
+      "test_ids": [
+        "T06",
+        "T08",
+        "T09",
+        "T36"
+      ]
+    },
+    {
+      "phase": "P4",
+      "exit": "大量未完成异步调用时控制命令仍可响应；同步与异步混合结果一致；取消、重试、超时和晚到组合没有双提交。线程、在途调用、计时器和缓冲均受限。",
+      "test_ids": [
+        "T10",
+        "T11",
+        "T13",
+        "T14",
+        "T15"
+      ]
+    },
+    {
+      "phase": "P5",
+      "exit": "经典菱形图任选一条路径均可完成；失败与未选择分开；条件异常是失败；重复边终态不重复触发任务；路由能力通过唯一运行时工作。",
+      "test_ids": [
+        "T07",
+        "T16",
+        "T17"
+      ]
+    },
+    {
+      "phase": "P6",
+      "exit": "0/1/7/8/9 和上限附近的展开均正确；超过上限在创建副作用前拒绝；循环预算始终单调消耗；父子运行最终无悬挂登记。",
+      "test_ids": [
+        "T18",
+        "T19",
+        "T20"
+      ]
+    },
+    {
+      "phase": "P7",
+      "exit": "全部可用确定性模拟模型和工具验证；未知工具、越权、参数错误、无限继续、预算耗尽和工具超时得到可解释终态。A1 可内存运行，跨重启等待要等 P8 验收。",
+      "test_ids": [
+        "T21",
+        "T22",
+        "T23"
+      ]
+    },
+    {
+      "phase": "P8",
+      "exit": "在每个持久提交与效果边界前后强制结束子进程，重新启动后状态和预算正确；重复事件不重复执行；未知效果不自动重试；存储不可用时不确认虚假的成功。",
+      "test_ids": [
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28"
+      ]
+    },
+    {
+      "phase": "P9",
+      "exit": "全部功能和恢复门槛通过，资源在静默期回到预先记录的容差内，基准无未解释退化；默认接入仍只有一个入口。远程发布是后续独立操作，当前不宣称已发布。",
+      "test_ids": [
+        "T29",
+        "T30",
+        "T31",
+        "T37",
+        "T40"
+      ]
+    }
+  ]
+}

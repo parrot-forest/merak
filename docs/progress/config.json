@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "project_name": "Merak（ActorAgentGraph）",
+  "scope": "现有能力完整分析与优化、统一运行时、动态图、Agent、持久恢复及独立交付",
+  "port": 8782,
+  "repositories": {
+    "main": "."
+  },
+  "phases": {
+    "T00": "P0 现有能力完整分析、基线与设计合同",
+    "T01": "P1 完整性与正确性修复",
+    "T02": "P1A 现有能力全面优化与独立验收",
+    "T03": "P2 运行状态、预算、取消与资源所有权",
+    "T04": "P3 统一图编译、注册与版本",
+    "T05": "P4 异步执行、尝试隔离与有界重试",
+    "T06": "P5 条件分支、跳过传播与汇合",
+    "T07": "P6 动态扇出、子图与有界循环",
+    "T08": "P7 受限 Agent 控制与工具合同",
+    "T09": "P8 等待、checkpoint、恢复与外部效果",
+    "T10": "P9 性能、可观测性、文档与最终交付",
+    "T11": "跟踪系统建立与验收",
+    "T12": "GitHub 提交"
+  },
+  "documents": {
+    "tasks": {
+      "name": "总任务清单",
+      "repository": "main",
+      "path": "docs/TASKS.md"
+    },
+    "plan": {
+      "name": "完整执行计划",
+      "repository": "main",
+      "path": "docs/EXECUTION-PLAN.md"
+    },
+    "index": {
+      "name": "项目进度与维护说明",
+      "repository": "main",
+      "path": "docs/TODO-MASTER.md"
+    },
+    "scope": {
+      "name": "范围与移除记录",
+      "repository": "main",
+      "path": "docs/progress/scope.json"
+    },
+    "mapping": {
+      "name": "原计划编号映射",
+      "repository": "main",
+      "path": "docs/progress/migrations/20261127/mapping.json"
+    },
+    "readme": {
+      "name": "Merak 使用文档",
+      "repository": "main",
+      "path": "README.md"
+    },
+    "migration": {
+      "name": "API 迁移说明",
+      "repository": "main",
+      "path": "MIGRATION.md"
+    },
+    "testing": {
+      "name": "库测试说明",
+      "repository": "main",
+      "path": "TESTING.md"
+    },
+    "verification": {
+      "name": "历史版本验证记录",
+      "repository": "main",
+      "path": "VERIFICATION.md"
+    },
+    "dependencies": {
+      "name": "公开依赖说明",
+      "repository": "main",
+      "path": "DEPENDENCIES.md"
+    },
+    "evidence": {
+      "name": "证据范围与失败说明",
+      "repository": "main",
+      "path": "docs/evidence/README.md"
+    },
+    "timeout-report": {
+      "name": "超时工厂反例报告",
+      "repository": "main",
+      "path": "docs/evidence/result-contract-probe-v2/report.json"
+    },
+    "timeout-transcript": {
+      "name": "超时工厂反例原始输出",
+      "repository": "main",
+      "path": "docs/evidence/result-contract-probe-v2/transcript.txt"
+    },
+    "tracker-tests": {
+      "name": "跟踪工具自测报告",
+      "repository": "main",
+      "path": "docs/evidence/tracker-selftest/report.json"
+    },
+    "tracking-verification": {
+      "name": "跟踪系统验收记录",
+      "repository": "main",
+      "path": "docs/TRACKING-VERIFICATION.md"
+    },
+    "tracking-report": {
+      "name": "跟踪系统原始验收报告",
+      "repository": "main",
+      "path": "docs/evidence/tracker-acceptance/report.json"
+    }
+  }
+}

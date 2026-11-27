@@ -1,0 +1,3 @@
+
+??? '--class-path' ??? '/private/tmp/merak-public-m2/io/vavr/vavr/0.10.4/vavr-0.10.4.jar'?
+??? '--class-path' ??? '/private/tmp/merak-public-m2/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar'?

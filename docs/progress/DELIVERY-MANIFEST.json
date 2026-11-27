@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "scope": "仅跟踪系统交付，不裁定原122项修改任务",
+  "checkpoint": "docs/progress/checkpoints/20261127T065057Z-dccdbad9",
+  "source_backup": false,
+  "files": {
+    "docs/progress/checkpoints/20261127T065057Z-dccdbad9/manifest.json": "eb2c1b3bdcae6c2a243009ef2740e02167b17915a0292fd58cc98217e856705f",
+    "docs/progress/PROJECT_TODO_OFFLINE.html": "2f16322943241c276d5a5bd554e5c17de00d48d819f3d0eb2ba404399201835b",
+    "docs/evidence/tracker-acceptance/report.json": "9c755cc25cf222524354acd10af77919c2acce6f63757e6873c7071e0f67aff4",
+    "docs/evidence/tracker-project-final/report.json": "e9211d5103b308b5f2633f17acd22954024985c67219b0922debb44605f681f3",
+    "docs/evidence/tracker-final-smoke/report.json": "744c561ddfa20ca930cf2b49c7c0c34fe6f1be5dedf0772182f1f8f5db444d29"
+  },
+  "live_state_bound": false,
+  "note": "发布清单绑定冻结保存点与离线页，当前TASKS.md和current.json继续维护不改变本次记录。"
+}

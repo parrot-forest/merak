@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-27T06:50:56.792956+00:00",
+  "success": true,
+  "checks": [
+    {
+      "name": "来源方案 SHA-256 一致",
+      "passed": true
+    },
+    {
+      "name": "原修改任务全部映射且要求未改写",
+      "passed": true
+    },
+    {
+      "name": "映射编号唯一且任务均存在",
+      "passed": true
+    },
+    {
+      "name": "详细方案保留每项原始实现与编号",
+      "passed": true
+    },
+    {
+      "name": "完整分析与测试矩阵保留",
+      "passed": true
+    },
+    {
+      "name": "已替换模板示例任务",
+      "passed": true
+    },
+    {
+      "name": "允许文档全部存在且合同无警告",
+      "passed": true
+    },
+    {
+      "name": "迁移范围不静默缩水",
+      "passed": true
+    }
+  ],
+  "scope": "进度跟踪数据、迁移完整性及文档合同，不是引擎功能验收",
+  "source_tasks": 122,
+  "current_tasks": 123,
+  "states": {
+    "未开始": 122,
+    "已验证": 1
+  },
+  "remaining_person_days": [
+    77,
+    143
+  ]
+}
