@@ -1,0 +1,10 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>io.github.actoragentgraph</groupId><artifactId>merak-adapters</artifactId><version>1.0.0-SNAPSHOT</version></parent>
+  <artifactId>merak-external-virtual</artifactId>
+  <properties><maven.compiler.release>21</maven.compiler.release></properties>
+  <dependencies>
+    <dependency><groupId>io.github.actoragentgraph</groupId><artifactId>merak-external-executor</artifactId></dependency>
+    <dependency><groupId>io.github.actoragentgraph</groupId><artifactId>merak-external-executor</artifactId><version>${project.version}</version><type>test-jar</type><scope>test</scope></dependency>
+  </dependencies>
+</project>

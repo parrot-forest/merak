@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "merak-20261130-runtime-graph-evolution-v4",
+  "revision": "merak-20261204-external-adapters-v1",
   "active_task_ids": [
     "T00-01",
     "T00-02",
@@ -150,7 +150,16 @@
     "T13-21",
     "T13-22",
     "T13-23",
-    "T13-24"
+    "T13-24",
+    "T14-01",
+    "T14-02",
+    "T14-03",
+    "T14-04",
+    "T14-05",
+    "T14-06",
+    "T14-07",
+    "T14-08",
+    "T14-09"
   ],
   "removed_tasks": []
 }

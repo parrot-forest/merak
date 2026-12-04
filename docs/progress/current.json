@@ -1,13 +1,37 @@
 {
   "schema_version": 1,
   "updated": "2026-12-04（Asia/Shanghai）",
-  "headline": "149项已验证；完整实现合入main，原始证据本地归档",
-  "current_task_id": "T13-24",
-  "current_detail": "当前主分支交付完整源码、测试、中文文档和验收摘要。全部生产和测试输入保持；原始报告、检查点及历史失败单独本地归档，不混入源码分发。",
-  "boundary": "运行中新图、未来拓扑原子修改/自身重写、QUEUED安全撤回、Agent计划和持久恢复均为新增必需范围。旧125项和交付清单只证明旧候选，不证明新增能力存在。",
-  "scope_change": "原125项完整保留为既有交付。2026-11-30用户明确授权新增24项运行时图生成/结构修改/Agent计划/持久恢复必需任务T13-01至24，共149项，不缩减原范围。",
-  "queue": [],
+  "headline": "158项全部已验证；新增9项外部调用/模型框架/线程验证及独立交付完成",
+  "current_task_id": "T14-09",
+  "current_detail": "公共调用、平台/虚拟卸载、模型桥接及三框架已通过双JDK分层回归和三JVM线程对照；独立源码解压重建60项通过，七模块制品与108个公开生产依赖完成核验。",
+  "boundary": "本轮新增公共调用、三模型框架和受限卸载共9项；不改Actor调度器，不把历史完整核心回归转授新模块，不宣称Redis/MySQL成品接入或供应商未知效果安全重放。",
+  "scope_change": "2026-12-04用户授权新增9项公共外部调用、三模型框架适配及受限线程卸载验证，原149项完整保留，共158项。",
+  "queue": [
+    "T14-01",
+    "T14-02",
+    "T14-03",
+    "T14-04",
+    "T14-05",
+    "T14-06",
+    "T14-07",
+    "T14-08",
+    "T14-09"
+  ],
   "delivery_groups": [
+    {
+      "name": "外部调用和模型框架",
+      "task_ids": [
+        "T14-01",
+        "T14-02",
+        "T14-03",
+        "T14-04",
+        "T14-05",
+        "T14-06",
+        "T14-07",
+        "T14-08",
+        "T14-09"
+      ]
+    },
     {
       "name": "M5 运行时图生成与结构演进",
       "task_ids": [
@@ -193,6 +217,72 @@
     }
   ],
   "batches": [
+    {
+      "id": "adapters-final-delivery",
+      "title": "最终中文文档及公开依赖清单的冻结源码包",
+      "detail": "946个来源文件与ZIP清单一致；七模块30项制品含公共父POM和源码包；最终解压重建60项通过，108个生产依赖公开来源核验摘要绑定，源码包947条目标识/机器路径扫描无命中。",
+      "repository": "main",
+      "report": "docs/evidence/adapters-release/delivery-final.json",
+      "document": "external-verification",
+      "task_ids": ["T14-09"],
+      "verified_task_ids": ["T14-09"],
+      "sha256": "796968ae5ec37f46128f8779e77fdb7b9cbf76577736d87ef8619a6f1e66ebc3"
+    },
+    {
+      "id": "adapters-public-dependencies",
+      "title": "108个生产依赖与Maven Central逐件核验",
+      "detail": "精确坐标的POM字节与公开源一致，JAR对照公开校验值并记录SHA256；只核生产依赖，不把POM直接许可声明视作法律审批或漏洞扫描。",
+      "repository": "main",
+      "report": "docs/evidence/adapters-release/public-dependencies.json",
+      "document": "external-verification",
+      "task_ids": ["T14-09"],
+      "verified_task_ids": [],
+      "sha256": "f6cf09ed1bf321a3757bf9f22ed6409de929273162a2fe643f3752db31a1160a"
+    },
+    {
+      "id": "adapters-delivery",
+      "title": "七模块独立制品和源码解压重建",
+      "detail": "七模块binary/sources/Javadoc/POM、公共父POM和源码ZIP共30项制品；943个来源文件解压摘要一致，重新构建核心/模块和独立消费者，60项无失败/错误/跳过。最终文档/证据追加打包另保留新批次，不覆盖原件。",
+      "repository": "main",
+      "report": "docs/evidence/adapters-release/delivery.json",
+      "document": "external-verification",
+      "task_ids": ["T14-09"],
+      "verified_task_ids": ["T14-09"],
+      "sha256": "07456783b259309495e166b5c63718f38eeafd52b3da5923c5840530c5ea34d7"
+    },
+    {
+      "id": "adapters-final-regression",
+      "title": "包含原生异步扩展的最终双JDK回归",
+      "detail": "固定最终候选：核心相邻各172项；模块和独立消费者Java17共51项、Java21共60项，全部无失败/错误/跳过；包含普通任务原生异步与受限同步卸载的取消及worker响应验证。",
+      "repository": "main",
+      "report": "docs/evidence/adapters-release/implementation-final.json",
+      "document": "external-verification",
+      "task_ids": ["T14-01", "T14-02", "T14-03", "T14-04", "T14-05", "T14-06", "T14-07"],
+      "verified_task_ids": ["T14-01", "T14-02", "T14-03", "T14-04", "T14-05", "T14-06", "T14-07"],
+      "sha256": "03a4fd7dd0fd24b7557104db0ee8a510460a88a669ef648882bc719687cd6c69"
+    },
+    {
+      "id": "adapters-threads",
+      "title": "实际模块三JVM平台/虚拟/原生异步对照",
+      "detail": "8载体正式对照：117个测量轮、39个预热轮、22464个正式负载任务；全部慢值、JFR及取消/退出原件保留。4载体诊断不混入正式结论。",
+      "repository": "main",
+      "report": "docs/evidence/adapters-release/threads.json",
+      "document": "external-threads",
+      "task_ids": ["T14-08"],
+      "verified_task_ids": ["T14-08"],
+      "sha256": "42a5b6ff8f0f910cb9e5c2da15b195b2ea2012bbf967905281121d700fba1285"
+    },
+    {
+      "id": "adapters-implementation",
+      "title": "公共调用和三框架双JDK实现验收",
+      "detail": "双JDK相邻核心各172项；模块与独立消费者Java17共49项、Java21共58项，均无失败/错误/跳过。固定原件摘要和逐项退出合同，不相加成新的完整核心测试数。",
+      "repository": "main",
+      "report": "docs/evidence/adapters-release/implementation.json",
+      "document": "external-adapters",
+      "task_ids": ["T14-01", "T14-02", "T14-03", "T14-04", "T14-05", "T14-06", "T14-07"],
+      "verified_task_ids": ["T14-01", "T14-02", "T14-03", "T14-04", "T14-05", "T14-06", "T14-07"],
+      "sha256": "1fdf00aec326377c506efeb78fd4227ef14656965a67ef895ac61b2a9d8a8599"
+    },
     {
       "id": "release-verification",
       "title": "149项完整验收结果摘要",
@@ -507,7 +597,7 @@
   ],
   "limits": [
     "验证摘要保留原报告摘要值；原始成功、失败及检查点单独本地归档，未改写原件。",
-    "本次主分支整理保持全部生产和测试输入，不声称重新执行以前的完整回归。",
+    "原149项保留历史验收；新增9项独立留证，不声称重新执行以前的完整核心回归。",
     "源码仓库只分发交付材料，不包含历史运行目录和机器绝对路径。"
   ]
 }

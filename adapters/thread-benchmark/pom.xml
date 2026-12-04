@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>io.github.actoragentgraph</groupId><artifactId>merak-adapters</artifactId><version>1.0.0-SNAPSHOT</version></parent>
+  <artifactId>merak-thread-benchmark</artifactId>
+  <properties><maven.compiler.release>21</maven.compiler.release></properties>
+  <dependencies>
+    <dependency><groupId>io.github.actoragentgraph</groupId><artifactId>merak-model-api</artifactId></dependency>
+    <dependency><groupId>io.github.actoragentgraph</groupId><artifactId>merak-external-executor</artifactId></dependency>
+    <dependency><groupId>io.github.actoragentgraph</groupId><artifactId>merak-external-virtual</artifactId><version>${project.version}</version></dependency>
+  </dependencies>
+  <build><plugins><plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><configuration><failIfNoTests>false</failIfNoTests></configuration></plugin></plugins></build>
+</project>

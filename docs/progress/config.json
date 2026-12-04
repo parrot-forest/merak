@@ -21,7 +21,8 @@
     "T09": "P8 等待、checkpoint、恢复与外部效果",
     "T10": "P9 性能、可观测性、文档与最终交付",
     "T11": "跟踪系统建立与验收",
-    "T12": "GitHub 提交"
+    "T12": "GitHub 提交",
+    "T14": "P11 外部调用及模型框架适配"
   },
   "documents": {
     "execution-stop-recovery": {
@@ -378,6 +379,26 @@
       "name": "跟踪系统原始验收报告（原件归档说明）",
       "repository": "main",
       "path": "docs/evidence/README.md"
+    },
+    "external-adapters": {
+      "name": "外部调用与模型适配执行计划",
+      "repository": "main",
+      "path": "docs/EXTERNAL-ADAPTERS-EXECUTION-PLAN.md"
+    },
+    "external-threads": {
+      "name": "平台/虚拟线程与原生异步正式对照",
+      "repository": "main",
+      "path": "docs/EXTERNAL-THREAD-COMPARISON.md"
+    },
+    "external-guide": {
+      "name": "公共外部调用与三框架中文接入指南",
+      "repository": "main",
+      "path": "adapters/README.md"
+    },
+    "external-verification": {
+      "name": "外部模块分层回归及独立交付验收",
+      "repository": "main",
+      "path": "docs/EXTERNAL-ADAPTERS-VERIFICATION.md"
     }
   }
 }

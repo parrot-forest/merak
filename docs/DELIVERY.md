@@ -1,5 +1,8 @@
 # 独立制品与复现
 
+本页下述数量描述原核心交付。新增外部调用与模型框架模块独立交付，构建、边界和
+本轮实际验证见[适配指南](../adapters/README.md)及[适配验收](EXTERNAL-ADAPTERS-VERIFICATION.md)。
+
 当前制品统一放在[交付目录](../releases/1.0.0-SNAPSHOT)，使用同一个
 `merak.MerakEngine`，坐标为`io.github.actoragentgraph:merak:1.0.0-SNAPSHOT`。
 目录包含binary、sources、Javadoc JAR、POM、完整源码ZIP、SHA256SUMS和manifest.json。

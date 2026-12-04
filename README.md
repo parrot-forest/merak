@@ -4,14 +4,20 @@ Merak 是独立的 Java 任务图执行库。**唯一入口是 `merak.MerakEngin
 
 源码仓库：[parrot-forest/merak](https://github.com/parrot-forest/merak)。
 
-当前候选已通过双JDK完整库各4494项、默认/宿主全部真实JAR消费者各330项、
+原核心交付候选已通过双JDK完整库各4494项、默认/宿主全部真实JAR消费者各330项、
 同build覆盖率及1509个JUnit方法对账，C03至C22需求审计核1299原件通过。
-当前制品的完整成本、真实一小时长稳及独立交付均已验收，149项任务全部已验证。
+原核心制品的完整成本、真实一小时长稳及独立交付均已验收，原149项任务全部已验证。
 使用[交付制品目录](releases/1.0.0-SNAPSHOT)，摘要见
 [交付清单](releases/1.0.0-SNAPSHOT/manifest.json)。
 实际状态以[总任务清单](docs/TASKS.md)为准，
 [验证摘要](docs/evidence/release-verification/report.json)保留逐项验收来源摘要。
 完整原始日志、历史失败和检查点单独本地归档，不进入源码仓库。
+
+新增可选的[外部调用与模型框架适配模块](adapters/README.md)：公共调用接口、受限平台/
+虚拟线程卸载，以及 Spring AI、LangChain4j、AgentScope Java 单轮模型接入。
+核心 Actor 调度器不变，框架不接管原 Agent、工具审批或图执行。
+本轮新增9项独立跟踪，共158项；结果见[适配验收](docs/EXTERNAL-ADAPTERS-VERIFICATION.md)，
+原核心历史测试数不作为新模块完成证据。
 
 运行中的节点和Agent可返回本次才定义的图结构。`GraphDocument`/`evolvingNode`支持新子图、自身重写和同run的新图段；`GraphPatch`原子修改未来节点、依赖、区域与输入绑定，包含worker领取前的排队撤回及已启动节点的显式停止确认。完整接入和迁移见[运行时动态图指南](docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md)，代码见[RuntimeGraphExample](examples/consumer/src/main/java/example/RuntimeGraphExample.java)、[RuntimePatchExample](examples/consumer/src/main/java/example/RuntimePatchExample.java)及[AgentRuntimeGraphExample](examples/consumer/src/main/java/example/AgentRuntimeGraphExample.java)。
 

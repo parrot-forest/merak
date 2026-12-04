@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "created_at": "2026-12-04T09:29:30.685575+00:00",
+  "original_report_sha256": "6595ed880971aea76b99de7e8bc46bf7f2c2c3dd22d9ccc85e06f27e354bd279",
+  "original_batch": "adapter-delivery-final-v3",
+  "kind": "delivery",
+  "limits": [
+    "Rebuild uses the supplied existing public Maven cache, not a fresh network download",
+    "Core tests were run separately; source rebuild skips them and runs adapter and independent consumer tests",
+    "No remote Maven publication or paid-provider certification"
+  ],
+  "verified_task_ids": [
+    "T14-09"
+  ],
+  "artifacts": {
+    "merak-adapters-1.0.0-SNAPSHOT-project.zip": "0edc04bb71edc514709412f95c9f41a1a59522636e2f1e0aad3c57e7b74e0748",
+    "merak-adapters-1.0.0-SNAPSHOT.pom": "86e7d571f5348d670e0f75a904ff2addd24ff6cc62ca74ad6409ef05f0346a6c",
+    "merak-agentscope-1.0.0-SNAPSHOT-javadoc.jar": "46c606a8adc082589b58493ef6b8c0b137b8790d065ea9502cd75633b50b1946",
+    "merak-agentscope-1.0.0-SNAPSHOT-sources.jar": "dbdfbaf17b5cd14f6aa0627ba9a17dbc3a0edfce8856ad62a5b47e897e121809",
+    "merak-agentscope-1.0.0-SNAPSHOT.jar": "522d6766119c07b0e0cdd279d9abbe21f2189a271aa13fc7b8b893fe24d09114",
+    "merak-agentscope-1.0.0-SNAPSHOT.pom": "56d89f7831edd23320352ea65a435b344f89f3b0fc6669d0e7bed32a4782f3ab",
+    "merak-external-api-1.0.0-SNAPSHOT-javadoc.jar": "71eb5adc4774246a013d9f1ea230d701e0c7a7e74461c549d278acd20129f975",
+    "merak-external-api-1.0.0-SNAPSHOT-sources.jar": "afbe71b521ae554dbba60c7809e1d8565babae6ea858aa3c97730be6c666af98",
+    "merak-external-api-1.0.0-SNAPSHOT.jar": "8ec60961cdd008bb4bb697cd13521d5ddc61d31b94d2bebbc416f9dc320683ee",
+    "merak-external-api-1.0.0-SNAPSHOT.pom": "35130567c7222db93679d492548cf4b2247541aff4db08753a8ddb5e9b888316",
+    "merak-external-executor-1.0.0-SNAPSHOT-javadoc.jar": "57bec0570c9bb52a8538f6b0ae981644086d3be0ce857ed56a258516c183a35a",
+    "merak-external-executor-1.0.0-SNAPSHOT-sources.jar": "a13800a379f4c5aa004ab6fc0ccd096113df4e116764a5eefe8873581b7b6327",
+    "merak-external-executor-1.0.0-SNAPSHOT.jar": "8ff6004d5bff866b1e9463d074ea6398ebe878118c97b047388c191e9cab40fd",
+    "merak-external-executor-1.0.0-SNAPSHOT.pom": "680a9987585b99260025f91bfa472afd0bfa467f761294af2b18793c0496ec9e",
+    "merak-external-virtual-1.0.0-SNAPSHOT-javadoc.jar": "bd6f7aeabb93661752aebe348d3b9254bd270ca910cf03725aaf4423a29ed49c",
+    "merak-external-virtual-1.0.0-SNAPSHOT-sources.jar": "6427a624318dec008664f3f4bf0e25d37cefb676e946f30c0453bd957225b8f2",
+    "merak-external-virtual-1.0.0-SNAPSHOT.jar": "431ebb12f3d19b71faf2f494f52c0f13a2602f753962d0b05e37485506a0f353",
+    "merak-external-virtual-1.0.0-SNAPSHOT.pom": "4f6a372b58c216530bea17dcbd217fec6e21ed5b4bf02ff36844c73351ad82b9",
+    "merak-langchain4j-1.0.0-SNAPSHOT-javadoc.jar": "a4ac5591735a0e7ad3f72b9fffc600051ef3a1d7fcd994cf14560bdbb876339b",
+    "merak-langchain4j-1.0.0-SNAPSHOT-sources.jar": "55115c9f9e4b11999027bfb2c39418a8b88bd25d7bdd26477a9319643ef4d2f0",
+    "merak-langchain4j-1.0.0-SNAPSHOT.jar": "ff404b2f6e1f917dc4f98472b3c3f44709592022b987f9b3ef4db445724c770d",
+    "merak-langchain4j-1.0.0-SNAPSHOT.pom": "9c6687d3c64b1d56a493613de716bb4114312176c63016cc91d81c01e0ecbb18",
+    "merak-model-api-1.0.0-SNAPSHOT-javadoc.jar": "528d3eaca6bfd5787f818e3ae736699a0a635d2948e32c8f65e4266a34d01561",
+    "merak-model-api-1.0.0-SNAPSHOT-sources.jar": "a8debdd79dfe8adce225db35898f7b6bd3591313d866caaf0e82c2b3775e74ab",
+    "merak-model-api-1.0.0-SNAPSHOT.jar": "540abb78001d1a8e193572cbe0ff8f387acdb5b35f89973396ff20ef4a537f9e",
+    "merak-model-api-1.0.0-SNAPSHOT.pom": "64b018e70226799f11a5848ca0ae0e3454b9c057fd76c06e7b34c9a73b8093e6",
+    "merak-spring-ai-1.0.0-SNAPSHOT-javadoc.jar": "80ec8363ab5ac5db648f8f9dd83b87a4500b4ac111b359acd4f292dc5ec6261c",
+    "merak-spring-ai-1.0.0-SNAPSHOT-sources.jar": "a22e36b4f2fcc07e997d5ea9df0a5022fa5f3ba293295b4e50ce8fd35663a48e",
+    "merak-spring-ai-1.0.0-SNAPSHOT.jar": "9915497b37cb32de5bf2c217cc331ebda51126f29353b9787380643f57629842",
+    "merak-spring-ai-1.0.0-SNAPSHOT.pom": "ffe248d200bc063df3f2dc7e1fa3daeebca3b46972e5e827e5ab433cec683a7a"
+  },
+  "tests": {
+    "tests": 60,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "name": "merak.adapter.agentscope.AgentScopeGatewayTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "agentscope/target/surefire-reports/TEST-merak.adapter.agentscope.AgentScopeGatewayTest.xml",
+        "sha256": "196c2c8f6423c41370b140ebbbec5b00cab4f64340f2531eb8227154e8d61c5f"
+      },
+      {
+        "name": "example.AdapterConsumerTest",
+        "tests": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "consumer/target/surefire-reports/TEST-example.AdapterConsumerTest.xml",
+        "sha256": "ec2468a6b928e9bff8a91f1dbb3e9562b428fdd24680ca88356c72e00f51e738"
+      },
+      {
+        "name": "merak.external.CallOptionsTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "external-api/target/surefire-reports/TEST-merak.external.CallOptionsTest.xml",
+        "sha256": "4f99259e4f5e77373dd22e5b82fe68e9cef6b817ab79eaa6b6088e930bd4d86c"
+      },
+      {
+        "name": "merak.external.executor.DispatcherTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "external-executor/target/surefire-reports/TEST-merak.external.executor.DispatcherTest.xml",
+        "sha256": "e048aa3552157873aac3d98b592ea293af5afb0edc966377c9928736a1675829"
+      },
+      {
+        "name": "merak.external.virtual.VirtualDispatcherTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "external-virtual/target/surefire-reports/TEST-merak.external.virtual.VirtualDispatcherTest.xml",
+        "sha256": "0f317ddd9052a5fbb8303160a2183f15b108b8da6d6b206096e9399d996b7afa"
+      },
+      {
+        "name": "merak.adapter.langchain.LangChainGatewayTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "langchain4j/target/surefire-reports/TEST-merak.adapter.langchain.LangChainGatewayTest.xml",
+        "sha256": "e38ab0ae303c1c521f9ab215d8b53fa02a36f71ba89675816851ccdcef8a34e3"
+      },
+      {
+        "name": "merak.model.GatewayBridgeTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "model-api/target/surefire-reports/TEST-merak.model.GatewayBridgeTest.xml",
+        "sha256": "5ac419cb9937f70dd898ecd2603bee744351f0b28d8dbc65e86bf63de17edf78"
+      },
+      {
+        "name": "merak.model.ProtocolTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "model-api/target/surefire-reports/TEST-merak.model.ProtocolTest.xml",
+        "sha256": "bece3d00cfabf07a84269f4953f1e608ee7842103a072973c6869d5321f41482"
+      },
+      {
+        "name": "merak.adapter.spring.SpringGatewayTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "spring-ai/target/surefire-reports/TEST-merak.adapter.spring.SpringGatewayTest.xml",
+        "sha256": "22131422f37b84f5e0204a764c9a7591be67549d6b165ca808b677240752dff1"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "name": "extracted-core",
+      "exit_code": 0,
+      "log_sha256": "54da98baa3f8e0a65f4a832c490f585609a75b598cb16380c0ccc0280719aebc"
+    },
+    {
+      "name": "extracted-adapters",
+      "exit_code": 0,
+      "log_sha256": "65167e01eaa727187876395768ca8214edf008dc0710917f64bc43e48bc476fb"
+    },
+    {
+      "name": "extracted-consumer",
+      "exit_code": 0,
+      "log_sha256": "20d7863499950ce7144e0602b307958c9da44e569c2d586fda5d0f03c9a50256"
+    }
+  ],
+  "source_files": 946,
+  "regression_sha256": "7fc9fa6a250f42ba971e0bc4a5d7049b7b204cddb55bd2eb90959bd533351c80",
+  "threads_sha256": "b596581bb0524d75438142e5580b73644b28d880066a25874911772384c515d9",
+  "public_dependencies_sha256": "f6cf09ed1bf321a3757bf9f22ed6409de929273162a2fe643f3752db31a1160a",
+  "public_dependency_count": 108,
+  "acceptance": "Independent optional JAR/source/Javadoc/POM delivery; relative-path source ZIP verified and rebuilt in new directory; all framework consumers load installed JARs"
+}

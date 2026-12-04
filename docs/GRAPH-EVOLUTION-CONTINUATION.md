@@ -292,7 +292,7 @@ NodeStarted消息是否迟到不影响领取判断。QUEUED退役记录CANCELLED
 
 JDK21：/opt/homebrew/Cellar/openjdk/21/libexec/openjdk.jdk/Contents/Home。
 JDK17：/opt/homebrew/Cellar/openjdk@17/17.0.8.1/libexec/openjdk.jdk/Contents/Home。
-公开缓存：<local-workspace>/.cache/merak/m2；Maven固定.mvn/settings.xml。
+公开缓存通过MERAK_MAVEN_REPOSITORY指定；Maven固定.mvn/settings.xml。
 
 `python3 -B tools/capture_tests.py --output docs/evidence/唯一新批次 --jdk JDK路径 --repository 缓存路径 --test 实际测试类 --timeout 900`。
 消费者使用`--consumer --consumer-profile host-versions --test ConsumerTest`，重建当前

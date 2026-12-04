@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "created_at": "2026-12-04T09:19:47.250591+00:00",
+  "original_report_sha256": "8394ab22170fe567b23f106b26f27a52a73859cb98fbdc33ef6840dbc754ba77",
+  "original_batch": "adapter-threads-final-v2",
+  "kind": "threads",
+  "limits": [
+    "Local HTTP and deterministic CPU only; not Redis/MySQL or paid provider certification",
+    "Light job is end-to-end latency, not raw actor mailbox latency",
+    "CPU is process-wide including local HTTP server; no isolated client CPU claim",
+    "Platform thread count excludes virtual threads; no memory advantage inferred",
+    "Monitor case is separate synthetic JDK21 pinning control with distinct locks",
+    "All raw samples and warmups retained; three JVMs run serially"
+  ],
+  "verified_task_ids": [
+    "T14-08"
+  ],
+  "results": {
+    "success": true,
+    "forks": [
+      {
+        "fork": 0,
+        "jdk": "21",
+        "pid": 96934,
+        "sha256": "9f84b0d4cf22445a66ca919cec826b523ebf8612e80e1b5d0cecd0ec52908aa7",
+        "pinned_events": 770,
+        "cancellation": [
+          {
+            "cancel_to_termination_ns": 31018125,
+            "success": true,
+            "virtual": false,
+            "queued_calls": 0,
+            "release_to_termination_ns": 235375
+          },
+          {
+            "cancel_to_termination_ns": 40213958,
+            "success": true,
+            "virtual": true,
+            "queued_calls": 0,
+            "release_to_termination_ns": 154375
+          }
+        ]
+      },
+      {
+        "fork": 1,
+        "jdk": "21",
+        "pid": 97130,
+        "sha256": "34f626ed5538b99c142b49fe4b872272382236c489435a3293c539cd513a14e4",
+        "pinned_events": 768,
+        "cancellation": [
+          {
+            "queued_calls": 0,
+            "virtual": false,
+            "success": true,
+            "cancel_to_termination_ns": 31710250,
+            "release_to_termination_ns": 236583
+          },
+          {
+            "queued_calls": 0,
+            "virtual": true,
+            "success": true,
+            "cancel_to_termination_ns": 36633250,
+            "release_to_termination_ns": 252041
+          }
+        ]
+      },
+      {
+        "fork": 2,
+        "jdk": "21",
+        "pid": 97298,
+        "sha256": "32eed933c1acec5d63b070829e41c1b68284a8b4781c225ecce3cf34eeee8f26",
+        "pinned_events": 772,
+        "cancellation": [
+          {
+            "virtual": false,
+            "queued_calls": 0,
+            "release_to_termination_ns": 150083,
+            "cancel_to_termination_ns": 30772459,
+            "success": true
+          },
+          {
+            "virtual": true,
+            "queued_calls": 0,
+            "release_to_termination_ns": 158958,
+            "cancel_to_termination_ns": 33213959,
+            "success": true
+          }
+        ]
+      }
+    ],
+    "total_measured_groups": 13,
+    "measured_rounds": 117,
+    "warmup_rounds": 39,
+    "measured_tasks": 22464,
+    "results": [
+      {
+        "workload": "cpu",
+        "mode": "platform-64",
+        "measurements": 9,
+        "tasks": 1728,
+        "median_tasks_per_second": 4051.59101864405,
+        "median_task_p50_ns": 44459000,
+        "median_task_p95_ns": 44708125,
+        "median_task_p99_ns": 44756666,
+        "median_light_p95_ns": 3019625,
+        "median_light_p99_ns": 3019625,
+        "median_process_cpu_ns": 325844000,
+        "maximum_platform_threads": 237,
+        "maximum_external_concurrency": 19
+      },
+      {
+        "workload": "cpu",
+        "mode": "platform-8",
+        "measurements": 9,
+        "tasks": 1728,
+        "median_tasks_per_second": 3707.3002998974234,
+        "median_task_p50_ns": 30637834,
+        "median_task_p95_ns": 48390708,
+        "median_task_p99_ns": 48482958,
+        "median_light_p95_ns": 6842375,
+        "median_light_p99_ns": 6842375,
+        "median_process_cpu_ns": 353361000,
+        "maximum_platform_threads": 181,
+        "maximum_external_concurrency": 8
+      },
+      {
+        "workload": "cpu",
+        "mode": "virtual-64",
+        "measurements": 9,
+        "tasks": 1728,
+        "median_tasks_per_second": 4131.645946175327,
+        "median_task_p50_ns": 25489791,
+        "median_task_p95_ns": 41983084,
+        "median_task_p99_ns": 43721958,
+        "median_light_p95_ns": 2759583,
+        "median_light_p99_ns": 2759583,
+        "median_process_cpu_ns": 304822000,
+        "maximum_platform_threads": 173,
+        "maximum_external_concurrency": 8
+      },
+      {
+        "workload": "cpu",
+        "mode": "virtual-8",
+        "measurements": 9,
+        "tasks": 1728,
+        "median_tasks_per_second": 3045.1438773385594,
+        "median_task_p50_ns": 37904833,
+        "median_task_p95_ns": 60789084,
+        "median_task_p99_ns": 61070083,
+        "median_light_p95_ns": 322000,
+        "median_light_p99_ns": 322000,
+        "median_process_cpu_ns": 382395000,
+        "maximum_platform_threads": 172,
+        "maximum_external_concurrency": 8
+      },
+      {
+        "workload": "cpu",
+        "mode": "worker-blocking",
+        "measurements": 9,
+        "tasks": 1728,
+        "median_tasks_per_second": 2728.719801492456,
+        "median_task_p50_ns": 35603416,
+        "median_task_p95_ns": 64924875,
+        "median_task_p99_ns": 67677750,
+        "median_light_p95_ns": 4068333,
+        "median_light_p99_ns": 4068333,
+        "median_process_cpu_ns": 338742000,
+        "maximum_platform_threads": 171,
+        "maximum_external_concurrency": 4
+      },
+      {
+        "workload": "monitor-sleep-20ms",
+        "mode": "virtual-64-monitor",
+        "measurements": 9,
+        "tasks": 1728,
+        "median_tasks_per_second": 308.1549307142608,
+        "median_task_p50_ns": 316086041,
+        "median_task_p95_ns": 584641625,
+        "median_task_p99_ns": 610901916,
+        "median_light_p95_ns": 649083,
+        "median_light_p99_ns": 1038625,
+        "median_process_cpu_ns": 437717000,
+        "maximum_platform_threads": 170,
+        "maximum_external_concurrency": 8
+      },
+      {
+        "workload": "real-local-http-20ms",
+        "mode": "native-64",
+        "measurements": 9,
+        "tasks": 1728,
+        "median_tasks_per_second": 2102.3039115718416,
+        "median_task_p50_ns": 55986208,
+        "median_task_p95_ns": 83155292,
+        "median_task_p99_ns": 86900167,
+        "median_light_p95_ns": 1003875,
+        "median_light_p99_ns": 1876000,
+        "median_process_cpu_ns": 278591000,
+        "maximum_platform_threads": 168,
+        "maximum_external_concurrency": 64
+      },
+      {
+        "workload": "real-local-http-20ms",
+        "mode": "native-8",
+        "measurements": 9,
+        "tasks": 1728,
+        "median_tasks_per_second": 312.9566497990639,
+        "median_task_p50_ns": 314382750,
+        "median_task_p95_ns": 574451875,
+        "median_task_p99_ns": 600295833,
+        "median_light_p95_ns": 330042,
+        "median_light_p99_ns": 493667,
+        "median_process_cpu_ns": 377241000,
+        "maximum_platform_threads": 166,
+        "maximum_external_concurrency": 8
+      },
+      {
+        "workload": "real-local-http-20ms",
+        "mode": "platform-64",
+        "measurements": 9,
+        "tasks": 1728,
+        "median_tasks_per_second": 2103.988537645779,
+        "median_task_p50_ns": 53796584,
+        "median_task_p95_ns": 83497291,
+        "median_task_p99_ns": 86902250,
+        "median_light_p95_ns": 837958,
+        "median_light_p99_ns": 2311917,
+        "median_process_cpu_ns": 231304000,
+        "maximum_platform_threads": 232,
+        "maximum_external_concurrency": 64
+      },
+      {
+        "workload": "real-local-http-20ms",
+        "mode": "platform-8",
+        "measurements": 9,
+        "tasks": 1728,
+        "median_tasks_per_second": 311.89539808086863,
+        "median_task_p50_ns": 314362042,
+        "median_task_p95_ns": 579415167,
+        "median_task_p99_ns": 604354375,
+        "median_light_p95_ns": 510750,
+        "median_light_p99_ns": 642458,
+        "median_process_cpu_ns": 497463000,
+        "maximum_platform_threads": 175,
+        "maximum_external_concurrency": 8
+      },
+      {
+        "workload": "real-local-http-20ms",
+        "mode": "virtual-64",
+        "measurements": 9,
+        "tasks": 1728,
+        "median_tasks_per_second": 2097.247074842796,
+        "median_task_p50_ns": 54207250,
+        "median_task_p95_ns": 82606666,
+        "median_task_p99_ns": 86725125,
+        "median_light_p95_ns": 743750,
+        "median_light_p99_ns": 1161083,
+        "median_process_cpu_ns": 188489000,
+        "maximum_platform_threads": 172,
+        "maximum_external_concurrency": 64
+      },
+      {
+        "workload": "real-local-http-20ms",
+        "mode": "virtual-8",
+        "measurements": 9,
+        "tasks": 1728,
+        "median_tasks_per_second": 309.93442747988405,
+        "median_task_p50_ns": 309746041,
+        "median_task_p95_ns": 574182708,
+        "median_task_p99_ns": 600194500,
+        "median_light_p95_ns": 371250,
+        "median_light_p99_ns": 561917,
+        "median_process_cpu_ns": 546924000,
+        "maximum_platform_threads": 168,
+        "maximum_external_concurrency": 8
+      },
+      {
+        "workload": "real-local-http-20ms",
+        "mode": "worker-blocking",
+        "measurements": 9,
+        "tasks": 1728,
+        "median_tasks_per_second": 151.93174892221614,
+        "median_task_p50_ns": 643079167,
+        "median_task_p95_ns": 1189954583,
+        "median_task_p99_ns": 1235745083,
+        "median_light_p95_ns": 5447250,
+        "median_light_p99_ns": 5447250,
+        "median_process_cpu_ns": 530744000,
+        "maximum_platform_threads": 165,
+        "maximum_external_concurrency": 4
+      }
+    ],
+    "limits": [
+      "Local HTTP and deterministic CPU only; not Redis/MySQL or paid provider certification",
+      "Light job is end-to-end latency, not raw actor mailbox latency",
+      "CPU is process-wide including local HTTP server; no isolated client CPU claim",
+      "Platform thread count excludes virtual threads; no memory advantage inferred",
+      "Monitor case is separate synthetic JDK21 pinning control with distinct locks",
+      "All raw samples and warmups retained; three JVMs run serially"
+    ],
+    "authority_sha256": "b596581bb0524d75438142e5580b73644b28d880066a25874911772384c515d9"
+  },
+  "acceptance": "Equal external concurrency, unchanged Actor dispatcher, real local HTTP and native async control, CPU and JFR pinning control, complete raw samples and actual resource cleanup"
+}

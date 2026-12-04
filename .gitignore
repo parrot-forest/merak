@@ -1,5 +1,6 @@
 /target/
 /examples/consumer/target/
+/adapters/**/target/
 /.idea/
 *.iml
 .DS_Store

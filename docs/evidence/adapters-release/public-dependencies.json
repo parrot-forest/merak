@@ -1,0 +1,1291 @@
+{
+  "success": true,
+  "scope": "Resolved production dependency POM bytes and JAR checksums compared with exact Maven Central artifacts",
+  "limits": [
+    "SHA1 is used only as the repository's published integrity checksum; local SHA256 also recorded",
+    "Direct POM license declarations may inherit from parents; this inventory is not legal approval or a vulnerability scan"
+  ],
+  "dependencies": [
+    {
+      "coordinate": "com.alibaba:dashscope-sdk-java:2.21.8:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/alibaba/dashscope-sdk-java/2.21.8/dashscope-sdk-java-2.21.8.jar",
+      "jar_sha256": "07e411c4e3e2a320757722a02c571528e2235f83f7f725fe5c82e568468aa0b0",
+      "pom_sha256": "a94585b75b2a9e64d4b1d980b5f4b053923a78114b107d333b4a5f8bc29f4800",
+      "declared_licenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.anthropic:anthropic-java:2.11.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/anthropic/anthropic-java/2.11.0/anthropic-java-2.11.0.jar",
+      "jar_sha256": "8973ac7fb6e58b3e649f9ac6539ba6bde7385553c465d689653e6a63190033c0",
+      "pom_sha256": "18f93f67d10798ae273eb119483282feedd10a28043e4d52da1c25c9baa954a2",
+      "declared_licenses": [
+        {
+          "name": "MIT",
+          "url": ""
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.anthropic:anthropic-java-client-okhttp:2.11.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/anthropic/anthropic-java-client-okhttp/2.11.0/anthropic-java-client-okhttp-2.11.0.jar",
+      "jar_sha256": "a1fc831d69b5cd2291a5cf1615239df54f3a35d7f1827d0c21af783f613e78a7",
+      "pom_sha256": "1c256cc0436b7d1172d1dd31c3e85b640360cac645c733f8c3e29c42f4fdada7",
+      "declared_licenses": [
+        {
+          "name": "MIT",
+          "url": ""
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.anthropic:anthropic-java-core:2.11.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/anthropic/anthropic-java-core/2.11.0/anthropic-java-core-2.11.0.jar",
+      "jar_sha256": "ec31cf97319e26279cbab2ff54c9261a0b36128d0c4867092edbfbf014037fa8",
+      "pom_sha256": "cb5a057050252f8fcdc392dd87cf832761c1be7990d8b2b83a9c33279871ea93",
+      "declared_licenses": [
+        {
+          "name": "MIT",
+          "url": ""
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.ethlo.time:itu:1.10.2:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/ethlo/time/itu/1.10.2/itu-1.10.2.jar",
+      "jar_sha256": "0424b2ff0c20265a084a32a4907521b28e7b86af25d131987a6b31ef63b9687c",
+      "pom_sha256": "f1c10522cbc763fd351c790b57c251edcc1efd052da78d150ba07b55337f7b2d",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.fasterxml:classmate:1.5.1:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/fasterxml/classmate/1.5.1/classmate-1.5.1.jar",
+      "jar_sha256": "aab4de3006808c09d25dd4ff4a3611cfb63c95463cfd99e73d2e1680d229a33b",
+      "pom_sha256": "24de66a0029fddc259594c7bc7c5ae046a222c35bf367c739a07297599b51fae",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.fasterxml:classmate:1.7.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/fasterxml/classmate/1.7.0/classmate-1.7.0.jar",
+      "jar_sha256": "cb868f231c5cceb89d795ea00e6e1b7a93b8f4ac1ce1d8be76dde322dff4a046",
+      "pom_sha256": "64711adef0ec92f1f6cdaa7b2eac06b2e5667a4a6991ecfb8bfac46681d5b931",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.fasterxml.jackson.core:jackson-annotations:2.21:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.21/jackson-annotations-2.21.jar",
+      "jar_sha256": "53ca085f4a150f703f49e1aabd935bd03b43e1ea3d55d135438292af22cef56b",
+      "pom_sha256": "71cac5392151e2a528cc9a09179f0a334179f05c52f8e596cf58ddf12bb27f2b",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.fasterxml.jackson.core:jackson-core:2.21.7:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.21.7/jackson-core-2.21.7.jar",
+      "jar_sha256": "8c5623b98f32d5f7e1287ff61ed50e08ab7b11381e991fff89327faabba42261",
+      "pom_sha256": "70233c57a076fadb2f3af1ca25647dc65116d8c135df6c3cb79c95a2560eafce",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.fasterxml.jackson.core:jackson-databind:2.21.7:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.21.7/jackson-databind-2.21.7.jar",
+      "jar_sha256": "1290c2795e93e8a6861a6c4d9ff0d844d32f5ea178362cb2721edf5561e828b1",
+      "pom_sha256": "3191130a3cb7be2f1f05d4e68765e23a1880db719a23ee368a14a8b0477f7bb5",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.21.7:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.21.7/jackson-datatype-jdk8-2.21.7.jar",
+      "jar_sha256": "b8f62f98363ed9aa259b3a479a64fcbe7e081158a8bec6733972e900d12f4e47",
+      "pom_sha256": "7abd6d55d00cb4e072046fc3bd53b44ce339afca34d81784b90f24fe5ac518bd",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.7:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.21.7/jackson-datatype-jsr310-2.21.7.jar",
+      "jar_sha256": "5989b937f0aa5b6407e7a061077c9bfcac0590dc0a32e54b2fac6a3e2d49e812",
+      "pom_sha256": "c67c68e85e0f1b5583d98d011f6bc542632451157f45746c0f16603ebece50e0",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.fasterxml.jackson.module:jackson-module-jsonSchema:2.21.7:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/module/jackson-module-jsonSchema/2.21.7/jackson-module-jsonSchema-2.21.7.jar",
+      "jar_sha256": "2efcfe96ebcbca8d7befc102ebbbb514a7113be211db0ecc60cbc93f506abc9e",
+      "pom_sha256": "c47c4951a9757552ce854db7fd413d996cc760fa0e959348f04ca68234a72bc4",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.fasterxml.jackson.module:jackson-module-kotlin:2.21.7:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/module/jackson-module-kotlin/2.21.7/jackson-module-kotlin-2.21.7.jar",
+      "jar_sha256": "25b4ec1fcc4724a5a456260c340aab6a88c2c8450ec92eca34efaa01ef3e7e5b",
+      "pom_sha256": "d41e7644a64ea320ceb0d52a7a57baadcaa9a636486167b25cbdc5eda15717ec",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.github.victools:jsonschema-generator:4.31.1:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/github/victools/jsonschema-generator/4.31.1/jsonschema-generator-4.31.1.jar",
+      "jar_sha256": "c66f4c0d15a7d6d3f014316c445b39ae5388d4b79a05cd53889d5b24bb7d3d47",
+      "pom_sha256": "4a83cb01764b94457b5c8042843cec86ce3989e6da5b927074f76ba4cde583c5",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.github.victools:jsonschema-generator:4.38.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/github/victools/jsonschema-generator/4.38.0/jsonschema-generator-4.38.0.jar",
+      "jar_sha256": "ade4aeb301db4028ac6bcba016c31405677e37aae6eebaf13c99de3fdb3531b4",
+      "pom_sha256": "7c64a139379fbfb79c87f6d079e3872409480c9b810c551476af9e4b5b14d0eb",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.github.victools:jsonschema-module-jackson:4.38.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/github/victools/jsonschema-module-jackson/4.38.0/jsonschema-module-jackson-4.38.0.jar",
+      "jar_sha256": "36fbd3f1c27379c3ba8420ac2cb0b42411f7bc3b3df8bdd11d8d7e024a1c28ca",
+      "pom_sha256": "df1351018eecf2ae102389b42159209864ba7e43ac5ab9f192a2bdeab90a8fb5",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.github.victools:jsonschema-module-swagger-2:4.38.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/github/victools/jsonschema-module-swagger-2/4.38.0/jsonschema-module-swagger-2-4.38.0.jar",
+      "jar_sha256": "b76c0df657bcf88cca46d7ad540938552e10127a7c28d2136f62b631666997c1",
+      "pom_sha256": "893b7ce586f3010d41dd0687709583f141f5f0e26e870a63c88b7baa04190590",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.google.api:api-common:2.47.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/google/api/api-common/2.47.0/api-common-2.47.0.jar",
+      "jar_sha256": "d5a24b68f0430b16cdbe5f4b902bb6ec6a1da6379ce72f0ac66cff9ae78f0bc6",
+      "pom_sha256": "004f3609370649010ae0a418cec1196983de29a2bc62c95c12f32317d71b72df",
+      "declared_licenses": [
+        {
+          "name": "BSD-3-Clause",
+          "url": "https://github.com/googleapis/api-common-java/blob/main/LICENSE"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.google.auth:google-auth-library-credentials:1.33.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/google/auth/google-auth-library-credentials/1.33.0/google-auth-library-credentials-1.33.0.jar",
+      "jar_sha256": "96085f0600537e7d91c2eba9dfe2cc0b171031f8ae821027e3713d32074ccbe8",
+      "pom_sha256": "d4e0726221786817263f55523fb14e7ddc1b36c48d83cf4362d929e786f52d84",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.google.auth:google-auth-library-oauth2-http:1.33.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/google/auth/google-auth-library-oauth2-http/1.33.0/google-auth-library-oauth2-http-1.33.0.jar",
+      "jar_sha256": "6ef8d2cfad3396d8bda0178dbde06cb162c1f27665a28e1202f4058b49db5438",
+      "pom_sha256": "cfe1324530d6c06e568acdde89144f389111caf366ee45933dde3ee5e4207162",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.google.auto.value:auto-value-annotations:1.11.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar",
+      "jar_sha256": "5a055ce4255333b3346e1a8703da5bf8ff049532286fdcd31712d624abe111dd",
+      "pom_sha256": "2aec16e34ea3e011621a0322f4f36f8f9bf988bb54462b5570976e89ea07b122",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.google.code.findbugs:jsr305:3.0.2:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar",
+      "jar_sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+      "pom_sha256": "19889dbdf1b254b2601a5ee645b8147a974644882297684c798afe5d63d78dfe",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.google.code.gson:gson:2.8.9:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.8.9/gson-2.8.9.jar",
+      "jar_sha256": "d3999291855de495c94c743761b8ab5176cfeabe281a5ab0d8e8d45326fd703e",
+      "pom_sha256": "afded6e6a690fbf3ad4ae65ada397f0a90a5f630b303d1b741b9c97926fdd4de",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.google.errorprone:error_prone_annotations:2.36.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar",
+      "jar_sha256": "77440e270b0bc9a249903c5a076c36a722c4886ca4f42675f2903a1c53ed61a5",
+      "pom_sha256": "d79cfd37c85f76d6b754c7501ee1dc8447b7b2642c2382d778252166bd331e9c",
+      "declared_licenses": [
+        {
+          "name": "Apache 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.google.genai:google-genai:1.28.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/google/genai/google-genai/1.28.0/google-genai-1.28.0.jar",
+      "jar_sha256": "246f524583b54a9b988b04dd50fcd9effe3036795a3af9286da8e6102c31830b",
+      "pom_sha256": "1b0a6580c822952f80b43dfc8bf8f298be0ac353a7b1ed5df277a26d2e260648",
+      "declared_licenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.google.guava:failureaccess:1.0.2:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar",
+      "jar_sha256": "8a8f81cf9b359e3f6dfa691a1e776985c061ef2f223c9b2c80753e1b458e8064",
+      "pom_sha256": "19ebc6f4bdb4edbb3d07b6ee994f846b54ef295582a9b5634719ffa9f31d03b2",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.google.guava:guava:33.4.0-android:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.4.0-android/guava-33.4.0-android.jar",
+      "jar_sha256": "e335cd1678426f15e04ae4f623c58b4c176572d7258c6ea64e3437cdc01e5707",
+      "pom_sha256": "e9987b4e6d1002035a05e900aa8b06b84bc6a42c68102e91f34715c9b21980ed",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
+      "jar_sha256": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99",
+      "pom_sha256": "18d4b1db26153d4e55079ce1f76bb1fe05cdb862ef9954a88cbcc4ff38b8679b",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.google.http-client:google-http-client:1.46.2:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/google/http-client/google-http-client/1.46.2/google-http-client-1.46.2.jar",
+      "jar_sha256": "850e0b401961fd047a7cab760d25cbb01bbee4d0c69a8a4817d4ac732d0c335b",
+      "pom_sha256": "5ac1d6f2cdda8f384f59dc402cd5029ff7537fbf2b74d0ddc6df1dfb5cdc05a5",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.google.http-client:google-http-client-gson:1.46.2:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/google/http-client/google-http-client-gson/1.46.2/google-http-client-gson-1.46.2.jar",
+      "jar_sha256": "15fcfb1d628a27d0a2ac648ae99320fd8e698ec47c1af750ea6f6e078e682726",
+      "pom_sha256": "aed3a2abe35e74ab27df570e79a2e658755d827ed1d852cad0ec43da85b78515",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.google.j2objc:j2objc-annotations:3.0.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar",
+      "jar_sha256": "88241573467ddca44ffd4d74aa04c2bbfd11bf7c17e0c342c94c9de7a70a7c64",
+      "pom_sha256": "23b3d039e168ad89dd114698e6dd7be383f4a2c577b8877d82c73a6515e74a17",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.google.protobuf:protobuf-java:3.25.8:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.8/protobuf-java-3.25.8.jar",
+      "jar_sha256": "72bdb32eb38cafb7dcd288262c29a34d57cba2e19101af9685155ba8c0a56008",
+      "pom_sha256": "67371c5eb54bcaca85ec44c52504e38b3de05123ee98d3b1ed9dd5355fe9f08d",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.knuddels:jtokkit:1.1.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/knuddels/jtokkit/1.1.0/jtokkit-1.1.0.jar",
+      "jar_sha256": "1501ce0259ab897c6746ccfafa1d208acd404fb17e1ac62e157172f2678b1183",
+      "pom_sha256": "71f8e830e333ab1f48e4d032ec54a2bb827a664f9caed1a5a3c87cd795bef1e0",
+      "declared_licenses": [
+        {
+          "name": "MIT License",
+          "url": "https://opensource.org/licenses/MIT"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.networknt:json-schema-validator:1.5.3:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/networknt/json-schema-validator/1.5.3/json-schema-validator-1.5.3.jar",
+      "jar_sha256": "7069fd7a265afa109fe7473e10284594d6e7d47761d6cc36191cfee4b0a6cbd8",
+      "pom_sha256": "e3c90fe8e5eeb6e55147671afb336a70d0411e13bf0984704d27206db62a854e",
+      "declared_licenses": [
+        {
+          "name": "Apache License Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.openai:openai-java:4.6.1:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/openai/openai-java/4.6.1/openai-java-4.6.1.jar",
+      "jar_sha256": "b41160e71324397d827a407da69e54b0560302e51f1b4246fa03926142bd9b79",
+      "pom_sha256": "99a8a2fdbd9fd2f96569f65eda2a6ca0cc75adbc2addf85be7ab594eae8efb3f",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": ""
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.openai:openai-java-client-okhttp:4.6.1:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/openai/openai-java-client-okhttp/4.6.1/openai-java-client-okhttp-4.6.1.jar",
+      "jar_sha256": "a644012ff99c4c66c5c931a37d32e3dcc4b72a4567d0b37e16f3fc4a13a9cf5e",
+      "pom_sha256": "ce7d3cc09b48f1f7a32a4862c17d2149d8cb5a658050e30a99a86e51e91258ab",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": ""
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.openai:openai-java-core:4.6.1:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/openai/openai-java-core/4.6.1/openai-java-core-4.6.1.jar",
+      "jar_sha256": "605627ef51e8388ccf6346d575c4249360d8164a3c340288ed3a573c87673e53",
+      "pom_sha256": "eda14b0cc07371b954ef797586ab550af02282bb4dfa1602f41a52bc88661d44",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": ""
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.squareup.okhttp3:logging-interceptor:4.12.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/squareup/okhttp3/logging-interceptor/4.12.0/logging-interceptor-4.12.0.jar",
+      "jar_sha256": "f3e8d5f0903c250c2b55d2f47fcfe008e80634385da8385161c7a63aaed0c74c",
+      "pom_sha256": "31592487d5fa7ae5bcedf67806acbddc487dccf44e1fdb7fcf7ce5364acfc85c",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.squareup.okhttp3:okhttp:4.12.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp/4.12.0/okhttp-4.12.0.jar",
+      "jar_sha256": "b1050081b14bb7a3a7e55a4d3ef01b5dcfabc453b4573a4fc019767191d5f4e0",
+      "pom_sha256": "7c737040a9419522e7c50cc027416a70fe7c7629e52b219935ade6b4119c7d38",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.squareup.okhttp3:okhttp-sse:4.12.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp-sse/4.12.0/okhttp-sse-4.12.0.jar",
+      "jar_sha256": "bff4fbcaef7aac2d910d4ff46dafaa4e6d15da127df6bac97216da46943a7d4c",
+      "pom_sha256": "94aba7ccef7a7b90dca2520585bf0b12336dc8ef94d591963eedac577967933c",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.squareup.okio:okio:3.6.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio/3.6.0/okio-3.6.0.jar",
+      "jar_sha256": "8e63292e5c53bb93c4a6b0c213e79f15990fed250c1340f1c343880e1c9c39b5",
+      "pom_sha256": "aeb3b70a24c103ed0c54541f35f5c511d27ce60cae376a596d7d653697f8cc95",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.squareup.okio:okio-jvm:3.6.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.6.0/okio-jvm-3.6.0.jar",
+      "jar_sha256": "67543f0736fc422ae927ed0e504b98bc5e269fda0d3500579337cb713da28412",
+      "pom_sha256": "61b4d7c515a0894ffad925fd7052620c1425a86433fd35113b5fab0de890a57f",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.typesafe:config:1.4.2:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/typesafe/config/1.4.2/config-1.4.2.jar",
+      "jar_sha256": "0076c249b4387d8369146528fd5dacb3efba098dc02ecf9ac81debdfc2e12fd5",
+      "pom_sha256": "01a26e4bc7f1be9edfc2eee94d104863f9a8fbe0ba8ff9297711f3e591374c42",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.typesafe.akka:akka-actor-typed_2.13:2.6.20:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/typesafe/akka/akka-actor-typed_2.13/2.6.20/akka-actor-typed_2.13-2.6.20.jar",
+      "jar_sha256": "b1587c577a8f244aff37bc1418443e01ffbf4291536483de6ecd0054aa460679",
+      "pom_sha256": "b7cd5f090ce4be13c21f5c7791d8a439fb9d5b5ae545499d3dd45f0a9bad47fd",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.typesafe.akka:akka-actor_2.13:2.6.20:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/typesafe/akka/akka-actor_2.13/2.6.20/akka-actor_2.13-2.6.20.jar",
+      "jar_sha256": "9a8273601fbeb2fd822bcd1df06e0ddb9d76e6e884b0f96a00567f6a2e5d5c0f",
+      "pom_sha256": "b14291c5a7604a911593fc035570304744d11386384b4a75b0bf8b57c03bebd7",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "com.typesafe.akka:akka-slf4j_2.13:2.6.20:",
+      "public_url": "https://repo.maven.apache.org/maven2/com/typesafe/akka/akka-slf4j_2.13/2.6.20/akka-slf4j_2.13-2.6.20.jar",
+      "jar_sha256": "d350f8f780f9ae4e9bcadc10ac6c7baef8337370bde8c7d444a52d7b81591561",
+      "pom_sha256": "a87c049279564d207b6f807a9b27c859b4e68273692d9e2c80fbe283fd86a6aa",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "commons-codec:commons-codec:1.11:",
+      "public_url": "https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.11/commons-codec-1.11.jar",
+      "jar_sha256": "e599d5318e97aa48f42136a2927e6dfa4e8881dff0e6c8e3109ddbbff51d7b7d",
+      "pom_sha256": "c1e7140d1dea8fdf3528bc1e3c5444ac0b541297311f45f9806c213ec3ee9a10",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "commons-logging:commons-logging:1.2:",
+      "public_url": "https://repo.maven.apache.org/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2.jar",
+      "jar_sha256": "daddea1ea0be0f56978ab3006b8ac92834afeefbd9b7e4e6316fca57df0fa636",
+      "pom_sha256": "c91ab5aa570d86f6fd07cc158ec6bc2c50080402972ee9179fe24100739fbb20",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "dev.langchain4j:langchain4j-core:1.1.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/dev/langchain4j/langchain4j-core/1.1.0/langchain4j-core-1.1.0.jar",
+      "jar_sha256": "e907d604f0a8d74ad57719fb0419a9ee898f6c61b4cb1670af20021fe09fc1ef",
+      "pom_sha256": "a72ce0267cdbd2e1fd15372f8d20acfb845041836fbb9e5a01e72d1e57b48e56",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.agentscope:agentscope-core:1.0.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/agentscope/agentscope-core/1.0.0/agentscope-core-1.0.0.jar",
+      "jar_sha256": "f583df70e3f39d38099acf5c5a515793229b785b2827ce81e8705e791d7a9f89",
+      "pom_sha256": "30089f8dbd00e8ae5c16cdfcedec2307e7105b9288a4dba6c763f3ab5c414bff",
+      "declared_licenses": [
+        {
+          "name": "Apache 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.grpc:grpc-api:1.70.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/grpc/grpc-api/1.70.0/grpc-api-1.70.0.jar",
+      "jar_sha256": "45faf2ac1bf2791e8fdabce53684a86b62c99b84cba26fb13a5ba3f4abf80d6c",
+      "pom_sha256": "0bbf92ad00be7cd4263170dab43002d72f4001dcdb9612fb6f4a1f55e24d04cb",
+      "declared_licenses": [
+        {
+          "name": "Apache 2.0",
+          "url": "https://opensource.org/licenses/Apache-2.0"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.grpc:grpc-context:1.70.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/grpc/grpc-context/1.70.0/grpc-context-1.70.0.jar",
+      "jar_sha256": "eb2824831c0ac03e741efda86b141aa863a481ebc4aaf5a5c1f13a481dbb40ff",
+      "pom_sha256": "ae761bb574d49a40f9f7723c08ad0eb423930df408577170774db5a2e55fbf14",
+      "declared_licenses": [
+        {
+          "name": "Apache 2.0",
+          "url": "https://opensource.org/licenses/Apache-2.0"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.micrometer:context-propagation:1.1.3:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/micrometer/context-propagation/1.1.3/context-propagation-1.1.3.jar",
+      "jar_sha256": "e80f86a1f2c2bf2bb25052a29319af1579e06caf7ec48ae713e16cb73ad286d7",
+      "pom_sha256": "b2af2817b54cb60ae35a017f25fbe2575c3c26f804373a6c6ecda4f55eca9d3f",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.micrometer:micrometer-commons:1.15.6:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/micrometer/micrometer-commons/1.15.6/micrometer-commons-1.15.6.jar",
+      "jar_sha256": "30ad985adb93e0bdafb02741c75d546c9dc45403e956e0f5ae865fac4280d18d",
+      "pom_sha256": "efb11aae02ef7a7a691c50a8b1deebdc7b7b1f211473f189ebd8f52ea4fa2697",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.micrometer:micrometer-core:1.15.6:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/micrometer/micrometer-core/1.15.6/micrometer-core-1.15.6.jar",
+      "jar_sha256": "ca85989a46d2c68f903dfec0390564921a1a11c87d0d62a22eb1d71db8b323ae",
+      "pom_sha256": "95bb23c2086741fec4e2f358a505e16a309c9543fe99349830a6dc945e3f8af3",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.micrometer:micrometer-observation:1.15.6:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/micrometer/micrometer-observation/1.15.6/micrometer-observation-1.15.6.jar",
+      "jar_sha256": "193454b2a7002a6148851a7970034f1ac8cec98f2186258a11671df84237bdcb",
+      "pom_sha256": "99038be0946c2c526f2d3aaf395c989eb3bdf6ceae069d6ffd0094af35ac307d",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.modelcontextprotocol.sdk:mcp:0.14.1:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/modelcontextprotocol/sdk/mcp/0.14.1/mcp-0.14.1.jar",
+      "jar_sha256": "3cdb040a96d4890099ce14be547c35ca2e740547af6fa677afe1243cccb8e760",
+      "pom_sha256": "8fa3725d7c5264108a1e7dd5d5380d22337021a7f7f5ee02f2b76134a32021c6",
+      "declared_licenses": [
+        {
+          "name": "MIT License",
+          "url": "http://www.opensource.org/licenses/mit-license.php"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.modelcontextprotocol.sdk:mcp-core:0.14.1:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/modelcontextprotocol/sdk/mcp-core/0.14.1/mcp-core-0.14.1.jar",
+      "jar_sha256": "7f34586cc4ab1d7684cfe65183989c9290a2600538c3268a7de3463feb9798f6",
+      "pom_sha256": "8391d749228f51a5384bcf0eae50b711ad504357149f1760e5d7aa6b573b7ffa",
+      "declared_licenses": [
+        {
+          "name": "MIT License",
+          "url": "http://www.opensource.org/licenses/mit-license.php"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.modelcontextprotocol.sdk:mcp-json:0.14.1:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/modelcontextprotocol/sdk/mcp-json/0.14.1/mcp-json-0.14.1.jar",
+      "jar_sha256": "088fb3e6c50dde354f403a5ec064b9e32d16e217d1a73275b239dfb168723ff0",
+      "pom_sha256": "9006db97b91e1e4ec1adb145becd346b4078bc7e8d5f3ae7df6c633301e8b596",
+      "declared_licenses": [
+        {
+          "name": "MIT License",
+          "url": "http://www.opensource.org/licenses/mit-license.php"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.modelcontextprotocol.sdk:mcp-json-jackson2:0.14.1:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/modelcontextprotocol/sdk/mcp-json-jackson2/0.14.1/mcp-json-jackson2-0.14.1.jar",
+      "jar_sha256": "8d09a0e827b79eb58827b77433fcf09857d851c81ef49941d7e77725bde3220a",
+      "pom_sha256": "25aaf679ab4f05154adad3a78dd0494d7ae0103b5eeed5a8a95692f72be52684",
+      "declared_licenses": [
+        {
+          "name": "MIT License",
+          "url": "http://www.opensource.org/licenses/mit-license.php"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.opencensus:opencensus-api:0.31.1:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/opencensus/opencensus-api/0.31.1/opencensus-api-0.31.1.jar",
+      "jar_sha256": "f1474d47f4b6b001558ad27b952e35eda5cc7146788877fc52938c6eba24b382",
+      "pom_sha256": "556f427e12090efb36a6087f7410abfe45de10107292d96fa63e4175174ecb76",
+      "declared_licenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.opencensus:opencensus-contrib-http-util:0.31.1:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/opencensus/opencensus-contrib-http-util/0.31.1/opencensus-contrib-http-util-0.31.1.jar",
+      "jar_sha256": "3ea995b55a4068be22989b70cc29a4d788c2d328d1d50613a7a9afd13fdd2d0a",
+      "pom_sha256": "ebe22c422217d662c7cee99476f0b52c80577ed445786ac299251befaa4c075b",
+      "declared_licenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.projectreactor:reactor-core:3.6.6:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/projectreactor/reactor-core/3.6.6/reactor-core-3.6.6.jar",
+      "jar_sha256": "44f055fbd033b6c976c53fb2e04b59027e79fb2312c37d2eaa54c77ea1ea80fe",
+      "pom_sha256": "c167a692f61f7ea7bc24b022ee5199496d900b4640845e835fdd3729c63a269e",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.projectreactor:reactor-core:3.7.13:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/projectreactor/reactor-core/3.7.13/reactor-core-3.7.13.jar",
+      "jar_sha256": "bde6ac455f4845c103bc1e033a46bc3553a65c1441bd172a48b8b877e267236c",
+      "pom_sha256": "7ba5b6eb5642fe730dd694ee5a27ea1f29990b7890e4f9ba353738f82d87a0a7",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.reactivex.rxjava2:rxjava:2.2.21:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/reactivex/rxjava2/rxjava/2.2.21/rxjava-2.2.21.jar",
+      "jar_sha256": "59df6541a840018f0f4c899aae4f4c1f4383f4c16feb5268615fbe384d28501c",
+      "pom_sha256": "b25bece50483de9a3e1dfd25011c2d85330216ef8a81b86f6abebdbdf9b0f127",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.swagger.core.v3:swagger-annotations:2.2.31:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/swagger/core/v3/swagger-annotations/2.2.31/swagger-annotations-2.2.31.jar",
+      "jar_sha256": "8cb2155211480e5fbd24388a6dc81baeea6dd50f8fcc6504cf4f39e4e3acf96c",
+      "pom_sha256": "b2db23ac2c2d632adcc7947a09dedba3b296a5b5a6de0932b726112045144c42",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.swagger.core.v3:swagger-annotations-jakarta:2.2.38:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/swagger/core/v3/swagger-annotations-jakarta/2.2.38/swagger-annotations-jakarta-2.2.38.jar",
+      "jar_sha256": "cf15aa4ab7e8c747d7b3d979660a49320ea56c0dc88b7021e48cc909c13b997b",
+      "pom_sha256": "b9df92eb21048098cf391a4f82f27831571364d529a881af966e3fe34ced4459",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.vavr:vavr:0.10.4:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/vavr/vavr/0.10.4/vavr-0.10.4.jar",
+      "jar_sha256": "12622deeea2618b59b284051a9484f1def8ccbebc847c350358f12d325ba9dd5",
+      "pom_sha256": "19839b6d1d36020c85c1bddb58dce3f548a593700fb349dcdd0dd81d7b9db4ea",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "io.vavr:vavr-match:0.10.4:",
+      "public_url": "https://repo.maven.apache.org/maven2/io/vavr/vavr-match/0.10.4/vavr-match-0.10.4.jar",
+      "jar_sha256": "d46f96bf59ccd5800261eec5869a6877ee0a37ea781312e6735be55539f50354",
+      "pom_sha256": "98ee804de192aa556a5646ccffc49a8695d2abc9c46d3f79d514d3e77a2d4176",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "javax.annotation:javax.annotation-api:1.3.2:",
+      "public_url": "https://repo.maven.apache.org/maven2/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar",
+      "jar_sha256": "e04ba5195bcd555dc95650f7cc614d151e4bcd52d29a10b8aa2197f3ab89ab9b",
+      "pom_sha256": "46a4a251ca406e78e4853d7a2bae83282844a4992851439ee9a1f23716f06b97",
+      "declared_licenses": [
+        {
+          "name": "CDDL + GPLv2 with classpath exception",
+          "url": "https://github.com/javaee/javax.annotation/blob/master/LICENSE"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "javax.validation:validation-api:1.1.0.Final:",
+      "public_url": "https://repo.maven.apache.org/maven2/javax/validation/validation-api/1.1.0.Final/validation-api-1.1.0.Final.jar",
+      "jar_sha256": "f39d7ba7253e35f5ac48081ec1bc28c5df9b32ac4b7db20853e5a8e76bf7b0ed",
+      "pom_sha256": "b8634911e6cbe6c14b30bd06e3837d7e6928fc7e1c96278dec61708b6aaee21c",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.antlr:ST4:4.3.4:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/antlr/ST4/4.3.4/ST4-4.3.4.jar",
+      "jar_sha256": "f927ac384c46d749f8b5ec68972a53aed21e00313509299616edb73bfa15ff33",
+      "pom_sha256": "9e7c1f3e489919440e8c13089e5963729d5b7f80f70233bfbae309c649abca3e",
+      "declared_licenses": [
+        {
+          "name": "The BSD License",
+          "url": "http://www.antlr.org/license.html"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.antlr:antlr-runtime:3.5.3:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/antlr/antlr-runtime/3.5.3/antlr-runtime-3.5.3.jar",
+      "jar_sha256": "68bf9f5a33dfcb34033495c587e6236bef4e37aa6612919f5b1e843b90669fb9",
+      "pom_sha256": "13298e0e0aafaf414ff7d4406427cab6ec4fbfa36427f6d7103c432f32c07d25",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.antlr:antlr4-runtime:4.13.1:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/antlr/antlr4-runtime/4.13.1/antlr4-runtime-4.13.1.jar",
+      "jar_sha256": "54665d2838cc66458343468efc539e454fc95b46a8a04b13c6ac43fc9be63505",
+      "pom_sha256": "19226b17bfa38f99ea226b22e97420e2a8ede09a97420fb1acf186d9ada46571",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.apache.httpcomponents:httpclient:4.5.14:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.5.14/httpclient-4.5.14.jar",
+      "jar_sha256": "c8bc7e1c51a6d4ce72f40d2ebbabf1c4b68bfe76e732104b04381b493478e9d6",
+      "pom_sha256": "f18355af4cf80a8a4ef04ebd742a47e90a7eaf080c725b2095dbc4fc5dbdefb7",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.apache.httpcomponents:httpcore:4.4.16:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.jar",
+      "jar_sha256": "6c9b3dd142a09dc468e23ad39aad6f75a0f2b85125104469f026e52a474e464f",
+      "pom_sha256": "3cbad849b35dacfe6cec31adada2c623c026c3261141b0d26eec7e399c6cd7fa",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.apache.httpcomponents.client5:httpclient5:5.3.1:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/client5/httpclient5/5.3.1/httpclient5-5.3.1.jar",
+      "jar_sha256": "08346a757c617f6ecc66af9f099260adde1f3a1351fa81cb22fc17482b31f823",
+      "pom_sha256": "7ee19df1e2b6769c40cd79302c84916095e1cfaec4a310c06d58e4150b881f20",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.apache.httpcomponents.core5:httpcore5:5.2.4:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/core5/httpcore5/5.2.4/httpcore5-5.2.4.jar",
+      "jar_sha256": "a7f62496113f66f9e27c26b84c44f5ce4555c6270083cdf2d45f255336cd52af",
+      "pom_sha256": "01bab6a76efbd4d26849fd450eaae87caef9a1c1c0cc5f60fe4f3b918f077164",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.apache.httpcomponents.core5:httpcore5-h2:5.2.4:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/core5/httpcore5-h2/5.2.4/httpcore5-h2-5.2.4.jar",
+      "jar_sha256": "dc1a95e73eb04db93451533d390ce02c53b301a10dc343d08c862f2934b3d30e",
+      "pom_sha256": "4d167685c0a9a398cc244a73a9086e2acf635160801a0a4eb8cfd3e3271cf9d3",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.checkerframework:checker-qual:3.43.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/checkerframework/checker-qual/3.43.0/checker-qual-3.43.0.jar",
+      "jar_sha256": "3fbc2e98f05854c3df16df9abaa955b91b15b3ecac33623208ed6424640ef0f6",
+      "pom_sha256": "9313bf53b3efd8aaca266eea8b96e307976b65c0b16510cc6f02319fbaebed43",
+      "declared_licenses": [
+        {
+          "name": "The MIT License",
+          "url": "http://opensource.org/licenses/MIT"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.hdrhistogram:HdrHistogram:2.2.2:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar",
+      "jar_sha256": "22d1d4316c4ec13a68b559e98c8256d69071593731da96136640f864fa14fad8",
+      "pom_sha256": "2623346537f706f22059b9117209cb0681b0241145b35c75d2c5e3ec41826766",
+      "declared_licenses": [
+        {
+          "name": "Public Domain, per Creative Commons CC0",
+          "url": "http://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "name": "BSD-2-Clause",
+          "url": "https://opensource.org/licenses/BSD-2-Clause"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.java-websocket:Java-WebSocket:1.6.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/java-websocket/Java-WebSocket/1.6.0/Java-WebSocket-1.6.0.jar",
+      "jar_sha256": "eae29213e4f16515639c28957200f011b3967fffcada1962cf0255d24919c22f",
+      "pom_sha256": "a8e84d553c34d793e2ea7e4a54b073f44ddb0bb442f4dd6fad0cecd755d1ceac",
+      "declared_licenses": [
+        {
+          "name": "MIT License",
+          "url": "https://github.com/TooTallNate/Java-WebSocket/blob/master/LICENSE"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.javassist:javassist:3.28.0-GA:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/javassist/javassist/3.28.0-GA/javassist-3.28.0-GA.jar",
+      "jar_sha256": "57d0a9e9286f82f4eaa851125186997f811befce0e2060ff0a15a77f5a9dd9a7",
+      "pom_sha256": "c36a7c13da3a4852aa881bdf9db60b9e4d1af146ec2afb5398f96d5983f6d5dd",
+      "declared_licenses": [
+        {
+          "name": "MPL 1.1",
+          "url": "http://www.mozilla.org/MPL/MPL-1.1.html"
+        },
+        {
+          "name": "LGPL 2.1",
+          "url": "http://www.gnu.org/licenses/lgpl-2.1.html"
+        },
+        {
+          "name": "Apache License 2.0",
+          "url": "http://www.apache.org/licenses/"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.jetbrains:annotations:13.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar",
+      "jar_sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+      "pom_sha256": "965aeb2bedff369819bdde1bf7a0b3b89b8247dd69c88b86375d76163bb8c397",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-reflect:2.1.21:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/2.1.21/kotlin-reflect-2.1.21.jar",
+      "jar_sha256": "bcd75a36ca4ad8e06117214ed807f8dea2fe61a71e07f91ca14f4335024b8463",
+      "pom_sha256": "ed79e02bf08ec715ecbcd1e2d7a45362d7aa7c33f92ef675e6dfa4a4931bcc5f",
+      "declared_licenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:1.8.21:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.8.21/kotlin-stdlib-1.8.21.jar",
+      "jar_sha256": "042a1cd1ac976cdcfe5eb63f1d8e0b0b892c9248e15a69c8cfba495d546ea52a",
+      "pom_sha256": "fe0cd9e32193e453333fd2b1f577e662fb5abc6907102bb967817bc131280fd7",
+      "declared_licenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib-common:1.8.21:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/1.8.21/kotlin-stdlib-common-1.8.21.jar",
+      "jar_sha256": "6a44c9ecc9d7754d9e943fb1e3588c74d4a3f1785be51074f49d6c5723682a73",
+      "pom_sha256": "e19a5577cbcea89728970db5333c8264c8c69ae722eeb79cbf41d5f0b0c9ae65",
+      "declared_licenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.21:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/1.8.21/kotlin-stdlib-jdk7-1.8.21.jar",
+      "jar_sha256": "33d148db0e11debd0d90677d28242bced907f9c77730000fd597867089039d86",
+      "pom_sha256": "9bb107d5d5e3930bc5977f007a43cd20b7d24d91b1c1e528ea6ee0f248f14d36",
+      "declared_licenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.21:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.8.21/kotlin-stdlib-jdk8-1.8.21.jar",
+      "jar_sha256": "3db752a30074f06ee6c57984aa6f27da44f4d2bbc7f5442651f6988f1cb2b7d7",
+      "pom_sha256": "3839d728d7c309a5c368b0270b44b4f1c7878ff5ca5d32a9a204faa3491459d8",
+      "declared_licenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.jspecify:jspecify:1.0.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
+      "jar_sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
+      "pom_sha256": "cdab929a3b95211f43d2090c5e2d0dfe8465960e378bc32b35841dab324433a6",
+      "declared_licenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.latencyutils:LatencyUtils:2.0.3:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar",
+      "jar_sha256": "a32a9ffa06b2f4e01c5360f8f9df7bc5d9454a5d373cd8f361347fa5a57165ec",
+      "pom_sha256": "8f0c0153790b84af6c09316d569bd106ee0f008b9393e80ba478f5bf65738a28",
+      "declared_licenses": [
+        {
+          "name": "Public Domain, per Creative Commons CC0",
+          "url": "http://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.projectlombok:lombok:1.18.26:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/projectlombok/lombok/1.18.26/lombok-1.18.26.jar",
+      "jar_sha256": "1ea5ad6c6afcff902d75072b2aaa6695585aebee9f12127e15c0036ba95d2918",
+      "pom_sha256": "bee83dbd8ff50c5f7aec08d7d5494e9c595687167a986916ecd29079e2b991e6",
+      "declared_licenses": [
+        {
+          "name": "The MIT License",
+          "url": "https://projectlombok.org/LICENSE"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.reactivestreams:reactive-streams:1.0.4:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar",
+      "jar_sha256": "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28",
+      "pom_sha256": "54ba23d87a2d438540c99ef8794a0856fc573a256b498678283c3c67ef18ada8",
+      "declared_licenses": [
+        {
+          "name": "MIT-0",
+          "url": "https://spdx.org/licenses/MIT-0.html"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.reflections:reflections:0.10.2:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/reflections/reflections/0.10.2/reflections-0.10.2.jar",
+      "jar_sha256": "938a2d08fe54050d7610b944d8ddc3a09355710d9e6be0aac838dbc04e9a2825",
+      "pom_sha256": "b6caa3eb7d35bd756ed6eb0a2a81868b8d3c0f6f42244feae41760ac66306d87",
+      "declared_licenses": [
+        {
+          "name": "WTFPL",
+          "url": "http://www.wtfpl.net/"
+        },
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.scala-lang:scala-library:2.13.16:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/scala-lang/scala-library/2.13.16/scala-library-2.13.16.jar",
+      "jar_sha256": "1ebb2b6f9e4eb4022497c19b1e1e825019c08514f962aaac197145f88ed730f1",
+      "pom_sha256": "b25b72ba96eb30934868d86d307298d24d3ac154d362e7a4eeb37ba51ba86853",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.scala-lang.modules:scala-java8-compat_2.13:1.0.0:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/scala-lang/modules/scala-java8-compat_2.13/1.0.0/scala-java8-compat_2.13-1.0.0.jar",
+      "jar_sha256": "879b3e718453c8b934ff5e8225107a24701bde392f96daf6135f94f9e161dbc5",
+      "pom_sha256": "1c4256de3cbfed7490ff15c0a02f80be3a4b837447c719f74c987b5090b6706b",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.slf4j:slf4j-api:2.0.16:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar",
+      "jar_sha256": "a12578dde1ba00bd9b816d388a0b879928d00bab3c83c240f7013bf4196c579a",
+      "pom_sha256": "b1a00f5b1c4dbe62b805d65d23911a6f77063889d7cb1e86fe8389d6190473f7",
+      "declared_licenses": [],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.springframework:spring-aop:6.2.14:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/springframework/spring-aop/6.2.14/spring-aop-6.2.14.jar",
+      "jar_sha256": "8196d9765c73d1cc81d83d40937dbd78763ef0c3f71f0cdade252d0b9db99157",
+      "pom_sha256": "f210c7261c7893bd2a59abb9c098c7fe49ee4344219faa6046c5a9704cb87ec1",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.springframework:spring-beans:6.2.14:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/springframework/spring-beans/6.2.14/spring-beans-6.2.14.jar",
+      "jar_sha256": "a1518e1d6dc56ff9c3b5151fc129739cb6ae57b34269997ae2c8c196c15a7569",
+      "pom_sha256": "425621bd0433ea0931816c9791db45dfcd34892723671a1d5cb137197aea71eb",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.springframework:spring-context:6.2.14:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/springframework/spring-context/6.2.14/spring-context-6.2.14.jar",
+      "jar_sha256": "05679a271a011c13c5b2b50a5dc26a8face1424e9a6718ec7fbd5e29c9a550b3",
+      "pom_sha256": "22e59d652d9cb4430882e5f4b7485305d3067ebebcba62612b205f2d9462c8e7",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.springframework:spring-core:6.2.14:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/springframework/spring-core/6.2.14/spring-core-6.2.14.jar",
+      "jar_sha256": "de0702e72397f1ebb7aa930a9f5ae72ab16c5c7ae40d7f7af65786aa5542f902",
+      "pom_sha256": "a8a7b784dea1a3d79582edf63cca439cf511ce8dcd104241a120f60aace9729a",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.springframework:spring-expression:6.2.14:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/springframework/spring-expression/6.2.14/spring-expression-6.2.14.jar",
+      "jar_sha256": "49a709799f0c5ca912ee845058a2ff82c8d5faf2dd05cd46105cda4ef8e6a6d0",
+      "pom_sha256": "1391b54ee6f2b02aa380f588d1385faa97b407163c741d33da1d23f73fd26323",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.springframework:spring-jcl:6.2.14:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/springframework/spring-jcl/6.2.14/spring-jcl-6.2.14.jar",
+      "jar_sha256": "9b38c795847bdb1f1c714b3eb2052ac063448316ae8bca97148687c56f55fe8e",
+      "pom_sha256": "b80e37afa4413c6f4ce72eb3c59a7adc3636f95947c0e10f132b6607f57b5204",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.springframework:spring-messaging:6.2.14:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/springframework/spring-messaging/6.2.14/spring-messaging-6.2.14.jar",
+      "jar_sha256": "c1469220b9bd60a7a5cedd5e6b93331a766083408461560bbd5fb4352365a833",
+      "pom_sha256": "9888c1902396beeeda1de6aee692cb773e868763ba4404c6f9c5030959be05b2",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.springframework.ai:spring-ai-commons:1.1.2:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/springframework/ai/spring-ai-commons/1.1.2/spring-ai-commons-1.1.2.jar",
+      "jar_sha256": "3494d17c564705d3c9928af036cb9cb92d1d04ea15a377c1b09133c663902118",
+      "pom_sha256": "9519e76a783d506de8fcf0af8798cf2e87bfdbf28d8142dfd473b9f61c89a554",
+      "declared_licenses": [
+        {
+          "name": "Apache 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.springframework.ai:spring-ai-model:1.1.2:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/springframework/ai/spring-ai-model/1.1.2/spring-ai-model-1.1.2.jar",
+      "jar_sha256": "694d972dea31846bbb0b1f0a50cb72309681c3396a8e520da213323779a1406c",
+      "pom_sha256": "188584cc4f5e73c845247871ea54d7306a97f8bb2eeacc75008135d06553fe4d",
+      "declared_licenses": [
+        {
+          "name": "Apache 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    },
+    {
+      "coordinate": "org.springframework.ai:spring-ai-template-st:1.1.2:",
+      "public_url": "https://repo.maven.apache.org/maven2/org/springframework/ai/spring-ai-template-st/1.1.2/spring-ai-template-st-1.1.2.jar",
+      "jar_sha256": "4962bb252d545f4bc6c1ebbdfb202b753901c7f8a902f35f4928955ce7618a12",
+      "pom_sha256": "e7e6d8bb4bc61085103fbbcfccbc1a5fcf50274921cfd3abdff9e9a07da3fb89",
+      "declared_licenses": [
+        {
+          "name": "Apache 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "public_pom_and_jar_verified": true
+    }
+  ],
+  "count": 108
+}

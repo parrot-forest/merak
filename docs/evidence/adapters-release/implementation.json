@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "created_at": "2026-12-04T09:17:42.235727+00:00",
+  "original_report_sha256": "87b1818539c7ee20f94434aa970ea72faa8fbeb0d898ffdb8cbab0f5255b38ba",
+  "original_batch": "adapter-regression-final-v1",
+  "kind": "implementation",
+  "limits": [
+    "Does not replace the historical full core qualification",
+    "Framework tests use published interfaces and controlled models, not paid provider certification"
+  ],
+  "verified_task_ids": [
+    "T14-01",
+    "T14-02",
+    "T14-03",
+    "T14-04",
+    "T14-05",
+    "T14-06",
+    "T14-07"
+  ],
+  "source_snapshot_sha256": "b27a254ec4efd860839488dab9a6af201d99301213f508ae60100e228043471a",
+  "test_layers": {
+    "core-adjacent-17": {
+      "tests": 172,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": [
+        {
+          "name": "merak.AsyncOperationAdmissionTest",
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.AsyncOperationAdmissionTest.xml",
+          "sha256": "03341c0d4a79ce8446c187a72b0b3cffd4ad4a90c927e065f516b78acd43cb3d"
+        },
+        {
+          "name": "merak.AsyncRaceMatrixTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.AsyncRaceMatrixTest.xml",
+          "sha256": "8dbd04bd2c998310b61dffdcc86fb453d8b250f7edbc229b353f75b5679ce126"
+        },
+        {
+          "name": "merak.AsyncTaskIntegrationTest",
+          "tests": 15,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.AsyncTaskIntegrationTest.xml",
+          "sha256": "5bed304f42749ad6e00c0f4d1a6a1072161d7114fa892fcef4f56e2d9cfcb03b"
+        },
+        {
+          "name": "merak.UncertainAsyncOperationTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.UncertainAsyncOperationTest.xml",
+          "sha256": "e71fc31729fc650b671ed792485aab553ed30721933277bacf9685d0027b20d2"
+        },
+        {
+          "name": "merak.agent.AgentAuthorizationTest",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.agent.AgentAuthorizationTest.xml",
+          "sha256": "eacef17e4d21f4e8ba574e003cb9190b69c1a8eb39e1501745dc182ef88557f6"
+        },
+        {
+          "name": "merak.agent.AgentBoundaryRuntimeTest",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.agent.AgentBoundaryRuntimeTest.xml",
+          "sha256": "2a4bedc22e8e11d0333a5c8bc5eace6cfc4ceb379c9c8ff8096e5528ece7d7e3"
+        },
+        {
+          "name": "merak.agent.AgentGraphToolRuntimeTest",
+          "tests": 31,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.agent.AgentGraphToolRuntimeTest.xml",
+          "sha256": "8b831d8ed312b0845bb895bfc80796e81253d92e220dc98bce882e791bd02c28"
+        },
+        {
+          "name": "merak.agent.AgentReconciliationFailureTest",
+          "tests": 29,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.agent.AgentReconciliationFailureTest.xml",
+          "sha256": "dffada9367e12240e37d8103bc25514190977952b88421a881c52c093eb10c33"
+        },
+        {
+          "name": "merak.agent.AgentRuntimeGraphTest",
+          "tests": 21,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.agent.AgentRuntimeGraphTest.xml",
+          "sha256": "114b00fdf04b2a9559e1bc1b5fdb57babb5750df1fbec2f67e85c8f95665fc31"
+        },
+        {
+          "name": "merak.agent.AgentRuntimeTest",
+          "tests": 35,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.agent.AgentRuntimeTest.xml",
+          "sha256": "7e4b7da69eb94ba902d47500dbe9aea55acea64cf4793bacd1885b42d45d5d84"
+        },
+        {
+          "name": "merak.agent.AgentSdkSettlementTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.agent.AgentSdkSettlementTest.xml",
+          "sha256": "0debfac2d3fedba235049e68a58b6b359bec3ea7bf37f938cffff79a912f156f"
+        }
+      ]
+    },
+    "adapters-and-consumer-17": {
+      "tests": 49,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": [
+        {
+          "name": "merak.adapter.agentscope.AgentScopeGatewayTest",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "agentscope/target/surefire-reports/TEST-merak.adapter.agentscope.AgentScopeGatewayTest.xml",
+          "sha256": "34c43c21558f2593e7e874171864b3e9675e1105c16079d88d3eaba4d9e7a1ef"
+        },
+        {
+          "name": "example.AdapterConsumerTest",
+          "tests": 25,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "consumer/target/surefire-reports/TEST-example.AdapterConsumerTest.xml",
+          "sha256": "f652f7ecb0174ac8a18123f2c1f8099bc2a89f4ea55f6789e99fc733190d92ea"
+        },
+        {
+          "name": "merak.external.CallOptionsTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "external-api/target/surefire-reports/TEST-merak.external.CallOptionsTest.xml",
+          "sha256": "83bd666194e020dfa06d3db3bec4ce2c5e3eb053a1cd41e87d8ec237a5976bef"
+        },
+        {
+          "name": "merak.external.executor.DispatcherTest",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "external-executor/target/surefire-reports/TEST-merak.external.executor.DispatcherTest.xml",
+          "sha256": "8660d4baf7d2f28fe9ff3e598fa4c0070ee4c949a036742ae847aaedf8b84344"
+        },
+        {
+          "name": "merak.adapter.langchain.LangChainGatewayTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "langchain4j/target/surefire-reports/TEST-merak.adapter.langchain.LangChainGatewayTest.xml",
+          "sha256": "b89fed5c8e9801e639e93620a5aaea6bb6e66a7ea22581697d303c4aa1e7e747"
+        },
+        {
+          "name": "merak.model.GatewayBridgeTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "model-api/target/surefire-reports/TEST-merak.model.GatewayBridgeTest.xml",
+          "sha256": "cd449fc21d32641277b775f6cbe20e866478313e55d86146acd141a960cb39f6"
+        },
+        {
+          "name": "merak.model.ProtocolTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "model-api/target/surefire-reports/TEST-merak.model.ProtocolTest.xml",
+          "sha256": "ffa473eedc87cad3fb2bc4b898fd929cf662a94865b5bf63199492baef56faba"
+        },
+        {
+          "name": "merak.adapter.spring.SpringGatewayTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "spring-ai/target/surefire-reports/TEST-merak.adapter.spring.SpringGatewayTest.xml",
+          "sha256": "cc6464a672a8cca68a4822a66d36ca4df7948b1315469a0ebc982649d73d66e1"
+        }
+      ]
+    },
+    "core-adjacent-21": {
+      "tests": 172,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": [
+        {
+          "name": "merak.AsyncOperationAdmissionTest",
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.AsyncOperationAdmissionTest.xml",
+          "sha256": "ffe70b6db9169fff4a750ed1926f1bbcf4c0f9195110592ab8c251b2d4d0f69b"
+        },
+        {
+          "name": "merak.AsyncRaceMatrixTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.AsyncRaceMatrixTest.xml",
+          "sha256": "d448ec1e72a40d52fab823126e7e7a226a2b20d2b5eb553c7594047378855256"
+        },
+        {
+          "name": "merak.AsyncTaskIntegrationTest",
+          "tests": 15,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.AsyncTaskIntegrationTest.xml",
+          "sha256": "33639f2036b0ae105466c647a8a9378e7702b2b8b621c70e01c9fa3c975a750f"
+        },
+        {
+          "name": "merak.UncertainAsyncOperationTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.UncertainAsyncOperationTest.xml",
+          "sha256": "e19ca4e721d2b0350c59be06641feabf0b65bb60a4643bd70c33984e23d21780"
+        },
+        {
+          "name": "merak.agent.AgentAuthorizationTest",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.agent.AgentAuthorizationTest.xml",
+          "sha256": "d4882c2c891f621a2369ffefda557571efa606dbdd494617a457ea24839c8f84"
+        },
+        {
+          "name": "merak.agent.AgentBoundaryRuntimeTest",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.agent.AgentBoundaryRuntimeTest.xml",
+          "sha256": "b6cad4300719a48fe43d2314fcdc3fd2baf955428e4e07400f8b572f246f9323"
+        },
+        {
+          "name": "merak.agent.AgentGraphToolRuntimeTest",
+          "tests": 31,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.agent.AgentGraphToolRuntimeTest.xml",
+          "sha256": "cf81c77a5a489335c8d1e368f5ffa6c5cd5cbc31c683ed42f84b77d37ee826d8"
+        },
+        {
+          "name": "merak.agent.AgentReconciliationFailureTest",
+          "tests": 29,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.agent.AgentReconciliationFailureTest.xml",
+          "sha256": "a2d16dab119cf2ade25e2cb381d07179e1350cc59305b80eb3dcecd312109a06"
+        },
+        {
+          "name": "merak.agent.AgentRuntimeGraphTest",
+          "tests": 21,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.agent.AgentRuntimeGraphTest.xml",
+          "sha256": "b1c694dc515582f35bec5851316c9b8aba4353a05aedc635a8c5013eea944c2e"
+        },
+        {
+          "name": "merak.agent.AgentRuntimeTest",
+          "tests": 35,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.agent.AgentRuntimeTest.xml",
+          "sha256": "7721938acc71728a20a847b7c01f5c9d8ced02f2d69c977991f1f351dba2c465"
+        },
+        {
+          "name": "merak.agent.AgentSdkSettlementTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "target/surefire-reports/TEST-merak.agent.AgentSdkSettlementTest.xml",
+          "sha256": "7e7da0abec461524fa4d1fee7a26d8d1ac820ff6a61289c53aad5e02f2891351"
+        }
+      ]
+    },
+    "adapters-and-consumer-21": {
+      "tests": 58,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": [
+        {
+          "name": "merak.adapter.agentscope.AgentScopeGatewayTest",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "agentscope/target/surefire-reports/TEST-merak.adapter.agentscope.AgentScopeGatewayTest.xml",
+          "sha256": "7c82adf17e6595150da9ac28b302f5a9c5fe2fb7155ed17b7437d117ad0f2079"
+        },
+        {
+          "name": "example.AdapterConsumerTest",
+          "tests": 25,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "consumer/target/surefire-reports/TEST-example.AdapterConsumerTest.xml",
+          "sha256": "50bf2c561a0922359a2a780ef03c010d8772024b3071b4cdf3f4ba7960f2b551"
+        },
+        {
+          "name": "merak.external.CallOptionsTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "external-api/target/surefire-reports/TEST-merak.external.CallOptionsTest.xml",
+          "sha256": "f7a6c25b9e24f0954a6c2e69a0c606e094bdcd9422a4c5187d7a37c39cb2e3b0"
+        },
+        {
+          "name": "merak.external.executor.DispatcherTest",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "external-executor/target/surefire-reports/TEST-merak.external.executor.DispatcherTest.xml",
+          "sha256": "54a448e511358e05f468d1a3f50a747ee326258bcfa3470b81ba6f4d9822e656"
+        },
+        {
+          "name": "merak.external.virtual.VirtualDispatcherTest",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "external-virtual/target/surefire-reports/TEST-merak.external.virtual.VirtualDispatcherTest.xml",
+          "sha256": "3e190c203d4d35fd8db85b36f6b786f4fc684460add3bf5e974de85816358bdd"
+        },
+        {
+          "name": "merak.adapter.langchain.LangChainGatewayTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "langchain4j/target/surefire-reports/TEST-merak.adapter.langchain.LangChainGatewayTest.xml",
+          "sha256": "f6df4f7a0ce0e8774a06c2f449be8a82ffdd37018263cc6084791e80fb60e162"
+        },
+        {
+          "name": "merak.model.GatewayBridgeTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "model-api/target/surefire-reports/TEST-merak.model.GatewayBridgeTest.xml",
+          "sha256": "eaf1d3776799d55e95570cb059dda64ac45b8dc6304a0a8d1d93e8b06c52a3a0"
+        },
+        {
+          "name": "merak.model.ProtocolTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "model-api/target/surefire-reports/TEST-merak.model.ProtocolTest.xml",
+          "sha256": "09a653f13ec0fde26bc14440724112324af20e10079db8c745acc4f9e59c3bf0"
+        },
+        {
+          "name": "merak.adapter.spring.SpringGatewayTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": "spring-ai/target/surefire-reports/TEST-merak.adapter.spring.SpringGatewayTest.xml",
+          "sha256": "21a53c21ea732a2fac1057994d457091f1123d0312894a4646b22e383669177e"
+        }
+      ]
+    }
+  },
+  "stages": [
+    {
+      "name": "core-install-17",
+      "exit_code": 0,
+      "log_sha256": "b0197607d274ebc3aaf25b244bf1b0c781095e15e772a99aa4a8af243feecc2f"
+    },
+    {
+      "name": "core-adjacent-17",
+      "exit_code": 0,
+      "log_sha256": "c7b29f89a52d0f9f154a8f720e506b1965e792dfa92951f48b8f304dbb9d19bc"
+    },
+    {
+      "name": "adapters-17",
+      "exit_code": 0,
+      "log_sha256": "511c0cf6fb7affe068c590208b4f2d7be76fa133c0f406510e157ae1026dea4c"
+    },
+    {
+      "name": "consumer-17",
+      "exit_code": 0,
+      "log_sha256": "f8ffc30a763fcbefb8d4b0ed03cce23cb12d078780ca383dd88815f58a95f8e2"
+    },
+    {
+      "name": "core-install-21",
+      "exit_code": 0,
+      "log_sha256": "6adbf3fdc5ed10ae96d3b27d1c0234bcb1223f2a75458f7ffe873afb5d80473d"
+    },
+    {
+      "name": "core-adjacent-21",
+      "exit_code": 0,
+      "log_sha256": "e5b034f920be476b603df95d96d8efc7a4c3d9579121d06902a5d9728e2f8be7"
+    },
+    {
+      "name": "adapters-21",
+      "exit_code": 0,
+      "log_sha256": "d752752071be7bab5d6fe2e29f89869111bc3f12ddeab93f25113745384699cc"
+    },
+    {
+      "name": "consumer-21",
+      "exit_code": 0,
+      "log_sha256": "b97f18a6cf15d316ba6b0ed325c3cde51071bcb7b0da71d82c8b8603929c5c91"
+    },
+    {
+      "name": "dependency-trees",
+      "exit_code": 0,
+      "log_sha256": "e6f915e1ca1df87ec7ecfd1348e1a188cbf4818dc04fd24856aa365bc99b3b67"
+    }
+  ],
+  "acceptance": {
+    "T14-01": "Published framework interface research, module separation, ownership and recovery limits documented",
+    "T14-02": "Pure external API; bounded platform dispatch, cancellation, deadlines, late response and actual executor termination",
+    "T14-03": "Java21 virtual dispatch inherits shared contract tests and asserts actual virtual execution",
+    "T14-04": "Typed mappings, operation identity, original Agent settlement and tool/task bridge; original-core adjacent regressions",
+    "T14-05": "Spring low-level model; independent installed-JAR consumer verifies approvals, permissions, four graph modes, late usage and local HTTP",
+    "T14-06": "LangChain4j low-level model; same independent consumer scenarios, no extra tool loop or automatic retry",
+    "T14-07": "AgentScope low-level model; bounded deltas/snapshots, final usage, cancellation and independent consumer scenarios"
+  }
+}

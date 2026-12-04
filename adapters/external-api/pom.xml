@@ -1,0 +1,1 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion><parent><groupId>io.github.actoragentgraph</groupId><artifactId>merak-adapters</artifactId><version>1.0.0-SNAPSHOT</version></parent><artifactId>merak-external-api</artifactId></project>
