@@ -101,16 +101,15 @@ public class TaskFactoryTest {
         }
 
         Test test = new Test();
-        TaskFactory.registerTask(test, Test.class, false);
-        assertTrue(TaskFactory.taskIsRegister(test));
+        var inaccessible = assertThrows(IllegalArgumentException.class, () -> TaskFactory.registerTask(test, Test.class, false));
+        assertInstanceOf(NoSuchMethodException.class, inaccessible.getCause());
+        assertFalse(TaskFactory.taskIsRegister(test));
         assertFalse(TaskFactory.taskIsRegister(Test.class));
         Try<Task> tryTask3 = TaskFactory.newTask("test_type", null);
         assertTrue(tryTask3.isFailure());
-        tryTask3.orElseRun((e) -> assertInstanceOf(NoSuchMethodException.class, e.getCause()));
         assertEquals(Task.taskType(Test.class), "Test_Static_Type_test");
         TaskFactory.unregisterTask(Test.class);
         assertFalse(TaskFactory.taskIsRegister(Test.class));
-        TaskFactory.registerTask(Test.class, false);
-        assertTrue(TaskFactory.taskIsRegister(Test.class));
+        assertThrows(IllegalArgumentException.class, () -> TaskFactory.registerTask(Test.class, false));
     }
 }

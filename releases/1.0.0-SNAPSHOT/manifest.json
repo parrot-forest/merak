@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "project": "Merak (ActorAgentGraph)",
+  "version": "1.0.0-SNAPSHOT",
+  "date": "2026-12-04",
+  "branch": "main",
+  "entrypoint": "merak.MerakEngine",
+  "production_input_commit": "b573c25fe",
+  "artifacts": {
+    "DEPENDENCIES.md": "a18364d0b773cbd3d24fd1c044569f995e6f7197c581d61f6a0b1beb520eb783",
+    "RELEASE-NOTES.md": "53e244cd34bfa424bd5a7ff44c818716cb3992d5178734b19de7816170fb9266",
+    "merak-1.0.0-SNAPSHOT-javadoc.jar": "230efa518f2097b2a401832cd5f4e304a5c9f7c14d339804512629e644f66dee",
+    "merak-1.0.0-SNAPSHOT-project.zip": "59a53b2c3005b2c2baa5c49237ae2633e5e7d126a6905fb95e939bd6ada668a4",
+    "merak-1.0.0-SNAPSHOT-sources.jar": "e958377991dd3d79997658279b9381c36279da7801679558ae5b640d0180742f",
+    "merak-1.0.0-SNAPSHOT.jar": "fa85fe5766c89692f7ea6b9e3a4383a76cac3e5e83387153670ac1913830248f",
+    "merak-1.0.0-SNAPSHOT.pom": "d8b699f4e879b6ca8fe6b6e9c46bc18393ee1624a6af13b9c6498183099636ea"
+  },
+  "identical_production_test_and_build_inputs": 728,
+  "source_zip_files": 918,
+  "integration_summary": "docs/evidence/main-integration/report.json",
+  "integration_summary_sha256": "b87fb5de60ce764160f18a9d9aa6b51a6f15cd08f982916a50ea782425f75646",
+  "acceptance_summary": "docs/evidence/release-verification/report.json",
+  "acceptance_summary_sha256": "f35c136ff67fa485e8beaa61ef4a70af304146fee7f856c1c103d476410bab2d",
+  "verified_tasks": 149,
+  "original_evidence": "原始成功、失败、性能慢值及检查点单独本地归档，原字节和原摘要保持。",
+  "limitations": [
+    "合并检查为3项库合同、73项实际JAR流程和125项工具测试；历史4494及330全量结论属于相同输入的已归档验收。",
+    "未执行远程Maven发布；项目自身许可证由权利人决定。"
+  ]
+}

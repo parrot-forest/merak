@@ -1,6 +1,5 @@
 package merak.core.task.tasknode;
 
-import com.google.common.collect.Lists;
 import merak.core.task.*;
 import merak.core.task.systemtask.EndTask;
 import merak.core.task.systemtask.StartTask;
@@ -15,7 +14,13 @@ public class SerialPipelineTaskNode<T> extends AbstractTaskNode<T> {
     private int taskNodeIndex;
     private int[] inEdgeIndexes;
     private int[] outEdgeIndexes;
-    private List<Task> pipeline = Lists.newLinkedList();
+    private List<Task> pipeline = new java.util.LinkedList<>();
+    private final java.util.concurrent.atomic.AtomicBoolean runtimeClaimed = new java.util.concurrent.atomic.AtomicBoolean();
+
+    /** 运行时专用：工厂不得把同一个可变节点用于多次运行。 */
+    public final void claimRuntimeInstance() {
+        if (!runtimeClaimed.compareAndSet(false, true)) throw new IllegalArgumentException("Node run factory reused a mutable runtime instance");
+    }
 
     public static <T> SerialPipelineTaskNode<T> create() {
         return new SerialPipelineTaskNode<>();
@@ -25,10 +30,10 @@ public class SerialPipelineTaskNode<T> extends AbstractTaskNode<T> {
         return new SerialPipelineTaskNode<>(name);
     }
 
-    private SerialPipelineTaskNode() {
+    protected SerialPipelineTaskNode() {
     }
 
-    private SerialPipelineTaskNode(String name) {
+    protected SerialPipelineTaskNode(String name) {
         setTaskNodeName(name);
     }
 

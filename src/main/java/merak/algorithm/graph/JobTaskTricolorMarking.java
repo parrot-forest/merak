@@ -5,12 +5,14 @@ import merak.core.task.TaskNode;
 import io.vavr.Tuple2;
 import io.vavr.control.Option;
 
-import java.util.LinkedList;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
 
 public class JobTaskTricolorMarking {
     private final JobInfo jobInfo;
-    private final List<Tuple2<Integer, Integer>> circle = new LinkedList<>();
+    private final List<Tuple2<Integer, Integer>> circle = new ArrayList<>();
 
     public static Option<List<Tuple2<Integer, Integer>>> findCircle(JobInfo jobInfo) {
         if (jobInfo.getTaskMap() != null && jobInfo.getTaskMap().size() > 0) {
@@ -32,44 +34,16 @@ public class JobTaskTricolorMarking {
     }
 
     public List<Tuple2<Integer, Integer>> getCircle() {
-        return circle;
-    }
-
-    private RuntimeException noTaskPipelineException(int idx) {
-        return new RuntimeException(String.format("get taskpipeline failed taskmap size: %s idx: %s",
-                jobInfo.getTaskMap().size(), idx));
+        return List.copyOf(circle);
     }
 
     public void marking() {
-        assert jobInfo.getTaskNodeById(TaskNode.END_TASK_ID).isDefined();
-        jobInfo.resetMarkColorWhite();
-        for (TaskNode<?> task : jobInfo.taskNodeIterable()) {
-            if (task.getMarkColor() == Tricolor.White) {
-                marking(task.getTaskNodeIndex(), task);
-            }
-        }
-    }
-
-    private boolean marking(int inId, TaskNode<?> task) {
-        if (task.getMarkColor() == Tricolor.Black) {
-            return false;
-        }
-        if (task.getMarkColor() == Tricolor.Gray) {
-            circle.add(new Tuple2<>(inId, task.getTaskNodeIndex()));
-            return true;
-        }
-        boolean circle = false;
-        task.setMarkColor(Tricolor.Gray);
-        for (int idx : task.getOutEdgeIndexes()) {
-            if (idx == TaskNode.NULL_TASK_ID) {
-                break;
-            }
-            circle = marking(task.getTaskNodeIndex(), jobInfo.getTaskNodeById(idx)
-                    .getOrElseThrow(() -> noTaskPipelineException(idx))) || circle;
-        }
-        if (!circle) {
-            task.setMarkColor(Tricolor.Black);
-        }
-        return circle;
+        circle.clear();
+        var edges = new LinkedHashMap<Integer, List<Integer>>();
+        jobInfo.getTaskMap().forEach((index, task) -> {
+            if (task.getOutEdgeIndexes() == null) throw new IllegalArgumentException("Missing output edges: " + index);
+            edges.put(index, Arrays.stream(task.getOutEdgeIndexes().clone()).filter(id -> id != TaskNode.NULL_TASK_ID).boxed().toList());
+        });
+        merak.internal.GraphTopology.analyze(edges).cycleEdges().forEach(edge -> circle.add(new Tuple2<>(edge.from(), edge.to())));
     }
 }

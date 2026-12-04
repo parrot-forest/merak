@@ -1,5 +1,11 @@
 {
   "formatVersion": 2,
+  "currentReview": {
+    "document": "docs/SOURCE-EXIT-AUDIT.md",
+    "currentSourceInventory": "docs/evidence/p9-source-inventory/source.xml",
+    "currentPublicApi": "docs/evidence/p9-source-inventory/api.xml",
+    "meaning": "原122文件的SHA和保留/合并记录不变；当前实现统一由MerakEngine进入ActorRuntime，结构核对与行为验收分别记录"
+  },
   "mainSourceCount": 103,
   "testSourceCount": 19,
   "files": [

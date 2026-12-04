@@ -1,0 +1,2888 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "date": "2026-12-04",
+  "scope": "完整交付验收摘要；原始日志、失败记录和检查点单独本地归档，未改写原件",
+  "verified_task_ids": [
+    "T00-01",
+    "T00-02",
+    "T00-03",
+    "T00-04",
+    "T00-05",
+    "T00-06",
+    "T00-07",
+    "T00-08",
+    "T00-09",
+    "T00-10",
+    "T00-11",
+    "T00-12",
+    "T01-01",
+    "T01-02",
+    "T01-03",
+    "T01-04",
+    "T01-05",
+    "T01-06",
+    "T01-07",
+    "T01-08",
+    "T01-09",
+    "T02-01",
+    "T02-02",
+    "T02-03",
+    "T02-04",
+    "T02-05",
+    "T02-06",
+    "T02-07",
+    "T02-08",
+    "T02-09",
+    "T02-10",
+    "T02-11",
+    "T02-12",
+    "T02-13",
+    "T02-14",
+    "T02-15",
+    "T02-16",
+    "T03-01",
+    "T03-02",
+    "T03-03",
+    "T03-04",
+    "T03-05",
+    "T03-06",
+    "T03-07",
+    "T03-08",
+    "T03-09",
+    "T03-10",
+    "T04-01",
+    "T04-02",
+    "T04-03",
+    "T04-04",
+    "T04-05",
+    "T04-06",
+    "T04-07",
+    "T04-08",
+    "T04-09",
+    "T04-10",
+    "T05-01",
+    "T05-02",
+    "T05-03",
+    "T05-04",
+    "T05-05",
+    "T05-06",
+    "T05-07",
+    "T05-08",
+    "T05-09",
+    "T05-10",
+    "T06-01",
+    "T06-02",
+    "T06-03",
+    "T06-04",
+    "T06-05",
+    "T06-06",
+    "T06-07",
+    "T06-08",
+    "T07-01",
+    "T07-02",
+    "T07-03",
+    "T07-04",
+    "T07-05",
+    "T07-06",
+    "T07-07",
+    "T07-08",
+    "T07-09",
+    "T07-10",
+    "T08-01",
+    "T08-02",
+    "T08-03",
+    "T08-04",
+    "T08-05",
+    "T08-06",
+    "T08-07",
+    "T08-08",
+    "T08-09",
+    "T08-10",
+    "T08-11",
+    "T09-01",
+    "T09-02",
+    "T09-03",
+    "T09-04",
+    "T09-05",
+    "T09-06",
+    "T09-07",
+    "T09-08",
+    "T09-09",
+    "T09-10",
+    "T09-11",
+    "T09-12",
+    "T09-13",
+    "T09-14",
+    "T09-15",
+    "T10-01",
+    "T10-02",
+    "T10-03",
+    "T10-04",
+    "T10-05",
+    "T10-06",
+    "T10-07",
+    "T10-08",
+    "T10-09",
+    "T10-10",
+    "T10-11",
+    "T13-01",
+    "T13-02",
+    "T13-03",
+    "T13-04",
+    "T13-05",
+    "T13-06",
+    "T13-07",
+    "T13-08",
+    "T13-09",
+    "T13-10",
+    "T13-11",
+    "T13-12",
+    "T13-13",
+    "T13-14",
+    "T13-15",
+    "T13-16",
+    "T13-17",
+    "T13-18",
+    "T13-19",
+    "T13-20",
+    "T13-21",
+    "T13-22",
+    "T13-23",
+    "T13-24",
+    "T11-01",
+    "T11-02",
+    "T12-01"
+  ],
+  "summary": {
+    "each_jdk_library_tests": 4494,
+    "each_consumer_profile_tests": 330,
+    "junit_classes": 305,
+    "junit_methods": 1509,
+    "equal_source_inputs": 737,
+    "dynamic_cost_samples": 2520,
+    "ordinary_cost_samples": 7200,
+    "short_runs_measured": 10000,
+    "cancellations_measured": 2000,
+    "soak_elapsed_seconds": 3600.081476542,
+    "qualification_total_runs": 73293,
+    "qualification_total_cancellations": 5013,
+    "qualification_dual_run_takeovers": 3013,
+    "retired_durable_pairs": 1507,
+    "durable_graph_versions": 8,
+    "operation_journal_entries": 85839,
+    "resource_histograms": 17,
+    "maximum_heap_growth_bytes": 2053192,
+    "maximum_metadata_growth": 803,
+    "closed_merak_threads": 0,
+    "verified_clean_build_inputs": 727,
+    "source_zip_files": 891,
+    "tool_tests": 125
+  },
+  "task_acceptance": [
+    {
+      "task_id": "T00-01",
+      "title": "固定源码与构建基线",
+      "dependencies": [],
+      "accepted": true,
+      "source_batch": "baseline-initial",
+      "original_report_sha256": "3bfcd9459b105b9827be1056004f2a01b1c8bc294b4250203e628a5838a7160d"
+    },
+    {
+      "task_id": "T00-02",
+      "title": "对账来源能力与测试",
+      "dependencies": [
+        "T00-01"
+      ],
+      "accepted": true,
+      "source_batch": "analysis-acceptance",
+      "original_report_sha256": "1a74448f35e14f8330b4262a5d4e8a3a9fd855a409a48483c6af98149ffeba0d"
+    },
+    {
+      "task_id": "T00-03",
+      "title": "确定执行语义与架构决策",
+      "dependencies": [
+        "T00-11"
+      ],
+      "accepted": true,
+      "source_batch": "analysis-acceptance",
+      "original_report_sha256": "1a74448f35e14f8330b4262a5d4e8a3a9fd855a409a48483c6af98149ffeba0d"
+    },
+    {
+      "task_id": "T00-04",
+      "title": "建立 API 兼容与策略图夹具",
+      "dependencies": [
+        "T00-02",
+        "T00-09"
+      ],
+      "accepted": true,
+      "source_batch": "analysis-acceptance",
+      "original_report_sha256": "1a74448f35e14f8330b4262a5d4e8a3a9fd855a409a48483c6af98149ffeba0d"
+    },
+    {
+      "task_id": "T00-05",
+      "title": "建立七项缺陷修复断言",
+      "dependencies": [
+        "T00-02"
+      ],
+      "accepted": true,
+      "source_batch": "analysis-acceptance",
+      "original_report_sha256": "1a74448f35e14f8330b4262a5d4e8a3a9fd855a409a48483c6af98149ffeba0d"
+    },
+    {
+      "task_id": "T00-06",
+      "title": "建立可控时钟与故障注入",
+      "dependencies": [
+        "T00-01"
+      ],
+      "accepted": true,
+      "source_batch": "analysis-acceptance",
+      "original_report_sha256": "1a74448f35e14f8330b4262a5d4e8a3a9fd855a409a48483c6af98149ffeba0d"
+    },
+    {
+      "task_id": "T00-07",
+      "title": "登记当前源码与公开 API",
+      "dependencies": [
+        "T00-01"
+      ],
+      "accepted": true,
+      "source_batch": "analysis-acceptance",
+      "original_report_sha256": "1a74448f35e14f8330b4262a5d4e8a3a9fd855a409a48483c6af98149ffeba0d"
+    },
+    {
+      "task_id": "T00-08",
+      "title": "分析调用链、线程与数据所有权",
+      "dependencies": [
+        "T00-07"
+      ],
+      "accepted": true,
+      "source_batch": "analysis-acceptance",
+      "original_report_sha256": "1a74448f35e14f8330b4262a5d4e8a3a9fd855a409a48483c6af98149ffeba0d"
+    },
+    {
+      "task_id": "T00-09",
+      "title": "明确 API 和配置边界合同",
+      "dependencies": [
+        "T00-07"
+      ],
+      "accepted": true,
+      "source_batch": "analysis-acceptance",
+      "original_report_sha256": "1a74448f35e14f8330b4262a5d4e8a3a9fd855a409a48483c6af98149ffeba0d"
+    },
+    {
+      "task_id": "T00-10",
+      "title": "建立现有能力性能基线",
+      "dependencies": [
+        "T00-01"
+      ],
+      "accepted": true,
+      "source_batch": "analysis-acceptance",
+      "original_report_sha256": "1a74448f35e14f8330b4262a5d4e8a3a9fd855a409a48483c6af98149ffeba0d"
+    },
+    {
+      "task_id": "T00-11",
+      "title": "汇总分析报告与优化任务",
+      "dependencies": [
+        "T00-02",
+        "T00-04",
+        "T00-05",
+        "T00-06",
+        "T00-08",
+        "T00-09",
+        "T00-10",
+        "T00-12"
+      ],
+      "accepted": true,
+      "source_batch": "analysis-acceptance",
+      "original_report_sha256": "1a74448f35e14f8330b4262a5d4e8a3a9fd855a409a48483c6af98149ffeba0d"
+    },
+    {
+      "task_id": "T00-12",
+      "title": "审查测试、依赖与文档",
+      "dependencies": [
+        "T00-07"
+      ],
+      "accepted": true,
+      "source_batch": "analysis-acceptance",
+      "original_report_sha256": "1a74448f35e14f8330b4262a5d4e8a3a9fd855a409a48483c6af98149ffeba0d"
+    },
+    {
+      "task_id": "T01-01",
+      "title": "修复超时结果与异常读取",
+      "dependencies": [
+        "T00-01",
+        "T00-02",
+        "T00-03",
+        "T00-04",
+        "T00-05",
+        "T00-06",
+        "T00-07",
+        "T00-08",
+        "T00-09",
+        "T00-10",
+        "T00-11",
+        "T00-12"
+      ],
+      "accepted": true,
+      "source_batch": "result-contract-full-v2",
+      "original_report_sha256": "73bef44a6fbef0e101a971647b68bd207b319dea3273f37a47f010096369aa48"
+    },
+    {
+      "task_id": "T01-02",
+      "title": "分离异常元数据与结果默认槽",
+      "dependencies": [
+        "T00-01",
+        "T00-02",
+        "T00-03",
+        "T00-04",
+        "T00-05",
+        "T00-06",
+        "T00-07",
+        "T00-08",
+        "T00-09",
+        "T00-10",
+        "T00-11",
+        "T00-12",
+        "T01-01"
+      ],
+      "accepted": true,
+      "source_batch": "result-contract-full-v2",
+      "original_report_sha256": "73bef44a6fbef0e101a971647b68bd207b319dea3273f37a47f010096369aa48"
+    },
+    {
+      "task_id": "T01-03",
+      "title": "隔离多消费者结果视图",
+      "dependencies": [
+        "T00-01",
+        "T00-02",
+        "T00-03",
+        "T00-04",
+        "T00-05",
+        "T00-06",
+        "T00-07",
+        "T00-08",
+        "T00-09",
+        "T00-10",
+        "T00-11",
+        "T00-12",
+        "T01-01"
+      ],
+      "accepted": true,
+      "source_batch": "result-contract-full-v2",
+      "original_report_sha256": "73bef44a6fbef0e101a971647b68bd207b319dea3273f37a47f010096369aa48"
+    },
+    {
+      "task_id": "T01-04",
+      "title": "分离祖先结果与本节点贡献",
+      "dependencies": [
+        "T00-01",
+        "T00-02",
+        "T00-03",
+        "T00-04",
+        "T00-05",
+        "T00-06",
+        "T00-07",
+        "T00-08",
+        "T00-09",
+        "T00-10",
+        "T00-11",
+        "T00-12",
+        "T01-01"
+      ],
+      "accepted": true,
+      "source_batch": "strategy-contributions-full",
+      "original_report_sha256": "e474963bcea824bf7642a5edee99ea955a5fb655ffa7245ab8d286515dbc795d"
+    },
+    {
+      "task_id": "T01-05",
+      "title": "对齐策略上下文与生命周期",
+      "dependencies": [
+        "T00-01",
+        "T00-02",
+        "T00-03",
+        "T00-04",
+        "T00-05",
+        "T00-06",
+        "T00-07",
+        "T00-08",
+        "T00-09",
+        "T00-10",
+        "T00-11",
+        "T00-12",
+        "T01-01"
+      ],
+      "accepted": true,
+      "source_batch": "task-hooks-full",
+      "original_report_sha256": "52e3c110d0a734858b994e4448c76372b8f604e38e53bf48449b3aa78b77040f"
+    },
+    {
+      "task_id": "T01-06",
+      "title": "消除整数输入别名冲突",
+      "dependencies": [
+        "T00-01",
+        "T00-02",
+        "T00-03",
+        "T00-04",
+        "T00-05",
+        "T00-06",
+        "T00-07",
+        "T00-08",
+        "T00-09",
+        "T00-10",
+        "T00-11",
+        "T00-12",
+        "T01-01"
+      ],
+      "accepted": true,
+      "source_batch": "context-alias-full",
+      "original_report_sha256": "702b4373241a2ab9f1358893bdff60aad8bf7be27286e0a89b39321fc4b9121d"
+    },
+    {
+      "task_id": "T01-07",
+      "title": "冻结策略图与任务工厂",
+      "dependencies": [
+        "T00-01",
+        "T00-02",
+        "T00-03",
+        "T00-04",
+        "T00-05",
+        "T00-06",
+        "T00-07",
+        "T00-08",
+        "T00-09",
+        "T00-10",
+        "T00-11",
+        "T00-12",
+        "T01-01"
+      ],
+      "accepted": true,
+      "source_batch": "strategy-freeze-full",
+      "original_report_sha256": "d4fa6fd8de5158115c1582ab457b4a4a0960ba6e384178104b791a143b80e6eb"
+    },
+    {
+      "task_id": "T01-08",
+      "title": "承接节点钩子与扩展错误",
+      "dependencies": [
+        "T00-01",
+        "T00-02",
+        "T00-03",
+        "T00-04",
+        "T00-05",
+        "T00-06",
+        "T00-07",
+        "T00-08",
+        "T00-09",
+        "T00-10",
+        "T00-11",
+        "T00-12",
+        "T01-01"
+      ],
+      "accepted": true,
+      "source_batch": "task-hooks-full",
+      "original_report_sha256": "52e3c110d0a734858b994e4448c76372b8f604e38e53bf48449b3aa78b77040f"
+    },
+    {
+      "task_id": "T01-09",
+      "title": "修复 Job 复用和关闭竞态",
+      "dependencies": [
+        "T00-01",
+        "T00-02",
+        "T00-03",
+        "T00-04",
+        "T00-05",
+        "T00-06",
+        "T00-07",
+        "T00-08",
+        "T00-09",
+        "T00-10",
+        "T00-11",
+        "T00-12",
+        "T01-01"
+      ],
+      "accepted": true,
+      "source_batch": "submission-lifecycle-full",
+      "original_report_sha256": "fada8686a28566decde42bf067895ff67e4c6aa0a7fa618f4b2bd46a6611cbda"
+    },
+    {
+      "task_id": "T02-01",
+      "title": "优化入口校验与默认配置",
+      "dependencies": [
+        "T01-01",
+        "T01-02",
+        "T01-03",
+        "T01-04",
+        "T01-05",
+        "T01-06",
+        "T01-07",
+        "T01-08",
+        "T01-09"
+      ],
+      "accepted": true,
+      "source_batch": "entry-validation-full",
+      "original_report_sha256": "6a483902759db0814d9e38e3e2a0038ea5615f02f177012b83ff620a89210e63"
+    },
+    {
+      "task_id": "T02-02",
+      "title": "统一图校验与环检测",
+      "dependencies": [
+        "T01-01",
+        "T01-02",
+        "T01-03",
+        "T01-04",
+        "T01-05",
+        "T01-06",
+        "T01-07",
+        "T01-08",
+        "T01-09",
+        "T02-01"
+      ],
+      "accepted": true,
+      "source_batch": "graph-validation-full-v2",
+      "original_report_sha256": "80096653479e70adfebbeb9266384c8c698c4279bca663192c3d912060b90569"
+    },
+    {
+      "task_id": "T02-03",
+      "title": "限制 JSON 解析资源并改善诊断",
+      "dependencies": [
+        "T01-01",
+        "T01-02",
+        "T01-03",
+        "T01-04",
+        "T01-05",
+        "T01-06",
+        "T01-07",
+        "T01-08",
+        "T01-09",
+        "T02-01"
+      ],
+      "accepted": true,
+      "source_batch": "json-resources-full",
+      "original_report_sha256": "7cba0d91dc8cd704f318caad3d32dab0645b816cb5708a39dc4e9fe4b2443d4e"
+    },
+    {
+      "task_id": "T02-04",
+      "title": "优化反射、扫描与注册",
+      "dependencies": [
+        "T01-01",
+        "T01-02",
+        "T01-03",
+        "T01-04",
+        "T01-05",
+        "T01-06",
+        "T01-07",
+        "T01-08",
+        "T01-09",
+        "T02-01"
+      ],
+      "accepted": true,
+      "source_batch": "task-registration-full",
+      "original_report_sha256": "2ad67f7f5284bfd9d1be3050172d82645206a1ebd8dca864865e6c980d29573d"
+    },
+    {
+      "task_id": "T02-05",
+      "title": "减少重复验证与上下文包装",
+      "dependencies": [
+        "T01-01",
+        "T01-02",
+        "T01-03",
+        "T01-04",
+        "T01-05",
+        "T01-06",
+        "T01-07",
+        "T01-08",
+        "T01-09",
+        "T02-01"
+      ],
+      "accepted": true,
+      "source_batch": "context-data-results-full",
+      "original_report_sha256": "1887fe87d34d51af89c6cff8a7b0bdbad5b895cbe3c22780151b3aa888289a6b"
+    },
+    {
+      "task_id": "T02-06",
+      "title": "优化数据转换、快照与合并",
+      "dependencies": [
+        "T01-01",
+        "T01-02",
+        "T01-03",
+        "T01-04",
+        "T01-05",
+        "T01-06",
+        "T01-07",
+        "T01-08",
+        "T01-09",
+        "T02-01"
+      ],
+      "accepted": true,
+      "source_batch": "context-data-results-full",
+      "original_report_sha256": "1887fe87d34d51af89c6cff8a7b0bdbad5b895cbe3c22780151b3aa888289a6b"
+    },
+    {
+      "task_id": "T02-07",
+      "title": "统一结果隔离与耗时诊断",
+      "dependencies": [
+        "T01-01",
+        "T01-02",
+        "T01-03",
+        "T01-04",
+        "T01-05",
+        "T01-06",
+        "T01-07",
+        "T01-08",
+        "T01-09",
+        "T02-01"
+      ],
+      "accepted": true,
+      "source_batch": "context-data-results-full",
+      "original_report_sha256": "1887fe87d34d51af89c6cff8a7b0bdbad5b895cbe3c22780151b3aa888289a6b"
+    },
+    {
+      "task_id": "T02-08",
+      "title": "优化调度消息与图物化",
+      "dependencies": [
+        "T01-01",
+        "T01-02",
+        "T01-03",
+        "T01-04",
+        "T01-05",
+        "T01-06",
+        "T01-07",
+        "T01-08",
+        "T01-09",
+        "T02-01"
+      ],
+      "accepted": true,
+      "source_batch": "graph-materialization-full",
+      "original_report_sha256": "65af116eaf2883a044b8940e0f2262f5b617e412148dec176d6aa760d1f2f640"
+    },
+    {
+      "task_id": "T02-09",
+      "title": "优化背压、公平性与资源配额",
+      "dependencies": [
+        "T01-01",
+        "T01-02",
+        "T01-03",
+        "T01-04",
+        "T01-05",
+        "T01-06",
+        "T01-07",
+        "T01-08",
+        "T01-09",
+        "T02-01"
+      ],
+      "accepted": true,
+      "source_batch": "scheduling-resources-full",
+      "original_report_sha256": "a3dd3b1bca7aca3231bce3e224b63f2c349c0a1702ce5309867632a2d85e250b"
+    },
+    {
+      "task_id": "T02-10",
+      "title": "补齐启动失败与资源清理",
+      "dependencies": [
+        "T01-01",
+        "T01-02",
+        "T01-03",
+        "T01-04",
+        "T01-05",
+        "T01-06",
+        "T01-07",
+        "T01-08",
+        "T01-09",
+        "T02-01"
+      ],
+      "accepted": true,
+      "source_batch": "scheduling-resources-full",
+      "original_report_sha256": "a3dd3b1bca7aca3231bce3e224b63f2c349c0a1702ce5309867632a2d85e250b"
+    },
+    {
+      "task_id": "T02-11",
+      "title": "整理占位接口与迁移边界",
+      "dependencies": [
+        "T01-01",
+        "T01-02",
+        "T01-03",
+        "T01-04",
+        "T01-05",
+        "T01-06",
+        "T01-07",
+        "T01-08",
+        "T01-09",
+        "T02-01"
+      ],
+      "accepted": true,
+      "source_batch": "scheduling-resources-full",
+      "original_report_sha256": "a3dd3b1bca7aca3231bce3e224b63f2c349c0a1702ce5309867632a2d85e250b"
+    },
+    {
+      "task_id": "T02-12",
+      "title": "完善有界日志与阶段指标",
+      "dependencies": [
+        "T01-01",
+        "T01-02",
+        "T01-03",
+        "T01-04",
+        "T01-05",
+        "T01-06",
+        "T01-07",
+        "T01-08",
+        "T01-09",
+        "T02-01"
+      ],
+      "accepted": true,
+      "source_batch": "current-optimization-acceptance",
+      "original_report_sha256": "b999d9acedf4c4b9990fb3aaa3cfb0deae73360f338068d23833f583a1e7452b"
+    },
+    {
+      "task_id": "T02-13",
+      "title": "提升现有测试断言质量",
+      "dependencies": [
+        "T01-01",
+        "T01-02",
+        "T01-03",
+        "T01-04",
+        "T01-05",
+        "T01-06",
+        "T01-07",
+        "T01-08",
+        "T01-09",
+        "T02-01"
+      ],
+      "accepted": true,
+      "source_batch": "current-optimization-acceptance",
+      "original_report_sha256": "b999d9acedf4c4b9990fb3aaa3cfb0deae73360f338068d23833f583a1e7452b"
+    },
+    {
+      "task_id": "T02-14",
+      "title": "清理依赖并验证宿主共存",
+      "dependencies": [
+        "T01-01",
+        "T01-02",
+        "T01-03",
+        "T01-04",
+        "T01-05",
+        "T01-06",
+        "T01-07",
+        "T01-08",
+        "T01-09",
+        "T02-01"
+      ],
+      "accepted": true,
+      "source_batch": "current-optimization-acceptance",
+      "original_report_sha256": "b999d9acedf4c4b9990fb3aaa3cfb0deae73360f338068d23833f583a1e7452b"
+    },
+    {
+      "task_id": "T02-15",
+      "title": "简化示例、文档与常用 API",
+      "dependencies": [
+        "T01-01",
+        "T01-02",
+        "T01-03",
+        "T01-04",
+        "T01-05",
+        "T01-06",
+        "T01-07",
+        "T01-08",
+        "T01-09",
+        "T02-01"
+      ],
+      "accepted": true,
+      "source_batch": "current-optimization-acceptance",
+      "original_report_sha256": "b999d9acedf4c4b9990fb3aaa3cfb0deae73360f338068d23833f583a1e7452b"
+    },
+    {
+      "task_id": "T02-16",
+      "title": "完成现有能力优化对照验收",
+      "dependencies": [
+        "T01-01",
+        "T01-02",
+        "T01-03",
+        "T01-04",
+        "T01-05",
+        "T01-06",
+        "T01-07",
+        "T01-08",
+        "T01-09",
+        "T02-01"
+      ],
+      "accepted": true,
+      "source_batch": "current-optimization-acceptance",
+      "original_report_sha256": "b999d9acedf4c4b9990fb3aaa3cfb0deae73360f338068d23833f583a1e7452b"
+    },
+    {
+      "task_id": "T03-01",
+      "title": "提炼统一协调状态逻辑",
+      "dependencies": [
+        "T02-01",
+        "T02-02",
+        "T02-03",
+        "T02-04",
+        "T02-05",
+        "T02-06",
+        "T02-07",
+        "T02-08",
+        "T02-09",
+        "T02-10",
+        "T02-11",
+        "T02-12",
+        "T02-13",
+        "T02-14",
+        "T02-15",
+        "T02-16"
+      ],
+      "accepted": true,
+      "source_batch": "coordinator-extraction-full-v2",
+      "original_report_sha256": "809e529bb9c33f0757b0b5e16e65839b0073552444b6110b4dc0235e7938490f"
+    },
+    {
+      "task_id": "T03-02",
+      "title": "引入运行、节点和尝试身份",
+      "dependencies": [
+        "T02-01",
+        "T02-02",
+        "T02-03",
+        "T02-04",
+        "T02-05",
+        "T02-06",
+        "T02-07",
+        "T02-08",
+        "T02-09",
+        "T02-10",
+        "T02-11",
+        "T02-12",
+        "T02-13",
+        "T02-14",
+        "T02-15",
+        "T02-16",
+        "T03-01"
+      ],
+      "accepted": true,
+      "source_batch": "execution-identity-full",
+      "original_report_sha256": "9bdccd4b60d98a8a7011c961db0415644da495b6645a090e3dd43bfa5cc0316a"
+    },
+    {
+      "task_id": "T03-03",
+      "title": "固定运行状态转移合同",
+      "dependencies": [
+        "T02-01",
+        "T02-02",
+        "T02-03",
+        "T02-04",
+        "T02-05",
+        "T02-06",
+        "T02-07",
+        "T02-08",
+        "T02-09",
+        "T02-10",
+        "T02-11",
+        "T02-12",
+        "T02-13",
+        "T02-14",
+        "T02-15",
+        "T02-16",
+        "T03-01"
+      ],
+      "accepted": true,
+      "source_batch": "compilation-lifecycle-full",
+      "original_report_sha256": "7b91e27b8b97cf73764c56522891d723a3ca9226e127455144550f54b262cbc8"
+    },
+    {
+      "task_id": "T03-04",
+      "title": "固定节点与重试状态合同",
+      "dependencies": [
+        "T02-01",
+        "T02-02",
+        "T02-03",
+        "T02-04",
+        "T02-05",
+        "T02-06",
+        "T02-07",
+        "T02-08",
+        "T02-09",
+        "T02-10",
+        "T02-11",
+        "T02-12",
+        "T02-13",
+        "T02-14",
+        "T02-15",
+        "T02-16",
+        "T03-01"
+      ],
+      "accepted": true,
+      "source_batch": "node-state-contract-full",
+      "original_report_sha256": "2096be196081a885d323456ec5168c534f4b1f48458d9cb03c6eb3e46c79c750"
+    },
+    {
+      "task_id": "T03-05",
+      "title": "统一总 deadline 与预算",
+      "dependencies": [
+        "T02-01",
+        "T02-02",
+        "T02-03",
+        "T02-04",
+        "T02-05",
+        "T02-06",
+        "T02-07",
+        "T02-08",
+        "T02-09",
+        "T02-10",
+        "T02-11",
+        "T02-12",
+        "T02-13",
+        "T02-14",
+        "T02-15",
+        "T02-16",
+        "T03-01"
+      ],
+      "accepted": true,
+      "source_batch": "phase-exit-gap-full",
+      "original_report_sha256": "71d219e623b23b577cdd7495462a22c31349ca8c8b6fc76a99789c8e4fdc3ecc"
+    },
+    {
+      "task_id": "T03-06",
+      "title": "隔离并限制编译任务",
+      "dependencies": [
+        "T02-01",
+        "T02-02",
+        "T02-03",
+        "T02-04",
+        "T02-05",
+        "T02-06",
+        "T02-07",
+        "T02-08",
+        "T02-09",
+        "T02-10",
+        "T02-11",
+        "T02-12",
+        "T02-13",
+        "T02-14",
+        "T02-15",
+        "T02-16",
+        "T03-01"
+      ],
+      "accepted": true,
+      "source_batch": "compilation-lifecycle-full",
+      "original_report_sha256": "7b91e27b8b97cf73764c56522891d723a3ca9226e127455144550f54b262cbc8"
+    },
+    {
+      "task_id": "T03-07",
+      "title": "统一取消和工作登记",
+      "dependencies": [
+        "T02-01",
+        "T02-02",
+        "T02-03",
+        "T02-04",
+        "T02-05",
+        "T02-06",
+        "T02-07",
+        "T02-08",
+        "T02-09",
+        "T02-10",
+        "T02-11",
+        "T02-12",
+        "T02-13",
+        "T02-14",
+        "T02-15",
+        "T02-16",
+        "T03-01"
+      ],
+      "accepted": true,
+      "source_batch": "phase-exit-gap-full",
+      "original_report_sha256": "71d219e623b23b577cdd7495462a22c31349ca8c8b6fc76a99789c8e4fdc3ecc"
+    },
+    {
+      "task_id": "T03-08",
+      "title": "完善关闭与资源所有权",
+      "dependencies": [
+        "T02-01",
+        "T02-02",
+        "T02-03",
+        "T02-04",
+        "T02-05",
+        "T02-06",
+        "T02-07",
+        "T02-08",
+        "T02-09",
+        "T02-10",
+        "T02-11",
+        "T02-12",
+        "T02-13",
+        "T02-14",
+        "T02-15",
+        "T02-16",
+        "T03-01"
+      ],
+      "accepted": true,
+      "source_batch": "durable-resource-ownership-exit",
+      "original_report_sha256": "b1613189b1522878fe0376c3448c39f3a720af51271b16a1abdc6c760814c5a7"
+    },
+    {
+      "task_id": "T03-09",
+      "title": "隔离回调和事件观察",
+      "dependencies": [
+        "T02-01",
+        "T02-02",
+        "T02-03",
+        "T02-04",
+        "T02-05",
+        "T02-06",
+        "T02-07",
+        "T02-08",
+        "T02-09",
+        "T02-10",
+        "T02-11",
+        "T02-12",
+        "T02-13",
+        "T02-14",
+        "T02-15",
+        "T02-16",
+        "T03-01"
+      ],
+      "accepted": true,
+      "source_batch": "bounded-observation-full-v2",
+      "original_report_sha256": "04f201105fc77612e28e407102e7847e3a26d3f75e7042778019bd8802e623ed"
+    },
+    {
+      "task_id": "T03-10",
+      "title": "限制 Job、节点与等待资源",
+      "dependencies": [
+        "T02-01",
+        "T02-02",
+        "T02-03",
+        "T02-04",
+        "T02-05",
+        "T02-06",
+        "T02-07",
+        "T02-08",
+        "T02-09",
+        "T02-10",
+        "T02-11",
+        "T02-12",
+        "T02-13",
+        "T02-14",
+        "T02-15",
+        "T02-16",
+        "T03-01"
+      ],
+      "accepted": true,
+      "source_batch": "durable-resource-ownership-exit",
+      "original_report_sha256": "b1613189b1522878fe0376c3448c39f3a720af51271b16a1abdc6c760814c5a7"
+    },
+    {
+      "task_id": "T04-01",
+      "title": "统一图定义与编译计划",
+      "dependencies": [
+        "T03-01",
+        "T03-02",
+        "T03-03",
+        "T03-04",
+        "T03-05",
+        "T03-06",
+        "T03-07",
+        "T03-08",
+        "T03-09",
+        "T03-10"
+      ],
+      "accepted": true,
+      "source_batch": "handle-ownership-jar-jdk17",
+      "original_report_sha256": "0ea543eee9711b652ccae8f74532cec2884321a8f75daa0eb34f841e9e3b013c"
+    },
+    {
+      "task_id": "T04-02",
+      "title": "统一依赖索引和图校验",
+      "dependencies": [
+        "T03-01",
+        "T03-02",
+        "T03-03",
+        "T03-04",
+        "T03-05",
+        "T03-06",
+        "T03-07",
+        "T03-08",
+        "T03-09",
+        "T03-10",
+        "T04-01"
+      ],
+      "accepted": true,
+      "source_batch": "handle-ownership-jar-jdk17",
+      "original_report_sha256": "0ea543eee9711b652ccae8f74532cec2884321a8f75daa0eb34f841e9e3b013c"
+    },
+    {
+      "task_id": "T04-03",
+      "title": "明确多根多终点与输出政策",
+      "dependencies": [
+        "T03-01",
+        "T03-02",
+        "T03-03",
+        "T03-04",
+        "T03-05",
+        "T03-06",
+        "T03-07",
+        "T03-08",
+        "T03-09",
+        "T03-10",
+        "T04-01"
+      ],
+      "accepted": true,
+      "source_batch": "handle-ownership-jar-jdk17",
+      "original_report_sha256": "0ea543eee9711b652ccae8f74532cec2884321a8f75daa0eb34f841e9e3b013c"
+    },
+    {
+      "task_id": "T04-04",
+      "title": "演进 JSON schema 与绑定",
+      "dependencies": [
+        "T03-01",
+        "T03-02",
+        "T03-03",
+        "T03-04",
+        "T03-05",
+        "T03-06",
+        "T03-07",
+        "T03-08",
+        "T03-09",
+        "T03-10",
+        "T04-01"
+      ],
+      "accepted": true,
+      "source_batch": "handle-ownership-jar-jdk17",
+      "original_report_sha256": "0ea543eee9711b652ccae8f74532cec2884321a8f75daa0eb34f841e9e3b013c"
+    },
+    {
+      "task_id": "T04-05",
+      "title": "完善任务版本与能力注册",
+      "dependencies": [
+        "T03-01",
+        "T03-02",
+        "T03-03",
+        "T03-04",
+        "T03-05",
+        "T03-06",
+        "T03-07",
+        "T03-08",
+        "T03-09",
+        "T03-10",
+        "T04-01"
+      ],
+      "accepted": true,
+      "source_batch": "handle-ownership-jar-jdk17",
+      "original_report_sha256": "0ea543eee9711b652ccae8f74532cec2884321a8f75daa0eb34f841e9e3b013c"
+    },
+    {
+      "task_id": "T04-06",
+      "title": "隔离实例注册与兼容入口",
+      "dependencies": [
+        "T03-01",
+        "T03-02",
+        "T03-03",
+        "T03-04",
+        "T03-05",
+        "T03-06",
+        "T03-07",
+        "T03-08",
+        "T03-09",
+        "T03-10",
+        "T04-01"
+      ],
+      "accepted": true,
+      "source_batch": "handle-ownership-jar-jdk17",
+      "original_report_sha256": "0ea543eee9711b652ccae8f74532cec2884321a8f75daa0eb34f841e9e3b013c"
+    },
+    {
+      "task_id": "T04-07",
+      "title": "隔离 parser 和 scheduler",
+      "dependencies": [
+        "T03-01",
+        "T03-02",
+        "T03-03",
+        "T03-04",
+        "T03-05",
+        "T03-06",
+        "T03-07",
+        "T03-08",
+        "T03-09",
+        "T03-10",
+        "T04-01"
+      ],
+      "accepted": true,
+      "source_batch": "handle-ownership-jar-jdk17",
+      "original_report_sha256": "0ea543eee9711b652ccae8f74532cec2884321a8f75daa0eb34f841e9e3b013c"
+    },
+    {
+      "task_id": "T04-08",
+      "title": "发布、固定与回退图版本",
+      "dependencies": [
+        "T03-01",
+        "T03-02",
+        "T03-03",
+        "T03-04",
+        "T03-05",
+        "T03-06",
+        "T03-07",
+        "T03-08",
+        "T03-09",
+        "T03-10",
+        "T04-01"
+      ],
+      "accepted": true,
+      "source_batch": "handle-ownership-jar-jdk17",
+      "original_report_sha256": "0ea543eee9711b652ccae8f74532cec2884321a8f75daa0eb34f841e9e3b013c"
+    },
+    {
+      "task_id": "T04-09",
+      "title": "区分纯校验和任务初始化",
+      "dependencies": [
+        "T03-01",
+        "T03-02",
+        "T03-03",
+        "T03-04",
+        "T03-05",
+        "T03-06",
+        "T03-07",
+        "T03-08",
+        "T03-09",
+        "T03-10",
+        "T04-01"
+      ],
+      "accepted": true,
+      "source_batch": "handle-ownership-jar-jdk17",
+      "original_report_sha256": "0ea543eee9711b652ccae8f74532cec2884321a8f75daa0eb34f841e9e3b013c"
+    },
+    {
+      "task_id": "T04-10",
+      "title": "导出编译计划并优化缓存",
+      "dependencies": [
+        "T03-01",
+        "T03-02",
+        "T03-03",
+        "T03-04",
+        "T03-05",
+        "T03-06",
+        "T03-07",
+        "T03-08",
+        "T03-09",
+        "T03-10",
+        "T04-01"
+      ],
+      "accepted": true,
+      "source_batch": "handle-ownership-jar-jdk17",
+      "original_report_sha256": "0ea543eee9711b652ccae8f74532cec2884321a8f75daa0eb34f841e9e3b013c"
+    },
+    {
+      "task_id": "T05-01",
+      "title": "增加异步任务适配",
+      "dependencies": [
+        "T04-01",
+        "T04-02",
+        "T04-03",
+        "T04-04",
+        "T04-05",
+        "T04-06",
+        "T04-07",
+        "T04-08",
+        "T04-09",
+        "T04-10"
+      ],
+      "accepted": true,
+      "source_batch": "p4-current-contracts-v2",
+      "original_report_sha256": "18e2032612d1aee22d2472fb382f56fdb35e2a96502b9f1dfdccbd21f5184334"
+    },
+    {
+      "task_id": "T05-02",
+      "title": "分离工作线程与异步等待",
+      "dependencies": [
+        "T04-01",
+        "T04-02",
+        "T04-03",
+        "T04-04",
+        "T04-05",
+        "T04-06",
+        "T04-07",
+        "T04-08",
+        "T04-09",
+        "T04-10",
+        "T05-01"
+      ],
+      "accepted": true,
+      "source_batch": "p4-current-contracts-v2",
+      "original_report_sha256": "18e2032612d1aee22d2472fb382f56fdb35e2a96502b9f1dfdccbd21f5184334"
+    },
+    {
+      "task_id": "T05-03",
+      "title": "统一异步输出与流水线顺序",
+      "dependencies": [
+        "T04-01",
+        "T04-02",
+        "T04-03",
+        "T04-04",
+        "T04-05",
+        "T04-06",
+        "T04-07",
+        "T04-08",
+        "T04-09",
+        "T04-10",
+        "T05-01"
+      ],
+      "accepted": true,
+      "source_batch": "p4-current-contracts-v2",
+      "original_report_sha256": "18e2032612d1aee22d2472fb382f56fdb35e2a96502b9f1dfdccbd21f5184334"
+    },
+    {
+      "task_id": "T05-04",
+      "title": "统一异步错误与收尾合同",
+      "dependencies": [
+        "T04-01",
+        "T04-02",
+        "T04-03",
+        "T04-04",
+        "T04-05",
+        "T04-06",
+        "T04-07",
+        "T04-08",
+        "T04-09",
+        "T04-10",
+        "T05-01"
+      ],
+      "accepted": true,
+      "source_batch": "p4-current-contracts-v2",
+      "original_report_sha256": "18e2032612d1aee22d2472fb382f56fdb35e2a96502b9f1dfdccbd21f5184334"
+    },
+    {
+      "task_id": "T05-05",
+      "title": "提供异步操作取消动作",
+      "dependencies": [
+        "T04-01",
+        "T04-02",
+        "T04-03",
+        "T04-04",
+        "T04-05",
+        "T04-06",
+        "T04-07",
+        "T04-08",
+        "T04-09",
+        "T04-10",
+        "T05-01"
+      ],
+      "accepted": true,
+      "source_batch": "p4-current-contracts-v2",
+      "original_report_sha256": "18e2032612d1aee22d2472fb382f56fdb35e2a96502b9f1dfdccbd21f5184334"
+    },
+    {
+      "task_id": "T05-06",
+      "title": "统一尝试超时与队列预算",
+      "dependencies": [
+        "T04-01",
+        "T04-02",
+        "T04-03",
+        "T04-04",
+        "T04-05",
+        "T04-06",
+        "T04-07",
+        "T04-08",
+        "T04-09",
+        "T04-10",
+        "T05-01"
+      ],
+      "accepted": true,
+      "source_batch": "p4-current-contracts-v2",
+      "original_report_sha256": "18e2032612d1aee22d2472fb382f56fdb35e2a96502b9f1dfdccbd21f5184334"
+    },
+    {
+      "task_id": "T05-07",
+      "title": "实现有界退避重试",
+      "dependencies": [
+        "T04-01",
+        "T04-02",
+        "T04-03",
+        "T04-04",
+        "T04-05",
+        "T04-06",
+        "T04-07",
+        "T04-08",
+        "T04-09",
+        "T04-10",
+        "T05-01"
+      ],
+      "accepted": true,
+      "source_batch": "p4-current-contracts-v2",
+      "original_report_sha256": "18e2032612d1aee22d2472fb382f56fdb35e2a96502b9f1dfdccbd21f5184334"
+    },
+    {
+      "task_id": "T05-08",
+      "title": "隔离重试实例与副作用",
+      "dependencies": [
+        "T04-01",
+        "T04-02",
+        "T04-03",
+        "T04-04",
+        "T04-05",
+        "T04-06",
+        "T04-07",
+        "T04-08",
+        "T04-09",
+        "T04-10",
+        "T05-01"
+      ],
+      "accepted": true,
+      "source_batch": "p4-current-contracts-v2",
+      "original_report_sha256": "18e2032612d1aee22d2472fb382f56fdb35e2a96502b9f1dfdccbd21f5184334"
+    },
+    {
+      "task_id": "T05-09",
+      "title": "拒绝旧尝试的迟到完成",
+      "dependencies": [
+        "T04-01",
+        "T04-02",
+        "T04-03",
+        "T04-04",
+        "T04-05",
+        "T04-06",
+        "T04-07",
+        "T04-08",
+        "T04-09",
+        "T04-10",
+        "T05-01"
+      ],
+      "accepted": true,
+      "source_batch": "p4-current-contracts-v2",
+      "original_report_sha256": "18e2032612d1aee22d2472fb382f56fdb35e2a96502b9f1dfdccbd21f5184334"
+    },
+    {
+      "task_id": "T05-10",
+      "title": "限制工具类别在途请求",
+      "dependencies": [
+        "T04-01",
+        "T04-02",
+        "T04-03",
+        "T04-04",
+        "T04-05",
+        "T04-06",
+        "T04-07",
+        "T04-08",
+        "T04-09",
+        "T04-10",
+        "T05-01"
+      ],
+      "accepted": true,
+      "source_batch": "p4-current-contracts-v2",
+      "original_report_sha256": "18e2032612d1aee22d2472fb382f56fdb35e2a96502b9f1dfdccbd21f5184334"
+    },
+    {
+      "task_id": "T06-01",
+      "title": "定义分支选择和跳过出口",
+      "dependencies": [
+        "T05-01",
+        "T05-02",
+        "T05-03",
+        "T05-04",
+        "T05-05",
+        "T05-06",
+        "T05-07",
+        "T05-08",
+        "T05-09",
+        "T05-10"
+      ],
+      "accepted": true,
+      "source_batch": "p5-p6-current-contracts",
+      "original_report_sha256": "5e804ece8421a3a416a0e5efcc276509597dbfae5c7a8200f713c27e53b9a1ca"
+    },
+    {
+      "task_id": "T06-02",
+      "title": "实现输入边终态去重",
+      "dependencies": [
+        "T05-01",
+        "T05-02",
+        "T05-03",
+        "T05-04",
+        "T05-05",
+        "T05-06",
+        "T05-07",
+        "T05-08",
+        "T05-09",
+        "T05-10",
+        "T06-01"
+      ],
+      "accepted": true,
+      "source_batch": "p5-p6-current-contracts",
+      "original_report_sha256": "5e804ece8421a3a416a0e5efcc276509597dbfae5c7a8200f713c27e53b9a1ca"
+    },
+    {
+      "task_id": "T06-03",
+      "title": "实现三类汇合策略",
+      "dependencies": [
+        "T05-01",
+        "T05-02",
+        "T05-03",
+        "T05-04",
+        "T05-05",
+        "T05-06",
+        "T05-07",
+        "T05-08",
+        "T05-09",
+        "T05-10",
+        "T06-01"
+      ],
+      "accepted": true,
+      "source_batch": "p5-p6-current-contracts",
+      "original_report_sha256": "5e804ece8421a3a416a0e5efcc276509597dbfae5c7a8200f713c27e53b9a1ca"
+    },
+    {
+      "task_id": "T06-04",
+      "title": "固定汇合终态真值表",
+      "dependencies": [
+        "T05-01",
+        "T05-02",
+        "T05-03",
+        "T05-04",
+        "T05-05",
+        "T05-06",
+        "T05-07",
+        "T05-08",
+        "T05-09",
+        "T05-10",
+        "T06-01"
+      ],
+      "accepted": true,
+      "source_batch": "p5-p6-current-contracts",
+      "original_report_sha256": "5e804ece8421a3a416a0e5efcc276509597dbfae5c7a8200f713c27e53b9a1ca"
+    },
+    {
+      "task_id": "T06-05",
+      "title": "明确可处理失败与默认 fail-fast",
+      "dependencies": [
+        "T05-01",
+        "T05-02",
+        "T05-03",
+        "T05-04",
+        "T05-05",
+        "T05-06",
+        "T05-07",
+        "T05-08",
+        "T05-09",
+        "T05-10",
+        "T06-01"
+      ],
+      "accepted": true,
+      "source_batch": "p5-p6-current-contracts",
+      "original_report_sha256": "5e804ece8421a3a416a0e5efcc276509597dbfae5c7a8200f713c27e53b9a1ca"
+    },
+    {
+      "task_id": "T06-06",
+      "title": "适配旧路由与就绪扩展",
+      "dependencies": [
+        "T05-01",
+        "T05-02",
+        "T05-03",
+        "T05-04",
+        "T05-05",
+        "T05-06",
+        "T05-07",
+        "T05-08",
+        "T05-09",
+        "T05-10",
+        "T06-01"
+      ],
+      "accepted": true,
+      "source_batch": "p5-p6-current-contracts",
+      "original_report_sha256": "5e804ece8421a3a416a0e5efcc276509597dbfae5c7a8200f713c27e53b9a1ca"
+    },
+    {
+      "task_id": "T06-07",
+      "title": "限制分支配置与控制权限",
+      "dependencies": [
+        "T05-01",
+        "T05-02",
+        "T05-03",
+        "T05-04",
+        "T05-05",
+        "T05-06",
+        "T05-07",
+        "T05-08",
+        "T05-09",
+        "T05-10",
+        "T06-01"
+      ],
+      "accepted": true,
+      "source_batch": "p5-p6-current-contracts",
+      "original_report_sha256": "5e804ece8421a3a416a0e5efcc276509597dbfae5c7a8200f713c27e53b9a1ca"
+    },
+    {
+      "task_id": "T06-08",
+      "title": "验证递归跳过与有限结束",
+      "dependencies": [
+        "T05-01",
+        "T05-02",
+        "T05-03",
+        "T05-04",
+        "T05-05",
+        "T05-06",
+        "T05-07",
+        "T05-08",
+        "T05-09",
+        "T05-10",
+        "T06-01"
+      ],
+      "accepted": true,
+      "source_batch": "p5-p6-current-contracts",
+      "original_report_sha256": "5e804ece8421a3a416a0e5efcc276509597dbfae5c7a8200f713c27e53b9a1ca"
+    },
+    {
+      "task_id": "T07-01",
+      "title": "定义协调器控制的动态展开",
+      "dependencies": [
+        "T06-01",
+        "T06-02",
+        "T06-03",
+        "T06-04",
+        "T06-05",
+        "T06-06",
+        "T06-07",
+        "T06-08"
+      ],
+      "accepted": true,
+      "source_batch": "p5-p6-current-contracts",
+      "original_report_sha256": "5e804ece8421a3a416a0e5efcc276509597dbfae5c7a8200f713c27e53b9a1ca"
+    },
+    {
+      "task_id": "T07-02",
+      "title": "记录扇出数量与封闭状态",
+      "dependencies": [
+        "T06-01",
+        "T06-02",
+        "T06-03",
+        "T06-04",
+        "T06-05",
+        "T06-06",
+        "T06-07",
+        "T06-08",
+        "T07-01"
+      ],
+      "accepted": true,
+      "source_batch": "p5-p6-current-contracts",
+      "original_report_sha256": "5e804ece8421a3a416a0e5efcc276509597dbfae5c7a8200f713c27e53b9a1ca"
+    },
+    {
+      "task_id": "T07-03",
+      "title": "限制展开规模与物化并发",
+      "dependencies": [
+        "T06-01",
+        "T06-02",
+        "T06-03",
+        "T06-04",
+        "T06-05",
+        "T06-06",
+        "T06-07",
+        "T06-08",
+        "T07-01"
+      ],
+      "accepted": true,
+      "source_batch": "p5-p6-current-contracts",
+      "original_report_sha256": "5e804ece8421a3a416a0e5efcc276509597dbfae5c7a8200f713c27e53b9a1ca"
+    },
+    {
+      "task_id": "T07-04",
+      "title": "定义空展开和重复项语义",
+      "dependencies": [
+        "T06-01",
+        "T06-02",
+        "T06-03",
+        "T06-04",
+        "T06-05",
+        "T06-06",
+        "T06-07",
+        "T06-08",
+        "T07-01"
+      ],
+      "accepted": true,
+      "source_batch": "p5-p6-current-contracts",
+      "original_report_sha256": "5e804ece8421a3a416a0e5efcc276509597dbfae5c7a8200f713c27e53b9a1ca"
+    },
+    {
+      "task_id": "T07-05",
+      "title": "稳定聚合顺序与失败政策",
+      "dependencies": [
+        "T06-01",
+        "T06-02",
+        "T06-03",
+        "T06-04",
+        "T06-05",
+        "T06-06",
+        "T06-07",
+        "T06-08",
+        "T07-01"
+      ],
+      "accepted": true,
+      "source_batch": "p5-p6-current-contracts",
+      "original_report_sha256": "5e804ece8421a3a416a0e5efcc276509597dbfae5c7a8200f713c27e53b9a1ca"
+    },
+    {
+      "task_id": "T07-06",
+      "title": "共享子运行调度与预算",
+      "dependencies": [
+        "T06-01",
+        "T06-02",
+        "T06-03",
+        "T06-04",
+        "T06-05",
+        "T06-06",
+        "T06-07",
+        "T06-08",
+        "T07-01"
+      ],
+      "accepted": true,
+      "source_batch": "p5-p6-current-contracts",
+      "original_report_sha256": "5e804ece8421a3a416a0e5efcc276509597dbfae5c7a8200f713c27e53b9a1ca"
+    },
+    {
+      "task_id": "T07-07",
+      "title": "实现显式轮次与循环状态",
+      "dependencies": [
+        "T06-01",
+        "T06-02",
+        "T06-03",
+        "T06-04",
+        "T06-05",
+        "T06-06",
+        "T06-07",
+        "T06-08",
+        "T07-01"
+      ],
+      "accepted": true,
+      "source_batch": "p5-p6-current-contracts",
+      "original_report_sha256": "5e804ece8421a3a416a0e5efcc276509597dbfae5c7a8200f713c27e53b9a1ca"
+    },
+    {
+      "task_id": "T07-08",
+      "title": "限制循环轮数和历史大小",
+      "dependencies": [
+        "T06-01",
+        "T06-02",
+        "T06-03",
+        "T06-04",
+        "T06-05",
+        "T06-06",
+        "T06-07",
+        "T06-08",
+        "T07-01"
+      ],
+      "accepted": true,
+      "source_batch": "p5-p6-current-contracts",
+      "original_report_sha256": "5e804ece8421a3a416a0e5efcc276509597dbfae5c7a8200f713c27e53b9a1ca"
+    },
+    {
+      "task_id": "T07-09",
+      "title": "封闭父取消与旧轮次消息",
+      "dependencies": [
+        "T06-01",
+        "T06-02",
+        "T06-03",
+        "T06-04",
+        "T06-05",
+        "T06-06",
+        "T06-07",
+        "T06-08",
+        "T07-01"
+      ],
+      "accepted": true,
+      "source_batch": "p5-p6-current-contracts",
+      "original_report_sha256": "5e804ece8421a3a416a0e5efcc276509597dbfae5c7a8200f713c27e53b9a1ca"
+    },
+    {
+      "task_id": "T07-10",
+      "title": "验证分支、扇出与循环组合",
+      "dependencies": [
+        "T06-01",
+        "T06-02",
+        "T06-03",
+        "T06-04",
+        "T06-05",
+        "T06-06",
+        "T06-07",
+        "T06-08",
+        "T07-01"
+      ],
+      "accepted": true,
+      "source_batch": "p5-p6-current-contracts",
+      "original_report_sha256": "5e804ece8421a3a416a0e5efcc276509597dbfae5c7a8200f713c27e53b9a1ca"
+    },
+    {
+      "task_id": "T08-01",
+      "title": "定义 Agent 输入与终止合同",
+      "dependencies": [
+        "T07-01",
+        "T07-02",
+        "T07-03",
+        "T07-04",
+        "T07-05",
+        "T07-06",
+        "T07-07",
+        "T07-08",
+        "T07-09",
+        "T07-10"
+      ],
+      "accepted": true,
+      "source_batch": "p7-current-contracts",
+      "original_report_sha256": "1e45bed7da9e6a713ae7372dcd23c6434d930647c1000d39005f2693985760f4"
+    },
+    {
+      "task_id": "T08-02",
+      "title": "实现结构化 Agent 控制动作",
+      "dependencies": [
+        "T07-01",
+        "T07-02",
+        "T07-03",
+        "T07-04",
+        "T07-05",
+        "T07-06",
+        "T07-07",
+        "T07-08",
+        "T07-09",
+        "T07-10",
+        "T08-01"
+      ],
+      "accepted": true,
+      "source_batch": "p7-current-contracts",
+      "original_report_sha256": "1e45bed7da9e6a713ae7372dcd23c6434d930647c1000d39005f2693985760f4"
+    },
+    {
+      "task_id": "T08-03",
+      "title": "提供模型 SPI 与模拟接入",
+      "dependencies": [
+        "T07-01",
+        "T07-02",
+        "T07-03",
+        "T07-04",
+        "T07-05",
+        "T07-06",
+        "T07-07",
+        "T07-08",
+        "T07-09",
+        "T07-10",
+        "T08-01"
+      ],
+      "accepted": true,
+      "source_batch": "p7-current-contracts",
+      "original_report_sha256": "1e45bed7da9e6a713ae7372dcd23c6434d930647c1000d39005f2693985760f4"
+    },
+    {
+      "task_id": "T08-04",
+      "title": "声明工具 schema 和执行合同",
+      "dependencies": [
+        "T07-01",
+        "T07-02",
+        "T07-03",
+        "T07-04",
+        "T07-05",
+        "T07-06",
+        "T07-07",
+        "T07-08",
+        "T07-09",
+        "T07-10",
+        "T08-01"
+      ],
+      "accepted": true,
+      "source_batch": "p7-current-contracts",
+      "original_report_sha256": "1e45bed7da9e6a713ae7372dcd23c6434d930647c1000d39005f2693985760f4"
+    },
+    {
+      "task_id": "T08-05",
+      "title": "落实工具授权与凭证隔离",
+      "dependencies": [
+        "T07-01",
+        "T07-02",
+        "T07-03",
+        "T07-04",
+        "T07-05",
+        "T07-06",
+        "T07-07",
+        "T07-08",
+        "T07-09",
+        "T07-10",
+        "T08-01"
+      ],
+      "accepted": true,
+      "source_batch": "p7-current-contracts",
+      "original_report_sha256": "1e45bed7da9e6a713ae7372dcd23c6434d930647c1000d39005f2693985760f4"
+    },
+    {
+      "task_id": "T08-06",
+      "title": "统一模型与工具预算",
+      "dependencies": [
+        "T07-01",
+        "T07-02",
+        "T07-03",
+        "T07-04",
+        "T07-05",
+        "T07-06",
+        "T07-07",
+        "T07-08",
+        "T07-09",
+        "T07-10",
+        "T08-01"
+      ],
+      "accepted": true,
+      "source_batch": "p7-current-contracts",
+      "original_report_sha256": "1e45bed7da9e6a713ae7372dcd23c6434d930647c1000d39005f2693985760f4"
+    },
+    {
+      "task_id": "T08-07",
+      "title": "实现并发预算预留和结算",
+      "dependencies": [
+        "T07-01",
+        "T07-02",
+        "T07-03",
+        "T07-04",
+        "T07-05",
+        "T07-06",
+        "T07-07",
+        "T07-08",
+        "T07-09",
+        "T07-10",
+        "T08-01"
+      ],
+      "accepted": true,
+      "source_batch": "p7-current-contracts",
+      "original_report_sha256": "1e45bed7da9e6a713ae7372dcd23c6434d930647c1000d39005f2693985760f4"
+    },
+    {
+      "task_id": "T08-08",
+      "title": "绑定确认动作的参数与权限",
+      "dependencies": [
+        "T07-01",
+        "T07-02",
+        "T07-03",
+        "T07-04",
+        "T07-05",
+        "T07-06",
+        "T07-07",
+        "T07-08",
+        "T07-09",
+        "T07-10",
+        "T08-01"
+      ],
+      "accepted": true,
+      "source_batch": "p7-current-contracts",
+      "original_report_sha256": "1e45bed7da9e6a713ae7372dcd23c6434d930647c1000d39005f2693985760f4"
+    },
+    {
+      "task_id": "T08-09",
+      "title": "区分上下文来源与历史上限",
+      "dependencies": [
+        "T07-01",
+        "T07-02",
+        "T07-03",
+        "T07-04",
+        "T07-05",
+        "T07-06",
+        "T07-07",
+        "T07-08",
+        "T07-09",
+        "T07-10",
+        "T08-01"
+      ],
+      "accepted": true,
+      "source_batch": "p7-current-contracts",
+      "original_report_sha256": "1e45bed7da9e6a713ae7372dcd23c6434d930647c1000d39005f2693985760f4"
+    },
+    {
+      "task_id": "T08-10",
+      "title": "提供 Agent 过程事件",
+      "dependencies": [
+        "T07-01",
+        "T07-02",
+        "T07-03",
+        "T07-04",
+        "T07-05",
+        "T07-06",
+        "T07-07",
+        "T07-08",
+        "T07-09",
+        "T07-10",
+        "T08-01"
+      ],
+      "accepted": true,
+      "source_batch": "p7-current-contracts",
+      "original_report_sha256": "1e45bed7da9e6a713ae7372dcd23c6434d930647c1000d39005f2693985760f4"
+    },
+    {
+      "task_id": "T08-11",
+      "title": "交付三类模拟 Agent 示例",
+      "dependencies": [
+        "T07-01",
+        "T07-02",
+        "T07-03",
+        "T07-04",
+        "T07-05",
+        "T07-06",
+        "T07-07",
+        "T07-08",
+        "T07-09",
+        "T07-10",
+        "T08-01"
+      ],
+      "accepted": true,
+      "source_batch": "p7-current-contracts",
+      "original_report_sha256": "1e45bed7da9e6a713ae7372dcd23c6434d930647c1000d39005f2693985760f4"
+    },
+    {
+      "task_id": "T09-01",
+      "title": "评估公开持久化方案",
+      "dependencies": [
+        "T08-01",
+        "T08-02",
+        "T08-03",
+        "T08-04",
+        "T08-05",
+        "T08-06",
+        "T08-07",
+        "T08-08",
+        "T08-09",
+        "T08-10",
+        "T08-11"
+      ],
+      "accepted": true,
+      "source_batch": "p8-capacity-jar-jdk17",
+      "original_report_sha256": "deb9148fe59bd5d389568d9b01dec85fd2b5f25269a7b675cd7aaa47d9622f0f"
+    },
+    {
+      "task_id": "T09-02",
+      "title": "验证 JDBC 单 owner 存储",
+      "dependencies": [
+        "T08-01",
+        "T08-02",
+        "T08-03",
+        "T08-04",
+        "T08-05",
+        "T08-06",
+        "T08-07",
+        "T08-08",
+        "T08-09",
+        "T08-10",
+        "T08-11",
+        "T09-01"
+      ],
+      "accepted": true,
+      "source_batch": "p8-capacity-jar-jdk17",
+      "original_report_sha256": "deb9148fe59bd5d389568d9b01dec85fd2b5f25269a7b675cd7aaa47d9622f0f"
+    },
+    {
+      "task_id": "T09-03",
+      "title": "注入 RunStore 并预检依赖",
+      "dependencies": [
+        "T08-01",
+        "T08-02",
+        "T08-03",
+        "T08-04",
+        "T08-05",
+        "T08-06",
+        "T08-07",
+        "T08-08",
+        "T08-09",
+        "T08-10",
+        "T08-11",
+        "T09-01"
+      ],
+      "accepted": true,
+      "source_batch": "p8-capacity-jar-jdk17",
+      "original_report_sha256": "deb9148fe59bd5d389568d9b01dec85fd2b5f25269a7b675cd7aaa47d9622f0f"
+    },
+    {
+      "task_id": "T09-04",
+      "title": "固定状态与事件事务边界",
+      "dependencies": [
+        "T08-01",
+        "T08-02",
+        "T08-03",
+        "T08-04",
+        "T08-05",
+        "T08-06",
+        "T08-07",
+        "T08-08",
+        "T08-09",
+        "T08-10",
+        "T08-11",
+        "T09-01"
+      ],
+      "accepted": true,
+      "source_batch": "p8-capacity-jar-jdk17",
+      "original_report_sha256": "deb9148fe59bd5d389568d9b01dec85fd2b5f25269a7b675cd7aaa47d9622f0f"
+    },
+    {
+      "task_id": "T09-05",
+      "title": "保存可恢复 checkpoint",
+      "dependencies": [
+        "T08-01",
+        "T08-02",
+        "T08-03",
+        "T08-04",
+        "T08-05",
+        "T08-06",
+        "T08-07",
+        "T08-08",
+        "T08-09",
+        "T08-10",
+        "T08-11",
+        "T09-01"
+      ],
+      "accepted": true,
+      "source_batch": "p8-capacity-jar-jdk17",
+      "original_report_sha256": "deb9148fe59bd5d389568d9b01dec85fd2b5f25269a7b675cd7aaa47d9622f0f"
+    },
+    {
+      "task_id": "T09-06",
+      "title": "校验 durable 图与数据合同",
+      "dependencies": [
+        "T08-01",
+        "T08-02",
+        "T08-03",
+        "T08-04",
+        "T08-05",
+        "T08-06",
+        "T08-07",
+        "T08-08",
+        "T08-09",
+        "T08-10",
+        "T08-11",
+        "T09-01"
+      ],
+      "accepted": true,
+      "source_batch": "p8-capacity-jar-jdk17",
+      "original_report_sha256": "deb9148fe59bd5d389568d9b01dec85fd2b5f25269a7b675cd7aaa47d9622f0f"
+    },
+    {
+      "task_id": "T09-07",
+      "title": "恢复已完成和在途步骤",
+      "dependencies": [
+        "T08-01",
+        "T08-02",
+        "T08-03",
+        "T08-04",
+        "T08-05",
+        "T08-06",
+        "T08-07",
+        "T08-08",
+        "T08-09",
+        "T08-10",
+        "T08-11",
+        "T09-01"
+      ],
+      "accepted": true,
+      "source_batch": "p8-capacity-jar-jdk17",
+      "original_report_sha256": "deb9148fe59bd5d389568d9b01dec85fd2b5f25269a7b675cd7aaa47d9622f0f"
+    },
+    {
+      "task_id": "T09-08",
+      "title": "实现修订 CAS 与 owner fencing",
+      "dependencies": [
+        "T08-01",
+        "T08-02",
+        "T08-03",
+        "T08-04",
+        "T08-05",
+        "T08-06",
+        "T08-07",
+        "T08-08",
+        "T08-09",
+        "T08-10",
+        "T08-11",
+        "T09-01"
+      ],
+      "accepted": true,
+      "source_batch": "p8-capacity-jar-jdk17",
+      "original_report_sha256": "deb9148fe59bd5d389568d9b01dec85fd2b5f25269a7b675cd7aaa47d9622f0f"
+    },
+    {
+      "task_id": "T09-09",
+      "title": "校验外部事件身份与幂等",
+      "dependencies": [
+        "T08-01",
+        "T08-02",
+        "T08-03",
+        "T08-04",
+        "T08-05",
+        "T08-06",
+        "T08-07",
+        "T08-08",
+        "T08-09",
+        "T08-10",
+        "T08-11",
+        "T09-01"
+      ],
+      "accepted": true,
+      "source_batch": "p8-capacity-jar-jdk17",
+      "original_report_sha256": "deb9148fe59bd5d389568d9b01dec85fd2b5f25269a7b675cd7aaa47d9622f0f"
+    },
+    {
+      "task_id": "T09-10",
+      "title": "记录工具 intent 与效果状态",
+      "dependencies": [
+        "T08-01",
+        "T08-02",
+        "T08-03",
+        "T08-04",
+        "T08-05",
+        "T08-06",
+        "T08-07",
+        "T08-08",
+        "T08-09",
+        "T08-10",
+        "T08-11",
+        "T09-01"
+      ],
+      "accepted": true,
+      "source_batch": "p8-capacity-jar-jdk17",
+      "original_report_sha256": "deb9148fe59bd5d389568d9b01dec85fd2b5f25269a7b675cd7aaa47d9622f0f"
+    },
+    {
+      "task_id": "T09-11",
+      "title": "处理无法确认的外部效果",
+      "dependencies": [
+        "T08-01",
+        "T08-02",
+        "T08-03",
+        "T08-04",
+        "T08-05",
+        "T08-06",
+        "T08-07",
+        "T08-08",
+        "T08-09",
+        "T08-10",
+        "T08-11",
+        "T09-01"
+      ],
+      "accepted": true,
+      "source_batch": "p8-capacity-jar-jdk17",
+      "original_report_sha256": "deb9148fe59bd5d389568d9b01dec85fd2b5f25269a7b675cd7aaa47d9622f0f"
+    },
+    {
+      "task_id": "T09-12",
+      "title": "实现事务 outbox 与事件去重",
+      "dependencies": [
+        "T08-01",
+        "T08-02",
+        "T08-03",
+        "T08-04",
+        "T08-05",
+        "T08-06",
+        "T08-07",
+        "T08-08",
+        "T08-09",
+        "T08-10",
+        "T08-11",
+        "T09-01"
+      ],
+      "accepted": true,
+      "source_batch": "p8-capacity-jar-jdk17",
+      "original_report_sha256": "deb9148fe59bd5d389568d9b01dec85fd2b5f25269a7b675cd7aaa47d9622f0f"
+    },
+    {
+      "task_id": "T09-13",
+      "title": "恢复 deadline 并处理时钟变化",
+      "dependencies": [
+        "T08-01",
+        "T08-02",
+        "T08-03",
+        "T08-04",
+        "T08-05",
+        "T08-06",
+        "T08-07",
+        "T08-08",
+        "T08-09",
+        "T08-10",
+        "T08-11",
+        "T09-01"
+      ],
+      "accepted": true,
+      "source_batch": "p8-capacity-jar-jdk17",
+      "original_report_sha256": "deb9148fe59bd5d389568d9b01dec85fd2b5f25269a7b675cd7aaa47d9622f0f"
+    },
+    {
+      "task_id": "T09-14",
+      "title": "定义取消关闭与暂停恢复",
+      "dependencies": [
+        "T08-01",
+        "T08-02",
+        "T08-03",
+        "T08-04",
+        "T08-05",
+        "T08-06",
+        "T08-07",
+        "T08-08",
+        "T08-09",
+        "T08-10",
+        "T08-11",
+        "T09-01"
+      ],
+      "accepted": true,
+      "source_batch": "p8-capacity-jar-jdk17",
+      "original_report_sha256": "deb9148fe59bd5d389568d9b01dec85fd2b5f25269a7b675cd7aaa47d9622f0f"
+    },
+    {
+      "task_id": "T09-15",
+      "title": "迁移存储 schema 与回收历史",
+      "dependencies": [
+        "T08-01",
+        "T08-02",
+        "T08-03",
+        "T08-04",
+        "T08-05",
+        "T08-06",
+        "T08-07",
+        "T08-08",
+        "T08-09",
+        "T08-10",
+        "T08-11",
+        "T09-01"
+      ],
+      "accepted": true,
+      "source_batch": "p8-capacity-jar-jdk17",
+      "original_report_sha256": "deb9148fe59bd5d389568d9b01dec85fd2b5f25269a7b675cd7aaa47d9622f0f"
+    },
+    {
+      "task_id": "T10-01",
+      "title": "补齐运行与存储指标",
+      "dependencies": [
+        "T09-01",
+        "T09-02",
+        "T09-03",
+        "T09-04",
+        "T09-05",
+        "T09-06",
+        "T09-07",
+        "T09-08",
+        "T09-09",
+        "T09-10",
+        "T09-11",
+        "T09-12",
+        "T09-13",
+        "T09-14",
+        "T09-15"
+      ],
+      "accepted": true,
+      "source_batch": "p9-final-jdk21-host",
+      "original_report_sha256": "8dca98c17ae193f421aa2ae48d93dfa09d7975ae46bd67f0d9492777d2a11c09"
+    },
+    {
+      "task_id": "T10-02",
+      "title": "限制观察缓冲并支持续读",
+      "dependencies": [
+        "T09-01",
+        "T09-02",
+        "T09-03",
+        "T09-04",
+        "T09-05",
+        "T09-06",
+        "T09-07",
+        "T09-08",
+        "T09-09",
+        "T09-10",
+        "T09-11",
+        "T09-12",
+        "T09-13",
+        "T09-14",
+        "T09-15",
+        "T10-01"
+      ],
+      "accepted": true,
+      "source_batch": "p9-final-jdk21-host",
+      "original_report_sha256": "8dca98c17ae193f421aa2ae48d93dfa09d7975ae46bd67f0d9492777d2a11c09"
+    },
+    {
+      "task_id": "T10-03",
+      "title": "隔离 trace、日志与指标标签",
+      "dependencies": [
+        "T09-01",
+        "T09-02",
+        "T09-03",
+        "T09-04",
+        "T09-05",
+        "T09-06",
+        "T09-07",
+        "T09-08",
+        "T09-09",
+        "T09-10",
+        "T09-11",
+        "T09-12",
+        "T09-13",
+        "T09-14",
+        "T09-15",
+        "T10-01"
+      ],
+      "accepted": true,
+      "source_batch": "p9-final-jdk21-host",
+      "original_report_sha256": "8dca98c17ae193f421aa2ae48d93dfa09d7975ae46bd67f0d9492777d2a11c09"
+    },
+    {
+      "task_id": "T10-04",
+      "title": "建立图与恢复性能基准",
+      "dependencies": [
+        "T09-01",
+        "T09-02",
+        "T09-03",
+        "T09-04",
+        "T09-05",
+        "T09-06",
+        "T09-07",
+        "T09-08",
+        "T09-09",
+        "T09-10",
+        "T09-11",
+        "T09-12",
+        "T09-13",
+        "T09-14",
+        "T09-15",
+        "T10-01"
+      ],
+      "accepted": true,
+      "source_batch": "p9-performance-comparison",
+      "original_report_sha256": "3341acd1283dd1741a11fdd9b3ab0bcca36097ccf506b19f6169ee79609ccd1c"
+    },
+    {
+      "task_id": "T10-05",
+      "title": "验证万次运行和长稳资源",
+      "dependencies": [
+        "T09-01",
+        "T09-02",
+        "T09-03",
+        "T09-04",
+        "T09-05",
+        "T09-06",
+        "T09-07",
+        "T09-08",
+        "T09-09",
+        "T09-10",
+        "T09-11",
+        "T09-12",
+        "T09-13",
+        "T09-14",
+        "T09-15",
+        "T10-01"
+      ],
+      "accepted": true,
+      "source_batch": "p9-runtime-soak-jdk17",
+      "original_report_sha256": "f7e0b7bc33c2c91ab14b20b52f9c5fc1d9c1bfe1d2fe9e6f242fb3b0087668c2"
+    },
+    {
+      "task_id": "T10-06",
+      "title": "统一中文文档与能力声明",
+      "dependencies": [
+        "T09-01",
+        "T09-02",
+        "T09-03",
+        "T09-04",
+        "T09-05",
+        "T09-06",
+        "T09-07",
+        "T09-08",
+        "T09-09",
+        "T09-10",
+        "T09-11",
+        "T09-12",
+        "T09-13",
+        "T09-14",
+        "T09-15",
+        "T10-01"
+      ],
+      "accepted": true,
+      "source_batch": "p9-final-package",
+      "original_report_sha256": "5d33b12e3bdb3cc65b68d6389d11fc4e4312305ac671a9971568fcc797c2f2c4"
+    },
+    {
+      "task_id": "T10-07",
+      "title": "清理替代空壳并更新清单",
+      "dependencies": [
+        "T09-01",
+        "T09-02",
+        "T09-03",
+        "T09-04",
+        "T09-05",
+        "T09-06",
+        "T09-07",
+        "T09-08",
+        "T09-09",
+        "T09-10",
+        "T09-11",
+        "T09-12",
+        "T09-13",
+        "T09-14",
+        "T09-15",
+        "T10-01"
+      ],
+      "accepted": true,
+      "source_batch": "p9-source-inventory",
+      "original_report_sha256": "303c58f34f88252944e9bca49870034973e0667820a5cc90cf54d2a2103ccbd7"
+    },
+    {
+      "task_id": "T10-08",
+      "title": "验证所有入口的 JAR 消费者",
+      "dependencies": [
+        "T09-01",
+        "T09-02",
+        "T09-03",
+        "T09-04",
+        "T09-05",
+        "T09-06",
+        "T09-07",
+        "T09-08",
+        "T09-09",
+        "T09-10",
+        "T09-11",
+        "T09-12",
+        "T09-13",
+        "T09-14",
+        "T09-15",
+        "T10-01"
+      ],
+      "accepted": true,
+      "source_batch": "p9-final-jdk21-host",
+      "original_report_sha256": "8dca98c17ae193f421aa2ae48d93dfa09d7975ae46bd67f0d9492777d2a11c09"
+    },
+    {
+      "task_id": "T10-09",
+      "title": "检查依赖来源、许可证与漏洞",
+      "dependencies": [
+        "T09-01",
+        "T09-02",
+        "T09-03",
+        "T09-04",
+        "T09-05",
+        "T09-06",
+        "T09-07",
+        "T09-08",
+        "T09-09",
+        "T09-10",
+        "T09-11",
+        "T09-12",
+        "T09-13",
+        "T09-14",
+        "T09-15",
+        "T10-01"
+      ],
+      "accepted": true,
+      "source_batch": "p9-clean-public-dependencies-v2",
+      "original_report_sha256": "86325deaaf786415e05dd00b1ae62b6403da64d2399c8df32e4843193378b117"
+    },
+    {
+      "task_id": "T10-10",
+      "title": "扫描源码与产物的来源标识",
+      "dependencies": [
+        "T09-01",
+        "T09-02",
+        "T09-03",
+        "T09-04",
+        "T09-05",
+        "T09-06",
+        "T09-07",
+        "T09-08",
+        "T09-09",
+        "T09-10",
+        "T09-11",
+        "T09-12",
+        "T09-13",
+        "T09-14",
+        "T09-15",
+        "T10-01"
+      ],
+      "accepted": true,
+      "source_batch": "p9-final-artifact-scan",
+      "original_report_sha256": "e12c8dbf4e6d526466a957a0c261ae8517611a764186ef361490f387dd478589"
+    },
+    {
+      "task_id": "T10-11",
+      "title": "生成制品并验证独立交付",
+      "dependencies": [
+        "T09-01",
+        "T09-02",
+        "T09-03",
+        "T09-04",
+        "T09-05",
+        "T09-06",
+        "T09-07",
+        "T09-08",
+        "T09-09",
+        "T09-10",
+        "T09-11",
+        "T09-12",
+        "T09-13",
+        "T09-14",
+        "T09-15",
+        "T10-01"
+      ],
+      "accepted": true,
+      "source_batch": "p9-final-package",
+      "original_report_sha256": "5d33b12e3bdb3cc65b68d6389d11fc4e4312305ac671a9971568fcc797c2f2c4"
+    },
+    {
+      "task_id": "T13-01",
+      "title": "合同、状态及缺口反例",
+      "dependencies": [
+        "T10-11"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-gap-audit",
+      "original_report_sha256": "10f6047095e5643bcb54ff5adb2cb59848543fdf040376798358e29df54c4c7a"
+    },
+    {
+      "task_id": "T13-02",
+      "title": "版本化可执行图文档",
+      "dependencies": [
+        "T13-01"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-document-validation-v2",
+      "original_report_sha256": "187670b3b242f0bb7afa6c1f346aab31cd0095bf3c607d0e403db4c9d18af3dc"
+    },
+    {
+      "task_id": "T13-03",
+      "title": "能力绑定及准入策略",
+      "dependencies": [
+        "T13-02"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-capability-exit-audit",
+      "original_report_sha256": "b1310efa39f58f71a2d6a39d8b3497838bb11c1c9a9e6f0b9e33e539f0042f2c"
+    },
+    {
+      "task_id": "T13-04",
+      "title": "统一演进控制入口",
+      "dependencies": [
+        "T13-03"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-control-entry-exit-audit",
+      "original_report_sha256": "d070c919fec2edfdc703d3abcdc18c6129bfd4907103c426c587865cd02d48a7"
+    },
+    {
+      "task_id": "T13-05",
+      "title": "运行中新结构子图",
+      "dependencies": [
+        "T13-04"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-subgraph-exit-audit",
+      "original_report_sha256": "c15ef274da1e635a0c7baa155e8c6d5b54ed2f673e1fa4332b65008408f45148"
+    },
+    {
+      "task_id": "T13-06",
+      "title": "新图段与自身重写",
+      "dependencies": [
+        "T13-05"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-continuation-exit-audit",
+      "original_report_sha256": "04b09b99a4a1fdfbb25d7cd304748f2294a1d427df4411bebe7653c68b3434ca"
+    },
+    {
+      "task_id": "T13-07",
+      "title": "版本化运行拓扑",
+      "dependencies": [
+        "T13-06"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-patch-topology-acceptance",
+      "original_report_sha256": "9d13727ea1075d931009b16b626f016832cd4e33ba84e896a85815014aa61f58"
+    },
+    {
+      "task_id": "T13-08",
+      "title": "未来区域原子修改",
+      "dependencies": [
+        "T13-07"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-patch-acceptance",
+      "original_report_sha256": "716039872211cdfcac69b01c1f51405bc7342b140606e9d93cfd81f4706f0d08"
+    },
+    {
+      "task_id": "T13-09",
+      "title": "屏障、并发和操作幂等",
+      "dependencies": [
+        "T13-08"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-c09-acceptance",
+      "original_report_sha256": "2be7bdce16f628b36b707eb57b0bcfc3e529673a936b2dbf01208424a2b8854f"
+    },
+    {
+      "task_id": "T13-10",
+      "title": "worker派发租约",
+      "dependencies": [
+        "T13-09"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-c10-acceptance",
+      "original_report_sha256": "a1439fa170ab4042bcf217cac2e92c8b47740be760f113b09c22272f6cc31400"
+    },
+    {
+      "task_id": "T13-11",
+      "title": "排队撤回和运行后继改图",
+      "dependencies": [
+        "T13-10"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-c11-acceptance",
+      "original_report_sha256": "fe2dbb419330059f026334fb0d65a5e16e2d7ebafe3b5e6f53f6ceb3c248c2a9"
+    },
+    {
+      "task_id": "T13-12",
+      "title": "停止确认与新代际替换",
+      "dependencies": [
+        "T13-11"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-c12-acceptance-final",
+      "original_report_sha256": "37f780a8e087abfb8ecfe8a3acb577167b0740644c3d603f912eda95252fea00"
+    },
+    {
+      "task_id": "T13-13",
+      "title": "Agent第六动作和协议",
+      "dependencies": [
+        "T13-12"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-c13-acceptance",
+      "original_report_sha256": "e2a67b8dc7ddfeb0520e67b54c19ad739b34b0c6273704f244ed207985010cbe"
+    },
+    {
+      "task_id": "T13-14",
+      "title": "Agent计划执行与反馈",
+      "dependencies": [
+        "T13-13"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-c14-acceptance",
+      "original_report_sha256": "8dd1cf2e78274e79944ec47b5dbe8dd01aa24f37431182e239b5566602e72dcc"
+    },
+    {
+      "task_id": "T13-15",
+      "title": "Agent权限审批及预算",
+      "dependencies": [
+        "T13-14"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-c15-acceptance",
+      "original_report_sha256": "07664e99b13569d84d60ce258cd1eeafaa0d4a7acee28759bd16c03429d2e514"
+    },
+    {
+      "task_id": "T13-16",
+      "title": "图演进累计资源",
+      "dependencies": [
+        "T13-15"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-c16-acceptance",
+      "original_report_sha256": "f3e84ca39b3640252273a5e846cdfce8154488a222da34ddf451e8ae63ffc29f"
+    },
+    {
+      "task_id": "T13-17",
+      "title": "事件查询与诊断",
+      "dependencies": [
+        "T13-16"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-c17-acceptance",
+      "original_report_sha256": "80f6e0fe14f2f6b2d28a976276805f31975711cfa609246176a838b11aa41b06"
+    },
+    {
+      "task_id": "T13-18",
+      "title": "持久格式与原子结构提交",
+      "dependencies": [
+        "T13-17"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-c18-acceptance",
+      "original_report_sha256": "60b1ba469d546ceffac3d28a7e7dbf4bf9c2995d44f3b1afc7a5d2ade181c327"
+    },
+    {
+      "task_id": "T13-19",
+      "title": "恢复及旧格式兼容",
+      "dependencies": [
+        "T13-18"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-c19-acceptance",
+      "original_report_sha256": "d447fa669e321546a8eb3659e74dd111e3af6327ee79ab5aa47de02ea4ee0fb4"
+    },
+    {
+      "task_id": "T13-20",
+      "title": "效果与强杀恢复矩阵",
+      "dependencies": [
+        "T13-19"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-c20-acceptance",
+      "original_report_sha256": "b84bdd5062de885aef4397bf75a697432dacdc2c03c61e4d2a132142e9cbe7e3"
+    },
+    {
+      "task_id": "T13-21",
+      "title": "动态图归档及退休",
+      "dependencies": [
+        "T13-20"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-c21-acceptance",
+      "original_report_sha256": "8d884d047cb426ca44ec214fa8c49832e4015ac2e225572f1176bab62e3c2037"
+    },
+    {
+      "task_id": "T13-22",
+      "title": "全入口真实JAR和回归",
+      "dependencies": [
+        "T13-21"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-c23-final-requirements-v3",
+      "original_report_sha256": "26259372be6afc0a9189947b143031e73913d6adbf860bc214597dc84b7d4c5b"
+    },
+    {
+      "task_id": "T13-23",
+      "title": "性能与真实长稳",
+      "dependencies": [
+        "T13-22"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-c23-final-acceptance-v7",
+      "original_report_sha256": "923c6c937134f0fc179146e956b0c55da76f5abdc1a373ee3ad2359d5120fb8e"
+    },
+    {
+      "task_id": "T13-24",
+      "title": "中文文档及独立交付",
+      "dependencies": [
+        "T13-23"
+      ],
+      "accepted": true,
+      "source_batch": "evolution-c24-delivery-acceptance-v7",
+      "original_report_sha256": "a1cbe48bac1db6f6b1efd74ba5ea7cc8879c6832ad61460211710038a3a856e5"
+    },
+    {
+      "task_id": "T11-01",
+      "title": "建立并验收本项目进度跟踪系统",
+      "dependencies": [],
+      "accepted": true,
+      "source_batch": "tracker-acceptance",
+      "original_report_sha256": "9c755cc25cf222524354acd10af77919c2acce6f63757e6873c7071e0f67aff4"
+    },
+    {
+      "task_id": "T11-02",
+      "title": "进度服务支持内网访问",
+      "dependencies": [
+        "T11-01"
+      ],
+      "accepted": true,
+      "source_batch": "tracker-lan-binding",
+      "original_report_sha256": "0168c2c320f4a8ef91b36b534b411643d8e5f41f0e16c34ab38cc06e93092ce4"
+    },
+    {
+      "task_id": "T12-01",
+      "title": "将当前独立项目提交到 GitHub",
+      "dependencies": [
+        "T11-01"
+      ],
+      "accepted": true,
+      "source_batch": "github-publish",
+      "original_report_sha256": "25720f675e606f88e8f7c8f552dea1341f899dc9e9846efb10ef2b12d89fab66"
+    }
+  ],
+  "baseline_binary_sha256": "fa85fe5766c89692f7ea6b9e3a4383a76cac3e5e83387153670ac1913830248f",
+  "production_input_commit": "b573c25fe",
+  "original_delivery_manifest_sha256": "e0653dcd73b2073b0395528794bf2a8f5c687dcc18d29015e412f31453b90bf8",
+  "limitations": [
+    "此文件是已核验结果摘要，不是原始测试日志，也不表示在本次合并中重跑了全部回归",
+    "本次合并仅修改交付文档和归档组织，全部生产代码、测试和构建输入逐字节保留",
+    "未执行远程Maven发布，原始成功、失败及性能慢值证据均保持原字节归档"
+  ]
+}

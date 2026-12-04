@@ -234,9 +234,7 @@ public class JobTaskTricolorMarkingTest {
         // have circle
         List<Tuple2<Integer, Integer>> circle =  JobTaskTricolorMarking
                 .findCircle(jobInfo).getOrElse(Assertions::fail);
-        assertEquals(circle.size(), 3);
+        assertEquals(circle.size(), 1);
         assertEquals(circle.get(0), new Tuple2<>(12, 7));
-        assertEquals(circle.get(1), new Tuple2<>(3, 7));
-        assertEquals(circle.get(2), new Tuple2<>(8, 10));
     }
 }

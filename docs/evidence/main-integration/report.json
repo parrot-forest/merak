@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "date": "2026-12-04",
+  "scope": "主分支交付整理、输入一致性和实际合并检查；未重新执行历史全量回归",
+  "identical_inputs": 728,
+  "input_manifest_sha256": "ac532a9790a8231924b70fac5e7f85702744bb81adb9fc6226ec4ce9c1dc1eba",
+  "library": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      "merak.DocumentationExamplesTest",
+      "merak.MigrationCompletenessTest",
+      "merak.PublicApiCompatibilityTest"
+    ]
+  },
+  "consumer": {
+    "tests": 73,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      "example.ComposedEvolutionWorkflowConsumerTest",
+      "example.ConsumerTest",
+      "example.EvolutionEntryConsumerTest",
+      "example.EvolvingAgentWorkflowConsumerTest"
+    ]
+  },
+  "tool_tests": {
+    "tests": 125,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "checks": {
+    "build_install": true,
+    "production_tests_poms_and_settings_unchanged": true,
+    "progress_contract": true,
+    "original_acceptance_reports_archived_without_changes": true
+  },
+  "raw_reports": "原始执行报告单独本地归档，源码仓库仅保留本次检查摘要"
+}

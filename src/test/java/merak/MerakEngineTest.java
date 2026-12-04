@@ -109,7 +109,8 @@ public class MerakEngineTest {
             job.setTimeout(0);
             MerakJobResult result = engine.runJobAsync(job).get(2, TimeUnit.SECONDS);
             assertTrue(result.isFailed());
-            assertInstanceOf(IllegalArgumentException.class, result.getResultData().get());
+            assertInstanceOf(IllegalArgumentException.class, result.cause());
+            assertTrue(result.getResultData().isEmpty());
         }
     }
 
@@ -130,7 +131,7 @@ public class MerakEngineTest {
             MerakJobResult result = engine.runJob(job(engine, Failure.TASK_TYPE, 1));
             assertTrue(result.isFailed());
             assertFalse(result instanceof MerakJobResult.JobTimeout);
-            assertTrue(result.getResultData().isDefined());
+            assertNotNull(result.cause());
         }
     }
 

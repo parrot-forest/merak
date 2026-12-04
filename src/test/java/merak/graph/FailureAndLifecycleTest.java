@@ -259,7 +259,8 @@ class FailureAndLifecycleTest {
         assertThrows(NullPointerException.class, () -> MerakJob.of("job", graph).withParameters(null));
         assertThrows(NullPointerException.class, () -> MerakJob.of("job", graph).withTimeout(null));
         assertThrows(IllegalArgumentException.class, () -> MerakJob.of("job", graph).withTimeout(Duration.ofNanos(-1)));
-        assertThrows(ArithmeticException.class, () -> MerakJob.of("job", graph).withTimeout(Duration.ofSeconds(Long.MAX_VALUE)));
+        var overflow = assertThrows(IllegalArgumentException.class, () -> MerakJob.of("job", graph).withTimeout(Duration.ofSeconds(Long.MAX_VALUE)));
+        assertInstanceOf(ArithmeticException.class, overflow.getCause());
         assertThrows(NullPointerException.class, () -> MerakEngine.createAndStart(null));
         assertNotSame(MerakConfigurator.defaultConf(), MerakConfigurator.defaultConf());
     }

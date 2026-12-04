@@ -1,6 +1,5 @@
 package merak.util;
 
-import com.google.common.base.Joiner;
 
 public class EnumUtil {
 
@@ -21,6 +20,6 @@ public class EnumUtil {
         }
         throw new IllegalArgumentException(
                 String.format("Illegal type='%s'. Supported type values: %s",
-                        str, Joiner.on(", ").join(constants)));
+                        str, java.util.Arrays.stream(constants).map(String::valueOf).collect(java.util.stream.Collectors.joining(", "))));
     }
 }

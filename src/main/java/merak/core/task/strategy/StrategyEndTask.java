@@ -14,6 +14,6 @@ public class StrategyEndTask extends EndTask {
     }
 
     public void strategyEndExecute(TaskContext ctx) {
-        throw new UnsupportedOperationException("strategyEndExecute not implemented yet.");
+        throw new UnsupportedOperationException("Override strategyEndExecute(TaskContext) or implement MerakStrategyEndTask.merakStrategyEndExecute");
     }
 }

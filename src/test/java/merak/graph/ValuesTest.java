@@ -39,7 +39,7 @@ class ValuesTest {
         assertEquals(Values.of("x", 1).hashCode(), first.hashCode());
         assertNotEquals(first, "x");
         assertNotEquals(first, Values.empty());
-        assertTrue(first.toString().contains("x=1"));
+        assertEquals("Values{size=1, hasDefault=false}", first.toString());
     }
 
     @Test void rejectsNullKeysAndValues() {

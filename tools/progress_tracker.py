@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 from datetime import datetime, timezone
 import hashlib
+import ipaddress
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
@@ -324,9 +325,14 @@ def export(root, output):
     return destination
 
 
-def make_server(root, port=None, strict_port=False):
+def make_server(root, port=None, strict_port=False, host=None):
     root = Path(root).resolve()
     config, _, documents = settings(root)
+    host = config.get("host", "127.0.0.1") if host is None else host
+    address = ipaddress.ip_address(host)
+    networks = ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8")
+    if address.version != 4 or not any(address in ipaddress.ip_network(network) for network in networks):
+        raise ValueError("监听地址必须是本机的内网或环路IPv4地址")
     load_state(root)
 
     class Handler(BaseHTTPRequestHandler):
@@ -376,7 +382,7 @@ def make_server(root, port=None, strict_port=False):
         raise ValueError("端口不合法")
     for candidate in range(first, min(first + (1 if strict_port or first == 0 else 20), 65536)):
         try:
-            return ThreadingHTTPServer(("127.0.0.1", candidate), Handler)
+            return ThreadingHTTPServer((str(address), candidate), Handler)
         except OSError as error:
             import errno
             if error.errno != errno.EADDRINUSE:
@@ -393,6 +399,7 @@ def main():
     serve = commands.add_parser("serve")
     serve.add_argument("--port", type=int)
     serve.add_argument("--strict-port", action="store_true")
+    serve.add_argument("--host", help="监听的内网或环路IPv4地址；默认读取config.json的host")
     saved = commands.add_parser("checkpoint")
     saved.add_argument("--note", required=True)
     offline = commands.add_parser("export")
@@ -400,8 +407,8 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "serve":
-            with make_server(args.root, args.port, args.strict_port) as server:
-                print(json.dumps(dict(url="http://127.0.0.1:" + str(server.server_port) + "/PROJECT_TODO.html"), ensure_ascii=False), flush=True)
+            with make_server(args.root, args.port, args.strict_port, args.host) as server:
+                print(json.dumps(dict(url="http://" + server.server_address[0] + ":" + str(server.server_port) + "/PROJECT_TODO.html"), ensure_ascii=False), flush=True)
                 try:
                     server.serve_forever()
                 except KeyboardInterrupt:

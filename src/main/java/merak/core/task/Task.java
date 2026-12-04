@@ -3,7 +3,6 @@ package merak.core.task;
 import merak.api.MerakJob;
 import io.vavr.control.Try;
 
-import java.lang.reflect.Field;
 
 public abstract class Task implements merak.api.Task {
     /** 策略子类可直接作为统一图的 Task 使用。 */
@@ -12,8 +11,30 @@ public abstract class Task implements merak.api.Task {
     }
     /** 所有策略构图方式共用相同的验证与收尾契约。 */
     public final void executeWithLifecycle(TaskContext context) {
+        if (this instanceof merak.api.AsyncTask) throw new UnsupportedOperationException("Async strategy tasks require the unified asynchronous pipeline");
+        try (var execution = beginRuntimeExecution()) { executeLifecycle(context); }
+    }
+    /** 运行时适配器跨异步等待持有同一实例占用；失败或post结束后必须释放。 */
+    public final RuntimeExecution beginRuntimeExecution() {
+        if (!executing.compareAndSet(false, true)) throw new IllegalStateException("A mutable strategy Task is already executing; provide a per-run factory");
+        return new RuntimeExecution(executing);
+    }
+    public static final class RuntimeExecution implements AutoCloseable {
+        private final java.util.concurrent.atomic.AtomicReference<java.util.concurrent.atomic.AtomicBoolean> gate;
+        private RuntimeExecution(java.util.concurrent.atomic.AtomicBoolean gate) { this.gate = new java.util.concurrent.atomic.AtomicReference<>(gate); }
+        @Override public void close() { var held = gate.getAndSet(null); if (held != null) held.set(false); }
+    }
+    private final java.util.concurrent.atomic.AtomicBoolean executing = new java.util.concurrent.atomic.AtomicBoolean();
+    private final java.util.concurrent.atomic.AtomicBoolean factoryClaimed = new java.util.concurrent.atomic.AtomicBoolean();
+    /** 声明式节点工厂专用：每次运行必须提供新的Task实例。 */
+    public final void claimFactoryInstance() {
+        if (!factoryClaimed.compareAndSet(false, true)) throw new IllegalArgumentException("Declared node factory reused a Task instance");
+    }
+
+    private void executeLifecycle(TaskContext context) {
         if (Thread.currentThread().isInterrupted()) throw new java.util.concurrent.CancellationException("Task cancelled");
         verifyBeforeExecute().get();
+        onReceiveTaskInputs(context, context.snapshotInputs());
         boolean execute = preExecute(context);
         Throwable failure = null;
         try { if (execute) execute(context); }
@@ -25,19 +46,14 @@ public abstract class Task implements merak.api.Task {
                 if (failure != exception) failure.addSuppressed(exception);
             }
         }
+        onSendExecuteTaskOutput(context, new TaskOutput<>(context.snapshotOutput()));
     }
     private TaskId taskId = null;
     private MerakJob job = null;
     private String jobName = "";
 
     public static String taskType(Class<? extends Task> taskClass) {
-        try {
-            Field field = taskClass.getField("TASK_TYPE");
-            field.setAccessible(true);
-            return (String)field.get(null);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        return merak.internal.TaskMetadata.type(taskClass);
     }
 
     public Task() {
@@ -76,13 +92,7 @@ public abstract class Task implements merak.api.Task {
     }
 
     public String taskType() {
-        try {
-            Field field = this.getClass().getField("TASK_TYPE");
-            field.setAccessible(true);
-            return (String)field.get(this);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        return merak.internal.TaskMetadata.instanceType(this);
     }
 
     public abstract String taskId();

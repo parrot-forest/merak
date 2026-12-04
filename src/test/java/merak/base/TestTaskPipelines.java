@@ -34,7 +34,7 @@ public class TestTaskPipelines {
 
         // create task pipline 1
         final TaskNode pipeline1 = SerialPipelineTaskNode.create();
-        IntStream.range(0, 11).forEach(x -> pipeline1.addTask(((StrategyTask)TaskFactory.newTask(taskType, jobName).get()).setStrategyName("test_task")));
+        IntStream.range(0, 11).forEach(x -> pipeline1.addTask(((StrategyTask)TaskFactory.newTask(taskType, jobName).get()).setStrategyName("test_task")).get());
         assertEquals(pipeline1.taskCount(), 11);
         pipeline1.setTaskNodeIndex(1);
         int[] in1 = {TaskNode.START_TASK_ID};
@@ -47,7 +47,7 @@ public class TestTaskPipelines {
 
         // create task pipline 2
         final TaskNode pipeline2 = SerialPipelineTaskNode.create();
-        IntStream.range(0, 7).forEach(x -> pipeline2.addTask(((StrategyTask)TaskFactory.newTask(taskType, jobName).get()).setStrategyName("test_task")));
+        IntStream.range(0, 7).forEach(x -> pipeline2.addTask(((StrategyTask)TaskFactory.newTask(taskType, jobName).get()).setStrategyName("test_task")).get());
         assertEquals(pipeline2.taskCount(), 7);
         pipeline2.setTaskNodeIndex(2);
         int[] in2 = {0};
@@ -61,7 +61,7 @@ public class TestTaskPipelines {
 
         // create task pipline 3
         final TaskNode pipeline3 = SerialPipelineTaskNode.create();
-        IntStream.range(0, 5).forEach(x -> pipeline3.addTask(((StrategyTask)TaskFactory.newTask(taskType, jobName).get()).setStrategyName("test_task")));
+        IntStream.range(0, 5).forEach(x -> pipeline3.addTask(((StrategyTask)TaskFactory.newTask(taskType, jobName).get()).setStrategyName("test_task")).get());
         assertEquals(pipeline3.taskCount(), 5);
         pipeline3.setTaskNodeIndex(3);
         int[] in3 = {0};
@@ -72,7 +72,7 @@ public class TestTaskPipelines {
 
         // create task pipline 4
         final TaskNode pipeline4 = SerialPipelineTaskNode.create();
-        IntStream.range(0, 8).forEach(x -> pipeline4.addTask(((StrategyTask)TaskFactory.newTask(taskType, jobName).get()).setStrategyName("test_task")));
+        IntStream.range(0, 8).forEach(x -> pipeline4.addTask(((StrategyTask)TaskFactory.newTask(taskType, jobName).get()).setStrategyName("test_task")).get());
         assertEquals(pipeline4.taskCount(), 8);
         pipeline4.setTaskNodeIndex(4);
         int[] in4 = {0};
@@ -83,7 +83,7 @@ public class TestTaskPipelines {
 
         // create task pipline 5
         final TaskNode pipeline5 = SerialPipelineTaskNode.create();
-        IntStream.range(0, 1).forEach(x -> pipeline5.addTask(((StrategyTask)TaskFactory.newTask(taskType, jobName).get()).setStrategyName("test_task")));
+        IntStream.range(0, 1).forEach(x -> pipeline5.addTask(((StrategyTask)TaskFactory.newTask(taskType, jobName).get()).setStrategyName("test_task")).get());
         assertEquals(pipeline5.taskCount(), 1);
         pipeline5.setTaskNodeIndex(5);
         int[] in5 = {1, 2, 3, 4};
@@ -94,7 +94,7 @@ public class TestTaskPipelines {
 
         // create task pipline 6
         final TaskNode pipeline6 = SerialPipelineTaskNode.create();
-        IntStream.range(0, 2).forEach(x -> pipeline6.addTask(((StrategyTask)TaskFactory.newTask(taskType, jobName).get()).setStrategyName("test_task")));
+        IntStream.range(0, 2).forEach(x -> pipeline6.addTask(((StrategyTask)TaskFactory.newTask(taskType, jobName).get()).setStrategyName("test_task")).get());
         assertEquals(pipeline6.taskCount(), 2);
         pipeline6.setTaskNodeIndex(6);
         int[] in6 = {5};
@@ -105,7 +105,7 @@ public class TestTaskPipelines {
 
         // create task pipline 7
         final TaskNode pipeline7 = SerialPipelineTaskNode.create();
-        IntStream.range(0, 2).forEach(x -> pipeline7.addTask(((StrategyTask)TaskFactory.newTask(taskType, jobName).get()).setStrategyName("test_task")));
+        IntStream.range(0, 2).forEach(x -> pipeline7.addTask(((StrategyTask)TaskFactory.newTask(taskType, jobName).get()).setStrategyName("test_task")).get());
         assertEquals(pipeline7.taskCount(), 2);
         pipeline7.setTaskNodeIndex(7);
         int[] in7 = {6};
@@ -116,7 +116,7 @@ public class TestTaskPipelines {
 
         // create task pipline 8
         final TaskNode pipeline8 = SerialPipelineTaskNode.create();
-        IntStream.range(0, 2).forEach(x -> pipeline8.addTask(((StrategyTask)TaskFactory.newTask(taskType, jobName).get()).setStrategyName("test_task")));
+        IntStream.range(0, 2).forEach(x -> pipeline8.addTask(((StrategyTask)TaskFactory.newTask(taskType, jobName).get()).setStrategyName("test_task")).get());
         assertEquals(pipeline8.taskCount(), 2);
         pipeline8.setTaskNodeIndex(8);
         int[] in8 = {7};
@@ -127,7 +127,7 @@ public class TestTaskPipelines {
 
         // create task pipline 9
         final TaskNode pipeline9 = SerialPipelineTaskNode.create();
-        IntStream.range(0, 2).forEach(x -> pipeline9.addTask(((StrategyTask)TaskFactory.newTask(taskType, jobName).get()).setStrategyName("test_task")));
+        IntStream.range(0, 2).forEach(x -> pipeline9.addTask(((StrategyTask)TaskFactory.newTask(taskType, jobName).get()).setStrategyName("test_task")).get());
         assertEquals(pipeline9.taskCount(), 2);
         pipeline9.setTaskNodeIndex(9);
         int[] in9 = {8};

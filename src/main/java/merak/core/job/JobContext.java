@@ -22,7 +22,7 @@ public class JobContext {
     private EngineApi engineApi;
     public JobContext(JobInfo info, MerakConfigurator config, ApplicationInfo app, Metrics metrics,
                       ExtData ext, StoreApi store, EngineApi engine) {
-        this.jobInfo = info; this.conf = config; this.appInfo = app; this.metrics = metrics;
+        this.jobInfo = info; this.conf = config == null ? null : config.toBuilder().build(); this.appInfo = app; this.metrics = metrics;
         this.extData = ext; this.storeApi = store; this.engineApi = engine;
     }
 }

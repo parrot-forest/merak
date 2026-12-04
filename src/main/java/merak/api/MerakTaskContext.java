@@ -12,7 +12,34 @@ public class MerakTaskContext extends TaskContext {
 
     public MerakTaskContext(TaskContext taskContext) {
         super(taskContext.getTaskNode(), taskContext.getJobContext());
+        while (taskContext instanceof MerakTaskContext view && view.taskContext != null) taskContext = view.taskContext;
         this.taskContext = taskContext;
+    }
+
+    @Override public MerakTaskContext executionContext() { return taskContext == null ? super.executionContext() : taskContext.executionContext(); }
+    @Override public void setExecutionContext(MerakTaskContext context) {
+        if (taskContext == null) super.setExecutionContext(context); else taskContext.setExecutionContext(context);
+    }
+    @Override public Values snapshotOutput() { return taskContext == null ? super.snapshotOutput() : taskContext.snapshotOutput(); }
+    @Override public Values snapshotResult() { return taskContext == null ? super.snapshotResult() : taskContext.snapshotResult(); }
+    @Override public void importExecutionValues(Values output, Values result) {
+        if (taskContext == null) super.importExecutionValues(output, result); else taskContext.importExecutionValues(output, result);
+    }
+    @Override public void initializeInheritedValues(Values values) {
+        if (taskContext == null) super.initializeInheritedValues(values); else taskContext.initializeInheritedValues(values);
+    }
+    @Override public Values inheritedValues() { return taskContext == null ? super.inheritedValues() : taskContext.inheritedValues(); }
+    @Override public merak.core.task.TaskInputs<Values> snapshotInputs() {
+        return taskContext == null ? super.snapshotInputs() : taskContext.snapshotInputs();
+    }
+    @Override public <R, T extends Try<R>> Try<R> inputIsType(int index, String key,
+            io.vavr.Function2<merak.core.base.ValueMap, String, T> reader) {
+        return taskContext == null ? super.inputIsType(index, key, reader) : taskContext.inputIsType(index, key, reader);
+    }
+    @Override public <R, T extends Option<R>> R inputIsTypeOrDefault(int index, String key,
+            io.vavr.Function2<merak.core.base.ValueMap, String, T> reader, R fallback) {
+        return taskContext == null ? super.inputIsTypeOrDefault(index, key, reader, fallback)
+                : taskContext.inputIsTypeOrDefault(index, key, reader, fallback);
     }
 
     /*
@@ -240,8 +267,41 @@ public class MerakTaskContext extends TaskContext {
     private String executionNodeId;
     private Values executionParameters;
     private java.util.Map<String, Values> namedInputs;
+    private Values boundInputs = Values.empty();
+    private boolean boundInputsInitialized;
     private java.util.function.BooleanSupplier cancelled;
-    private Values inherited = Values.empty();
+    private AttemptIdentity executionAttempt;
+    private java.util.function.Function<Runnable, CancellationRegistration> cancellationActions;
+    private TaskEventSink eventSink = TaskEventSink.unavailable();
+    private boolean eventsInitialized;
+    public void initializeEvents(TaskEventSink sink) {
+        var target = current(); if (target.eventsInitialized) throw new IllegalStateException("Task events already initialized");
+        target.eventSink = java.util.Objects.requireNonNull(sink, "sink"); target.eventsInitialized = true;
+    }
+    public TaskEventSink events() { return current().eventSink; }
+    public TaskStateAccess state() { return events().state(); }
+    public GraphEvolutionAccess evolution() { return events().evolution(); }
+
+    public MerakTaskContext(AttemptIdentity attempt, Values parameters, java.util.Map<String, Values> inputs,
+                            java.util.function.BooleanSupplier cancelled) {
+        this(java.util.Objects.requireNonNull(attempt, "attempt").node().runId(), attempt.node().nodeId(), parameters, inputs, cancelled);
+        executionAttempt = attempt;
+    }
+    public MerakTaskContext(AttemptIdentity attempt, Values parameters, java.util.Map<String, Values> inputs,
+                            java.util.function.BooleanSupplier cancelled,
+                            java.util.function.Function<Runnable, CancellationRegistration> cancellationActions) {
+        this(attempt, parameters, inputs, cancelled);
+        this.cancellationActions = java.util.Objects.requireNonNull(cancellationActions, "cancellationActions");
+    }
+    /** 在外部操作开始前登记；容量不足会拒绝。动作在取消/失败时异步请求，正常完成会撤销。 */
+    public CancellationRegistration onCancellation(Runnable action) {
+        java.util.Objects.requireNonNull(action, "action");
+        var register = current().cancellationActions;
+        if (register == null) throw new UnsupportedOperationException("Manual context has no cancellation action scope");
+        return register.apply(action);
+    }
+    /** 引擎中的上下文提供确切尝试；手工构造的兼容上下文可能没有此身份。 */
+    public java.util.Optional<AttemptIdentity> attemptIdentity() { return java.util.Optional.ofNullable(current().executionAttempt); }
 
     public MerakTaskContext(java.util.UUID id, String nodeId, Values parameters,
                             java.util.Map<String, Values> inputs, java.util.function.BooleanSupplier cancelled) {
@@ -252,7 +312,7 @@ public class MerakTaskContext extends TaskContext {
         this.namedInputs = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(inputs));
         this.cancelled = java.util.Objects.requireNonNull(cancelled, "cancelled");
         java.util.Map<Integer, Option<merak.core.base.ValueMap>> numeric = new java.util.LinkedHashMap<>();
-        inputs.forEach((name, value) -> numeric.put(numericIndex(name, numeric.size()), Option.of(value.toValueMap())));
+        merak.internal.InputAliases.indexes(inputs.keySet()).forEach((index, name) -> numeric.put(index, Option.of(inputs.get(name).toValueMap())));
         setInputValueMap(numeric);
         setExecutionContext(this);
     }
@@ -261,6 +321,12 @@ public class MerakTaskContext extends TaskContext {
     public java.util.UUID jobId() { return current().executionId; }
     public String nodeId() { return current().executionNodeId; }
     public Values parameters() { return current().executionParameters; }
+    public Values boundInputs() { return current().boundInputs; }
+    public void initializeBoundInputs(Values values) {
+        MerakTaskContext context = current();
+        if (context.boundInputsInitialized) throw new IllegalStateException("Bound inputs already initialized");
+        context.boundInputs = java.util.Objects.requireNonNull(values, "boundInputs"); context.boundInputsInitialized = true;
+    }
     public java.util.Map<String, Values> inputs() { return current().namedInputs; }
     public Values input(String predecessor) {
         Values value = inputs().get(predecessor);
@@ -275,25 +341,108 @@ public class MerakTaskContext extends TaskContext {
     public void setResult(String key, Object value) { setResultObject(java.util.Objects.requireNonNull(key, "key"), java.util.Objects.requireNonNull(value, "value")); }
     public Values output() { return taskContext == null ? snapshotOutput() : taskContext.snapshotOutput(); }
     public Values result() { return taskContext == null ? snapshotResult() : taskContext.snapshotResult(); }
-    public Values inheritedResult() { return current().inherited; }
-    public void initializeInheritedResult(Values value) { inherited = java.util.Objects.requireNonNull(value, "value"); }
+    public Values inheritedResult() { return inheritedValues(); }
+    private merak.graph.NodeControls controls = merak.graph.NodeControls.defaults();
+    private java.util.Map<String, InputOutcome> inputOutcomes = java.util.Map.of();
+    private java.util.Optional<String> joinWinner = java.util.Optional.empty();
+    private java.util.Optional<java.util.Set<String>> selectedBranches = java.util.Optional.empty();
+    private boolean controlsInitialized;
+    public void initializeControls(merak.graph.NodeControls controls, java.util.Map<String, InputOutcome> inputs, java.util.Optional<String> winner) {
+        var target = current(); if (target.controlsInitialized) throw new IllegalStateException("Node controls already initialized");
+        target.controls = java.util.Objects.requireNonNull(controls, "controls"); target.inputOutcomes = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(inputs));
+        target.joinWinner = java.util.Objects.requireNonNull(winner, "winner"); target.controlsInitialized = true;
+    }
+    public java.util.Set<String> allowedBranches() { return current().controls.ports().keySet(); }
+    public java.util.Map<String, InputOutcome> inputOutcomes() { return current().inputOutcomes; }
+    public java.util.Optional<String> joinWinner() { return current().joinWinner; }
+    public void selectBranches(java.util.Set<String> branches) {
+        var target = current(); java.util.Set<String> selected;
+        if (target.evolutionRequest.isPresent()) throw new InvalidBranchSelectionException("Branch selection cannot be combined with graph evolution");
+        try { selected = java.util.Set.copyOf(branches); target.controls.validateSelection(selected); }
+        catch (IllegalArgumentException | NullPointerException invalid) { throw new InvalidBranchSelectionException("Selection must use this node's declared branch ports"); }
+        if (target.selectedBranches.isPresent()) throw new InvalidBranchSelectionException("Branch selection already supplied for this node attempt");
+        target.selectedBranches = java.util.Optional.of(selected);
+    }
+    public java.util.Optional<java.util.Set<String>> selectedBranches() { return current().selectedBranches; }
+    private java.util.Set<String> allowedFanOuts = java.util.Set.of();
+    private java.util.Optional<FanOutRequest> fanOutRequest = java.util.Optional.empty();
+    private boolean fanOutsInitialized;
+    public void initializeFanOuts(java.util.Set<String> names) {
+        var target = current(); if (target.fanOutsInitialized) throw new IllegalStateException("Fan-out declarations already initialized");
+        target.allowedFanOuts = java.util.Set.copyOf(names); target.fanOutsInitialized = true;
+    }
+    public java.util.Set<String> allowedFanOuts() { return current().allowedFanOuts; }
+    /** 节点末尾控制动作；子结果在本节点完成后提供给后继，不阻塞worker等待。 */
+    public void requestFanOut(FanOutRequest request) {
+        var target = current();
+        if (request == null || !target.allowedFanOuts.contains(request.definition()))
+            throw new InvalidFanOutRequestException("Fan-out request must name a declaration allowed by this node");
+        if (target.fanOutRequest.isPresent() || target.loopRequest.isPresent() || target.waitRequest.isPresent() || target.evolutionRequest.isPresent()) throw new InvalidFanOutRequestException("Dynamic control action already requested for this attempt");
+        target.fanOutRequest = java.util.Optional.of(request);
+    }
+    public java.util.Optional<FanOutRequest> requestedFanOut() { return current().fanOutRequest; }
+    private java.util.Set<String> allowedLoops = java.util.Set.of();
+    private java.util.Optional<LoopRequest> loopRequest = java.util.Optional.empty();
+    private boolean loopsInitialized;
+    public void initializeLoops(java.util.Set<String> names) {
+        var target = current(); if (target.loopsInitialized) throw new IllegalStateException("Loop declarations already initialized");
+        target.allowedLoops = java.util.Set.copyOf(names); target.loopsInitialized = true;
+    }
+    public java.util.Set<String> allowedLoops() { return current().allowedLoops; }
+    public void requestLoop(LoopRequest request) {
+        var target = current();
+        if (request == null || !target.allowedLoops.contains(request.definition())) throw new InvalidLoopRequestException("Loop request must name a declaration allowed by this node");
+        if (target.loopRequest.isPresent() || target.fanOutRequest.isPresent() || target.waitRequest.isPresent() || target.evolutionRequest.isPresent()) throw new InvalidLoopRequestException("Dynamic control action already requested for this attempt");
+        target.loopRequest = java.util.Optional.of(request);
+    }
+    public java.util.Optional<LoopRequest> requestedLoop() { return current().loopRequest; }
+    private java.util.Optional<WaitRequest> waitRequest = java.util.Optional.empty();
+    public void requestEventWait(WaitRequest request) {
+        var target = current();
+        if (target.waitRequest.isPresent() || target.loopRequest.isPresent() || target.fanOutRequest.isPresent() || target.evolutionRequest.isPresent())
+            throw new InvalidWaitRequestException("Dynamic control action already requested for this attempt");
+        target.waitRequest = java.util.Optional.of(java.util.Objects.requireNonNull(request, "request"));
+    }
+    public java.util.Optional<WaitRequest> requestedEventWait() { return current().waitRequest; }
+    private java.util.Optional<GraphEvolutionRequest> evolutionRequest = java.util.Optional.empty();
+    private java.util.Set<GraphEvolutionMode> evolutionModes = java.util.Set.of();
+    private boolean evolutionInitialized;
+    public void initializeGraphEvolution(java.util.Set<GraphEvolutionMode> modes) {
+        var target = current(); if (target.evolutionInitialized) throw new IllegalStateException("Graph evolution already initialized");
+        target.evolutionModes = java.util.Set.copyOf(modes); target.evolutionInitialized = true;
+    }
+    public void requestGraphEvolution(GraphEvolutionRequest request) {
+        var target = current(); java.util.Objects.requireNonNull(request, "request");
+        if (!target.evolutionModes.contains(request.mode())) throw new GraphEvolutionException(GraphEvolutionException.Reason.DISABLED);
+        if (target.evolutionRequest.isPresent() || target.waitRequest.isPresent() || target.loopRequest.isPresent() || target.fanOutRequest.isPresent() || target.selectedBranches().isPresent())
+            throw new GraphEvolutionException(GraphEvolutionException.Reason.INVALID_BOUNDARY);
+        target.evolutionRequest = java.util.Optional.of(request);
+    }
+    public java.util.Optional<GraphEvolutionRequest> requestedGraphEvolution() { return current().evolutionRequest; }
+    public void initializeInheritedResult(Values value) {
+        initializeInheritedValues(java.util.Objects.requireNonNull(value, "value"));
+    }
     public void publishAdaptedValues(Values output, Values result) { importExecutionValues(output, result); }
 
-    private static int numericIndex(String id, int fallback) {
-        try { return Integer.parseInt(id.startsWith("node.") ? id.substring(5) : id); }
-        catch (NumberFormatException ignored) { return fallback; }
-    }
     private static merak.core.task.TaskNode<?> createNode(String id, java.util.Map<String, Values> inputs) {
         java.util.Objects.requireNonNull(id, "nodeId"); java.util.Objects.requireNonNull(inputs, "inputs");
         var node = merak.core.task.tasknode.SerialPipelineTaskNode.create(id);
-        java.util.List<Integer> indexes = new java.util.ArrayList<>();
-        inputs.keySet().forEach(name -> indexes.add(numericIndex(name, indexes.size())));
-        node.setTaskNodeIndex(numericIndex(id, 1)).setInEdgeIndexes(indexes.stream().mapToInt(Integer::intValue).toArray());
+        var indexes = merak.internal.InputAliases.indexes(inputs.keySet());
+        node.setTaskNodeIndex(merak.internal.InputAliases.index(id).orElse(merak.core.task.TaskNode.NULL_TASK_ID))
+                .setInEdgeIndexes(indexes.keySet().stream().mapToInt(Integer::intValue).toArray());
         return node;
     }
     private static merak.core.job.JobContext createJob(Values parameters) {
         var job = new merak.core.job.JobContext();
         var param = new JobParameter(); param.replace(java.util.Objects.requireNonNull(parameters, "parameters").toValueMap());
-        job.setParam(param); return job;
+        job.setParam(param.freeze()); return job;
+    }
+
+    public void initializeJobMetadata(String name, merak.MerakConfigurator configuration, ExtData ext) {
+        var job = getJobContext();
+        job.setConf(configuration.toBuilder().build()); job.setExtData(ext);
+        var info = merak.core.job.JobInfo.builder().jobName(name)
+                .jobManager(new JobManager(configuration, name)).jobContext(job).build();
+        job.setJobInfo(info);
     }
 }

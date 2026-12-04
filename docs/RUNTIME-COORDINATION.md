@@ -1,0 +1,143 @@
+# 统一运行协调
+
+T03-01已实现。`internal.ExecutionCoordinator`是同一JobActor调用的状态逻辑，不是另一个执行后端，也不对宿主提供独立run入口。它只处理冻结图、ready队列、依赖计数、在途节点、已成功贡献和一次终态提交。
+
+`takeReady(window)`只返回不可变激活描述，不调用任务工厂；输入保留直接依赖声明序，祖先贡献按图声明序合并。`complete`拒绝未知、未启动、重复及终态后的消息，只有成功贡献会发布；失败时保留此前成功节点。`terminate`只返回一次终态，成功要求全部节点成功。正常已完成节点的stop不使运行失败，意外在途停止产生失败。
+
+JobActor仍是唯一串行owner，调用这些转换后执行Actor创建/停止、计时器和工作登记操作。终态描述生成后，先取消计时器并封闭WorkScope，再向Guardian发布冻结结果。worker只发送完成消息，不直接改协调状态。运行状态、有界编译和接收至执行的总预算已接入同一JobActor；节点状态、重试、异步等待和子运行预算继续按后续任务验收。
+
+纯协调测试不启动Actor或线程，且任务工厂只要被调用就失败，覆盖稳定顺序、窗口、重复/未知/未启动/迟到、部分结果、取消与单终态。T03-01的历史验收为272库+3默认消费者+3宿主消费者；后续候选按TASKS.md的更新批次核对，不据旧批次裁定尚未实现的P2/P3能力。
+
+## 完成消息身份与修订
+
+节点实例使用`NodeIdentity(runId, path, nodeId, iteration)`；`path`是逻辑运行路径，静态图为`/`，轮次为0，不能将其解释为磁盘路径。每次激活发出独立`AttemptIdentity`，包含尝试序号、随机token、owner epoch和创建修订号。当前静态执行仅产生第1次尝试、epoch 0；重试和持久owner接管仍需后续任务实现，不能据此宣称支持。
+
+完成消息同时携带随机event ID和确切attempt，意外Actor停止也携带attempt。校验顺序为终态、run、节点存在、路径/轮次、epoch、已签发attempt、已接受event、在途状态。身份完全匹配后才允许提交贡献、释放后继和生成终态。并行节点比较自己的创建修订，不能与owner此刻的最新修订比较。
+
+`revision`在激活、worker开始、等待/退避状态改变、接受完成及提交终态时递增；引擎`lastSequence`同时覆盖运行/节点状态事件和被拒绝消息，与事件历史使用同一owner序号。重复event与同attempt的新event分别记为`DUPLICATE_EVENT`和`DUPLICATE_COMPLETION`，错误身份、未运行及终态后完成有独立原因。拒绝只推进诊断序号与原因计数，不改变执行修订、输出或依赖。仅成功接受的event进入去重表，错误消息的随机ID不会被保留；不重试的静态图去重表上限为节点数，后续重试必须同时限制尝试数。
+
+`JobHandle.identitySnapshot()`返回不可变协议快照，包含最后一个attempt、接受完成数和按原因聚合的拒绝数，不复制全部节点表。旧快照在后续转换后保持不变；每次发布的协议快照空间与图大小无关。`MerakTaskContext.attemptIdentity()`在直接任务、策略和生命周期视图中指向同一次尝试。手工创建的兼容上下文和旧三参JobHandle返回空Optional，不能伪造引擎身份。
+
+JobActor停止后发往它的消息由Actor系统处理，不能计入已停止owner的协议拒绝计数；快照不承诺统计Actor系统的dead letter。运行状态由`JobHandle.snapshot()`提供，节点由`nodeSnapshots()`提供，元数据事件由`events()/observe()`提供。
+
+## 运行生命周期与编译
+
+接收时生成runId、ACCEPTED快照和计时起点。JobActor尚无编译图时同样是运行owner，转为COMPILING后通过独立有界编译WorkScope调用parser/scheduler；工作线程只发送Compiled消息。owner收到未过期的成功编译结果后，才创建ExecutionCoordinator并进入RUNNING。编译失败、池饱和、超时和取消均有同一个结果通道，不会建立第二种执行器。
+
+运行转换表允许ACCEPTED到COMPILING，COMPILING到RUNNING，RUNNING与WAITING互转；活动状态均可FAILED/TIMED_OUT/CANCELLED，只有RUNNING或WAITING可以SUCCEEDED。WAITING是状态合同，实际等待来源随异步/事件能力实现；不能仅据枚举声称支持持久等待。正常转换由JobActor调用；Actor系统异常终止后的兜底只能CAS提交一次终态。任何终态都不可恢复为活动状态。
+
+RunSnapshot仅保存状态与transitionCount，不保留无界历史。节点协议revision独立统计节点激活、完成与终态提交；运行状态转换次数不能解释为节点协议修订。公开快照不调用用户代码，不向owner注册同步观察回调。
+
+编译池默认2线程、4096排队项，均可配置；自有池与worker一同在启动失败、系统终止和close时回收。编译中的Job计入活动配额。取消先封闭编译和执行登记，再发布终态；移除排队编译，向在跑编译请求中断。忽略中断的扩展仍占原编译线程，不允许生成额外线程绕过上限。其迟到消息在终态或过期检查前不能创建Coordinator、节点Actor或业务工作。
+
+编译扩展在引擎启动时固定到ExtensionRegistry快照。默认及新工厂每次创建parser/scheduler，
+旧共享单例通过弱身份索引串行调用，锁等待同样受取消和总deadline中断；不会临时增线程。
+编译和节点worker同步调用栈的静态兼容解析读取所属快照，finally恢复借入线程状态。
+扩展工厂不在owner或启动时试构造，具体合同和迁移见[实例扩展](EXTENSION-REGISTRY.md)。
+
+GraphPlan将旧策略内部逻辑Task逐项描述并计入任务规模，executionFactoryCount另列
+外层工厂数。声明式节点工厂在worker接收冻结声明并核对结构、Task类型和管理元数据。
+标准串行节点随后在原Pipeline展开生命周期任务，内部AsyncTask等待/续跑复用原机制；
+没有增加Actor或调度器。自定义整段executeTaskPipeline覆写保留同步合同，声明包含
+AsyncTask时在编译期拒绝，具体迁移与逐任务收尾见[异步任务合同](ASYNC-TASKS.md)。
+
+DeadlineBudget以接收时nanoTime与差值计算剩余，0为无限；支持负基点、long边界换向和跨日分段唤醒。编译结果、节点完成及后继调度均复核该预算，不依赖Deadline消息恰好先到。当前已证明接收/编译排队/编译/工作排队/执行共享预算，重试退避、异步等待和子运行仍需后续实际流程验收，T03-05保持进行中。
+
+## 节点与尝试状态合同
+
+`NodeLifecycle`是ExecutionCoordinator使用的纯状态转换合同，没有执行或提交工作入口。初始节点为READY或PENDING；协调器分发尝试后为QUEUED，worker发送带attempt的NodeStarted后进入RUNNING。NodeActor的入队拒绝可直接使QUEUED尝试失败。成功依赖贡献到齐才把PENDING后继置为READY；任务失败节点为FAILED，其余未终结节点为CANCELLED；总超时使所有未终结节点TIMED_OUT。已成功节点保留成功状态及贡献。
+
+ASYNC_WAIT和WAITING_EVENT保留当前attempt，可回到RUNNING或终结；RETRY_WAIT保留已失败attempt，不能释放后继。纯协调协议接受重试后，只有匹配该失败attempt的退避释放才能再次READY；下一次激活分配递增序号、新UUID和新创建修订。旧attempt的完成、开始或退避消息不能修改新attempt。取消RETRY_WAIT节点只取消节点，不把先前已失败attempt改成CANCELLED。
+
+`JobHandle.nodeSnapshots()`按图声明序返回只读节点索引，每节点包含身份、节点状态、尝试总数和最近尝试快照。发布一次状态只替换该节点的AtomicReference，调度过程不反复复制全图；全图查询由调用方按需触发，跨节点读取不是事务快照。索引不保留无界尝试历史；调用方已取得的旧快照保持原状态。编译未成功和旧手工句柄没有节点索引。
+
+关闭时Guardian向各JobActor请求取消，等待其提交终态后再确认关闭，因此节点状态与部分结果也由正常owner生成。系统异常终止后，运行时只对尚无终态的剩余节点做取消/超时兜底，不覆盖已终结节点。
+
+T03-04固定并测试以上状态合同，不等于已开放重试策略、异步任务、外部事件或路由跳过API。实际重试触发/退避/新上下文及异步与事件工作登记仍按T05及后续任务实施。SKIPPED目前只在纯节点合同中合法，静态默认运行不会自行跳过节点。
+
+## 资源所有权与关闭预算
+
+worker/compiler可借入两个独立的有界ThreadPoolExecutor，需匹配配置线程/队列限制并使用AbortPolicy。引擎快照保留池引用但不取得所有权；只有自行创建的池才在启动失败、系统异常终止或close中shutdownNow。WorkScope只取消自己登记的Future并移除对应排队项，不清空宿主队列或中断宿主其它任务。
+
+WorkCounters按运行时共享，WorkScope的单个任务使用未登记/排队/在跑/结束phase转换维护计数。取消排队或入队失败回退只扣除一次；在跑Future被cancel后，即使Future已done，只要业务忽略中断仍未返回，就继续计入running。宿主线程池getActiveCount不再用于引擎负载统计，防止把其它应用任务算进来。
+
+close停止接收后向Guardian请求各owner取消，接收终态，再停止Actor系统并等待自有池。所有等待共用一个DeadlineBudget，closeTimeoutMillis默认10秒，不对每个阶段重置。等待时记录并清除中断以继续有界清理，退出恢复中断标志；幂等close不重复提交工作。Actor协调或系统终止超时会明确抛出关闭错误；自有业务不响应中断时仅等待总预算，不能宣称其线程已经停止。
+
+resource-ownership-full历史批次只证明内存取消关闭、所有权和总等待预算，不裁定外部动作与子运行。T03-08的持久暂停关闭仍待持久能力，外部取消登记见下节，均不据资源批次提前关闭整项。
+
+## 外部取消动作登记
+
+每个物化尝试由WorkScope创建一个CancellationScope，任务上下文与策略视图通过同一入口登记。父scope先封闭提交，子scope在同一取消信号下封闭登记，然后取消已登记Future。JobActor在计时器、编译/执行scope均封闭后才发布RunSnapshot终态和结果；公开节点/协议诊断快照不是跨视图事务，不能据单个节点状态替代运行完成结果。
+
+CancellationDispatcher是独立有界取消执行面，不是调度或执行后端。登记占用一个预留名额；名额覆盖等待取消、实际排队及执行整个生命周期。总名额只取queueCapacity，不再加worker数，避免某动作释放登记到worker真正退场之间出现无法兑现的队列容量。取消只把已预留动作提交专用池，禁止CallerRuns；动作成功/抛错后释放名额，正常任务完成及显式撤销也释放未触发名额。
+
+slot的原子phase在登记、已分发、完成和已撤销间单向转换，取消与撤销竞争最多一个动作生效。父关闭与业务登记竞争共用子scope锁；关闭先取得取消信号时，后来的登记明确拒绝。子scope从父集合摘除在子锁之外执行，避免父关闭与工作线程正常完成形成锁反序。已完成尝试不会因后继失败再次触发旧动作。
+
+取消动作只在专用线程进入关联MDC；其Throwable被单独计数，保留运行原始失败或取消原因。动作执行不承诺远端停止、外部回滚或exactly-once效果。外部操作应在登记成功后发起，并自行处理操作句柄与取消的交接；后续AsyncTask适配还需要把返回stage/取消句柄的迟到交接接入同一登记，不能用当前同步测试代替该验收。
+
+引擎关闭后不接收新登记，已预留动作继续排空；所有名额释放后才关闭取消池。预算内可等待排空，预算耗尽不丢弃已经请求的取消动作。慢动作和取消失败通过CancellationStatistics观测，容量满的新登记失败并由同一任务结果链返回，不在Actor线程执行失败处理业务。
+
+本批仍不关闭T03-07：子运行登记、实际异步stage交接与未来重试计时器还需对应功能实现和流程证据。T03-08持久暂停关闭也保持待办。
+
+## 有界结果视图、回调与事件
+
+内部结果Future不暴露给业务，只连接框架的非阻塞入队动作；运行标记由框架在该结果公开前释放。JobHandle.await直接读内部结果。每次提交预留首个公共视图的发布容量，额外未完成视图另行准入；发布面饱和时新运行在业务前拒绝。公共视图在独立有界发布池完成，用户对视图的取消/改写不能修改内部结果。
+
+CallbackFuture将默认同步及不带Executor的Async延续统一到预留容量的回调面，显式Executor保持宿主语义；跳过/取消的延续释放未用登记。JDK Either优化可能产生另一输入类型的普通Future，返回路径会重新包装，避免丢失后续亲和性。JDK静态组合仍由JDK管理，其同步回调可能占发布线程，但不能占Actor或无限排队。
+
+EventJournal只保留有界元数据，运行/节点/拒绝事件在owner提交时分配序号。NodeSnapshotIndex发布节点状态时只追加元数据，不复制业务输出。拒绝事件不保留未经验证的attempt或节点字符串。运行身份快照lastSequence与事件序号对齐；观察者错误与丢弃计数独立更新，不修改执行revision。
+
+EventHub在登记时预留每观察者一个调度名额，每个观察者有独立有界邮箱并串行消费。历史与邮箱都丢弃最旧项并计数，订阅先重放再接实时事件；用户函数只在观察面执行。退订清理排队邮箱并释放未执行名额，当前回调可完成，终态后自动排空。回调和观察者调用close时不等待自己的工作线程；三个执行面在同一关闭预算内排空已有登记。
+
+公开配置、关闭边界和计数口径详见[OBSERVATION.md](OBSERVATION.md)。这些组件只发布原有协调器的结果和状态，不执行Task或创建另一条调度链；实际异步图任务与持久事件续读仍由后续任务实现。
+
+## 节点准入与Actor额度
+
+RuntimeResourceBudget是当前ActorRuntime共享的资源账本，不执行任务，也没有提交运行入口。RunResources按runId登记节点数和节点Actor许可，所有准入、授予和归还均有同步边界；重复seal/close/lease.close不会重复扣减。资源账本只调用框架的合并唤醒动作，不运行用户函数。
+
+接收前用已知代码图或策略Dag节点数准入，再复制输入。异步编译在得到scheduler产物后、构造统一图前核对产物节点量；编译返回前再次复核该运行仍能登记。保留额度取输入与产物的较大值，直到运行停止才释放，不因优化缩小提前归还。每运行节点上限默认10000，所有活动运行节点上限默认1000000；已知输入超限同步拒绝，已接收后的产物超限返回FAILED，均不创建业务任务。
+
+节点Actor许可默认总量4096。JobActor先看ready与在途窗口，再获取许可，成功后只取一个激活描述并spawn；未获许可的节点保持READY，没有尝试身份。NodeCompleted冻结贡献并请求停止，许可必须等NodeStopped/DeathWatch后才能归还，避免快速后继与正在停止的Actor叠加突破额度。父JobActor的PostStop及Guardian的Stopped提供幂等兜底，覆盖尚未setup或终止消息尚未处理的情况。
+
+等待运行使用有界FIFO队列，默认1024项，每运行最多一个登记。额度归还只唤醒队首，JobActor用AtomicBoolean合并重复消息；再次申请会复核队首与剩余额度。获得许可后再次等待需重新排在队尾，取消队首会把可用许可的通知转交下一运行。没有ready节点或每Job窗口已满时移除旧等待登记，防止无工作运行占队首。队列满产生明确失败；等待仍共享接收时的DeadlineBudget，不创建轮询线程或sleep。
+
+publish先seal运行，禁止迟到物化与编译准入，并移除等待登记；已存在的许可仍保留。Guardian收到Finished后保存冻结结果、请求父Actor停止，收到Stopped才释放父额度并交付结果。父额度由maxActiveJobs限制，从spawn前持续到实际终止。JobHandle.await返回时本运行的Actor及节点登记已回收；业务忽略中断时，其原工作线程仍按WorkCounters计量，不能把Actor许可释放解释为业务线程已经退出。
+
+ResourceStatistics将节点总数、节点Actor预留、实际物化、父Actor预留及等待数分开；grants/releases包含尚未setup就取消的预留。父Actor停止前运行仍占活动Job名额，关闭也等待Stopped后才确认。异步等待另有原总账持有的本地续跑登记及外部操作类别/总量额度，取消确认合同见[ASYNC-TASKS.md](ASYNC-TASKS.md)。T03-10仍为进行中：动态子运行、事件等待和持久暂停还需接入同一账本并验证。
+
+## 累计尝试与事件去重空间
+
+`maxAttemptsPerRun`默认100000，限制一次运行从开始到结束累计预留的尝试数，
+包括成功、失败、重试和已经停止的节点尝试。`maxRetainedAttemptRecords`默认1000000，
+限制本引擎所有活动运行保留的累计尝试记录。两个配置必须为正整数，属于运行资源
+准入配置，未修改JSON图字段、声明hash或GraphPlan格式6。
+
+JobActor取得节点Actor许可后、向协调器签发AttemptIdentity之前，在同一RunResources
+及RuntimeResourceBudget中预留一次记录。满时归还刚取得的Actor许可并返回FAILED，
+cause为RejectedExecutionException；不创建该次身份、Actor或Task工厂，不继续重试。
+已经成功节点的部分结果沿用原合同保留。原运行时间预算仍生效，重试退避不占worker。
+本限额是累计工作预算，不是并发窗口：前一个节点已停止或重试失败不会返还累计配额。
+
+协议继续保存该运行全部已接纳事件UUID，拒绝跨节点重复事件、旧尝试及重复完成。
+去重表改为UUID集合，不再为每条事件强引用历史AttemptIdentity。每次尝试至多接纳
+一个完成或重试事件，因此已接纳UUID数量不超过已预留尝试数；拒绝流量只增加常数
+空间的枚举计数，不保留外来event/attempt。节点快照及issued只保留各节点最近尝试。
+由此，活动运行累计事件元数据同时受单运行和引擎总配额限制；没有通过淘汰旧UUID
+改变去重语义。它限制框架记录数量，不宣称任意业务对象、输入或结果载荷按字节有界。
+
+seal禁止新的尝试登记；正常、失败、取消和超时均由原Guardian等Stopped后通过
+RunResources.close幂等归还保留记录。未完成的外部请求仍受独立操作额度约束，
+释放本地尝试记录不表示远端停止。查询`engine.resourceStatistics()`新增
+retainedAttemptRecords、maxAttemptsPerRun、maxRetainedAttemptRecords及
+attemptAdmissionRejections。旧ResourceStatistics构造器保留并为新增字段填0。
+
+独立JAR示例`examples/consumer/src/main/java/example/AttemptAdmissionExample.java`
+用三节点链及累计上限2，验证第三个工厂未调用、已成功部分结果仍为42、记录及Actor
+额度归还。43项定向验证覆盖100次重试后拒绝、跨运行共享及回收、重复close/seal、
+并发申请、整数最大边界、取消与未知外部请求分开、完整事件拒绝合同。
+
+最终`attempt-record-admission-full`：JDK17/21各537库+15默认+15宿主版本消费者
+零失败/错误/跳过，JDK21行4112/4393、分支2566/2997，覆盖率门禁通过。
+完整报告SHA-256：`7aa5bc5371b6ebf90170c569a9ed96a7b2f9a15a650aa1a68ab21d44682f57d8`。
+JDK21 JAR SHA-256：`3a6e32655811fe9de0b50f7ac4b1ae644c421c7db96fe1d5565938466513446c`。
+动态图、外部事件等待、持久暂停仍需后续专门资源合同，不据此关闭T03-10全项。

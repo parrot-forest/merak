@@ -10,6 +10,12 @@ import lombok.extern.slf4j.Slf4j;
 public class ValueMap {
     private Object value = null;
     private Map<String, Object> valueMap;
+    private boolean frozen;
+
+    protected final void freezeValues() { frozen = true; }
+    private void requireMutable() {
+        if (frozen) throw new UnsupportedOperationException("Values are immutable; create a mutable copy before modifying them");
+    }
 
     public ValueMap() {
         valueMap = new HashMap<>();
@@ -20,11 +26,13 @@ public class ValueMap {
     }
 
     public void replace(ValueMap other) {
+        requireMutable();
         this.value = other.value;
         this.valueMap = new HashMap<>(other.valueMap);
     }
 
     public void from(ValueMap other) {
+        requireMutable();
         this.value = other.value;
         this.valueMap.putAll(other.valueMap);
     }
@@ -32,14 +40,17 @@ public class ValueMap {
     public int getSize() {
         return valueMap.size();
     }
+    public boolean containsKey(String key) { return valueMap.containsKey(key); }
     public Map<String, Object> snapshot() { return new HashMap<>(valueMap); }
     public Object defaultValue() { return value; }
 
     public void setObject(Object value) {
+        requireMutable();
         this.value = value;
     }
 
     public void setObject(String key, Object value) {
+        requireMutable();
         valueMap.put(key, value);
     }
 
@@ -53,16 +64,15 @@ public class ValueMap {
 
     public Option<Object> getObject(String key) {
         return Option.of(getObjectOrElseThrow(key)
-                .onFailure(e -> log.warn("getObject failed e:", e))
                 .getOrNull());
     }
 
     public void setInteger(int value) {
-        this.value = value;
+        setObject(value);
     }
 
     public void setInteger(String key, int value) {
-        valueMap.put(key, value);
+        setObject(key, value);
     }
 
     public Try<Integer> getIntegerOrElseThrow(String key) {
@@ -75,16 +85,15 @@ public class ValueMap {
 
     public Option<Integer> getInteger(String key) {
         return Option.of(getIntegerOrElseThrow(key)
-                        .onFailure(e -> log.warn("getInteger failed e:", e))
                 .getOrNull());
     }
 
     public void setBoolean(boolean value) {
-        this.value = value;
+        setObject(value);
     }
 
     public void setBoolean(String key, boolean value) {
-        valueMap.put(key, value);
+        setObject(key, value);
     }
 
     public Try<Boolean> getBooleanOrElseThrow(String key) {
@@ -97,16 +106,15 @@ public class ValueMap {
 
     public Option<Boolean> getBoolean(String key) {
         return Option.of(getBooleanOrElseThrow(key)
-                .onFailure(e -> log.warn("getBoolean failed e:", e))
                 .getOrNull());
     }
 
     public void setString(String value) {
-        this.value = value;
+        setObject(value);
     }
 
     public void setString(String key, String value) {
-        valueMap.put(key, value);
+        setObject(key, value);
     }
 
     public Try<String> getStringOrElseThrow(String key) {
@@ -119,16 +127,15 @@ public class ValueMap {
 
     public Option<String> getString(String key) {
         return Option.of(getStringOrElseThrow(key)
-                .onFailure(e -> log.warn("getString failed e:", e))
                 .getOrNull());
     }
 
     public void setLong(long value) {
-        this.value = value;
+        setObject(value);
     }
 
     public void setLong(String key, long value) {
-        valueMap.put(key, value);
+        setObject(key, value);
     }
 
     public Try<Long> getLongOrElseThrow(String key) {
@@ -141,16 +148,15 @@ public class ValueMap {
 
     public Option<Long> getLong(String key) {
         return Option.of(getLongOrElseThrow(key)
-                .onFailure(e -> log.warn("getLong failed e:", e))
                 .getOrNull());
     }
 
     public void setDouble(double value) {
-        this.value = value;
+        setObject(value);
     }
 
     public void setDouble(String key, double value) {
-        valueMap.put(key, value);
+        setObject(key, value);
     }
 
     public Try<Double> getDoubleOrElseThrow(String key) {
@@ -163,15 +169,11 @@ public class ValueMap {
 
     public Option<Double> getDouble(String key) {
         return Option.of(getDoubleOrElseThrow(key)
-                .onFailure(e -> log.warn("getDouble failed e:", e))
                 .getOrNull());
     }
 
     @Override
     public String toString() {
-        return "ValueMap{" +
-                "value=" + value +
-                ", valueMap=" + valueMap +
-                '}';
+        return "ValueMap{size=" + valueMap.size() + ", hasDefault=" + (value != null) + ", frozen=" + frozen + '}';
     }
 }

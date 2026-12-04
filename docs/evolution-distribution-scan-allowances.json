@@ -1,0 +1,18 @@
+{
+  "artifacts/merak-1.0.0-SNAPSHOT-javadoc.jar!/help-doc.html": {
+    "sha256": "b6f16c1d49237dece604bdfc18ec16073e2e63d6efb1e1f44b0d8005f9d53c68",
+    "reason": "当前JDK标准帮助页Deprecated API段的普通英文建议用词；已逐行核对，不是组织或项目来源标识，保留生成原文。"
+  },
+  "artifacts/merak-1.0.0-SNAPSHOT-javadoc.jar!/legal/jquery.md": {
+    "sha256": "0716943682c624fd2f49b3a718a2ed4d6386e872fe741f1c759573ae24509d3e",
+    "reason": "JDK附带第三方法律文本的普通英文建议用词，字节与旧审查一致；不是来源命名空间，保留法律原文。"
+  },
+  "artifacts/merak-1.0.0-SNAPSHOT-javadoc.jar!/legal/ADDITIONAL_LICENSE_INFO": {
+    "sha256": "a69bce275ba7a3570af6579cb0f55682cd75fedfcd49e0e8e9022270c447c916",
+    "reason": "JDK附带法律说明的普通英文建议用词，字节与旧审查一致；不是来源命名空间，保留法律原文。"
+  },
+  "artifacts/merak-1.0.0-SNAPSHOT-javadoc.jar!/legal/jqueryUI.md": {
+    "sha256": "bb0a0e89ebd824df714516bf64b9101c62081e4b376f00f929a58c09555bf111",
+    "reason": "JDK附带第三方法律文本的普通英文建议用词，字节与旧审查一致；不是来源命名空间，保留法律原文。"
+  }
+}

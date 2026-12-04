@@ -57,7 +57,11 @@ public interface TaskNode<T> {
     void onEnd(TaskContext ctx);
     void onInput(int inputIdx, T input);
     boolean onReady();
+    /** @deprecated 静态图不调用此路由钩子，覆写会在编译期拒绝；使用图依赖。 */
+    @Deprecated(since = "1.0", forRemoval = false)
     <E> List<TaskNodeEdge<E>> onToOutNode(List<TaskNodeEdge<E>> outNodeRefs);
+    /** @deprecated 静态图不发送monitor消息；启用monitor会在业务执行前拒绝。 */
+    @Deprecated(since = "1.0", forRemoval = false)
     <E, M> boolean onExecuteTaskMonitor(TaskNodeEdge<E> supervise, M msg);
     void onSendTaskOutput(TaskContext ctx, TaskOutput<T> output);
     void onReceiveTaskInputs(TaskContext ctx, TaskInputs<T> inputs);

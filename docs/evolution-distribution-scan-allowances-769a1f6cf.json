@@ -1,0 +1,18 @@
+{
+  "artifacts/merak-1.0.0-SNAPSHOT-javadoc.jar!/help-doc.html": {
+    "sha256": "56b5527be7a2d9fccdba77213aed1206f618f2e8bf80831af5758c60b7ef3b57",
+    "reason": "与上一已审查JDK21标准帮助页逐行比较仅生成时间由10:40:36变为12:54:56；第182行仍为Deprecated API的普通英文建议用词，保留原文，仅允许当前精确字节。"
+  },
+  "artifacts/merak-1.0.0-SNAPSHOT-javadoc.jar!/legal/jquery.md": {
+    "sha256": "0716943682c624fd2f49b3a718a2ed4d6386e872fe741f1c759573ae24509d3e",
+    "reason": "JDK附带第三方法律文本的普通英文建议用词，字节与旧审查一致；不是来源命名空间，保留法律原文。"
+  },
+  "artifacts/merak-1.0.0-SNAPSHOT-javadoc.jar!/legal/ADDITIONAL_LICENSE_INFO": {
+    "sha256": "a69bce275ba7a3570af6579cb0f55682cd75fedfcd49e0e8e9022270c447c916",
+    "reason": "JDK附带法律说明的普通英文建议用词，字节与旧审查一致；不是来源命名空间，保留法律原文。"
+  },
+  "artifacts/merak-1.0.0-SNAPSHOT-javadoc.jar!/legal/jqueryUI.md": {
+    "sha256": "bb0a0e89ebd824df714516bf64b9101c62081e4b376f00f929a58c09555bf111",
+    "reason": "JDK附带第三方法律文本的普通英文建议用词，字节与旧审查一致；不是来源命名空间，保留法律原文。"
+  }
+}

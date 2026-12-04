@@ -24,9 +24,7 @@ public class StrategyTaskTest {
     public void taskId() {
         StrategyTask task = TaskFactory.newTask(StrategyTask.TASK_TYPE, "testjob")
                 .getOrElseGet(e -> {throw (RuntimeException)e;}).cast();
-        assertTrue(Try.run(task::taskId)
-                .andThen(() -> {throw new RuntimeException("not assert?");})
-                .onFailure(RuntimeException.class, e -> {throw e;}).isFailure());
+        assertThrows(IllegalStateException.class, task::taskId);
 
         task.setStrategyName("hello");
         assertEquals(task.taskId(), "hello_testjob-strategy_task-1");
@@ -40,12 +38,7 @@ public class StrategyTaskTest {
     public void setStrategyName() {
         StrategyTask task = new StrategyTask();
         task.initBaseTask();
-        try {
-            task.setStrategyName("test-name");
-        } catch (CheckNameException e) {
-        } catch (Exception e) {
-            fail();
-        }
+        assertThrows(CheckNameException.class, () -> task.setStrategyName("test-name"));
         assertInstanceOf(Task.class, task.setStrategyName("test_name"));
     }
 }

@@ -9,7 +9,6 @@ import merak.core.task.Task;
 import merak.core.task.TaskContext;
 import merak.util.CheckUtil;
 import io.vavr.control.Try;
-import org.apache.commons.lang3.StringUtils;
 
 @RegisterTask
 public class StrategyTask extends Task {
@@ -50,13 +49,13 @@ public class StrategyTask extends Task {
 
     @Override
     public Try<Void> verifyBeforeAddPipeline() {
-        if (getJobName() == null || StringUtils.isBlank(getJobName())) {
+        if (getJobName() == null || getJobName().isBlank()) {
             return Try.failure(new CheckException("JobName not name"));
         }
-        if (getStrategyName() == null || StringUtils.isBlank(getStrategyName())) {
+        if (getStrategyName() == null || getStrategyName().isBlank()) {
             return Try.failure(new CheckException(String.format("StrategyTask(%s) not name", getClass().getSimpleName())));
         }
-        if (taskId() == null || StringUtils.isBlank(taskId())) {
+        if (taskId() == null || taskId().isBlank()) {
             return Try.failure(new CheckException("StrategyTask not taskid"));
         }
         return Try.success(null);
@@ -64,7 +63,7 @@ public class StrategyTask extends Task {
 
     @Override
     public Try<Void> verifyBeforeAddJobInfo() {
-        if (getJobName() == null || StringUtils.isBlank(getJobName())) {
+        if (getJobName() == null || getJobName().isBlank()) {
             return Try.failure(new CheckException("JobName not name"));
         }
         return Try.success(null);
@@ -77,12 +76,12 @@ public class StrategyTask extends Task {
 
     @Override
     public String taskType() {
-        return TASK_TYPE;
+        return super.taskType();
     }
 
     @Override
     public String taskId() {
-        assert taskId != null;
+        if (taskId == null) throw new IllegalStateException("Strategy name has not been initialized");
         return taskId;
     }
 
@@ -109,6 +108,6 @@ public class StrategyTask extends Task {
     }
 
     public void strategyExecute(TaskContext ctx) {
-        throw new UnsupportedOperationException("strategyExecute not implemented yet.");
+        throw new UnsupportedOperationException("Override strategyExecute(TaskContext) or implement MerakStrategyTask.merakStrategyExecute");
     }
 }

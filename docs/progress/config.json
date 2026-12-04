@@ -3,10 +3,12 @@
   "project_name": "Merak（ActorAgentGraph）",
   "scope": "现有能力完整分析与优化、统一运行时、动态图、Agent、持久恢复及独立交付",
   "port": 8782,
+  "host": "127.0.0.1",
   "repositories": {
     "main": "."
   },
   "phases": {
+    "T13": "P10 运行时图生成、结构事务与Agent计划",
     "T00": "P0 现有能力完整分析、基线与设计合同",
     "T01": "P1 完整性与正确性修复",
     "T02": "P1A 现有能力全面优化与独立验收",
@@ -22,6 +24,276 @@
     "T12": "GitHub 提交"
   },
   "documents": {
+    "execution-stop-recovery": {
+      "name": "普通停止的原执行栈恢复合同",
+      "repository": "main",
+      "path": "docs/EXECUTION-STOP-FENCING-DESIGN.md"
+    },
+    "sdk-stop-recovery": {
+      "name": "SDK停止恢复合同与边界",
+      "repository": "main",
+      "path": "docs/SDK-STOP-RECOVERY.md"
+    },
+    "graph-evolution": {
+      "name": "运行时图生成与结构演进设计",
+      "repository": "main",
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-DESIGN.md"
+    },
+    "graph-evolution-acceptance": {
+      "name": "运行时动态图逐项验收与证据映射",
+      "repository": "main",
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-ACCEPTANCE.md"
+    },
+    "graph-evolution-implementation": {
+      "name": "运行时结构演进实施记录",
+      "repository": "main",
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-IMPLEMENTATION.md"
+    },
+    "graph-evolution-c20-review": {
+      "name": "C20生成工具及二次强杀审查（原件归档说明）",
+      "repository": "main",
+      "path": "docs/evidence/README.md"
+    },
+    "graph-evolution-c21-review": {
+      "name": "C21归档退休及历史绑定回收审查（原件归档说明）",
+      "repository": "main",
+      "path": "docs/evidence/README.md"
+    },
+    "graph-evolution-c22-review": {
+      "name": "C22全入口及串联宿主最终回归（原件归档说明）",
+      "repository": "main",
+      "path": "docs/evidence/README.md"
+    },
+    "graph-evolution-c23-review": {
+      "name": "C23成本和真实长稳执行验收（原件归档说明）",
+      "repository": "main",
+      "path": "docs/evidence/README.md"
+    },
+    "graph-evolution-cpu-review": {
+      "name": "静态分配与拓扑CPU复查证据",
+      "repository": "main",
+      "path": "docs/TOPOLOGY-CPU-INVESTIGATION.md"
+    },
+    "graph-evolution-usage": {
+      "name": "运行时动态图中文接入指南",
+      "repository": "main",
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md"
+    },
+    "task-composition": {
+      "name": "宿主组合任务、私有能力与显式结果合同",
+      "repository": "main",
+      "path": "docs/TASK-COMPOSITION.md"
+    },
+    "agent-graph-tools": {
+      "name": "生成图工具、逐次审批与原Agent费用账本",
+      "repository": "main",
+      "path": "docs/AGENT-GRAPH-TOOLS.md"
+    },
+    "graph-evolution-budget": {
+      "name": "递归结构成本、累计预算与句柄计量",
+      "repository": "main",
+      "path": "docs/GRAPH-EVOLUTION-BUDGET.md"
+    },
+    "graph-evolution-observability": {
+      "name": "初始计划、有效拓扑与有界操作查询",
+      "repository": "main",
+      "path": "docs/GRAPH-EVOLUTION-OBSERVABILITY.md"
+    },
+    "observability": {
+      "name": "运行指标、事件续读与关联上下文",
+      "repository": "main",
+      "path": "docs/OBSERVABILITY.md"
+    },
+    "qualification": {
+      "name": "最终候选性能与长期资源资格验证",
+      "repository": "main",
+      "path": "docs/RUNTIME-QUALIFICATION.md"
+    },
+    "source-exit": {
+      "name": "当前源码与迁移退出审计",
+      "repository": "main",
+      "path": "docs/SOURCE-EXIT-AUDIT.md"
+    },
+    "release-notes": {
+      "name": "独立制品中文交付说明",
+      "repository": "main",
+      "path": "RELEASE-NOTES.md"
+    },
+    "delivery": {
+      "name": "制品、公共独立构建与完整校验",
+      "repository": "main",
+      "path": "docs/DELIVERY.md"
+    },
+    "capabilities": {
+      "name": "现有能力与兼容合同",
+      "repository": "main",
+      "path": "docs/CURRENT-CAPABILITIES.md"
+    },
+    "architecture": {
+      "name": "调用链与数据所有权",
+      "repository": "main",
+      "path": "docs/CURRENT-ARCHITECTURE.md"
+    },
+    "api-contract": {
+      "name": "API与配置边界",
+      "repository": "main",
+      "path": "docs/API-CONTRACT.md"
+    },
+    "performance": {
+      "name": "优化前性能基线",
+      "repository": "main",
+      "path": "docs/PERFORMANCE-BASELINE.md"
+    },
+    "optimization": {
+      "name": "现有能力优化记录",
+      "repository": "main",
+      "path": "docs/CURRENT-OPTIMIZATION-REPORT.md"
+    },
+    "low-level-migration": {
+      "name": "低层兼容迁移",
+      "repository": "main",
+      "path": "docs/LOW-LEVEL-MIGRATION.md"
+    },
+    "runtime-coordination": {
+      "name": "统一运行协调合同",
+      "repository": "main",
+      "path": "docs/RUNTIME-COORDINATION.md"
+    },
+    "graph-plan": {
+      "name": "统一图结构计划与参数生成",
+      "repository": "main",
+      "path": "docs/GRAPH-PLAN.md"
+    },
+    "compilation-costs": {
+      "name": "图计划成本测量与有界缓存决策",
+      "repository": "main",
+      "path": "docs/COMPILATION-COSTS.md"
+    },
+    "node-execution-policy": {
+      "name": "节点执行预算、重试与身份迁移",
+      "repository": "main",
+      "path": "docs/NODE-EXECUTION-POLICY.md"
+    },
+    "async-tasks": {
+      "name": "异步任务、worker续跑与取消收尾",
+      "repository": "main",
+      "path": "docs/ASYNC-TASKS.md"
+    },
+    "branches-and-joins": {
+      "name": "条件分支、输入边终态与三类汇合",
+      "repository": "main",
+      "path": "docs/BRANCHES-AND-JOINS.md"
+    },
+    "fan-out": {
+      "name": "有限动态子图与共享运行时",
+      "repository": "main",
+      "path": "docs/FAN-OUT.md"
+    },
+    "loops": {
+      "name": "显式有界循环与累计预算",
+      "repository": "main",
+      "path": "docs/LOOPS.md"
+    },
+    "phase-exit-audit": {
+      "name": "P2-P6逐项退出审计",
+      "repository": "main",
+      "path": "docs/PHASE-EXIT-AUDIT.md"
+    },
+    "agent-runtime": {
+      "name": "Agent同一运行时接线设计",
+      "repository": "main",
+      "path": "docs/AGENT-RUNTIME-DESIGN.md"
+    },
+    "persistence-decision": {
+      "name": "JDBC持久恢复选型与接线顺序",
+      "repository": "main",
+      "path": "docs/adr/009-optional-jdbc-run-store.md"
+    },
+    "run-store": {
+      "name": "RunStore事务存储与明确边界",
+      "repository": "main",
+      "path": "docs/RUN-STORE.md"
+    },
+    "run-retention": {
+      "name": "存储迁移、归档与历史回收",
+      "repository": "main",
+      "path": "docs/RUN-RETENTION.md"
+    },
+    "durable-runtime": {
+      "name": "公开持久运行入口与提交确认",
+      "repository": "main",
+      "path": "docs/DURABLE-RUNTIME.md"
+    },
+    "durable-crash-tests": {
+      "name": "真实运行时强杀与驱动回退反例",
+      "repository": "main",
+      "path": "docs/DURABLE-CRASH-TESTS.md"
+    },
+    "task-state": {
+      "name": "原owner任务事务状态与预算快照",
+      "repository": "main",
+      "path": "docs/TASK-STATE.md"
+    },
+    "terminal-task-state": {
+      "name": "终态业务状态对账与迟到实际用量",
+      "repository": "main",
+      "path": "docs/TERMINAL-TASK-STATE.md"
+    },
+    "checkpoints": {
+      "name": "运行时快照组件与恢复边界",
+      "repository": "main",
+      "path": "docs/CHECKPOINTS.md"
+    },
+    "verification-corrections": {
+      "name": "历史验证范围更正记录",
+      "repository": "main",
+      "path": "docs/VERIFICATION-CORRECTIONS.md"
+    },
+    "graph-bindings": {
+      "name": "图输入输出绑定与schema合同",
+      "repository": "main",
+      "path": "docs/GRAPH-BINDINGS.md"
+    },
+    "graph-publication": {
+      "name": "图引用、版本发布与回退合同",
+      "repository": "main",
+      "path": "docs/GRAPH-PUBLICATION.md"
+    },
+    "strategy-metadata": {
+      "name": "旧策略流水线元数据与声明式工厂",
+      "repository": "main",
+      "path": "docs/STRATEGY-METADATA.md"
+    },
+    "task-registry": {
+      "name": "任务版本与配置schema合同",
+      "repository": "main",
+      "path": "docs/TASK-REGISTRY.md"
+    },
+    "extension-registry": {
+      "name": "引擎实例扩展与静态兼容合同",
+      "repository": "main",
+      "path": "docs/EXTENSION-REGISTRY.md"
+    },
+    "optimization-inventory": {
+      "name": "优化后源码与API清单（原件归档说明）",
+      "repository": "main",
+      "path": "docs/evidence/README.md"
+    },
+    "capability-inventory": {
+      "name": "来源能力逐项对账",
+      "repository": "main",
+      "path": "capability-inventory.json"
+    },
+    "current-inventory": {
+      "name": "P0源码与公开API清单",
+      "repository": "main",
+      "path": "current-analysis-inventory.json"
+    },
+    "optimization-backlog": {
+      "name": "逐领域优化发现",
+      "repository": "main",
+      "path": "optimization-backlog.json"
+    },
     "tasks": {
       "name": "总任务清单",
       "repository": "main",
@@ -78,19 +350,19 @@
       "path": "docs/evidence/README.md"
     },
     "timeout-report": {
-      "name": "超时工厂反例报告",
+      "name": "超时工厂反例报告（原件归档说明）",
       "repository": "main",
-      "path": "docs/evidence/result-contract-probe-v2/report.json"
+      "path": "docs/evidence/README.md"
     },
     "timeout-transcript": {
-      "name": "超时工厂反例原始输出",
+      "name": "超时工厂反例原始输出（原件归档说明）",
       "repository": "main",
-      "path": "docs/evidence/result-contract-probe-v2/transcript.txt"
+      "path": "docs/evidence/README.md"
     },
     "tracker-tests": {
-      "name": "跟踪工具自测报告",
+      "name": "跟踪工具自测报告（原件归档说明）",
       "repository": "main",
-      "path": "docs/evidence/tracker-selftest/report.json"
+      "path": "docs/evidence/README.md"
     },
     "tracking-verification": {
       "name": "跟踪系统验收记录",
@@ -98,14 +370,14 @@
       "path": "docs/TRACKING-VERIFICATION.md"
     },
     "github-publish": {
-      "name": "GitHub 提交验收报告",
+      "name": "GitHub 提交验收报告（原件归档说明）",
       "repository": "main",
-      "path": "docs/evidence/github-publish/report.json"
+      "path": "docs/evidence/README.md"
     },
     "tracking-report": {
-      "name": "跟踪系统原始验收报告",
+      "name": "跟踪系统原始验收报告（原件归档说明）",
       "repository": "main",
-      "path": "docs/evidence/tracker-acceptance/report.json"
+      "path": "docs/evidence/README.md"
     }
   }
 }

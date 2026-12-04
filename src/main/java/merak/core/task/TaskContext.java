@@ -13,6 +13,13 @@ import java.util.Map;
 
 @Slf4j
 public abstract class TaskContext {
+    private merak.api.MerakTaskContext apiView;
+    /** 每节点上下文只创建一个API视图；与上下文同生命周期，不使用线程缓存。 */
+    public final merak.api.MerakTaskContext asMerakContext() {
+        if (this instanceof merak.api.MerakTaskContext context) return context;
+        if (apiView == null) apiView = new merak.api.MerakTaskContext(this);
+        return apiView;
+    }
     private merak.api.MerakTaskContext executionContext;
     public void setExecutionContext(merak.api.MerakTaskContext context) { executionContext = context; }
     public merak.api.MerakTaskContext executionContext() {
@@ -24,6 +31,8 @@ public abstract class TaskContext {
     private Map<Integer, Option<ValueMap>> inputValueMap;
     private Option<ValueMap> output;
     private Option<JobResult> result;
+    private merak.api.Values inheritedResult = merak.api.Values.empty();
+    private ValueMap inheritedResultView;
 
 
     public TaskContext(TaskNode<?> taskNode, JobContext jobContext) {
@@ -38,11 +47,34 @@ public abstract class TaskContext {
     public TaskNode<?> getTaskNode() { return taskNode; }
     public merak.api.Values snapshotOutput() { return output.isEmpty() ? merak.api.Values.empty() : merak.api.Values.from(output.get()); }
     public merak.api.Values snapshotResult() { return result.isEmpty() ? merak.api.Values.empty() : merak.api.Values.from(result.get()); }
+    public void initializeInheritedValues(merak.api.Values values) {
+        inheritedResult = java.util.Objects.requireNonNull(values, "inheritedResult");
+        inheritedResultView = null;
+    }
+    public merak.api.Values inheritedValues() { return inheritedResult; }
+    public TaskInputs<merak.api.Values> snapshotInputs() {
+        TaskInputs<merak.api.Values> snapshot = new TaskInputs<>(inputValueMap == null ? 0 : inputValueMap.size());
+        if (inputValueMap != null) inputValueMap.forEach((index, value) -> value.forEach(values ->
+                snapshot.addInput(index, merak.api.Values.from(values))));
+        return snapshot;
+    }
+    private ValueMap inheritedForRead() {
+        if (inheritedResultView == null) inheritedResultView = inheritedResult.toValueMap();
+        return inheritedResultView;
+    }
+    private ValueMap resultForRead(String key) {
+        return result.isDefined() && result.get().containsKey(key) ? result.get() : inheritedForRead();
+    }
+    private ValueMap resultForRead() {
+        return result.isDefined() && result.get().defaultValue() != null ? result.get() : inheritedForRead();
+    }
     public void importExecutionValues(merak.api.Values newOutput, merak.api.Values newResult) {
         output = Option.of(newOutput.toValueMap());
-        JobResult merged = new JobResult(); merged.from(newResult.toValueMap()); result = Option.of(merged);
+        JobResult merged = new JobResult(); newResult.copyTo(merged); result = Option.of(merged);
     }
 
+    /** @deprecated 保留二进制签名，无运行时调用；使用输入/输出公开方法。 */
+    @Deprecated(since = "1.0", forRemoval = false)
     protected void updateInOut(TaskNode<?> taskNode) {
     }
 
@@ -102,11 +134,14 @@ public abstract class TaskContext {
     }
 
     public int getTaskIndex() {
+        if (executionContext != null && merak.internal.InputAliases.index(executionContext.nodeId()).isEmpty()) {
+            throw new UnsupportedOperationException("Named node has no integer index; use nodeId()");
+        }
         return taskNode.getTaskNodeIndex();
     }
 
     public int inputCount() {
-        return getInputValueMap().size();
+        return executionContext == null ? getInputValueMap().size() : executionContext.inputs().size();
     }
 
     public <R, T extends Try<R>> Try<R> inputIsType(int taskIndex, String key, Function2<ValueMap, String, T> f) {
@@ -266,43 +301,43 @@ public abstract class TaskContext {
     }
 
     public Option<Boolean> getResultBoolean(String key) {
-        return result.map(r -> r.getBoolean(key)).getOrElse(Option.none());
+        return resultForRead(key).getBoolean(key);
     }
 
     public Option<Boolean> getResultBoolean() {
-        return result.map(ValueMap::getBoolean).getOrElse(Option.none());
+        return resultForRead().getBoolean();
     }
 
     public Option<Integer> getResultInteger(String key) {
-        return result.map(r -> r.getInteger(key)).getOrElse(Option.none());
+        return resultForRead(key).getInteger(key);
     }
 
     public Option<Integer> getResultInteger() {
-        return result.map(ValueMap::getInteger).getOrElse(Option.none());
+        return resultForRead().getInteger();
     }
 
     public Option<String> getResultString(String key) {
-        return result.map(r -> r.getString(key)).getOrElse(Option.none());
+        return resultForRead(key).getString(key);
     }
 
     public Option<String> getResultString() {
-        return result.map(ValueMap::getString).getOrElse(Option.none());
+        return resultForRead().getString();
     }
 
     public Option<Double> getResultDouble(String key) {
-        return result.map(r -> r.getDouble(key)).getOrElse(Option.none());
+        return resultForRead(key).getDouble(key);
     }
 
     public Option<Double> getResultDouble() {
-        return result.map(ValueMap::getDouble).getOrElse(Option.none());
+        return resultForRead().getDouble();
     }
 
     public Option<Object> getResultObject(String key) {
-        return result.map(r -> r.getObject(key)).getOrElse(Option.none());
+        return resultForRead(key).getObject(key);
     }
 
     public Option<Object> getResultObject() {
-        return result.map(ValueMap::getObject).getOrElse(Option.none());
+        return resultForRead().getObject();
     }
 
     public Try<Void> outputIsInput(int taskIndex) {

@@ -11,6 +11,7 @@ public class TaskId {
     private final String taskType;
     private String taskId = null;
 
+    /** 重置测试展示编号；不能在生产并发运行中调用，也不是运行UUID或尝试身份。 */
     public static void reset() {
         TaskId.taskCount = new AtomicLong(0);
     }

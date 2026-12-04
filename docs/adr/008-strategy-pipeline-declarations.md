@@ -1,0 +1,19 @@
+# ADR-008：旧策略逻辑流水线与声明式运行节点
+
+状态：采纳，静态内存运行、显式声明和发布已实施；控制策略、异步及恢复组合继续推进。
+
+将原节点执行包装为内部StrategyNodeBinding，继续执行整段节点生命周期，同时把真实有序
+Task列表描述给公共GraphPlan。区分逻辑任务数和实际执行工厂数，公共规模校验按逻辑槽位
+计算，避免旧流水线绕过任务限制。未声明版本仅给LEGACY实现类型，不猜测或反射业务字段。
+
+宿主用StrategyTaskDeclaration复用TaskDescriptor及schema冻结配置，再以
+StrategyNodeDeclaration声明节点钩子版本和任务顺序。同图同类型/版本描述须一致。
+addDeclaredTaskNode的工厂实际接收冻结声明，提交快照保留这种绑定；元数据旁注与无参工厂
+继续作为兼容入口，但不能据此获得发布身份。
+
+声明式工厂每次创建节点和Task，执行前核对结构、类型及已知管理字段，拒绝原型和重复实例。
+节点实现/管理字段摘要进入GraphPlan格式5和definitionHash，不把可变展示TaskId或任意
+Task.getJob对象序列化。实现版本仍由宿主声明，不证明外部效果或任意闭包行为。
+
+StrategyGraphs显式编译复用同一TaskGraphCompiler及内置定义适配，不创建执行器；
+发布后仍提交唯一MerakEngine。原标准实例入口保留浅引用合同，持久准入另行验证。

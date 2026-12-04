@@ -26,10 +26,10 @@ public class SerialTaskPipelineTest {
         Try<Task> tryTask = TaskFactory.newTask(StrategyTask.TASK_TYPE, "testjob");
         assertTrue(tryTask.isSuccess());
         StrategyTask task = tryTask.get().cast();
-        pipeline.addTask(task)
-                .andThen(v -> fail())
-                .onFailure(AssertionFailedError.class, e -> {throw e;})
-                .onFailure(e -> assertEquals("StrategyTask(StrategyTask) not name", e.getMessage()));
+        var rejected = pipeline.addTask(task);
+        assertTrue(rejected.isFailure());
+        assertInstanceOf(merak.exception.CheckException.class, rejected.getCause());
+        assertEquals("StrategyTask(StrategyTask) not name", rejected.getCause().getMessage());
         task.setStrategyName("StrategyTest");
         assertTrue(pipeline.addTask(task).isSuccess());
         assertEquals(task.getStrategyName(), "StrategyTest");

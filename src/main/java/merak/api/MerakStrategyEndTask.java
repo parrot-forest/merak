@@ -5,7 +5,7 @@ import merak.core.task.strategy.StrategyEndTask;
 
 public abstract class MerakStrategyEndTask extends StrategyEndTask {
     public void strategyEndExecute(TaskContext ctx) {
-        merakStrategyEndExecute(new MerakTaskContext(ctx));
+        merakStrategyEndExecute(ctx.asMerakContext());
     }
     public abstract void merakStrategyEndExecute(MerakTaskContext ctx);
 }

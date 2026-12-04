@@ -1,6 +1,5 @@
 package merak.core.job;
 
-import merak.algorithm.graph.JobTaskTricolorMarking;
 import merak.algorithm.graph.Tricolor;
 import merak.exception.CheckCircleException;
 import merak.exception.CheckException;
@@ -11,12 +10,7 @@ import io.vavr.control.Try;
 import lombok.Builder;
 import lombok.Data;
 
-import java.util.Arrays;
-import java.util.HashMap;
 import java.util.Map;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 @Data
 @Builder
@@ -60,45 +54,15 @@ public class JobInfo {
      *      3. check in and out effectiveness and connectivity
      */
     public Try<?> checkJobInfo() {
-        if (taskNodeSize() == 0) {
-            return Try.success(null);
-        }
-        if (jobName == null || jobName.isEmpty() || jobName.isBlank()) {
-            return Try.failure(new CheckException("jobinfo jobname is empty"));
-        }
-        Try<?> checkName = CheckUtil.checkName(jobName);
-        if (checkName.isFailure()) {
-            return checkName;
-        }
-
-        int max = taskMap.values().stream()
-                .max((o1, o2) -> o1.getTaskNodeIndex() > o2.getTaskNodeIndex() ? 1:-1).orElseThrow()
-                .getTaskNodeIndex();
-
-        // check in and out index
-        BiFunction<String, Function<TaskNode<?>, int[]>, Try<Void>> checkLambda = (name, task) -> {
-            if (taskMap.values().stream().anyMatch(t -> Arrays.stream(task.apply(t)).max().orElseThrow() > max)) {
-                String ids = taskMap.values().stream()
-                        .filter(t -> Arrays.stream(task.apply(t)).max().orElseThrow() > max)
-                        .map(t -> "TaskNodeIndex: " + t.getTaskNodeIndex() + " ids: " + Arrays.stream(task.apply(t)).max().orElseThrow())
-                        .collect(Collectors.joining("; "));
-                return Try.failure(new IndexOutOfBoundsException(name + " Index out of max range " + max + ", " + ids));
+        return Try.run(() -> {
+            if (taskMap != null && taskMap.isEmpty()) return;
+            if (jobName == null || jobName.isBlank()) throw new CheckException("jobinfo jobname is empty");
+            CheckUtil.checkName(jobName).get();
+            var topology = merak.internal.GraphTopology.analyze(merak.internal.StrategyGraphValidation.edges(this, false));
+            if (!topology.cycleEdges().isEmpty()) {
+                throw new CheckCircleException(topology.cycleEdges().stream().map(edge -> new io.vavr.Tuple2<>(edge.from(), edge.to())).toList());
             }
-            return Try.success(null);
-        };
-        Try<?> inCheck = checkLambda.apply("InEdgeIndexes", TaskNode::getInEdgeIndexes);
-        Try<?> outCheck = checkLambda.apply("OutEdgeIndexes", TaskNode::getOutEdgeIndexes);
-        if (inCheck.isFailure()) {
-            return inCheck;
-        }
-        if (outCheck.isFailure()) {
-            return outCheck;
-        }
-
-        // check the circle, using the tricolor marking algorithm
-        return JobTaskTricolorMarking.findCircle(this)
-                .map(t -> Try.failure(new CheckCircleException(t)))
-                .orElse(() -> Option.some(Try.success(null))).get();
+        });
     }
 
     /*

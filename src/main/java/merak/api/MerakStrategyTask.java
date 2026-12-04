@@ -5,15 +5,15 @@ import merak.core.task.strategy.StrategyTask;
 
 public abstract class MerakStrategyTask extends StrategyTask {
     public boolean preStrategyExecute(TaskContext ctx) {
-        return preMerakStrategyExecute(new MerakTaskContext(ctx));
+        return preMerakStrategyExecute(ctx.asMerakContext());
     }
 
     public void postStrategyExecute(TaskContext ctx) {
-        postMerakStrategyExecute(new MerakTaskContext(ctx));
+        postMerakStrategyExecute(ctx.asMerakContext());
     }
 
     public void strategyExecute(TaskContext ctx) {
-        merakStrategyExecute(new MerakTaskContext(ctx));
+        merakStrategyExecute(ctx.asMerakContext());
     }
 
     public abstract boolean preMerakStrategyExecute(MerakTaskContext ctx);

@@ -14,7 +14,7 @@ public class StrategyStartTask extends StartTask {
     }
 
     public void strategyStartExecute(TaskContext ctx) {
-        throw new UnsupportedOperationException("strategyStartExecute not implemented yet.");
+        throw new UnsupportedOperationException("Override strategyStartExecute(TaskContext) or implement MerakStrategyStartTask.merakStrategyStartExecute");
     }
 
 }
