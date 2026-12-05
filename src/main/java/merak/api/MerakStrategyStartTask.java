@@ -7,5 +7,6 @@ public abstract class MerakStrategyStartTask extends StrategyStartTask {
     public void strategyStartExecute(TaskContext ctx) {
         merakStrategyStartExecute(ctx.asMerakContext());
     }
+
     public abstract void merakStrategyStartExecute(MerakTaskContext ctx);
 }

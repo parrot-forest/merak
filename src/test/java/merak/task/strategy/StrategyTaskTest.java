@@ -22,8 +22,13 @@ public class StrategyTaskTest {
 
     @Test
     public void taskId() {
-        StrategyTask task = TaskFactory.newTask(StrategyTask.TASK_TYPE, "testjob")
-                .getOrElseGet(e -> {throw (RuntimeException)e;}).cast();
+        StrategyTask task =
+                TaskFactory.newTask(StrategyTask.TASK_TYPE, "testjob")
+                        .getOrElseGet(
+                                e -> {
+                                    throw (RuntimeException) e;
+                                })
+                        .cast();
         assertThrows(IllegalStateException.class, task::taskId);
 
         task.setStrategyName("hello");

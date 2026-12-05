@@ -6,4 +6,4 @@ package merak.graph;
  * 原SDK已停止且无写效果。单个SDK取消、Future取消和新owner不满足本合同。
  * 同一流水线的全部确切任务绑定均须声明此能力，语义由原任务及handler版本固定。
  */
-public interface ExecutionStopRecoveryTaskFactory extends StopRecoveryTaskFactory { }
+public interface ExecutionStopRecoveryTaskFactory extends StopRecoveryTaskFactory {}

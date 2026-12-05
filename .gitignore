@@ -1,7 +1,12 @@
 /target/
 /examples/consumer/target/
+/examples/novelist/target/
+/examples/novelist/novelist-data/
 /adapters/**/target/
 /.idea/
+/.vscode/
+/docs/progress/checkpoints/
+/docs/progress/PROJECT_TODO_OFFLINE_*.html
 *.iml
 .DS_Store
 __pycache__/

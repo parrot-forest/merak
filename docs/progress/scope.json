@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "merak-20261204-external-adapters-v1",
+  "revision": "merak-20261205-java-formatting-v1",
   "active_task_ids": [
     "T00-01",
     "T00-02",
@@ -159,7 +159,18 @@
     "T14-06",
     "T14-07",
     "T14-08",
-    "T14-09"
+    "T14-09",
+    "T15-01",
+    "T15-02",
+    "T15-03",
+    "T15-04",
+    "T15-05",
+    "T15-06",
+    "T16-01",
+    "T16-02",
+    "T16-03",
+    "T16-04",
+    "T16-05"
   ],
   "removed_tasks": []
 }

@@ -11,10 +11,26 @@ public final class StrategyNodeBinding implements Supplier<Task> {
     private final Supplier<? extends Task> factory;
     private final List<GraphPlan.TaskPlan> tasks;
     private final GraphPlan.StrategyPlan strategy;
-    StrategyNodeBinding(Supplier<? extends Task> factory, List<GraphPlan.TaskPlan> tasks, GraphPlan.StrategyPlan strategy) {
-        this.factory = Objects.requireNonNull(factory, "factory"); this.tasks = List.copyOf(tasks); this.strategy = Objects.requireNonNull(strategy, "strategy");
+
+    StrategyNodeBinding(
+            Supplier<? extends Task> factory,
+            List<GraphPlan.TaskPlan> tasks,
+            GraphPlan.StrategyPlan strategy) {
+        this.factory = Objects.requireNonNull(factory, "factory");
+        this.tasks = List.copyOf(tasks);
+        this.strategy = Objects.requireNonNull(strategy, "strategy");
     }
-    public List<GraphPlan.TaskPlan> taskPlans() { return tasks; }
-    public GraphPlan.StrategyPlan strategyPlan() { return strategy; }
-    @Override public Task get() { return Objects.requireNonNull(factory.get(), "Strategy execution factory returned null"); }
+
+    public List<GraphPlan.TaskPlan> taskPlans() {
+        return tasks;
+    }
+
+    public GraphPlan.StrategyPlan strategyPlan() {
+        return strategy;
+    }
+
+    @Override
+    public Task get() {
+        return Objects.requireNonNull(factory.get(), "Strategy execution factory returned null");
+    }
 }

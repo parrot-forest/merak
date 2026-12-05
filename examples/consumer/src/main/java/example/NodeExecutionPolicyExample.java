@@ -19,18 +19,34 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /** 从真实JAR消费JSON节点策略、声明式重试及固定发布引用。 */
 public final class NodeExecutionPolicyExample {
-    private NodeExecutionPolicyExample() { }
+    private NodeExecutionPolicyExample() {}
+
     public static int run() throws Exception {
         var calls = new AtomicInteger();
-        var descriptor = new TaskDescriptor(new TaskReference("read", "1"), ConfigurationSchema.anyObject(),
-                TaskDescriptor.Effect.READ_ONLY, TaskDescriptor.Recovery.REPLAY_SAFE);
-        var tasks = new TaskRegistry().registerVersion(descriptor, config -> new Task() {
-            public void execute(MerakTaskContext context) throws Exception {
-                if (calls.incrementAndGet() < 3) throw new RetryableTaskException("Temporary read failure");
-                context.setResult("answer", 42);
-            }
-        });
-        var definition = new JsonGraphParser(tasks).parse("""
+        var descriptor =
+                new TaskDescriptor(
+                        new TaskReference("read", "1"),
+                        ConfigurationSchema.anyObject(),
+                        TaskDescriptor.Effect.READ_ONLY,
+                        TaskDescriptor.Recovery.REPLAY_SAFE);
+        var tasks =
+                new TaskRegistry()
+                        .registerVersion(
+                                descriptor,
+                                config ->
+                                        new Task() {
+                                            public void execute(MerakTaskContext context)
+                                                    throws Exception {
+                                                if (calls.incrementAndGet() < 3)
+                                                    throw new RetryableTaskException(
+                                                            "Temporary read failure");
+                                                context.setResult("answer", 42);
+                                            }
+                                        });
+        var definition =
+                new JsonGraphParser(tasks)
+                        .parse(
+                                """
                 {"schemaVersion":1,"nodes":[{"id":"read","tasks":[{"type":"read","version":"1"}],
                   "executionPolicy":{"attemptTimeoutMillis":500,"queueTimeoutMillis":500,
                     "retry":{"maxAttempts":3,"initialBackoffMillis":2,"maxBackoffMillis":20,
@@ -39,15 +55,29 @@ public final class NodeExecutionPolicyExample {
         var published = PublishedGraph.prepare("read", "1", "handlers-1", definition);
         var graphs = new GraphRegistry().publish(published, "stable");
         try (var engine = MerakEngine.createAndStart(new MerakConfigurator(2, 16, 4))) {
-            var handle = engine.submit(MerakJob.referenced("read_retry", graphs.selectAlias("read", "stable")).withTimeout(Duration.ofSeconds(3)));
+            var handle =
+                    engine.submit(
+                            MerakJob.referenced("read_retry", graphs.selectAlias("read", "stable"))
+                                    .withTimeout(Duration.ofSeconds(3)));
             var result = handle.await();
-            if (result.status() != MerakJobResult.Status.SUCCEEDED || calls.get() != 3
+            if (result.status() != MerakJobResult.Status.SUCCEEDED
+                    || calls.get() != 3
                     || handle.nodeSnapshots().get("read").attemptsStarted() != 3
-                    || handle.plan().orElseThrow().nodes().get("read").executionPolicy().retry().maxAttempts() != 3
+                    || handle.plan()
+                                    .orElseThrow()
+                                    .nodes()
+                                    .get("read")
+                                    .executionPolicy()
+                                    .retry()
+                                    .maxAttempts()
+                            != 3
                     || !handle.graphReference().orElseThrow().equals(published.reference()))
                 throw new IllegalStateException("Node execution policy contract failed");
             return result.getInteger("answer").get();
         }
     }
-    public static void main(String[] args) throws Exception { System.out.println(run()); }
+
+    public static void main(String[] args) throws Exception {
+        System.out.println(run());
+    }
 }

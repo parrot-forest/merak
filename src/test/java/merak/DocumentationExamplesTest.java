@@ -16,29 +16,46 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** 从README提取真实示例，而非维护另一份可能漂移的复制品。 */
 class DocumentationExamplesTest {
-    @Test @Timeout(30)
+    @Test
+    @Timeout(30)
     void everyReadmeJavaExampleCompilesAndRuns(@TempDir Path directory) throws Exception {
         String markdown = Files.readString(Path.of("README.md"));
-        List<String> examples = blocks(markdown, "java"); assertEquals(6, examples.size(), "新增示例必须加入真实运行夹具");
+        List<String> examples = blocks(markdown, "java");
+        assertEquals(6, examples.size(), "新增示例必须加入真实运行夹具");
         String json = blocks(markdown, "json").get(0);
         String strategy = examples.get(1).substring(0, examples.get(1).indexOf("var graph"));
-        var compiler = ToolProvider.getSystemJavaCompiler(); assertNotNull(compiler);
+        var compiler = ToolProvider.getSystemJavaCompiler();
+        assertNotNull(compiler);
         for (int index = 0; index < examples.size(); index++) {
             String name = "DocumentationSnippet" + index;
-            var imports = new StringBuilder("import merak.MerakEngine; import merak.api.*; import merak.graph.*; import merak.agent.*; import java.util.List; import java.util.Set; import java.util.Map; import java.util.UUID; import java.util.concurrent.CompletableFuture;\n");
+            var imports =
+                    new StringBuilder(
+                            "import merak.MerakEngine; import merak.api.*; import merak.graph.*; import merak.agent.*; import java.util.List; import java.util.Set; import java.util.Map; import java.util.UUID; import java.util.concurrent.CompletableFuture;\n");
             var body = new StringBuilder();
             for (String line : examples.get(index).lines().toList()) {
                 if (line.stripLeading().startsWith("import ")) imports.append(line).append('\n');
                 else body.append(line).append('\n');
             }
-            String code = switch (index) {
-                case 0 -> body.toString();
-                case 1 -> body + "try(var engine = MerakEngine.createAndStart()) { var r = engine.runJob(MerakJob.of(\"doc\",graph)); if(!r.isSucceed() || r.outputs().get(\"double\").require(\"value\",Integer.class)!=42) throw new AssertionError(); }";
-                case 2 -> strategy + "String json = " + new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(json) + ";\n" + body
-                        + "try(var engine = MerakEngine.createAndStart()) { var r = engine.runJob(job); if(!r.isSucceed() || r.outputs().get(\"double\").require(\"value\",Integer.class)!=42) throw new AssertionError(); }";
-                case 3 -> "var graph = ActorAgentGraph.builder().node(\"wait\",List.of(),()->ctx->new java.util.concurrent.CountDownLatch(1).await()).build(); var job=MerakJob.of(\"doc\",graph); try(var engine=MerakEngine.createAndStart()) {\n"
-                        + body + "if(handle.await().status()!=MerakJobResult.Status.CANCELLED) throw new AssertionError(); }";
-                case 4 -> """
+            String code =
+                    switch (index) {
+                        case 0 -> body.toString();
+                        case 1 ->
+                                body
+                                        + "try(var engine = MerakEngine.createAndStart()) { var r = engine.runJob(MerakJob.of(\"doc\",graph)); if(!r.isSucceed() || r.outputs().get(\"double\").require(\"value\",Integer.class)!=42) throw new AssertionError(); }";
+                        case 2 ->
+                                strategy
+                                        + "String json = "
+                                        + new com.fasterxml.jackson.databind.ObjectMapper()
+                                                .writeValueAsString(json)
+                                        + ";\n"
+                                        + body
+                                        + "try(var engine = MerakEngine.createAndStart()) { var r = engine.runJob(job); if(!r.isSucceed() || r.outputs().get(\"double\").require(\"value\",Integer.class)!=42) throw new AssertionError(); }";
+                        case 3 ->
+                                "var graph = ActorAgentGraph.builder().node(\"wait\",List.of(),()->ctx->new java.util.concurrent.CountDownLatch(1).await()).build(); var job=MerakJob.of(\"doc\",graph); try(var engine=MerakEngine.createAndStart()) {\n"
+                                        + body
+                                        + "if(handle.await().status()!=MerakJobResult.Status.CANCELLED) throw new AssertionError(); }";
+                        case 4 ->
+                                """
                         var calls = new java.util.concurrent.atomic.AtomicInteger();
                         var factories = new java.util.concurrent.atomic.AtomicInteger();
                         var reference = new TaskReference("doc.unit", "1");
@@ -51,7 +68,9 @@ class DocumentationExamplesTest {
                             AgentAction action = calls.incrementAndGet() == 1 ? new AgentAction.EvolveGraph(GraphEvolutionRequest.subgraph("doc.plan", document, Values.empty())) : new AgentAction.Finish(Values.of("answer", 42));
                             return CompletableFuture.completedFuture(new ModelResponse(action, new ModelResponse.Usage(2, 3, 0)));
                         }, Values.empty(), "rules", new ToolRegistry(), Set.of(), Set.of("plan.execute"), ConfigurationSchema.anyObject(), AgentLimits.defaults());
-                        """ + body + """
+                        """
+                                        + body
+                                        + """
                         try (var engine = MerakEngine.createAndStart()) {
                             var handle = engine.submit(AgentJobs.job("doc.plan", enabled, AgentInput.goal("plan"))); WaitSnapshot waiting = null;
                             long until = System.nanoTime() + java.util.concurrent.TimeUnit.SECONDS.toNanos(5);
@@ -64,29 +83,63 @@ class DocumentationExamplesTest {
                             var result = handle.await(); if (!result.isSucceed() || factories.get() != 1 || calls.get() != 2 || AgentResult.from(result.result()).output().require("answer", Integer.class) != 42) throw new AssertionError();
                         }
                         """;
-                default -> body.toString();
-            };
+                        default -> body.toString();
+                    };
             Path source = directory.resolve(name + ".java");
-            Files.writeString(source, imports + "public class " + name + " { public static void main(String[] args) throws Exception {\n" + code + "\n} }");
+            Files.writeString(
+                    source,
+                    imports
+                            + "public class "
+                            + name
+                            + " { public static void main(String[] args) throws Exception {\n"
+                            + code
+                            + "\n} }");
             var diagnostics = new DiagnosticCollector<JavaFileObject>();
-            try (var files = compiler.getStandardFileManager(diagnostics, null, java.nio.charset.StandardCharsets.UTF_8)) {
-                String classpath = System.getProperty("surefire.test.class.path", System.getProperty("java.class.path"));
-                assertTrue(compiler.getTask(null, files, diagnostics, List.of("--release", "17", "-proc:none", "-classpath", classpath, "-d", directory.toString()),
-                        null, files.getJavaFileObjects(source.toFile())).call(), () -> diagnostics.getDiagnostics().toString());
+            try (var files =
+                    compiler.getStandardFileManager(
+                            diagnostics, null, java.nio.charset.StandardCharsets.UTF_8)) {
+                String classpath =
+                        System.getProperty(
+                                "surefire.test.class.path", System.getProperty("java.class.path"));
+                assertTrue(
+                        compiler.getTask(
+                                        null,
+                                        files,
+                                        diagnostics,
+                                        List.of(
+                                                "--release",
+                                                "17",
+                                                "-proc:none",
+                                                "-classpath",
+                                                classpath,
+                                                "-d",
+                                                directory.toString()),
+                                        null,
+                                        files.getJavaFileObjects(source.toFile()))
+                                .call(),
+                        () -> diagnostics.getDiagnostics().toString());
             }
-            try (var loader = new URLClassLoader(new URL[]{directory.toUri().toURL()}, getClass().getClassLoader())) {
-                loader.loadClass(name).getMethod("main", String[].class).invoke(null, (Object) new String[0]);
+            try (var loader =
+                    new URLClassLoader(
+                            new URL[] {directory.toUri().toURL()}, getClass().getClassLoader())) {
+                loader.loadClass(name)
+                        .getMethod("main", String[].class)
+                        .invoke(null, (Object) new String[0]);
             }
         }
     }
 
     private static List<String> blocks(String markdown, String language) {
-        var blocks = new ArrayList<String>(); StringBuilder current = null;
+        var blocks = new ArrayList<String>();
+        StringBuilder current = null;
         for (String line : markdown.lines().toList()) {
             if (current == null && line.equals("```" + language)) current = new StringBuilder();
-            else if (current != null && line.equals("```")) { blocks.add(current.toString()); current = null; }
-            else if (current != null) current.append(line).append('\n');
+            else if (current != null && line.equals("```")) {
+                blocks.add(current.toString());
+                current = null;
+            } else if (current != null) current.append(line).append('\n');
         }
-        assertNull(current, "代码围栏必须闭合"); return blocks;
+        assertNull(current, "代码围栏必须闭合");
+        return blocks;
     }
 }

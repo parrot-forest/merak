@@ -10,7 +10,8 @@ import merak.core.store.StoreApi;
 import merak.metrics.Metrics;
 
 /** 策略适配上下文，实际调度统一由 MerakEngine 完成。 */
-@Data @NoArgsConstructor
+@Data
+@NoArgsConstructor
 public class JobContext {
     private JobInfo jobInfo;
     private MerakConfigurator conf;
@@ -20,9 +21,21 @@ public class JobContext {
     private ExtData extData;
     private StoreApi storeApi;
     private EngineApi engineApi;
-    public JobContext(JobInfo info, MerakConfigurator config, ApplicationInfo app, Metrics metrics,
-                      ExtData ext, StoreApi store, EngineApi engine) {
-        this.jobInfo = info; this.conf = config == null ? null : config.toBuilder().build(); this.appInfo = app; this.metrics = metrics;
-        this.extData = ext; this.storeApi = store; this.engineApi = engine;
+
+    public JobContext(
+            JobInfo info,
+            MerakConfigurator config,
+            ApplicationInfo app,
+            Metrics metrics,
+            ExtData ext,
+            StoreApi store,
+            EngineApi engine) {
+        this.jobInfo = info;
+        this.conf = config == null ? null : config.toBuilder().build();
+        this.appInfo = app;
+        this.metrics = metrics;
+        this.extData = ext;
+        this.storeApi = store;
+        this.engineApi = engine;
     }
 }

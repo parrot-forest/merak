@@ -24,7 +24,6 @@ public interface TestStrategyTask {
             ctx.setOutputInteger(START_KEY, 101);
             ctx.setOutputInteger(321 + param.getInteger("param_1").get());
         }
-
     }
 
     @Slf4j
@@ -55,18 +54,30 @@ public interface TestStrategyTask {
 
         @Override
         public boolean preMerakStrategyExecute(MerakTaskContext ctx) {
-            log.info(getStrategyName() + " " + getTaskId() + " TestStrategyTestTask preStrategyExecute...");
+            log.info(
+                    getStrategyName()
+                            + " "
+                            + getTaskId()
+                            + " TestStrategyTestTask preStrategyExecute...");
             return true;
         }
 
         @Override
         public void postMerakStrategyExecute(MerakTaskContext ctx) {
-            log.info(getStrategyName() + " " + getTaskId() + " TestStrategyTestTask postStrategyExecute...");
+            log.info(
+                    getStrategyName()
+                            + " "
+                            + getTaskId()
+                            + " TestStrategyTestTask postStrategyExecute...");
         }
 
         @Override
         public void merakStrategyExecute(MerakTaskContext ctx) {
-            log.info(getStrategyName() + " " + getTaskId() + " TestStrategyTestTask strategyExecute ......");
+            log.info(
+                    getStrategyName()
+                            + " "
+                            + getTaskId()
+                            + " TestStrategyTestTask strategyExecute ......");
 
             int value = 0;
             if (ctx.getTaskIndex() >= 1 && ctx.getTaskIndex() <= 4) {
@@ -86,8 +97,12 @@ public interface TestStrategyTask {
                 assertEquals(ctx.getResultInteger("from_7").get(), -1);
                 assertEquals(ctx.inputIsStringOrDefault(7, "i_am_7", ""), "abcd");
                 assertEquals(ctx.inputIsStringOrDefault(7, "i_am_77", "333"), "333");
-                assertEquals(ctx.outputIsInput(3).getCause().getMessage(), "verifyInEdgeIndex failed, taskIndex: 3 is not in the in edge:[7] range");
-                assertEquals(ctx.outputIsInput(15).getCause().getMessage(), "verifyInEdgeIndex failed, taskIndex: 15 is not in the in edge:[7] range");
+                assertEquals(
+                        ctx.outputIsInput(3).getCause().getMessage(),
+                        "verifyInEdgeIndex failed, taskIndex: 3 is not in the in edge:[7] range");
+                assertEquals(
+                        ctx.outputIsInput(15).getCause().getMessage(),
+                        "verifyInEdgeIndex failed, taskIndex: 15 is not in the in edge:[7] range");
                 assertNull(ctx.outputIsInput(7).get());
             } else if (ctx.getTaskIndex() == 9) {
                 value = ctx.inputIsIntegerOrDefault(6, "test_value", -1);
@@ -97,11 +112,12 @@ public interface TestStrategyTask {
                 int c = ctx.getResultInteger("from_start_last").getOrElse(0);
                 ctx.setResultInteger("from_start_last", a + b + c + value + 123);
                 ctx.setOutputString("i_am_last_node", "hello merak");
-                ctx.setOutputDouble("i_am_float", 32.3 + ctx.getJobParameter().getInteger("param_1").get());
-                assertTrue(ctx.getResultInteger("from_start_last").get() == 2531 ||
-                        ctx.getResultInteger("from_start_last").get() == 5062);
+                ctx.setOutputDouble(
+                        "i_am_float", 32.3 + ctx.getJobParameter().getInteger("param_1").get());
+                assertTrue(
+                        ctx.getResultInteger("from_start_last").get() == 2531
+                                || ctx.getResultInteger("from_start_last").get() == 5062);
             }
-
         }
     }
 }

@@ -16,10 +16,12 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import static org.junit.jupiter.api.Assertions.*;
 
 class TaskContextTest {
-    @Test void exposesSnapshotsAndSeparateOutputAndResult() {
+    @Test
+    void exposesSnapshotsAndSeparateOutputAndResult() {
         UUID id = UUID.randomUUID();
         Map<String, Values> inputs = new HashMap<>(Map.of("parent", Values.of("x", 1)));
-        MerakTaskContext context = new MerakTaskContext(id, "node", Values.of("p", 2), inputs, () -> false);
+        MerakTaskContext context =
+                new MerakTaskContext(id, "node", Values.of("p", 2), inputs, () -> false);
         inputs.clear();
         assertEquals(id, context.jobId());
         assertEquals("node", context.nodeId());
@@ -39,9 +41,12 @@ class TaskContextTest {
         assertThrows(NullPointerException.class, () -> context.setResult("x", null));
     }
 
-    @Test void checksCancellationAndInterruption() throws Exception {
+    @Test
+    void checksCancellationAndInterruption() throws Exception {
         AtomicBoolean cancelled = new AtomicBoolean();
-        MerakTaskContext context = new MerakTaskContext(UUID.randomUUID(), "node", Values.empty(), Map.of(), cancelled::get);
+        MerakTaskContext context =
+                new MerakTaskContext(
+                        UUID.randomUUID(), "node", Values.empty(), Map.of(), cancelled::get);
         context.checkCancelled();
         assertFalse(context.isCancelled());
         cancelled.set(true);
@@ -49,7 +54,10 @@ class TaskContextTest {
         assertThrows(InterruptedException.class, context::checkCancelled);
         cancelled.set(false);
         Thread.currentThread().interrupt();
-        try { assertThrows(InterruptedException.class, context::checkCancelled); }
-        finally { Thread.interrupted(); }
+        try {
+            assertThrows(InterruptedException.class, context::checkCancelled);
+        } finally {
+            Thread.interrupted();
+        }
     }
 }

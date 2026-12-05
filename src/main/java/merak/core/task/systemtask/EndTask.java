@@ -31,14 +31,10 @@ public class EndTask extends Task {
     }
 
     @Override
-    public <T> void onSendExecuteTaskOutput(TaskContext ctx, TaskOutput<T> output) {
-
-    }
+    public <T> void onSendExecuteTaskOutput(TaskContext ctx, TaskOutput<T> output) {}
 
     @Override
-    public <T> void onReceiveTaskInputs(TaskContext ctx, TaskInputs<T> inputs) {
-
-    }
+    public <T> void onReceiveTaskInputs(TaskContext ctx, TaskInputs<T> inputs) {}
 
     @Override
     public boolean preExecute(TaskContext ctx) {
@@ -46,18 +42,12 @@ public class EndTask extends Task {
     }
 
     @Override
-    public void postExecute(TaskContext ctx) {
-    }
+    public void postExecute(TaskContext ctx) {}
 
     @Override
-    public void execute(TaskContext ctx) {
+    public void execute(TaskContext ctx) {}
 
-    }
-
-    public void onEnd(TaskContext ctx) {
-
-    }
-
+    public void onEnd(TaskContext ctx) {}
 
     @Override
     public Try<Void> verifyBeforeAddPipeline() {

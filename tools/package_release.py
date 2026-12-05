@@ -17,7 +17,7 @@ def digest(path):
 
 def source_files(root):
     files = set()
-    for base in ("src", "examples/consumer/src", "adapters", "tools", ".mvn", ".github", "docs/analysis", "docs/adr"):
+    for base in ("src", "examples/consumer/src", "examples/novelist", "adapters", "tools", ".mvn", ".github", "docs/analysis", "docs/adr"):
         files.update(path for path in (root / base).rglob("*") if path.is_file()
                      and path.name != ".DS_Store" and "__pycache__" not in path.parts and "target" not in path.parts)
     files.update(root.glob("*.md"))

@@ -12,15 +12,26 @@ public final class DiagnosticScope implements AutoCloseable {
     private boolean closed;
 
     DiagnosticScope(MDCAdapter adapter, UUID run, String node) {
-        this.adapter = adapter; previous = adapter.getCopyOfContextMap();
+        this.adapter = adapter;
+        previous = adapter.getCopyOfContextMap();
         if (run != null) adapter.put("merak.runId", run.toString());
-        if (node != null) adapter.put("merak.nodeId", node.substring(0, Math.min(64, node.length())));
+        if (node != null)
+            adapter.put("merak.nodeId", node.substring(0, Math.min(64, node.length())));
     }
-    public static DiagnosticScope enter(UUID run, String node) { return new DiagnosticScope(MDC.getMDCAdapter(), run, node); }
-    public static DiagnosticScope preserve() { return enter(null, null); }
-    @Override public void close() {
+
+    public static DiagnosticScope enter(UUID run, String node) {
+        return new DiagnosticScope(MDC.getMDCAdapter(), run, node);
+    }
+
+    public static DiagnosticScope preserve() {
+        return enter(null, null);
+    }
+
+    @Override
+    public void close() {
         if (closed) return;
         closed = true;
-        if (previous == null) adapter.clear(); else adapter.setContextMap(previous);
+        if (previous == null) adapter.clear();
+        else adapter.setContextMap(previous);
     }
 }

@@ -31,6 +31,22 @@ Merak 是独立的 Java 任务图执行库。**唯一入口是 `merak.MerakEngin
 
 要求 JDK 17 及以上、Maven 3.8 及以上。所有依赖均为 Maven Central 公开包，不依赖业务框架、配置中心、数据库或私有父工程。日志实现由宿主应用提供。
 
+编译前先检查`mvn -version`中的Java版本；终端的`JAVA_HOME`或IDE的Maven Runner
+若仍指向JDK8，`sealed`、`record`等语法会被误报为大量语法错误。项目在`validate`
+阶段检查实际运行Maven的JDK，低于17会直接给出明确提示。
+
+macOS通过Homebrew安装JDK17时，可在当前终端执行：
+
+```sh
+export JAVA_HOME="$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home"
+export PATH="$JAVA_HOME/bin:$PATH"
+mvn -version
+mvn -s .mvn/settings.xml compile
+```
+
+确认输出显示Java17或更高版本后再构建。在IDE中同时将Project SDK、Maven Importer
+和Maven Runner的JDK设为17或更高版本。编译目标仍为Java17。
+
 ```xml
 <dependency>
   <groupId>io.github.actoragentgraph</groupId>
@@ -40,6 +56,18 @@ Merak 是独立的 Java 任务图执行库。**唯一入口是 `merak.MerakEngin
 ```
 
 当前版本已在本地构建验证，未发布到远程仓库。使用自己的 Maven 发布配置即可发布二进制、源码、Javadoc JAR 和 POM；项目不包含凭证。
+
+## 真实小说协作示例
+
+[共著小说工作台](examples/novelist/README.md)是独立Java17应用，使用真实模型进行
+主题、章节、角色和性格的多轮引导，再由策划、人物、作者和审校协作写作与修订。
+支持逐次审批的资料检索、真实Python断言、手稿编辑、历史版本和Markdown导出。
+默认模型为`deepseek-v4-flash-v2`，凭证只由宿主私有配置提供。
+启动及验证见示例README，执行范围见[小说示例计划](docs/NOVELIST-EXECUTION-PLAN.md)。
+
+同一run需要多个Agent时，使用`AgentJobs.graph(definition, sessionName)`隔离会话，
+通过原FanOut嵌入并使用`AgentEvent.latestUsage(handle, sessionName)`查询独立用量。
+每个实际调用的sessionName唯一；原无名字入口行为保持不变，命名图首期不声明持久恢复。
 
 ## 一个完整例子
 

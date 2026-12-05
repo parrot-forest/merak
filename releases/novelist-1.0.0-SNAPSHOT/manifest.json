@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "application": "Merak Novelist",
+  "java_target": 17,
+  "default_model": "deepseek-v4-flash-v2",
+  "credentials_included": false,
+  "verification_report": "docs/evidence/novelist/report.json",
+  "verification_sha256": "e1648d420424900276389c7e371e89d3b426b6c0e8db8ae113977681a81e460b",
+  "source_files": 976,
+  "tests": {
+    "core_java17": 4501,
+    "core_java21": 4501,
+    "example_java17": 19,
+    "example_java21": 19,
+    "existing_consumer_java21": 330
+  },
+  "files": {
+    "README.md": "941458015fd32211c37eeb8e333987d99a1b9a863e4e50e7b4b51f4f9628a996",
+    "merak-1.0.0-SNAPSHOT-javadoc.jar": "d6e8467737a1b5ac4ea0f64e6e31910b1b6ea0015f8ae422675d2354aa8f8bc8",
+    "merak-1.0.0-SNAPSHOT-sources.jar": "48ba589e201727d29437a45ba6d9a49d2ded1e812b3f79956fbc5c733b311b01",
+    "merak-1.0.0-SNAPSHOT.jar": "5fd619be41055e334db449833a47aef74c9bf947add4fe39d5675a762bef73b7",
+    "merak-1.0.0-SNAPSHOT.pom": "d8b699f4e879b6ca8fe6b6e9c46bc18393ee1624a6af13b9c6498183099636ea",
+    "merak-novelist-runtime.zip": "8fe302dd467e32e716c6aff19b948a21f9c9e3fedf96661c453bb94262d6738e",
+    "merak-novelist-source.zip": "32d1857dfe64348f8be7a08ccd418344b78410ce5466c114effd66bf85eb3c06"
+  }
+}

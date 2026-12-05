@@ -6,6 +6,7 @@ import java.util.Objects;
 public record GraphEvolutionQuery(GraphEvolutionCursor cursor, int limit, int maxBytes) {
     public GraphEvolutionQuery {
         Objects.requireNonNull(cursor);
-        if (limit < 1 || limit > 256 || maxBytes < 256 || maxBytes > 1_048_576) throw new IllegalArgumentException("Invalid graph evolution page bounds");
+        if (limit < 1 || limit > 256 || maxBytes < 256 || maxBytes > 1_048_576)
+            throw new IllegalArgumentException("Invalid graph evolution page bounds");
     }
 }

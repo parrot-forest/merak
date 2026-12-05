@@ -1,5 +1,17 @@
 # API 与配置边界合同
 
+## 命名Agent图
+
+`AgentJobs.graph(definition, sessionName)`允许在同一个Merak运行中嵌入多个Agent。
+每个实际调用使用唯一的1至64位标识名，由独立状态键与诊断保存模型轮次、工具审批
+和用量。同名第二次初始化在SDK调用前拒绝；不同调用取消后的迟到用量分别结算。
+`AgentEvent.latestUsage(handle, sessionName)`查询一个命名账本，不将不同Agent的
+账本混加。原无名字入口保留旧状态键、图合同和持久格式。
+
+命名图首期仅用于内存运行，初始化任务显式声明Recovery.NONE，因此持久准入拒绝。
+用户不得据此宣称多Agent持久恢复可用；普通图取消、deadline、worker和Actor配额
+仍由同一run控制。跨角色token额度由示例应用额外提供项目账本。
+
 本表明确当前行为和将实施的边界；每个公开方法的所属类型、继承来源和签名见 `analysis/current-public-api.xml`，按以下方法族共用合同。低层 `internal` 公开可见类型不是宿主支持API。
 
 | 方法族 | 当前输入、输出与失败 | 处置 |

@@ -13,27 +13,86 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @Timeout(15)
 class UncertainAsyncOperationTest {
-    @ParameterizedTest @ValueSource(booleans = {false, true})
-    void explicitUncertainStartOrStageDoesNotRefundExternalQuotaOrAutomaticallyRetry(boolean synchronous) throws Exception {
-        var control = new AtomicReference<AsyncTaskControl>(); var calls = new AtomicInteger();
-        var registry = new TaskRegistry().registerVersion(new TaskDescriptor(new TaskReference("read", "1"), ConfigurationSchema.anyObject(), TaskDescriptor.Effect.READ_ONLY, TaskDescriptor.Recovery.REPLAY_SAFE), config -> (AsyncTask) context -> {
-            control.set(context.control()); calls.incrementAndGet();
-            var failure = new UncertainAsyncOperationException(new java.io.IOException("connection state unknown"));
-            if (synchronous) throw failure; return CompletableFuture.failedFuture(new CompletionException(failure));
-        });
-        var retry = new RetryPolicy(3, Duration.ZERO, Duration.ZERO, 1, 0, Duration.ofSeconds(5), Set.of(RetryPolicy.FailureKind.FAILURE));
-        var graph = ActorAgentGraph.builder().policyNode("read", List.of(), new NodeExecutionPolicy(Duration.ZERO, Duration.ZERO, retry), registry.bind(new TaskReference("read", "1"), Values.empty())).build();
-        try (var engine = MerakEngine.createAndStart(MerakConfigurator.builder().maxInFlightAsyncOperations(1).build())) {
-            var handle = engine.submit(MerakJob.of("uncertain", graph)); var result = handle.await(); assertInstanceOf(UncertainAsyncOperationException.class, result.cause());
-            assertEquals(1, calls.get()); assertEquals(1, engine.asyncOperationStatistics().inFlight()); assertEquals(1, engine.asyncOperationStatistics().cancellationPending());
-            assertTrue(control.get().acknowledgeCancellation()); assertFalse(control.get().acknowledgeCancellation()); assertEquals(0, engine.asyncOperationStatistics().inFlight());
-            var old = handle.nodeSnapshots(); assertSame(result, handle.await()); assertEquals(old, handle.nodeSnapshots());
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void explicitUncertainStartOrStageDoesNotRefundExternalQuotaOrAutomaticallyRetry(
+            boolean synchronous) throws Exception {
+        var control = new AtomicReference<AsyncTaskControl>();
+        var calls = new AtomicInteger();
+        var registry =
+                new TaskRegistry()
+                        .registerVersion(
+                                new TaskDescriptor(
+                                        new TaskReference("read", "1"),
+                                        ConfigurationSchema.anyObject(),
+                                        TaskDescriptor.Effect.READ_ONLY,
+                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                config ->
+                                        (AsyncTask)
+                                                context -> {
+                                                    control.set(context.control());
+                                                    calls.incrementAndGet();
+                                                    var failure =
+                                                            new UncertainAsyncOperationException(
+                                                                    new java.io.IOException(
+                                                                            "connection state unknown"));
+                                                    if (synchronous) throw failure;
+                                                    return CompletableFuture.failedFuture(
+                                                            new CompletionException(failure));
+                                                });
+        var retry =
+                new RetryPolicy(
+                        3,
+                        Duration.ZERO,
+                        Duration.ZERO,
+                        1,
+                        0,
+                        Duration.ofSeconds(5),
+                        Set.of(RetryPolicy.FailureKind.FAILURE));
+        var graph =
+                ActorAgentGraph.builder()
+                        .policyNode(
+                                "read",
+                                List.of(),
+                                new NodeExecutionPolicy(Duration.ZERO, Duration.ZERO, retry),
+                                registry.bind(new TaskReference("read", "1"), Values.empty()))
+                        .build();
+        try (var engine =
+                MerakEngine.createAndStart(
+                        MerakConfigurator.builder().maxInFlightAsyncOperations(1).build())) {
+            var handle = engine.submit(MerakJob.of("uncertain", graph));
+            var result = handle.await();
+            assertInstanceOf(UncertainAsyncOperationException.class, result.cause());
+            assertEquals(1, calls.get());
+            assertEquals(1, engine.asyncOperationStatistics().inFlight());
+            assertEquals(1, engine.asyncOperationStatistics().cancellationPending());
+            assertTrue(control.get().acknowledgeCancellation());
+            assertFalse(control.get().acknowledgeCancellation());
+            assertEquals(0, engine.asyncOperationStatistics().inFlight());
+            var old = handle.nodeSnapshots();
+            assertSame(result, handle.await());
+            assertEquals(old, handle.nodeSnapshots());
         }
     }
-    @Test void ordinarySynchronousStartFailureKeepsTheExistingReleaseContract() throws Exception {
-        var graph = ActorAgentGraph.builder().node("read", List.of(), () -> (AsyncTask) context -> { throw new java.io.IOException("not started"); }).build();
+
+    @Test
+    void ordinarySynchronousStartFailureKeepsTheExistingReleaseContract() throws Exception {
+        var graph =
+                ActorAgentGraph.builder()
+                        .node(
+                                "read",
+                                List.of(),
+                                () ->
+                                        (AsyncTask)
+                                                context -> {
+                                                    throw new java.io.IOException("not started");
+                                                })
+                        .build();
         try (var engine = MerakEngine.createAndStart()) {
-            assertInstanceOf(java.io.IOException.class, engine.runJob(MerakJob.of("ordinary", graph)).cause()); assertEquals(0, engine.asyncOperationStatistics().inFlight());
+            assertInstanceOf(
+                    java.io.IOException.class,
+                    engine.runJob(MerakJob.of("ordinary", graph)).cause());
+            assertEquals(0, engine.asyncOperationStatistics().inFlight());
         }
     }
 }

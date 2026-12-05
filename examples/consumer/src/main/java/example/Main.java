@@ -9,12 +9,21 @@ import merak.graph.TaskRegistry;
 
 /** 普通任务与策略子类混合构图，只使用同一个 MerakEngine。 */
 public final class Main {
-    private Main() { }
+    private Main() {}
+
     public static final class DoubleNumber extends MerakStrategyTask {
-        @Override public boolean preMerakStrategyExecute(MerakTaskContext context) { return true; }
-        @Override public void postMerakStrategyExecute(MerakTaskContext context) { }
-        @Override public void merakStrategyExecute(MerakTaskContext context) {
-            context.setResult("answer", context.input("source").require("number", Integer.class) * 2);
+        @Override
+        public boolean preMerakStrategyExecute(MerakTaskContext context) {
+            return true;
+        }
+
+        @Override
+        public void postMerakStrategyExecute(MerakTaskContext context) {}
+
+        @Override
+        public void merakStrategyExecute(MerakTaskContext context) {
+            context.setResult(
+                    "answer", context.input("source").require("number", Integer.class) * 2);
         }
     }
 
@@ -23,9 +32,14 @@ public final class Main {
     }
 
     public static int run() throws InterruptedException {
-        var registry = new TaskRegistry().register("constant", config -> context -> context.setOutput("number", 21))
-                .register("double", config -> new DoubleNumber());
-        var graph = new JsonGraphParser(registry).parse("""
+        var registry =
+                new TaskRegistry()
+                        .register("constant", config -> context -> context.setOutput("number", 21))
+                        .register("double", config -> new DoubleNumber());
+        var graph =
+                new JsonGraphParser(registry)
+                        .parse(
+                                """
                 {"nodes":[
                   {"id":"source","tasks":[{"type":"constant"}]},
                   {"id":"answer","dependsOn":["source"],"tasks":[{"type":"double"}]}

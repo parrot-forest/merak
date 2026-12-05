@@ -5,7 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public abstract class AbstractTaskNode<T> implements TaskNode<T> {
-    private static final int[] NULL_TASK_IDS= new int[] {NULL_TASK_ID};
+    private static final int[] NULL_TASK_IDS = new int[] {NULL_TASK_ID};
     private String taskNodeName;
     private Tricolor markColor = Tricolor.White;
     private int inputComplete = 0;
@@ -16,6 +16,7 @@ public abstract class AbstractTaskNode<T> implements TaskNode<T> {
     public void setTaskNodeName(String name) {
         this.taskNodeName = name;
     }
+
     public String getTaskNodeName() {
         return this.taskNodeName;
     }
@@ -29,14 +30,12 @@ public abstract class AbstractTaskNode<T> implements TaskNode<T> {
     }
 
     public TaskNode<T> setStart() {
-        setTaskNodeIndex(START_TASK_ID)
-                .setInEdgeIndexes(NULL_TASK_IDS);
+        setTaskNodeIndex(START_TASK_ID).setInEdgeIndexes(NULL_TASK_IDS);
         return this;
     }
 
     public TaskNode<T> setEnd() {
-        setTaskNodeIndex(END_TASK_ID)
-                .getOutEdgeIndexes(NULL_TASK_IDS);
+        setTaskNodeIndex(END_TASK_ID).getOutEdgeIndexes(NULL_TASK_IDS);
         return this;
     }
 
@@ -91,18 +90,25 @@ public abstract class AbstractTaskNode<T> implements TaskNode<T> {
     public void setMonitor(boolean monitor) {
         this.isMonitor = monitor;
     }
+
     public boolean isMonitor() {
         return this.isMonitor;
     }
 
     @Override
     public String toString() {
-        return "AbstractTaskNode{" +
-                "taskNodeName='" + taskNodeName + '\'' +
-                ", markColor=" + markColor +
-                ", inputComplete=" + inputComplete +
-                ", isMonitor=" + isMonitor +
-                ", readyDetector=" + (readyDetector == null ? "null" : readyDetector) +
-                '}';
+        return "AbstractTaskNode{"
+                + "taskNodeName='"
+                + taskNodeName
+                + '\''
+                + ", markColor="
+                + markColor
+                + ", inputComplete="
+                + inputComplete
+                + ", isMonitor="
+                + isMonitor
+                + ", readyDetector="
+                + (readyDetector == null ? "null" : readyDetector)
+                + '}';
     }
 }

@@ -33,7 +33,7 @@ public class SerialTaskPipelineTest {
         task.setStrategyName("StrategyTest");
         assertTrue(pipeline.addTask(task).isSuccess());
         assertEquals(task.getStrategyName(), "StrategyTest");
-        task = TaskFactory.newTask(StrategyTask.TASK_TYPE,"testjob", null).get().cast();
+        task = TaskFactory.newTask(StrategyTask.TASK_TYPE, "testjob", null).get().cast();
         task.setStrategyName("StrategyTest2");
         pipeline.addTask(task).get();
         assertEquals(task.getStrategyName(), "StrategyTest2");
@@ -51,7 +51,8 @@ public class SerialTaskPipelineTest {
     @Test
     public void setTaskPipeline() {
         TaskNode<?> pipeline = SerialPipelineTaskNode.create("pipeline");
-        StrategyTask task = TaskFactory.newTask(StrategyTask.TASK_TYPE, "pipeline_job").get().cast();
+        StrategyTask task =
+                TaskFactory.newTask(StrategyTask.TASK_TYPE, "pipeline_job").get().cast();
         task.setStrategyName("first");
         pipeline.setTaskNode(new java.util.ArrayList<>(java.util.List.of(task)));
         assertEquals(1, pipeline.taskCount());

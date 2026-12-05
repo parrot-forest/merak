@@ -12,6 +12,11 @@ import java.util.function.Function;
 public interface StopRecoveryTaskFactory extends Function<Values, Task> {
     /** 纯校验，不创建Task、不访问SDK；运行在原恢复预检执行面。 */
     void validateStopRecovery(Values configuration, StopRecoveryRequest request);
-    CompletionStage<StopRecoveryStatus> recoverStop(Values configuration, StopRecoveryContext context) throws Exception;
-    default String stopRecoveryCategory() { return "stopRecovery"; }
+
+    CompletionStage<StopRecoveryStatus> recoverStop(
+            Values configuration, StopRecoveryContext context) throws Exception;
+
+    default String stopRecoveryCategory() {
+        return "stopRecovery";
+    }
 }

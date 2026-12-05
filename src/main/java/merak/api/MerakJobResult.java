@@ -7,7 +7,13 @@ import io.vavr.control.Option;
 import java.util.concurrent.TimeoutException;
 
 public abstract class MerakJobResult extends MerakValue {
-    public enum Status { SUCCEEDED, FAILED, TIMED_OUT, CANCELLED }
+    public enum Status {
+        SUCCEEDED,
+        FAILED,
+        TIMED_OUT,
+        CANCELLED
+    }
+
     private java.util.UUID jobId;
     private String name;
     private Status status;
@@ -17,42 +23,87 @@ public abstract class MerakJobResult extends MerakValue {
     private java.time.Duration configuredTimeout;
     private Values immutableResult;
 
-    public static MerakJobResult completed(java.util.UUID id, String name, Status status,
-                                           java.util.Map<String, Values> outputs, Values result,
-                                           Throwable cause, java.time.Duration elapsed) {
+    public static MerakJobResult completed(
+            java.util.UUID id,
+            String name,
+            Status status,
+            java.util.Map<String, Values> outputs,
+            Values result,
+            Throwable cause,
+            java.time.Duration elapsed) {
         return completed(id, name, status, outputs, result, cause, elapsed, null);
     }
 
-    public static MerakJobResult completed(java.util.UUID id, String name, Status status,
-                                           java.util.Map<String, Values> outputs, Values result,
-                                           Throwable cause, java.time.Duration elapsed, java.time.Duration timeout) {
+    public static MerakJobResult completed(
+            java.util.UUID id,
+            String name,
+            Status status,
+            java.util.Map<String, Values> outputs,
+            Values result,
+            Throwable cause,
+            java.time.Duration elapsed,
+            java.time.Duration timeout) {
         java.util.Objects.requireNonNull(status, "status");
         java.util.Objects.requireNonNull(elapsed, "elapsed");
-        if (elapsed.isNegative() || (timeout != null && timeout.isNegative())) throw new IllegalArgumentException("Negative timing metadata");
-        MerakJobResult value = switch (status) {
-            case SUCCEEDED -> succeed();
-            case TIMED_OUT -> new JobTimeout();
-            case FAILED, CANCELLED -> failed(cause);
-        };
-        value.jobId = id; value.name = name; value.status = status;
-        value.outputs = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(outputs));
-        value.cause = cause; value.elapsed = elapsed;
+        if (elapsed.isNegative() || (timeout != null && timeout.isNegative()))
+            throw new IllegalArgumentException("Negative timing metadata");
+        MerakJobResult value =
+                switch (status) {
+                    case SUCCEEDED -> succeed();
+                    case TIMED_OUT -> new JobTimeout();
+                    case FAILED, CANCELLED -> failed(cause);
+                };
+        value.jobId = id;
+        value.name = name;
+        value.status = status;
+        value.outputs =
+                java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(outputs));
+        value.cause = cause;
+        value.elapsed = elapsed;
         value.configuredTimeout = timeout;
         result.copyTo(value);
         value.freezeValues();
         value.immutableResult = result;
         return value;
     }
-    public java.util.UUID jobId() { return jobId; }
-    public String name() { return name; }
-    public Status status() { return status; }
-    public java.util.Map<String, Values> outputs() { return outputs; }
-    public Values result() { return immutableResult == null ? Values.from(this) : immutableResult; }
-    public Throwable cause() { return cause; }
-    public java.time.Duration elapsed() { return elapsed; }
+
+    public java.util.UUID jobId() {
+        return jobId;
+    }
+
+    public String name() {
+        return name;
+    }
+
+    public Status status() {
+        return status;
+    }
+
+    public java.util.Map<String, Values> outputs() {
+        return outputs;
+    }
+
+    public Values result() {
+        return immutableResult == null ? Values.from(this) : immutableResult;
+    }
+
+    public Throwable cause() {
+        return cause;
+    }
+
+    public java.time.Duration elapsed() {
+        return elapsed;
+    }
+
     /** 配置阈值与实际耗时分开；ZERO代表该次运行未配置总超时。 */
-    public java.util.Optional<java.time.Duration> configuredTimeout() { return java.util.Optional.ofNullable(configuredTimeout); }
-    public java.util.Optional<Throwable> exception() { return java.util.Optional.ofNullable(cause); }
+    public java.util.Optional<java.time.Duration> configuredTimeout() {
+        return java.util.Optional.ofNullable(configuredTimeout);
+    }
+
+    public java.util.Optional<Throwable> exception() {
+        return java.util.Optional.ofNullable(cause);
+    }
+
     public static <T> JobSucceed<T> succeed() {
         return new JobSucceed<>();
     }
@@ -69,7 +120,7 @@ public abstract class MerakJobResult extends MerakValue {
         return new JobFailed<T>(exception);
     }
 
-    public static  JobTimeout timeout(TimeoutException exception, long timeout) {
+    public static JobTimeout timeout(TimeoutException exception, long timeout) {
         if (timeout < 0) throw new IllegalArgumentException("Timeout must not be negative");
         JobTimeout e = new JobTimeout(exception);
         ((MerakJobResult) e).configuredTimeout = java.time.Duration.ofMillis(timeout);
@@ -78,19 +129,32 @@ public abstract class MerakJobResult extends MerakValue {
 
     @Override
     public String toString() {
-        return "MerakJobResult{jobId=" + jobId + ", status=" + status + ", elapsed=" + elapsed
-                + ", configuredTimeout=" + configuredTimeout + ", outputs=" + outputs.size()
-                + ", resultKeys=" + getSize() + ", causeType=" + (cause == null ? "none" : cause.getClass().getName()) + '}';
+        return "MerakJobResult{jobId="
+                + jobId
+                + ", status="
+                + status
+                + ", elapsed="
+                + elapsed
+                + ", configuredTimeout="
+                + configuredTimeout
+                + ", outputs="
+                + outputs.size()
+                + ", resultKeys="
+                + getSize()
+                + ", causeType="
+                + (cause == null ? "none" : cause.getClass().getName())
+                + '}';
     }
-
 
     public static class JobSucceed<T> extends MerakJobResult {
         public JobSucceed() {
             super(Status.SUCCEEDED, null);
         }
+
         public JobSucceed(T result) {
             super(Status.SUCCEEDED, result);
         }
+
         public JobSucceed<T> replace(JobResult result) {
             super.replace(result);
             return this;
@@ -121,7 +185,9 @@ public abstract class MerakJobResult extends MerakValue {
         }
 
         public Option<TimeoutException> getException() {
-            return Option.of(cause()).filter(TimeoutException.class::isInstance).map(TimeoutException.class::cast);
+            return Option.of(cause())
+                    .filter(TimeoutException.class::isInstance)
+                    .map(TimeoutException.class::cast);
         }
     }
 
@@ -143,11 +209,11 @@ public abstract class MerakJobResult extends MerakValue {
     }
 
     public <T> Option<T> getResultData() {
-        return getObject().map(o -> (T)o);
+        return getObject().map(o -> (T) o);
     }
 
     public <T> Option<T> getResultData(String key) {
-        return getObject(key).map(o -> (T)o);
+        return getObject(key).map(o -> (T) o);
     }
 
     public Option<Boolean> getResultBoolean(String key) {

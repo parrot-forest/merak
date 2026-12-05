@@ -14,17 +14,24 @@ import java.util.Map;
 @Slf4j
 public abstract class TaskContext {
     private merak.api.MerakTaskContext apiView;
+
     /** 每节点上下文只创建一个API视图；与上下文同生命周期，不使用线程缓存。 */
     public final merak.api.MerakTaskContext asMerakContext() {
         if (this instanceof merak.api.MerakTaskContext context) return context;
         if (apiView == null) apiView = new merak.api.MerakTaskContext(this);
         return apiView;
     }
+
     private merak.api.MerakTaskContext executionContext;
-    public void setExecutionContext(merak.api.MerakTaskContext context) { executionContext = context; }
+
+    public void setExecutionContext(merak.api.MerakTaskContext context) {
+        executionContext = context;
+    }
+
     public merak.api.MerakTaskContext executionContext() {
         return java.util.Objects.requireNonNull(executionContext, "Task is not executing");
     }
+
     private final TaskNode<?> taskNode;
     private final JobContext jobContext;
 
@@ -34,49 +41,78 @@ public abstract class TaskContext {
     private merak.api.Values inheritedResult = merak.api.Values.empty();
     private ValueMap inheritedResultView;
 
-
     public TaskContext(TaskNode<?> taskNode, JobContext jobContext) {
         this.taskNode = taskNode;
         this.jobContext = jobContext;
         this.output = Option.none();
         this.result = Option.none();
     }
+
     public JobContext getJobContext() {
         return this.jobContext;
     }
-    public TaskNode<?> getTaskNode() { return taskNode; }
-    public merak.api.Values snapshotOutput() { return output.isEmpty() ? merak.api.Values.empty() : merak.api.Values.from(output.get()); }
-    public merak.api.Values snapshotResult() { return result.isEmpty() ? merak.api.Values.empty() : merak.api.Values.from(result.get()); }
+
+    public TaskNode<?> getTaskNode() {
+        return taskNode;
+    }
+
+    public merak.api.Values snapshotOutput() {
+        return output.isEmpty() ? merak.api.Values.empty() : merak.api.Values.from(output.get());
+    }
+
+    public merak.api.Values snapshotResult() {
+        return result.isEmpty() ? merak.api.Values.empty() : merak.api.Values.from(result.get());
+    }
+
     public void initializeInheritedValues(merak.api.Values values) {
         inheritedResult = java.util.Objects.requireNonNull(values, "inheritedResult");
         inheritedResultView = null;
     }
-    public merak.api.Values inheritedValues() { return inheritedResult; }
+
+    public merak.api.Values inheritedValues() {
+        return inheritedResult;
+    }
+
     public TaskInputs<merak.api.Values> snapshotInputs() {
-        TaskInputs<merak.api.Values> snapshot = new TaskInputs<>(inputValueMap == null ? 0 : inputValueMap.size());
-        if (inputValueMap != null) inputValueMap.forEach((index, value) -> value.forEach(values ->
-                snapshot.addInput(index, merak.api.Values.from(values))));
+        TaskInputs<merak.api.Values> snapshot =
+                new TaskInputs<>(inputValueMap == null ? 0 : inputValueMap.size());
+        if (inputValueMap != null)
+            inputValueMap.forEach(
+                    (index, value) ->
+                            value.forEach(
+                                    values ->
+                                            snapshot.addInput(
+                                                    index, merak.api.Values.from(values))));
         return snapshot;
     }
+
     private ValueMap inheritedForRead() {
         if (inheritedResultView == null) inheritedResultView = inheritedResult.toValueMap();
         return inheritedResultView;
     }
+
     private ValueMap resultForRead(String key) {
-        return result.isDefined() && result.get().containsKey(key) ? result.get() : inheritedForRead();
+        return result.isDefined() && result.get().containsKey(key)
+                ? result.get()
+                : inheritedForRead();
     }
+
     private ValueMap resultForRead() {
-        return result.isDefined() && result.get().defaultValue() != null ? result.get() : inheritedForRead();
+        return result.isDefined() && result.get().defaultValue() != null
+                ? result.get()
+                : inheritedForRead();
     }
+
     public void importExecutionValues(merak.api.Values newOutput, merak.api.Values newResult) {
         output = Option.of(newOutput.toValueMap());
-        JobResult merged = new JobResult(); newResult.copyTo(merged); result = Option.of(merged);
+        JobResult merged = new JobResult();
+        newResult.copyTo(merged);
+        result = Option.of(merged);
     }
 
     /** @deprecated 保留二进制签名，无运行时调用；使用输入/输出公开方法。 */
     @Deprecated(since = "1.0", forRemoval = false)
-    protected void updateInOut(TaskNode<?> taskNode) {
-    }
+    protected void updateInOut(TaskNode<?> taskNode) {}
 
     protected ValueMap getOutput() {
         return output.getOrNull();
@@ -99,26 +135,41 @@ public abstract class TaskContext {
     }
 
     private Try<Void> verifyInEdgeIndex(int taskIndex) {
-        return Try.run(() -> {
-            if (Arrays.stream(getInEdgeIndexes()).noneMatch(idx -> idx == taskIndex)) {
-                throw new IndexOutOfBoundsException(
-                        String.format("verifyInEdgeIndex failed, taskIndex: %s is not " +
-                                "in the in edge:%s range", taskIndex, Arrays.toString(getInEdgeIndexes())));
-            }
-            if (!inputValueMap.containsKey(taskIndex)) {
-                throw new IndexOutOfBoundsException(
-                        String.format("verifyInEdgeIndex failed, inputValueMap not " +
-                                "taskIndex key:%s, keys:%s", taskIndex, inputValueMap.keySet()));
-            }
-        });
+        return Try.run(
+                () -> {
+                    if (Arrays.stream(getInEdgeIndexes()).noneMatch(idx -> idx == taskIndex)) {
+                        throw new IndexOutOfBoundsException(
+                                String.format(
+                                        "verifyInEdgeIndex failed, taskIndex: %s is not "
+                                                + "in the in edge:%s range",
+                                        taskIndex, Arrays.toString(getInEdgeIndexes())));
+                    }
+                    if (!inputValueMap.containsKey(taskIndex)) {
+                        throw new IndexOutOfBoundsException(
+                                String.format(
+                                        "verifyInEdgeIndex failed, inputValueMap not "
+                                                + "taskIndex key:%s, keys:%s",
+                                        taskIndex, inputValueMap.keySet()));
+                    }
+                });
     }
 
     private ValueMap createOrGetOutput() {
-        return output.orElse(() -> {output = Option.some(new ValueMap());return output;}).get();
+        return output.orElse(
+                        () -> {
+                            output = Option.some(new ValueMap());
+                            return output;
+                        })
+                .get();
     }
 
     protected JobResult createOrGetJobResult() {
-        return result.orElse(() -> {result = Option.some(new JobResult());return result;}).get();
+        return result.orElse(
+                        () -> {
+                            result = Option.some(new JobResult());
+                            return result;
+                        })
+                .get();
     }
 
     public JobParameter getJobParameter() {
@@ -134,29 +185,36 @@ public abstract class TaskContext {
     }
 
     public int getTaskIndex() {
-        if (executionContext != null && merak.internal.InputAliases.index(executionContext.nodeId()).isEmpty()) {
-            throw new UnsupportedOperationException("Named node has no integer index; use nodeId()");
+        if (executionContext != null
+                && merak.internal.InputAliases.index(executionContext.nodeId()).isEmpty()) {
+            throw new UnsupportedOperationException(
+                    "Named node has no integer index; use nodeId()");
         }
         return taskNode.getTaskNodeIndex();
     }
 
     public int inputCount() {
-        return executionContext == null ? getInputValueMap().size() : executionContext.inputs().size();
+        return executionContext == null
+                ? getInputValueMap().size()
+                : executionContext.inputs().size();
     }
 
-    public <R, T extends Try<R>> Try<R> inputIsType(int taskIndex, String key, Function2<ValueMap, String, T> f) {
+    public <R, T extends Try<R>> Try<R> inputIsType(
+            int taskIndex, String key, Function2<ValueMap, String, T> f) {
         return verifyInEdgeIndex(taskIndex)
-                .flatMap((v) -> inputValueMap.get(taskIndex)
-                        .map(m -> f.apply(m, key))
-                        .get());
+                .flatMap((v) -> inputValueMap.get(taskIndex).map(m -> f.apply(m, key)).get());
     }
 
-    public <R, T extends Option<R>> R inputIsTypeOrDefault(int taskIndex, String key, Function2<ValueMap, String, T> f, R defaultValue) {
+    public <R, T extends Option<R>> R inputIsTypeOrDefault(
+            int taskIndex, String key, Function2<ValueMap, String, T> f, R defaultValue) {
         return verifyInEdgeIndex(taskIndex)
-                .map((v) -> inputValueMap.getOrDefault(taskIndex, Option.none())
-                            .flatMap(m -> f.apply(m, key))
-                            .orElse(Option.of(defaultValue))
-                            .get())
+                .map(
+                        (v) ->
+                                inputValueMap
+                                        .getOrDefault(taskIndex, Option.none())
+                                        .flatMap(m -> f.apply(m, key))
+                                        .orElse(Option.of(defaultValue))
+                                        .get())
                 .getOrElse(defaultValue);
     }
 
@@ -341,16 +399,30 @@ public abstract class TaskContext {
     }
 
     public Try<Void> outputIsInput(int taskIndex) {
-        return Try.run(() -> verifyInEdgeIndex(taskIndex)
-                .map((v) -> {output = inputValueMap.get(taskIndex);return null;})
-                .get());
+        return Try.run(
+                () ->
+                        verifyInEdgeIndex(taskIndex)
+                                .map(
+                                        (v) -> {
+                                            output = inputValueMap.get(taskIndex);
+                                            return null;
+                                        })
+                                .get());
     }
 
     public Try<Void> CopyInputToOutput(int taskIndex) {
-        return Try.run(() ->verifyInEdgeIndex(taskIndex)
-                .map((v) -> inputValueMap.getOrDefault(taskIndex, Option.none())
-                        .peek(input -> createOrGetOutput().from(input)))
-                .get());
+        return Try.run(
+                () ->
+                        verifyInEdgeIndex(taskIndex)
+                                .map(
+                                        (v) ->
+                                                inputValueMap
+                                                        .getOrDefault(taskIndex, Option.none())
+                                                        .peek(
+                                                                input ->
+                                                                        createOrGetOutput()
+                                                                                .from(input)))
+                                .get());
     }
 
     public void CopyInputToOutput() {

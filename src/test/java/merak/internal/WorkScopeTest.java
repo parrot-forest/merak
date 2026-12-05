@@ -17,91 +17,145 @@ class WorkScopeTest {
     private ThreadPoolExecutor workers() {
         return new ThreadPoolExecutor(1, 1, 0, TimeUnit.SECONDS, new ArrayBlockingQueue<>(10));
     }
-    private void await(CountDownLatch latch) throws InterruptedException { assertTrue(latch.await(3, TimeUnit.SECONDS)); }
 
-    @Test void cancelledScopeNeverEnqueuesLateWork() {
+    private void await(CountDownLatch latch) throws InterruptedException {
+        assertTrue(latch.await(3, TimeUnit.SECONDS));
+    }
+
+    @Test
+    void cancelledScopeNeverEnqueuesLateWork() {
         var workers = workers();
         try (WorkScope scope = new WorkScope(workers)) {
-            scope.close(); scope.close();
+            scope.close();
+            scope.close();
             AtomicBoolean ran = new AtomicBoolean();
             assertTrue(scope.submit(() -> ran.set(true)).isCancelled());
             assertTrue(scope.isCancelled());
             assertFalse(ran.get());
             assertEquals(0, workers.getQueue().size());
             assertEquals(0, workers.getPoolSize());
-        } finally { workers.shutdownNow(); }
+        } finally {
+            workers.shutdownNow();
+        }
     }
 
-    @Test void cancellationInterruptsRegisteredWorkAndRemovesQueuedTasks() throws Exception {
+    @Test
+    void cancellationInterruptsRegisteredWorkAndRemovesQueuedTasks() throws Exception {
         var workers = workers();
         CountDownLatch started = new CountDownLatch(1), interrupted = new CountDownLatch(1);
         AtomicBoolean queuedRan = new AtomicBoolean();
         try (WorkScope scope = new WorkScope(workers)) {
-            Future<?> running = scope.submit(() -> {
-                started.countDown();
-                try { new CountDownLatch(1).await(); }
-                catch (InterruptedException expected) { interrupted.countDown(); }
-            });
+            Future<?> running =
+                    scope.submit(
+                            () -> {
+                                started.countDown();
+                                try {
+                                    new CountDownLatch(1).await();
+                                } catch (InterruptedException expected) {
+                                    interrupted.countDown();
+                                }
+                            });
             await(started);
             Future<?> queued = scope.submit(() -> queuedRan.set(true));
             scope.close();
             await(interrupted);
-            assertTrue(running.isCancelled()); assertTrue(queued.isCancelled());
-            assertFalse(queuedRan.get()); assertEquals(0, workers.getQueue().size());
-        } finally { workers.shutdownNow(); }
+            assertTrue(running.isCancelled());
+            assertTrue(queued.isCancelled());
+            assertFalse(queuedRan.get());
+            assertEquals(0, workers.getQueue().size());
+        } finally {
+            workers.shutdownNow();
+        }
     }
 
-    @Test void cancellationCannotOvertakeRegistrationAndMissItsFuture() throws Exception {
+    @Test
+    void cancellationCannotOvertakeRegistrationAndMissItsFuture() throws Exception {
         CountDownLatch entered = new CountDownLatch(1), release = new CountDownLatch(1);
         CountDownLatch closeEntered = new CountDownLatch(1), closed = new CountDownLatch(1);
-        ThreadPoolExecutor workers = new ThreadPoolExecutor(1, 1, 0, TimeUnit.SECONDS, new ArrayBlockingQueue<>(10)) {
-            @Override public void execute(Runnable task) {
-                entered.countDown();
-                try { assertTrue(release.await(3, TimeUnit.SECONDS)); }
-                catch (InterruptedException failure) { throw new AssertionError(failure); }
-                super.execute(task);
-            }
-        };
+        ThreadPoolExecutor workers =
+                new ThreadPoolExecutor(1, 1, 0, TimeUnit.SECONDS, new ArrayBlockingQueue<>(10)) {
+                    @Override
+                    public void execute(Runnable task) {
+                        entered.countDown();
+                        try {
+                            assertTrue(release.await(3, TimeUnit.SECONDS));
+                        } catch (InterruptedException failure) {
+                            throw new AssertionError(failure);
+                        }
+                        super.execute(task);
+                    }
+                };
         WorkScope scope = new WorkScope(workers);
         AtomicReference<Future<?>> submitted = new AtomicReference<>();
-        Thread submitter = new Thread(() -> submitted.set(scope.submit(() -> {
-            try { new CountDownLatch(1).await(); } catch (InterruptedException expected) { }
-        })));
-        Thread closer = new Thread(() -> { closeEntered.countDown(); scope.close(); closed.countDown(); });
+        Thread submitter =
+                new Thread(
+                        () ->
+                                submitted.set(
+                                        scope.submit(
+                                                () -> {
+                                                    try {
+                                                        new CountDownLatch(1).await();
+                                                    } catch (InterruptedException expected) {
+                                                    }
+                                                })));
+        Thread closer =
+                new Thread(
+                        () -> {
+                            closeEntered.countDown();
+                            scope.close();
+                            closed.countDown();
+                        });
         try {
-            submitter.start(); await(entered);
-            closer.start(); await(closeEntered);
+            submitter.start();
+            await(entered);
+            closer.start();
+            await(closeEntered);
             assertEquals(1, closed.getCount());
             release.countDown();
-            submitter.join(3000); closer.join(3000);
-            assertFalse(submitter.isAlive()); assertFalse(closer.isAlive());
-            assertNotNull(submitted.get()); assertTrue(submitted.get().isCancelled());
+            submitter.join(3000);
+            closer.join(3000);
+            assertFalse(submitter.isAlive());
+            assertFalse(closer.isAlive());
+            assertNotNull(submitted.get());
+            assertTrue(submitted.get().isCancelled());
             assertTrue(scope.submit(() -> fail("不应执行迟到任务")).isCancelled());
         } finally {
-            release.countDown(); scope.close(); workers.shutdownNow();
-            submitter.join(3000); closer.join(3000);
+            release.countDown();
+            scope.close();
+            workers.shutdownNow();
+            submitter.join(3000);
+            closer.join(3000);
         }
     }
 
-    @Test void rejectedSubmissionDoesNotLeaveRegisteredWork() {
-        var workers = workers(); workers.shutdownNow();
+    @Test
+    void rejectedSubmissionDoesNotLeaveRegisteredWork() {
+        var workers = workers();
+        workers.shutdownNow();
         try (WorkScope scope = new WorkScope(workers)) {
-            assertThrows(RejectedExecutionException.class, () -> scope.submit(() -> { }));
+            assertThrows(RejectedExecutionException.class, () -> scope.submit(() -> {}));
         }
     }
 
-    @Test void individualFutureCancellationAlsoRemovesQueuedWork() throws Exception {
+    @Test
+    void individualFutureCancellationAlsoRemovesQueuedWork() throws Exception {
         var workers = workers();
         CountDownLatch started = new CountDownLatch(1);
         try (WorkScope scope = new WorkScope(workers)) {
-            scope.submit(() -> {
-                started.countDown();
-                try { new CountDownLatch(1).await(); } catch (InterruptedException expected) { }
-            });
+            scope.submit(
+                    () -> {
+                        started.countDown();
+                        try {
+                            new CountDownLatch(1).await();
+                        } catch (InterruptedException expected) {
+                        }
+                    });
             await(started);
             Future<?> queued = scope.submit(() -> fail("不应运行已取消的排队工作"));
             assertTrue(queued.cancel(true));
             assertEquals(0, workers.getQueue().size());
-        } finally { workers.shutdownNow(); }
+        } finally {
+            workers.shutdownNow();
+        }
     }
 }

@@ -12,9 +12,14 @@ public class ValueMap {
     private Map<String, Object> valueMap;
     private boolean frozen;
 
-    protected final void freezeValues() { frozen = true; }
+    protected final void freezeValues() {
+        frozen = true;
+    }
+
     private void requireMutable() {
-        if (frozen) throw new UnsupportedOperationException("Values are immutable; create a mutable copy before modifying them");
+        if (frozen)
+            throw new UnsupportedOperationException(
+                    "Values are immutable; create a mutable copy before modifying them");
     }
 
     public ValueMap() {
@@ -40,9 +45,18 @@ public class ValueMap {
     public int getSize() {
         return valueMap.size();
     }
-    public boolean containsKey(String key) { return valueMap.containsKey(key); }
-    public Map<String, Object> snapshot() { return new HashMap<>(valueMap); }
-    public Object defaultValue() { return value; }
+
+    public boolean containsKey(String key) {
+        return valueMap.containsKey(key);
+    }
+
+    public Map<String, Object> snapshot() {
+        return new HashMap<>(valueMap);
+    }
+
+    public Object defaultValue() {
+        return value;
+    }
 
     public void setObject(Object value) {
         requireMutable();
@@ -63,8 +77,7 @@ public class ValueMap {
     }
 
     public Option<Object> getObject(String key) {
-        return Option.of(getObjectOrElseThrow(key)
-                .getOrNull());
+        return Option.of(getObjectOrElseThrow(key).getOrNull());
     }
 
     public void setInteger(int value) {
@@ -80,12 +93,11 @@ public class ValueMap {
     }
 
     public Option<Integer> getInteger() {
-        return Option.of(this.value).map(v -> (int)v);
+        return Option.of(this.value).map(v -> (int) v);
     }
 
     public Option<Integer> getInteger(String key) {
-        return Option.of(getIntegerOrElseThrow(key)
-                .getOrNull());
+        return Option.of(getIntegerOrElseThrow(key).getOrNull());
     }
 
     public void setBoolean(boolean value) {
@@ -105,8 +117,7 @@ public class ValueMap {
     }
 
     public Option<Boolean> getBoolean(String key) {
-        return Option.of(getBooleanOrElseThrow(key)
-                .getOrNull());
+        return Option.of(getBooleanOrElseThrow(key).getOrNull());
     }
 
     public void setString(String value) {
@@ -122,12 +133,11 @@ public class ValueMap {
     }
 
     public Option<String> getString() {
-        return Option.of((String)this.value);
+        return Option.of((String) this.value);
     }
 
     public Option<String> getString(String key) {
-        return Option.of(getStringOrElseThrow(key)
-                .getOrNull());
+        return Option.of(getStringOrElseThrow(key).getOrNull());
     }
 
     public void setLong(long value) {
@@ -147,8 +157,7 @@ public class ValueMap {
     }
 
     public Option<Long> getLong(String key) {
-        return Option.of(getLongOrElseThrow(key)
-                .getOrNull());
+        return Option.of(getLongOrElseThrow(key).getOrNull());
     }
 
     public void setDouble(double value) {
@@ -168,12 +177,17 @@ public class ValueMap {
     }
 
     public Option<Double> getDouble(String key) {
-        return Option.of(getDoubleOrElseThrow(key)
-                .getOrNull());
+        return Option.of(getDoubleOrElseThrow(key).getOrNull());
     }
 
     @Override
     public String toString() {
-        return "ValueMap{size=" + valueMap.size() + ", hasDefault=" + (value != null) + ", frozen=" + frozen + '}';
+        return "ValueMap{size="
+                + valueMap.size()
+                + ", hasDefault="
+                + (value != null)
+                + ", frozen="
+                + frozen
+                + '}';
     }
 }

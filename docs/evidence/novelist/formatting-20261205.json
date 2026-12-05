@@ -1,0 +1,177 @@
+{
+  "success": true,
+  "files": [
+    {
+      "file": "examples/novelist/src/main/java/merak/examples/novelist/ChatGateway.java",
+      "before_sha256": "7b93fe26454dd84c328486e1b6e010cad36d1c2de6febdb91376f5ea7b6c1749",
+      "after_sha256": "4a2a63d2d67d0fd886b943a0316c09972f87b34a73f553a3ad93e2c416cee26c",
+      "tokens_identical": true
+    },
+    {
+      "file": "examples/novelist/src/main/java/merak/examples/novelist/Json.java",
+      "before_sha256": "4728f011102a5df3b1b95ec68520b87b6130b4d9228a0fdfd9f1e98d333489ed",
+      "after_sha256": "bb6c55509c93b6f376029087171db447b99714d3b59ce5574e31f9f57634b8f8",
+      "tokens_identical": true
+    },
+    {
+      "file": "examples/novelist/src/main/java/merak/examples/novelist/LimitedBody.java",
+      "before_sha256": "b29e1b47c3f1f75518dcf7debdee58e0875d9f610e3289221c856d1982b15502",
+      "after_sha256": "53427d855f742b151e65df62776766eddcdadbab9a2d5b8554d73503d4b307dc",
+      "tokens_identical": true
+    },
+    {
+      "file": "examples/novelist/src/main/java/merak/examples/novelist/Main.java",
+      "before_sha256": "a17c761a2f1628801e3737f0ff07e686848be028e49dd7a9fe36a4c36c0af197",
+      "after_sha256": "bba030a73419ebe99a6f5e3cdad9d397eaf5bc6ab9298b7f8c79e1aeee603712",
+      "tokens_identical": true
+    },
+    {
+      "file": "examples/novelist/src/main/java/merak/examples/novelist/ModelSettings.java",
+      "before_sha256": "18bb6edb57934252a69f1d0b2cb72b51c7dc33603b741c1af08553d8e3351087",
+      "after_sha256": "97f136e74c63b01a6e306981d38350294d8e4579cb212ce236ef334e76916074",
+      "tokens_identical": true
+    },
+    {
+      "file": "examples/novelist/src/main/java/merak/examples/novelist/NovelServer.java",
+      "before_sha256": "1c9e2a4c479bd05b1035ec29063dd0d15a18f1b547477d4b2aedadec3223f864",
+      "after_sha256": "eb7193f374903de43977823f47cfab4e6f7ecb2abeeba8456f253ed2174796f9",
+      "tokens_identical": true
+    },
+    {
+      "file": "examples/novelist/src/main/java/merak/examples/novelist/NovelService.java",
+      "before_sha256": "1c79d9ebbc91b90a7088459f8fd69d366797f3f1d69e0b06327fc55a1be145b6",
+      "after_sha256": "1d86e667c41d028078c42436830b2d08eaa0bd425a01aa8779b776663ce6766c",
+      "tokens_identical": true
+    },
+    {
+      "file": "examples/novelist/src/main/java/merak/examples/novelist/NovelTools.java",
+      "before_sha256": "8006ab466feda7e66845d0dd6ceaa0738ae5966c0c7b9e3f19ead5ec9be436cf",
+      "after_sha256": "a36ade5254211fd0547852a7e64f5b94230ee08e94f38bb7a2bd6023f61f7584",
+      "tokens_identical": true
+    },
+    {
+      "file": "examples/novelist/src/main/java/merak/examples/novelist/ProjectStore.java",
+      "before_sha256": "bf34e0c47e62271b08f10f995b9bb8a9df01cb8869d81658dfea282e7b5a0c01",
+      "after_sha256": "4f49323edc1a5f78cb10023f3335e0c97d8d801b5e24b72110858ec84de99fab",
+      "tokens_identical": true
+    },
+    {
+      "file": "examples/novelist/src/main/java/merak/examples/novelist/Role.java",
+      "before_sha256": "a84bf4a3e2a598d77434c084ebdada4c3d31e49b0ed80f709e3bb37824d2c495",
+      "after_sha256": "d345f56b9525ed76e8c5042fde1fb2b3c4803867fc7c923873b6785ac0071ac5",
+      "tokens_identical": true
+    },
+    {
+      "file": "examples/novelist/src/main/java/merak/examples/novelist/TeamWorkflow.java",
+      "before_sha256": "76058e86404d2f982ed13659169b5b5be5d43c6f19a6f208755d4373352226ab",
+      "after_sha256": "83b7716d6ab1a35c12d6eebecbd3c8243e316a5472bfe8e2993d8b523df6dca2",
+      "tokens_identical": true
+    },
+    {
+      "file": "examples/novelist/src/test/java/merak/examples/novelist/BrowserFixtureMain.java",
+      "before_sha256": "bb28793a729d338a12a9d5e8221971182b481c5f4658b7b12527ab518562d481",
+      "after_sha256": "474b4959966cc448b54b0fd4ce6409beaa06f52b2026d1763e4cb82983089093",
+      "tokens_identical": true
+    },
+    {
+      "file": "examples/novelist/src/test/java/merak/examples/novelist/LiveModelTest.java",
+      "before_sha256": "63adcd0dad6d7ca4c0e7838beda4d6f76b6411b8675cc6d94a6c74c3fdf311e3",
+      "after_sha256": "9a8bcf8e5d31b52693fc75a6dda50e3edfc32a96fdbec7e64201e9ad81cc48cd",
+      "tokens_identical": true
+    },
+    {
+      "file": "examples/novelist/src/test/java/merak/examples/novelist/ReferenceToolTest.java",
+      "before_sha256": "3e9dc2077c43e72a238dc2a30c5aae5e6545d01b40e4c3d0e387791400f62b1d",
+      "after_sha256": "c6ed1b53049266b6aaec3e46b5e62afd4c0396f8e554dca13ac3d9aa099150ea",
+      "tokens_identical": true
+    },
+    {
+      "file": "examples/novelist/src/test/java/merak/examples/novelist/ServiceContractTest.java",
+      "before_sha256": "75465e14a9f8b010b7ef5b872efc4406950fdeb890944abc8ae09b49632694de",
+      "after_sha256": "7942033cad760868a5107cef67ec82997a38e0df3a283641145663367af0e809",
+      "tokens_identical": true
+    },
+    {
+      "file": "examples/novelist/src/test/java/merak/examples/novelist/ToolAndStoreTest.java",
+      "before_sha256": "08f51f676c81409152166d4e256327ee9cb445c4ae32f49c60344cd9f7234ba4",
+      "after_sha256": "d61ddc612bc41da088967fc9f27efa10d9a526556a9861f6b6ac2ebfbe02a771",
+      "tokens_identical": true
+    },
+    {
+      "file": "examples/novelist/src/test/java/merak/examples/novelist/TransportTest.java",
+      "before_sha256": "b0c9e077474ef67613fad1765f8cfc220c62476c0d32cd7a15257fea6dd0fd2e",
+      "after_sha256": "60a2334c58dfa7c97923f859abc80fc0e0f4759299f7bb5a63fc8b1236ac7c76",
+      "tokens_identical": true
+    },
+    {
+      "file": "examples/novelist/src/test/java/merak/examples/novelist/WorkflowTest.java",
+      "before_sha256": "30531ac61ddf1e128dbdaf29d3f535f3d7c6bd8befd7d67911a45792f03a2665",
+      "after_sha256": "7a6af2ab8cfb5a04beff05a3a8f036345d46c40d39e78f679e7726cca0e50c20",
+      "tokens_identical": true
+    }
+  ],
+  "scope": "Java whitespace and layout only; original imports and literals preserved",
+  "date": "2026-12-05",
+  "formatting": "四空格缩进、运算符与参数间空格、语句/方法/调用链换行；不修改命名、声明、控制流或字符串；不进行全量编码规则整改。",
+  "baseline_report_sha256": "e1648d420424900276389c7e371e89d3b426b6c0e8db8ae113977681a81e460b",
+  "tests": {
+    "java17": {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": [
+        {
+          "name": "merak.examples.novelist.ReferenceToolTest",
+          "sha256": "5dccfb769712a880e9323dca73dbba91e581ddd1bc9780789faaee1f5c43c7cc"
+        },
+        {
+          "name": "merak.examples.novelist.ServiceContractTest",
+          "sha256": "c99dc694ba92573f7053be917c33e77bba597eb4775c26fa9b8afe6e327deb26"
+        },
+        {
+          "name": "merak.examples.novelist.ToolAndStoreTest",
+          "sha256": "1b556b518374ec9ac600c598e89b28cf9a398e5dffb360b8844501f9d01c1d91"
+        },
+        {
+          "name": "merak.examples.novelist.TransportTest",
+          "sha256": "22321a92460777a33056ad888dcd013afa356b2530203102ab5b7c277d51af6d"
+        },
+        {
+          "name": "merak.examples.novelist.WorkflowTest",
+          "sha256": "ba992c92774446958f0069e5af9741d73dac5ce9e99ec0f798b6479838f1a8dc"
+        }
+      ],
+      "build_log_sha256": "e5cd29310e53d3f9ea1fb553c4534ce6b2e77995fc8fec5d3762a92114eb8e4c"
+    },
+    "java21": {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": [
+        {
+          "name": "merak.examples.novelist.ReferenceToolTest",
+          "sha256": "794c0fb520939bdc23f30ceab347f33ef22a641c5a0026ebbfa9abc82825242c"
+        },
+        {
+          "name": "merak.examples.novelist.ServiceContractTest",
+          "sha256": "1a33e848f1be8fd85d446a7d069a58d5a189496122c74025deda6e326ac4b104"
+        },
+        {
+          "name": "merak.examples.novelist.ToolAndStoreTest",
+          "sha256": "63cee6dd356621ab6290a4fafb5867b299d17c4e24e0a34f5f9ea64cd2ecd5fe"
+        },
+        {
+          "name": "merak.examples.novelist.TransportTest",
+          "sha256": "fb5b234177e79a9a75bd9f9b6dea6e7560702bd26a3022b680485a5a0cf346bd"
+        },
+        {
+          "name": "merak.examples.novelist.WorkflowTest",
+          "sha256": "d031707e9b1bf04a6a2c6c250af434cceee26f77d4bb6c2995611a36ba1d2375"
+        }
+      ],
+      "build_log_sha256": "97b82b139801d351611c590c836ee4c79f9fc0283e9d74e67a9c0b936f5410db"
+    }
+  }
+}

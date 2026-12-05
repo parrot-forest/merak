@@ -6,7 +6,17 @@ import merak.MerakConfigurator;
 public final class JobManager {
     private final String jobManagerId;
     private final MerakConfigurator conf;
-    public JobManager(MerakConfigurator conf, String id) { this.conf = conf.toBuilder().build(); this.jobManagerId = id; }
-    public String getJobManagerId() { return jobManagerId; }
-    public MerakConfigurator getConf() { return conf.toBuilder().build(); }
+
+    public JobManager(MerakConfigurator conf, String id) {
+        this.conf = conf.toBuilder().build();
+        this.jobManagerId = id;
+    }
+
+    public String getJobManagerId() {
+        return jobManagerId;
+    }
+
+    public MerakConfigurator getConf() {
+        return conf.toBuilder().build();
+    }
 }

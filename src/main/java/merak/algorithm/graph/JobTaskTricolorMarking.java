@@ -40,10 +40,21 @@ public class JobTaskTricolorMarking {
     public void marking() {
         circle.clear();
         var edges = new LinkedHashMap<Integer, List<Integer>>();
-        jobInfo.getTaskMap().forEach((index, task) -> {
-            if (task.getOutEdgeIndexes() == null) throw new IllegalArgumentException("Missing output edges: " + index);
-            edges.put(index, Arrays.stream(task.getOutEdgeIndexes().clone()).filter(id -> id != TaskNode.NULL_TASK_ID).boxed().toList());
-        });
-        merak.internal.GraphTopology.analyze(edges).cycleEdges().forEach(edge -> circle.add(new Tuple2<>(edge.from(), edge.to())));
+        jobInfo.getTaskMap()
+                .forEach(
+                        (index, task) -> {
+                            if (task.getOutEdgeIndexes() == null)
+                                throw new IllegalArgumentException(
+                                        "Missing output edges: " + index);
+                            edges.put(
+                                    index,
+                                    Arrays.stream(task.getOutEdgeIndexes().clone())
+                                            .filter(id -> id != TaskNode.NULL_TASK_ID)
+                                            .boxed()
+                                            .toList());
+                        });
+        merak.internal.GraphTopology.analyze(edges)
+                .cycleEdges()
+                .forEach(edge -> circle.add(new Tuple2<>(edge.from(), edge.to())));
     }
 }

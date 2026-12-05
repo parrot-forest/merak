@@ -13,8 +13,13 @@ import java.util.NoSuchElementException;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ValuesTest {
-    @Test void supportsTypedValuesAndMissingKeys() {
-        Values values = Values.copyOf(Map.of("count", 7, "flag", true, "ratio", 2.5, "text", "hello", "long", 9L));
+    @Test
+    void supportsTypedValuesAndMissingKeys() {
+        Values values =
+                Values.copyOf(
+                        Map.of(
+                                "count", 7, "flag", true, "ratio", 2.5, "text", "hello", "long",
+                                9L));
         assertEquals(5, values.size());
         assertEquals(7, values.require("count", Integer.class));
         assertTrue(values.require("flag", Boolean.class));
@@ -27,7 +32,8 @@ class ValuesTest {
         assertThrows(ClassCastException.class, () -> values.require("count", String.class));
     }
 
-    @Test void snapshotsAndMergesWithoutAliasingContainers() {
+    @Test
+    void snapshotsAndMergesWithoutAliasingContainers() {
         Map<String, Object> source = new HashMap<>(Map.of("x", 1));
         Values first = Values.copyOf(source);
         source.put("x", 9);
@@ -42,7 +48,8 @@ class ValuesTest {
         assertEquals("Values{size=1, hasDefault=false}", first.toString());
     }
 
-    @Test void rejectsNullKeysAndValues() {
+    @Test
+    void rejectsNullKeysAndValues() {
         Map<String, Object> values = new HashMap<>();
         values.put("x", null);
         assertThrows(NullPointerException.class, () -> Values.copyOf(values));

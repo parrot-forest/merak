@@ -5,8 +5,10 @@ package merak.api;
 public interface Task {
     void execute(MerakTaskContext context) throws Exception;
 
-    default boolean preExecute(MerakTaskContext context) throws Exception { return true; }
+    default boolean preExecute(MerakTaskContext context) throws Exception {
+        return true;
+    }
 
     /** Runs after a successful preExecute, including when it returns false or execute fails. */
-    default void postExecute(MerakTaskContext context) throws Exception { }
+    default void postExecute(MerakTaskContext context) throws Exception {}
 }

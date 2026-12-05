@@ -1,12 +1,23 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-04（Asia/Shanghai）",
-  "headline": "158项全部已验证；新增9项外部调用/模型框架/线程验证及独立交付完成",
-  "current_task_id": "T14-09",
-  "current_detail": "公共调用、平台/虚拟卸载、模型桥接及三框架已通过双JDK分层回归和三JVM线程对照；独立源码解压重建60项通过，七模块制品与108个公开生产依赖完成核验。",
-  "boundary": "本轮新增公共调用、三模型框架和受限卸载共9项；不改Actor调度器，不把历史完整核心回归转授新模块，不宣称Redis/MySQL成品接入或供应商未知效果安全重放。",
-  "scope_change": "2026-12-04用户授权新增9项公共外部调用、三模型框架适配及受限线程卸载验证，原149项完整保留，共158项。",
+  "updated": "2026-12-05（Asia/Shanghai）",
+  "headline": "169项全部已验证；全项目Java排版目标完成",
+  "current_task_id": "T16-05",
+  "current_detail": "775个Java文件已统一排版，736个变化、39个原本符合；逐文件JDK词法一致，第二次零修改。双JDK19个编译/短回归阶段全部成功，核心各161、模块26/35、适配消费者各25、原消费者各60、小说各19项。正式摘要固定，历史原件保留。",
+  "boundary": "只修改Java空白与排版，命名/import/声明/字符串/表达式/控制流保持；不改冻结制品、缓存或生成代码，不重跑付费模型和压力矩阵。",
+  "scope_change": "2026-12-05用户新增全项目Java排版目标T16-01至05，原164项保留，共169项。",
   "queue": [
+    "T16-01",
+    "T16-02",
+    "T16-03",
+    "T16-04",
+    "T16-05",
+    "T15-01",
+    "T15-02",
+    "T15-03",
+    "T15-04",
+    "T15-05",
+    "T15-06",
     "T14-01",
     "T14-02",
     "T14-03",
@@ -18,6 +29,8 @@
     "T14-09"
   ],
   "delivery_groups": [
+    {"name":"全项目Java排版","task_ids":["T16-01","T16-02","T16-03","T16-04","T16-05"]},
+    {"name":"真实小说协作示例","task_ids":["T15-01","T15-02","T15-03","T15-04","T15-05","T15-06"]},
     {
       "name": "外部调用和模型框架",
       "task_ids": [
@@ -217,6 +230,39 @@
     }
   ],
   "batches": [
+    {
+      "id": "java-formatting-final",
+      "title": "全部Java排版与双JDK短回归验收",
+      "detail": "775个来源文件完整对账，736个排版变化，token完全一致，第二次零修改；双JDK编译及19个阶段成功。核心各161、模块26/35、适配消费者各25、原消费者短套件各60、小说各19项通过；工具和线程程序编译通过，不冒称历史整库复验。",
+      "repository": "main",
+      "report": "docs/evidence/java-formatting/report.json",
+      "document": "java-formatting-verification",
+      "task_ids": ["T16-01","T16-02","T16-03","T16-04","T16-05"],
+      "verified_task_ids": ["T16-01","T16-02","T16-03","T16-04","T16-05"],
+      "sha256": "3b150fdfc7e07e173d6b2f063c078361fbe27c35757f34e2ded123cc883ce700"
+    },
+    {
+      "id": "novelist-formatting-20261205",
+      "title": "小说示例排版及简单回归",
+      "detail": "18个Java文件只调整四空格缩进、空格与换行，原命名、import、控制流、声明及字符串保留；逐文件词法一致，Java17/21各19项通过。未重跑核心整库或付费模型，不覆盖历史证据。",
+      "repository": "main",
+      "report": "docs/evidence/novelist/formatting-20261205.json",
+      "document": "novelist-verification",
+      "task_ids": ["T15-06"],
+      "verified_task_ids": [],
+      "sha256": "d660f6dca3953dd74dfa6c3b83e1bc395f399c8bceeb26fb895ecb6630321e9f"
+    },
+    {
+      "id": "novelist-final",
+      "title": "小说协作示例与框架修正完整验收",
+      "detail": "最终核心双JDK各4501项、消费者330项、示例各19项、公共模块26/35项通过，行96.37%和分支80.14%/80.18%；真实默认DeepSeek协作、浏览器代码审批、独立运行及源码解压重建通过。初次NTP回拨失败和修正证据另行保留。",
+      "repository": "main",
+      "report": "docs/evidence/novelist/report.json",
+      "document": "novelist-verification",
+      "task_ids": ["T15-01","T15-02","T15-03","T15-04","T15-05","T15-06"],
+      "verified_task_ids": ["T15-01","T15-02","T15-03","T15-04","T15-05","T15-06"],
+      "sha256": "e1648d420424900276389c7e371e89d3b426b6c0e8db8ae113977681a81e460b"
+    },
     {
       "id": "adapters-final-delivery",
       "title": "最终中文文档及公开依赖清单的冻结源码包",

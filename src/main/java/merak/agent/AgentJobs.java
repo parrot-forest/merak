@@ -5,18 +5,38 @@ import java.util.Objects;
 
 /** 普通MerakJob工厂；所有Agent控制仍由宿主的唯一MerakEngine及JobHandle执行。 */
 public final class AgentJobs {
-    private AgentJobs() { }
+    private AgentJobs() {}
+
     public static MerakJob job(String name, AgentDefinition definition, AgentInput input) {
-        Objects.requireNonNull(definition, "definition"); Objects.requireNonNull(input, "input");
+        Objects.requireNonNull(definition, "definition");
+        Objects.requireNonNull(input, "input");
         AgentWindow.initial(definition, input);
-        return MerakJob.of(name, graph(definition)).withParameters(parameters(input)).withTimeout(definition.limits().deadline());
+        return MerakJob.of(name, graph(definition))
+                .withParameters(parameters(input))
+                .withTimeout(definition.limits().deadline());
     }
+
     /** 可复用的确切绑定图；可发布及普通提交，持久准入仍核对模型/工具的真实效果合同。 */
     public static merak.graph.ActorAgentGraph graph(AgentDefinition definition) {
         return new AgentController(Objects.requireNonNull(definition, "definition")).graph();
     }
-    public static MerakJob job(String name, merak.graph.PublishedGraph graph, AgentInput input) {
-        return MerakJob.published(name, graph).withParameters(parameters(input)).withTimeout(java.time.Duration.ZERO);
+
+    /** Isolated in-memory Agent invocation inside a shared run. Use a unique name for each invocation. */
+    public static merak.graph.ActorAgentGraph graph(
+            AgentDefinition definition, String sessionName) {
+        AgentSessionAccess.namedKey(sessionName);
+        return new AgentController(Objects.requireNonNull(definition, "definition"), sessionName)
+                .graph();
     }
-    private static merak.api.Values parameters(AgentInput input) { return merak.api.Values.of("agentInput", Objects.requireNonNull(input, "input").toValues().asMap()); }
+
+    public static MerakJob job(String name, merak.graph.PublishedGraph graph, AgentInput input) {
+        return MerakJob.published(name, graph)
+                .withParameters(parameters(input))
+                .withTimeout(java.time.Duration.ZERO);
+    }
+
+    private static merak.api.Values parameters(AgentInput input) {
+        return merak.api.Values.of(
+                "agentInput", Objects.requireNonNull(input, "input").toValues().asMap());
+    }
 }

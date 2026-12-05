@@ -22,9 +22,21 @@
     "T10": "P9 性能、可观测性、文档与最终交付",
     "T11": "跟踪系统建立与验收",
     "T12": "GitHub 提交",
-    "T14": "P11 外部调用及模型框架适配"
+    "T14": "P11 外部调用及模型框架适配",
+    "T15": "P12 小说协作示例",
+    "T16": "P13 全项目Java排版"
   },
   "documents": {
+    "java-formatting": {
+      "name": "全项目Java排版执行计划",
+      "repository": "main",
+      "path": "docs/JAVA-FORMATTING-PLAN.md"
+    },
+    "java-formatting-verification": {
+      "name": "全项目Java排版验收",
+      "repository": "main",
+      "path": "docs/JAVA-FORMATTING-VERIFICATION.md"
+    },
     "execution-stop-recovery": {
       "name": "普通停止的原执行栈恢复合同",
       "repository": "main",
@@ -394,6 +406,16 @@
       "name": "公共外部调用与三框架中文接入指南",
       "repository": "main",
       "path": "adapters/README.md"
+    },
+    "novelist": {
+      "name": "小说协作示例执行计划",
+      "repository": "main",
+      "path": "docs/NOVELIST-EXECUTION-PLAN.md"
+    },
+    "novelist-verification": {
+      "name": "小说协作示例分层验收",
+      "repository": "main",
+      "path": "docs/NOVELIST-VERIFICATION.md"
     },
     "external-verification": {
       "name": "外部模块分层回归及独立交付验收",

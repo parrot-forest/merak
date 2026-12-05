@@ -4,6 +4,13 @@ package merak.api;
 public final class RunSuspendedException extends RuntimeException {
     private static final long serialVersionUID = 1L;
     private final java.util.UUID runId;
-    public RunSuspendedException(java.util.UUID runId) { super("Run suspended"); this.runId = java.util.Objects.requireNonNull(runId); }
-    public java.util.UUID runId() { return runId; }
+
+    public RunSuspendedException(java.util.UUID runId) {
+        super("Run suspended");
+        this.runId = java.util.Objects.requireNonNull(runId);
+    }
+
+    public java.util.UUID runId() {
+        return runId;
+    }
 }

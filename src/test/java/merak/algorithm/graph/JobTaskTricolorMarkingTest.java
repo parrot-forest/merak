@@ -12,7 +12,6 @@ import io.vavr.Tuple2;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
-
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -34,23 +33,20 @@ public class JobTaskTricolorMarkingTest {
         AnnotationProcesser.process(false);
 
         // create job
-        JobInfo jobInfo = JobInfo
-                .builder()
-                .jobName(jobName)
-                .build();
+        JobInfo jobInfo = JobInfo.builder().jobName(jobName).build();
 
         // create task pipline start
         final TaskNode startTask = SerialPipelineTaskNode.create();
         startTask.addTask(TaskFactory.newTask(StartTask.TASK_TYPE, jobName).get()).get();
         int[] startOut = {1, 2, 3, 4, 14};
-        startTask.setStart()
-                .getOutEdgeIndexes(startOut);
+        startTask.setStart().getOutEdgeIndexes(startOut);
         jobInfo.addTaskNode(startTask);
 
         // create task pipline 1
         final TaskNode pipeline1 = SerialPipelineTaskNode.create();
-        pipeline1.addTask(((StrategyTask)TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
-                .setStrategyName("test_task"));
+        pipeline1.addTask(
+                ((StrategyTask) TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
+                        .setStrategyName("test_task"));
         pipeline1.setTaskNodeIndex(1);
         int[] in1 = {TaskNode.START_TASK_ID};
         pipeline1.setInEdgeIndexes(in1);
@@ -60,8 +56,9 @@ public class JobTaskTricolorMarkingTest {
 
         // create task pipline 2
         final TaskNode pipeline2 = SerialPipelineTaskNode.create();
-        pipeline2.addTask(((StrategyTask)TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
-                .setStrategyName("test_task"));
+        pipeline2.addTask(
+                ((StrategyTask) TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
+                        .setStrategyName("test_task"));
         pipeline2.setTaskNodeIndex(2);
         int[] in2 = {TaskNode.START_TASK_ID};
         pipeline2.setInEdgeIndexes(in2);
@@ -71,8 +68,9 @@ public class JobTaskTricolorMarkingTest {
 
         // create task pipline 3
         final TaskNode pipeline3 = SerialPipelineTaskNode.create();
-        pipeline3.addTask(((StrategyTask)TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
-                .setStrategyName("test_task"));
+        pipeline3.addTask(
+                ((StrategyTask) TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
+                        .setStrategyName("test_task"));
         pipeline3.setTaskNodeIndex(3);
         int[] in3 = {TaskNode.START_TASK_ID};
         pipeline3.setInEdgeIndexes(in3);
@@ -82,8 +80,9 @@ public class JobTaskTricolorMarkingTest {
 
         // create task pipline 4
         final TaskNode pipeline4 = SerialPipelineTaskNode.create();
-        pipeline4.addTask(((StrategyTask)TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
-                .setStrategyName("test_task"));
+        pipeline4.addTask(
+                ((StrategyTask) TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
+                        .setStrategyName("test_task"));
         pipeline4.setTaskNodeIndex(4);
         int[] in4 = {TaskNode.START_TASK_ID};
         pipeline4.setInEdgeIndexes(in4);
@@ -93,8 +92,9 @@ public class JobTaskTricolorMarkingTest {
 
         // create task pipline 14
         final TaskNode pipeline14 = SerialPipelineTaskNode.create();
-        pipeline14.addTask(((StrategyTask)TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
-                .setStrategyName("test_task"));
+        pipeline14.addTask(
+                ((StrategyTask) TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
+                        .setStrategyName("test_task"));
         pipeline14.setTaskNodeIndex(14);
         int[] in14 = {TaskNode.START_TASK_ID};
         pipeline14.setInEdgeIndexes(in14);
@@ -104,8 +104,9 @@ public class JobTaskTricolorMarkingTest {
 
         // create task pipline 5
         final TaskNode pipeline5 = SerialPipelineTaskNode.create();
-        pipeline5.addTask(((StrategyTask)TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
-                .setStrategyName("test_task"));
+        pipeline5.addTask(
+                ((StrategyTask) TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
+                        .setStrategyName("test_task"));
         pipeline5.setTaskNodeIndex(5);
         int[] in5 = {1};
         pipeline5.setInEdgeIndexes(in5);
@@ -115,8 +116,9 @@ public class JobTaskTricolorMarkingTest {
 
         // create task pipline 6
         final TaskNode pipeline6 = SerialPipelineTaskNode.create();
-        pipeline6.addTask(((StrategyTask)TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
-                .setStrategyName("test_task"));
+        pipeline6.addTask(
+                ((StrategyTask) TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
+                        .setStrategyName("test_task"));
         pipeline6.setTaskNodeIndex(6);
         int[] in6 = {2};
         pipeline6.setInEdgeIndexes(in6);
@@ -126,8 +128,9 @@ public class JobTaskTricolorMarkingTest {
 
         // create task pipline 7
         final TaskNode pipeline7 = SerialPipelineTaskNode.create();
-        pipeline7.addTask(((StrategyTask)TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
-                .setStrategyName("test_task"));
+        pipeline7.addTask(
+                ((StrategyTask) TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
+                        .setStrategyName("test_task"));
         pipeline7.setTaskNodeIndex(7);
         int[] in7 = {3};
         pipeline7.setInEdgeIndexes(in7);
@@ -137,8 +140,9 @@ public class JobTaskTricolorMarkingTest {
 
         // create task pipline 8
         final TaskNode pipeline8 = SerialPipelineTaskNode.create();
-        pipeline8.addTask(((StrategyTask)TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
-                .setStrategyName("test_task"));
+        pipeline8.addTask(
+                ((StrategyTask) TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
+                        .setStrategyName("test_task"));
         pipeline8.setTaskNodeIndex(8);
         int[] in8 = {4};
         pipeline8.setInEdgeIndexes(in8);
@@ -148,8 +152,9 @@ public class JobTaskTricolorMarkingTest {
 
         // create task pipline 9
         final TaskNode pipeline9 = SerialPipelineTaskNode.create();
-        pipeline9.addTask(((StrategyTask)TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
-                .setStrategyName("test_task"));
+        pipeline9.addTask(
+                ((StrategyTask) TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
+                        .setStrategyName("test_task"));
         pipeline9.setTaskNodeIndex(9);
         int[] in9 = {5, 6};
         pipeline9.setInEdgeIndexes(in9);
@@ -159,8 +164,9 @@ public class JobTaskTricolorMarkingTest {
 
         // create task pipline 10
         final TaskNode pipeline10 = SerialPipelineTaskNode.create();
-        pipeline10.addTask(((StrategyTask)TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
-                .setStrategyName("test_task"));
+        pipeline10.addTask(
+                ((StrategyTask) TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
+                        .setStrategyName("test_task"));
         pipeline10.setTaskNodeIndex(10);
         int[] in10 = {7, 8};
         pipeline10.setInEdgeIndexes(in10);
@@ -170,8 +176,9 @@ public class JobTaskTricolorMarkingTest {
 
         // create task pipline 11
         final TaskNode pipeline11 = SerialPipelineTaskNode.create();
-        pipeline11.addTask(((StrategyTask)TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
-                .setStrategyName("test_task"));
+        pipeline11.addTask(
+                ((StrategyTask) TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
+                        .setStrategyName("test_task"));
         pipeline11.setTaskNodeIndex(11);
         int[] in11 = {9};
         pipeline11.setInEdgeIndexes(in11);
@@ -181,8 +188,9 @@ public class JobTaskTricolorMarkingTest {
 
         // create task pipline 12
         final TaskNode pipeline12 = SerialPipelineTaskNode.create();
-        pipeline12.addTask(((StrategyTask)TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
-                .setStrategyName("test_task"));
+        pipeline12.addTask(
+                ((StrategyTask) TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
+                        .setStrategyName("test_task"));
         pipeline12.setTaskNodeIndex(12);
         int[] in12 = {10};
         pipeline12.setInEdgeIndexes(in12);
@@ -192,8 +200,9 @@ public class JobTaskTricolorMarkingTest {
 
         // create task pipline 13
         final TaskNode pipeline13 = SerialPipelineTaskNode.create();
-        pipeline13.addTask(((StrategyTask)TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
-                .setStrategyName("test_task"));
+        pipeline13.addTask(
+                ((StrategyTask) TaskFactory.newTask(StrategyTask.TASK_TYPE, jobName).get())
+                        .setStrategyName("test_task"));
         pipeline13.setTaskNodeIndex(13);
         int[] in13 = {11, 12};
         pipeline13.setInEdgeIndexes(in13);
@@ -205,8 +214,7 @@ public class JobTaskTricolorMarkingTest {
         final TaskNode endTask = SerialPipelineTaskNode.create();
         endTask.addTask(TaskFactory.newTask(EndTask.TASK_TYPE, jobName).get()).get();
         int[] endIn = {13};
-        endTask.setEnd()
-                .setInEdgeIndexes(endIn);
+        endTask.setEnd().setInEdgeIndexes(endIn);
         jobInfo.addTaskNode(endTask);
 
         // no circle
@@ -226,14 +234,14 @@ public class JobTaskTricolorMarkingTest {
          *      -> [4] -> [8] /                       |
          *      -> [14] ------------------------------
          */
-        out12 = new int []{7};
+        out12 = new int[] {7};
         pipeline12.getOutEdgeIndexes(out12);
-        out6 = new int []{7, 9};
+        out6 = new int[] {7, 9};
         pipeline6.getOutEdgeIndexes(out6);
         jobInfo.resetMarkColorWhite();
         // have circle
-        List<Tuple2<Integer, Integer>> circle =  JobTaskTricolorMarking
-                .findCircle(jobInfo).getOrElse(Assertions::fail);
+        List<Tuple2<Integer, Integer>> circle =
+                JobTaskTricolorMarking.findCircle(jobInfo).getOrElse(Assertions::fail);
         assertEquals(circle.size(), 1);
         assertEquals(circle.get(0), new Tuple2<>(12, 7));
     }

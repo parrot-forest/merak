@@ -14,7 +14,7 @@ public class TaskFactoryTest {
     @Test
     public void newTask() {
         AnnotationProcesser.process(false);
-        Try<Task> tryTask = TaskFactory.newTask(StrategyTask.TASK_TYPE, "testjob",null);
+        Try<Task> tryTask = TaskFactory.newTask(StrategyTask.TASK_TYPE, "testjob", null);
         assertTrue(tryTask.isSuccess());
         Task task = tryTask.get();
         assertInstanceOf(StrategyTask.class, task);
@@ -27,15 +27,18 @@ public class TaskFactoryTest {
 
         Try<Task> tryTask2 = TaskFactory.newTask("abc", null);
         assertTrue(tryTask2.isFailure());
-        tryTask2.orElseRun(e -> {
-            assertTrue(e.getMessage().startsWith("unknown taskType: abc. Supported taskType: ["));
-            assertTrue(e.getMessage().contains("strategy_task"));
-        });
+        tryTask2.orElseRun(
+                e -> {
+                    assertTrue(
+                            e.getMessage()
+                                    .startsWith("unknown taskType: abc. Supported taskType: ["));
+                    assertTrue(e.getMessage().contains("strategy_task"));
+                });
 
         assertTrue(TaskFactory.taskIsRegister(StrategyTask.class));
 
         class Test extends Task {
-            public  static String TASK_TYPE = "Test_Static_Type_test";
+            public static String TASK_TYPE = "Test_Static_Type_test";
 
             public Test(MerakJob job) {
                 super(job);
@@ -76,14 +79,10 @@ public class TaskFactoryTest {
             }
 
             @Override
-            public <T> void onSendExecuteTaskOutput(TaskContext ctx, TaskOutput<T> output) {
-
-            }
+            public <T> void onSendExecuteTaskOutput(TaskContext ctx, TaskOutput<T> output) {}
 
             @Override
-            public <T> void onReceiveTaskInputs(TaskContext ctx, TaskInputs<T> inputs) {
-
-            }
+            public <T> void onReceiveTaskInputs(TaskContext ctx, TaskInputs<T> inputs) {}
 
             @Override
             public boolean preExecute(TaskContext ctx) {
@@ -91,17 +90,17 @@ public class TaskFactoryTest {
             }
 
             @Override
-            public void postExecute(TaskContext ctx) {
-            }
+            public void postExecute(TaskContext ctx) {}
 
             @Override
-            public void execute(TaskContext ctx) {
-
-            }
+            public void execute(TaskContext ctx) {}
         }
 
         Test test = new Test();
-        var inaccessible = assertThrows(IllegalArgumentException.class, () -> TaskFactory.registerTask(test, Test.class, false));
+        var inaccessible =
+                assertThrows(
+                        IllegalArgumentException.class,
+                        () -> TaskFactory.registerTask(test, Test.class, false));
         assertInstanceOf(NoSuchMethodException.class, inaccessible.getCause());
         assertFalse(TaskFactory.taskIsRegister(test));
         assertFalse(TaskFactory.taskIsRegister(Test.class));
@@ -110,6 +109,7 @@ public class TaskFactoryTest {
         assertEquals(Task.taskType(Test.class), "Test_Static_Type_test");
         TaskFactory.unregisterTask(Test.class);
         assertFalse(TaskFactory.taskIsRegister(Test.class));
-        assertThrows(IllegalArgumentException.class, () -> TaskFactory.registerTask(Test.class, false));
+        assertThrows(
+                IllegalArgumentException.class, () -> TaskFactory.registerTask(Test.class, false));
     }
 }

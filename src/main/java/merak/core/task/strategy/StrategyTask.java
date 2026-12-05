@@ -19,12 +19,17 @@ public class StrategyTask extends Task {
     public StrategyTask() {
         super();
     }
+
     public StrategyTask(MerakJob job) {
         super(job);
     }
 
     public StrategyTask setStrategyName(String strategyName) {
-        CheckUtil.checkName(strategyName).orElseRun(e -> {throw (RuntimeException)e;});
+        CheckUtil.checkName(strategyName)
+                .orElseRun(
+                        e -> {
+                            throw (RuntimeException) e;
+                        });
         this.strategyName = strategyName;
         this.taskId = strategyName + "_" + getTaskId().toString();
         return this;
@@ -40,12 +45,10 @@ public class StrategyTask extends Task {
     }
 
     @Override
-    public <T> void onSendExecuteTaskOutput(TaskContext ctx, TaskOutput<T> output) {
-    }
+    public <T> void onSendExecuteTaskOutput(TaskContext ctx, TaskOutput<T> output) {}
 
     @Override
-    public <T> void onReceiveTaskInputs(TaskContext ctx, TaskInputs<T> inputs) {
-    }
+    public <T> void onReceiveTaskInputs(TaskContext ctx, TaskInputs<T> inputs) {}
 
     @Override
     public Try<Void> verifyBeforeAddPipeline() {
@@ -53,7 +56,10 @@ public class StrategyTask extends Task {
             return Try.failure(new CheckException("JobName not name"));
         }
         if (getStrategyName() == null || getStrategyName().isBlank()) {
-            return Try.failure(new CheckException(String.format("StrategyTask(%s) not name", getClass().getSimpleName())));
+            return Try.failure(
+                    new CheckException(
+                            String.format(
+                                    "StrategyTask(%s) not name", getClass().getSimpleName())));
         }
         if (taskId() == null || taskId().isBlank()) {
             return Try.failure(new CheckException("StrategyTask not taskid"));
@@ -81,7 +87,8 @@ public class StrategyTask extends Task {
 
     @Override
     public String taskId() {
-        if (taskId == null) throw new IllegalStateException("Strategy name has not been initialized");
+        if (taskId == null)
+            throw new IllegalStateException("Strategy name has not been initialized");
         return taskId;
     }
 
@@ -104,10 +111,10 @@ public class StrategyTask extends Task {
         return true;
     }
 
-    public void postStrategyExecute(TaskContext ctx) {
-    }
+    public void postStrategyExecute(TaskContext ctx) {}
 
     public void strategyExecute(TaskContext ctx) {
-        throw new UnsupportedOperationException("Override strategyExecute(TaskContext) or implement MerakStrategyTask.merakStrategyExecute");
+        throw new UnsupportedOperationException(
+                "Override strategyExecute(TaskContext) or implement MerakStrategyTask.merakStrategyExecute");
     }
 }

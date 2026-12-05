@@ -17,38 +17,65 @@ import static org.junit.jupiter.api.Assertions.*;
 public class MerakEngineTest {
     public static class Begin extends MerakStrategyStartTask {
         public static final String TASK_TYPE = "migration_begin";
-        @Override public void merakStrategyStartExecute(MerakTaskContext context) {
+
+        @Override
+        public void merakStrategyStartExecute(MerakTaskContext context) {
             context.setOutputInteger("n", context.getJobParameter().getInteger("n").get());
         }
     }
+
     public static class DoubleValue extends MerakStrategyTask {
         public static final String TASK_TYPE = "migration_double";
-        @Override public boolean preMerakStrategyExecute(MerakTaskContext context) { return true; }
-        @Override public void postMerakStrategyExecute(MerakTaskContext context) { }
-        @Override public void merakStrategyExecute(MerakTaskContext context) {
+
+        @Override
+        public boolean preMerakStrategyExecute(MerakTaskContext context) {
+            return true;
+        }
+
+        @Override
+        public void postMerakStrategyExecute(MerakTaskContext context) {}
+
+        @Override
+        public void merakStrategyExecute(MerakTaskContext context) {
             context.setOutputInteger("n", context.inputIsInteger(0, "n").get() * 2);
         }
     }
+
     public static class Finish extends MerakStrategyEndTask {
         public static final String TASK_TYPE = "migration_finish";
-        @Override public void merakStrategyEndExecute(MerakTaskContext context) {
+
+        @Override
+        public void merakStrategyEndExecute(MerakTaskContext context) {
             context.setResultInteger("answer", context.inputIsInteger(7, "n").get());
         }
     }
+
     public static class Failure extends DoubleValue {
         public static final String TASK_TYPE = "migration_failure";
-        @Override public void merakStrategyExecute(MerakTaskContext context) { throw new IllegalStateException("task failed"); }
+
+        @Override
+        public void merakStrategyExecute(MerakTaskContext context) {
+            throw new IllegalStateException("task failed");
+        }
     }
+
     public static class Slow extends DoubleValue {
         public static final String TASK_TYPE = "migration_slow";
-        @Override public void merakStrategyExecute(MerakTaskContext context) {
-            try { Thread.sleep(250); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+
+        @Override
+        public void merakStrategyExecute(MerakTaskContext context) {
+            try {
+                Thread.sleep(250);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
             super.merakStrategyExecute(context);
         }
     }
 
     public static void registerTasks() {
-        for (Class<? extends merak.core.task.Task> type : List.of(Begin.class, DoubleValue.class, Finish.class, Failure.class, Slow.class)) {
+        for (Class<? extends merak.core.task.Task> type :
+                List.of(Begin.class, DoubleValue.class, Finish.class, Failure.class, Slow.class)) {
             MerakEngine.registerMerakTask(type, false);
         }
     }
@@ -56,13 +83,19 @@ public class MerakEngineTest {
     public static Dag dag(String jobName, String middleType) {
         TaskNode<?> start = SerialPipelineTaskNode.create("start");
         start.addTask(TaskFactory.newTask(Begin.TASK_TYPE, jobName).get()).get();
-        start.setStart().getOutEdgeIndexes(new int[]{7});
+        start.setStart().getOutEdgeIndexes(new int[] {7});
         TaskNode<?> middle = SerialPipelineTaskNode.create("double");
-        middle.addTask(((merak.core.task.strategy.StrategyTask) TaskFactory.newTask(middleType, jobName).get()).setStrategyName("double")).get();
-        middle.setTaskNodeIndex(7).setInEdgeIndexes(new int[]{0}).getOutEdgeIndexes(new int[]{-1});
+        middle.addTask(
+                        ((merak.core.task.strategy.StrategyTask)
+                                        TaskFactory.newTask(middleType, jobName).get())
+                                .setStrategyName("double"))
+                .get();
+        middle.setTaskNodeIndex(7)
+                .setInEdgeIndexes(new int[] {0})
+                .getOutEdgeIndexes(new int[] {-1});
         TaskNode<?> end = SerialPipelineTaskNode.create("end");
         end.addTask(TaskFactory.newTask(Finish.TASK_TYPE, jobName).get()).get();
-        end.setEnd().setInEdgeIndexes(new int[]{7});
+        end.setEnd().setInEdgeIndexes(new int[] {7});
         return new Dag().addTaskNode(start).addTaskNode(middle).addTaskNode(end);
     }
 
@@ -75,14 +108,18 @@ public class MerakEngineTest {
         return job;
     }
 
-    @Test public void startMerakEngine() {
+    @Test
+    public void startMerakEngine() {
         try (MerakEngine engine = MerakEngine.createAndStart(MerakConfigurator.defaultConf())) {
             assertEquals(0, engine.getStatusInfo().getRunJobNumber());
-            assertThrows(IllegalStateException.class, () -> engine.startMerakEngine(MerakConfigurator.defaultConf()));
+            assertThrows(
+                    IllegalStateException.class,
+                    () -> engine.startMerakEngine(MerakConfigurator.defaultConf()));
         }
     }
 
-    @Test public void submitMerakJob() throws Exception {
+    @Test
+    public void submitMerakJob() throws Exception {
         try (MerakEngine engine = MerakEngine.createAndStart(MerakConfigurator.defaultConf())) {
             MerakJobResult result = engine.runJob(job(engine, DoubleValue.TASK_TYPE, 21));
             assertTrue(result.isSucceed(), () -> "执行失败: " + result);
@@ -90,10 +127,12 @@ public class MerakEngineTest {
         }
     }
 
-    @Test public void concurrentOriginalApiRunsKeepParametersSeparate() throws Exception {
+    @Test
+    public void concurrentOriginalApiRunsKeepParametersSeparate() throws Exception {
         try (MerakEngine engine = MerakEngine.createAndStart(MerakConfigurator.defaultConf())) {
             List<CompletableFuture<MerakJobResult>> futures = new ArrayList<>();
-            for (int i = 0; i < 30; i++) futures.add(engine.runJobAsync(job(engine, DoubleValue.TASK_TYPE, i)));
+            for (int i = 0; i < 30; i++)
+                futures.add(engine.runJobAsync(job(engine, DoubleValue.TASK_TYPE, i)));
             for (int i = 0; i < futures.size(); i++) {
                 MerakJobResult result = futures.get(i).get(5, TimeUnit.SECONDS);
                 assertTrue(result.isSucceed());
@@ -102,7 +141,8 @@ public class MerakEngineTest {
         }
     }
 
-    @Test public void constructionFailureCompletesFutureInsteadOfHanging() throws Exception {
+    @Test
+    public void constructionFailureCompletesFutureInsteadOfHanging() throws Exception {
         try (MerakEngine engine = MerakEngine.createAndStart(MerakConfigurator.defaultConf())) {
             MerakJob job = engine.newJob();
             job.setJobName("missing_dsl");
@@ -114,7 +154,8 @@ public class MerakEngineTest {
         }
     }
 
-    @Test public void unknownParserAndResourceTypeFailPromptly() throws Exception {
+    @Test
+    public void unknownParserAndResourceTypeFailPromptly() throws Exception {
         try (MerakEngine engine = MerakEngine.createAndStart(MerakConfigurator.defaultConf())) {
             MerakJob unknown = job(engine, DoubleValue.TASK_TYPE, 1);
             unknown.setDslParserType("unregistered_parser");
@@ -125,7 +166,8 @@ public class MerakEngineTest {
         }
     }
 
-    @Test public void taskFailurePublishesItsCause() throws Exception {
+    @Test
+    public void taskFailurePublishesItsCause() throws Exception {
         MerakConfigurator config = MerakConfigurator.defaultConf();
         try (MerakEngine engine = MerakEngine.createAndStart(config)) {
             MerakJobResult result = engine.runJob(job(engine, Failure.TASK_TYPE, 1));
@@ -135,7 +177,8 @@ public class MerakEngineTest {
         }
     }
 
-    @Test public void asynchronousDeadlineReturnsTimeout() throws Exception {
+    @Test
+    public void asynchronousDeadlineReturnsTimeout() throws Exception {
         try (MerakEngine engine = MerakEngine.createAndStart(MerakConfigurator.defaultConf())) {
             MerakJob job = job(engine, Slow.TASK_TYPE, 1);
             job.setTimeout(40);
@@ -144,19 +187,25 @@ public class MerakEngineTest {
         }
     }
 
-    @Test public void callbacksCanCloseEngine() throws Exception {
+    @Test
+    public void callbacksCanCloseEngine() throws Exception {
         MerakEngine engine = MerakEngine.createAndStart(MerakConfigurator.defaultConf());
         try {
             CompletableFuture<Boolean> done = new CompletableFuture<>();
-            engine.runJobWithCallBack(job(engine, DoubleValue.TASK_TYPE, 4), (result, failure) -> {
-                engine.close();
-                done.complete(result.isSucceed());
-            });
+            engine.runJobWithCallBack(
+                    job(engine, DoubleValue.TASK_TYPE, 4),
+                    (result, failure) -> {
+                        engine.close();
+                        done.complete(result.isSucceed());
+                    });
             assertTrue(done.get(5, TimeUnit.SECONDS));
-        } finally { engine.close(); }
+        } finally {
+            engine.close();
+        }
     }
 
-    @Test public void getMerakStatusInfo() throws Exception {
+    @Test
+    public void getMerakStatusInfo() throws Exception {
         MerakEngine engine = MerakEngine.createAndStart(MerakConfigurator.defaultConf());
         MerakJob job = job(engine, Slow.TASK_TYPE, 5);
         CompletableFuture<MerakJobResult> future = engine.runJobAsync(job);

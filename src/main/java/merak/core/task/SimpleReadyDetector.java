@@ -27,9 +27,7 @@ public class SimpleReadyDetector implements ReadyDetector {
     }
 
     @Override
-    public <T> void receiveInput(int taskPipelineId, T input) {
-
-    }
+    public <T> void receiveInput(int taskPipelineId, T input) {}
 
     @Override
     public void detectorComplete() {
@@ -37,9 +35,13 @@ public class SimpleReadyDetector implements ReadyDetector {
     }
 
     public String toString() {
-        return String.format("<SimpleReadyDetector: all input:(%s), ready input:(%s)>",
-                Option.of(taskNode.getInEdgeIndexes()).map(inEdge -> String.valueOf(inEdge.length)).getOrElse("null"),
-                Option.of(taskNode.getInputs()).map(in -> String.valueOf(in.size())).getOrElse("null"));
+        return String.format(
+                "<SimpleReadyDetector: all input:(%s), ready input:(%s)>",
+                Option.of(taskNode.getInEdgeIndexes())
+                        .map(inEdge -> String.valueOf(inEdge.length))
+                        .getOrElse("null"),
+                Option.of(taskNode.getInputs())
+                        .map(in -> String.valueOf(in.size()))
+                        .getOrElse("null"));
     }
-
 }

@@ -30,75 +30,134 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @Timeout(30)
 class ConcurrencyRegressionTest {
-    @RepeatedTest(3) void acceptsConcurrentCallersAndReleasesAllJobs() throws Exception {
+    @RepeatedTest(3)
+    void acceptsConcurrentCallersAndReleasesAllJobs() throws Exception {
         var callers = Executors.newFixedThreadPool(4);
-        try (MerakEngine engine = MerakEngine.createAndStart(new MerakConfigurator(8, 2048, 1024))) {
+        try (MerakEngine engine =
+                MerakEngine.createAndStart(new MerakConfigurator(8, 2048, 1024))) {
             List<CompletableFuture<Void>> producers = new ArrayList<>();
             for (int producer = 0; producer < 4; producer++) {
-                producers.add(CompletableFuture.runAsync(() -> {
-                    List<CompletableFuture<MerakJobResult>> results = new ArrayList<>();
-                    for (int i = 0; i < 100; i++) results.add(engine.runJobAsync(job(context -> context.setResult("ok", true))));
-                    results.forEach(future -> assertTrue(future.join().isSucceed()));
-                }, callers));
+                producers.add(
+                        CompletableFuture.runAsync(
+                                () -> {
+                                    List<CompletableFuture<MerakJobResult>> results =
+                                            new ArrayList<>();
+                                    for (int i = 0; i < 100; i++)
+                                        results.add(
+                                                engine.runJobAsync(
+                                                        job(
+                                                                context ->
+                                                                        context.setResult(
+                                                                                "ok", true))));
+                                    results.forEach(
+                                            future -> assertTrue(future.join().isSucceed()));
+                                },
+                                callers));
             }
             CompletableFuture.allOf(producers.toArray(CompletableFuture<?>[]::new)).get();
             idle(engine);
-        } finally { callers.shutdownNow(); }
+        } finally {
+            callers.shutdownNow();
+        }
     }
 
-    @RepeatedTest(10) void completionCancellationRaceHasOneTerminalResult() throws Exception {
+    @RepeatedTest(10)
+    void completionCancellationRaceHasOneTerminalResult() throws Exception {
         CountDownLatch started = new CountDownLatch(1);
         CountDownLatch release = new CountDownLatch(1);
         AtomicInteger completions = new AtomicInteger();
         try (MerakEngine engine = MerakEngine.createAndStart()) {
-            JobHandle handle = engine.submit(job(context -> { started.countDown(); await(release); }));
-            var observed = handle.completion().thenAccept(result -> completions.incrementAndGet()).toCompletableFuture();
+            JobHandle handle =
+                    engine.submit(
+                            job(
+                                    context -> {
+                                        started.countDown();
+                                        await(release);
+                                    }));
+            var observed =
+                    handle.completion()
+                            .thenAccept(result -> completions.incrementAndGet())
+                            .toCompletableFuture();
             await(started);
             var cancel = CompletableFuture.runAsync(handle::cancel);
             release.countDown();
             var result = handle.await();
             cancel.get();
             observed.get();
-            assertTrue(Set.of(MerakJobResult.Status.SUCCEEDED, MerakJobResult.Status.CANCELLED).contains(result.status()));
+            assertTrue(
+                    Set.of(MerakJobResult.Status.SUCCEEDED, MerakJobResult.Status.CANCELLED)
+                            .contains(result.status()));
             assertEquals(1, completions.get());
             idle(engine);
-        } finally { release.countDown(); }
+        } finally {
+            release.countDown();
+        }
     }
 
-    @Test void siblingFailureInterruptsOtherBranchesAndDoesNotRunJoin() throws Exception {
+    @Test
+    void siblingFailureInterruptsOtherBranchesAndDoesNotRunJoin() throws Exception {
         CountDownLatch siblingStarted = new CountDownLatch(1);
         CountDownLatch siblingInterrupted = new CountDownLatch(1);
         AtomicBoolean joined = new AtomicBoolean();
-        var graph = ActorAgentGraph.builder()
-                .node("blocker", List.of(), () -> context -> {
-                    siblingStarted.countDown();
-                    try { new CountDownLatch(1).await(); }
-                    catch (InterruptedException e) { siblingInterrupted.countDown(); throw e; }
-                })
-                .node("failure", List.of(), () -> context -> { await(siblingStarted); throw new Exception("branch failed"); })
-                .node("join", List.of("blocker", "failure"), () -> context -> joined.set(true)).build();
+        var graph =
+                ActorAgentGraph.builder()
+                        .node(
+                                "blocker",
+                                List.of(),
+                                () ->
+                                        context -> {
+                                            siblingStarted.countDown();
+                                            try {
+                                                new CountDownLatch(1).await();
+                                            } catch (InterruptedException e) {
+                                                siblingInterrupted.countDown();
+                                                throw e;
+                                            }
+                                        })
+                        .node(
+                                "failure",
+                                List.of(),
+                                () ->
+                                        context -> {
+                                            await(siblingStarted);
+                                            throw new Exception("branch failed");
+                                        })
+                        .node(
+                                "join",
+                                List.of("blocker", "failure"),
+                                () -> context -> joined.set(true))
+                        .build();
         try (MerakEngine engine = MerakEngine.createAndStart()) {
-            assertEquals(MerakJobResult.Status.FAILED, engine.runJob(MerakJob.of("fail-fast", graph)).status());
+            assertEquals(
+                    MerakJobResult.Status.FAILED,
+                    engine.runJob(MerakJob.of("fail-fast", graph)).status());
             await(siblingInterrupted);
             assertFalse(joined.get());
             idle(engine);
         }
     }
 
-    @Test void deadlineWorksWhenTaskTemporarilyIgnoresInterrupts() throws Exception {
+    @Test
+    void deadlineWorksWhenTaskTemporarilyIgnoresInterrupts() throws Exception {
         CountDownLatch started = new CountDownLatch(1);
         AtomicBoolean release = new AtomicBoolean();
         MerakEngine engine = MerakEngine.createAndStart(new MerakConfigurator(1, 10, 10));
         try {
-            var handle = engine.submit(job(context -> {
-                started.countDown();
-                while (!release.get()) {
-                    Thread.interrupted();
-                    java.util.concurrent.locks.LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(1));
-                }
-            }).withTimeout(Duration.ofMillis(500)));
+            var handle =
+                    engine.submit(
+                            job(context -> {
+                                        started.countDown();
+                                        while (!release.get()) {
+                                            Thread.interrupted();
+                                            java.util.concurrent.locks.LockSupport.parkNanos(
+                                                    TimeUnit.MILLISECONDS.toNanos(1));
+                                        }
+                                    })
+                                    .withTimeout(Duration.ofMillis(500)));
             await(started);
-            assertEquals(MerakJobResult.Status.TIMED_OUT, handle.completion().toCompletableFuture().get(3, TimeUnit.SECONDS).status());
+            assertEquals(
+                    MerakJobResult.Status.TIMED_OUT,
+                    handle.completion().toCompletableFuture().get(3, TimeUnit.SECONDS).status());
             assertEquals(0, engine.activeJobCount());
             assertEquals(1, engine.runningTaskCount());
         } finally {
@@ -108,41 +167,66 @@ class ConcurrencyRegressionTest {
         }
     }
 
-    @Test void closeWithInterruptedCallerStillCompletesJobsAndPreservesFlag() throws Exception {
+    @Test
+    void closeWithInterruptedCallerStillCompletesJobsAndPreservesFlag() throws Exception {
         MerakEngine engine = MerakEngine.createAndStart();
         CountDownLatch started = new CountDownLatch(1);
-        var handle = engine.submit(job(context -> { started.countDown(); new CountDownLatch(1).await(); }));
+        var handle =
+                engine.submit(
+                        job(
+                                context -> {
+                                    started.countDown();
+                                    new CountDownLatch(1).await();
+                                }));
         await(started);
         Thread.currentThread().interrupt();
-        try { engine.close(); assertTrue(Thread.currentThread().isInterrupted()); }
-        finally { Thread.interrupted(); }
+        try {
+            engine.close();
+            assertTrue(Thread.currentThread().isInterrupted());
+        } finally {
+            Thread.interrupted();
+        }
         assertEquals(MerakJobResult.Status.CANCELLED, handle.await().status());
         assertEquals(0, engine.activeJobCount());
     }
 
-    @Test void stoppingEngineLeavesNoNewOwnedThreadsAlive() throws Exception {
+    @Test
+    void stoppingEngineLeavesNoNewOwnedThreadsAlive() throws Exception {
         Set<Long> baseline = ownedThreadIds();
         for (int round = 0; round < 3; round++) {
-            try (MerakEngine engine = MerakEngine.createAndStart(new MerakConfigurator(2, 50, 50))) {
-                for (int i = 0; i < 20; i++) assertTrue(engine.runJob(job(context -> { })).isSucceed());
+            try (MerakEngine engine =
+                    MerakEngine.createAndStart(new MerakConfigurator(2, 50, 50))) {
+                for (int i = 0; i < 20; i++)
+                    assertTrue(engine.runJob(job(context -> {})).isSucceed());
             }
         }
         eventually(() -> baseline.containsAll(ownedThreadIds()));
     }
 
-    @Test void hookThrowingSameExceptionDoesNotReplacePrimaryFailure() throws Exception {
+    @Test
+    void hookThrowingSameExceptionDoesNotReplacePrimaryFailure() throws Exception {
         Exception failure = new Exception("same");
-        Task task = new Task() {
-            @Override public void execute(MerakTaskContext context) throws Exception { throw failure; }
-            @Override public void postExecute(MerakTaskContext context) throws Exception { throw failure; }
-        };
+        Task task =
+                new Task() {
+                    @Override
+                    public void execute(MerakTaskContext context) throws Exception {
+                        throw failure;
+                    }
+
+                    @Override
+                    public void postExecute(MerakTaskContext context) throws Exception {
+                        throw failure;
+                    }
+                };
         try (MerakEngine engine = MerakEngine.createAndStart()) {
             assertSame(failure, engine.runJob(job(task)).cause());
         }
     }
 
     private static Set<Long> ownedThreadIds() {
-        return Thread.getAllStackTraces().keySet().stream().filter(thread -> thread.isAlive() && thread.getName().startsWith("merak-"))
-                .map(Thread::getId).collect(Collectors.toSet());
+        return Thread.getAllStackTraces().keySet().stream()
+                .filter(thread -> thread.isAlive() && thread.getName().startsWith("merak-"))
+                .map(Thread::getId)
+                .collect(Collectors.toSet());
     }
 }

@@ -17,46 +17,106 @@ import java.util.Map;
 public class ContextBaseline {
     private static volatile Object sink;
     private static final int WARMUP = 2000, RUNS = 10000, REPEATS = 5;
+
     public static void main(String[] args) throws Exception {
-        Path output = Path.of(args[0]); Files.createDirectory(output);
-        var report = new LinkedHashMap<String, Object>(); var measurements = new ArrayList<Map<String, Object>>();
-        report.put("success", false); report.put("jdk", System.getProperty("java.version"));
+        Path output = Path.of(args[0]);
+        Files.createDirectory(output);
+        var report = new LinkedHashMap<String, Object>();
+        var measurements = new ArrayList<Map<String, Object>>();
+        report.put("success", false);
+        report.put("jdk", System.getProperty("java.version"));
         report.put("max_heap_bytes", Runtime.getRuntime().maxMemory());
-        report.put("warmup", WARMUP); report.put("runs_per_repeat", RUNS); report.put("repeats", REPEATS);
-        var location = Path.of(Values.class.getProtectionDomain().getCodeSource().getLocation().toURI());
-        report.put("code_source", location.toString()); report.put("code_sha256", hash(location));
-        report.put("tool_sha256", hash(Path.of("tools/ContextBaseline.java"))); report.put("measurements", measurements);
-        var bean = (ThreadMXBean) ManagementFactory.getThreadMXBean(); bean.setThreadAllocatedMemoryEnabled(true);
-        var inherited = new LinkedHashMap<String, Object>(); for (int i = 0; i < 128; i++) inherited.put("key" + i, i);
-        TaskContext context = new TaskContext(null, null) { };
-        context.initializeInheritedValues(Values.copyOf(inherited)); context.setResultInteger("local", 999);
-        MerakStrategyTask task = new MerakStrategyTask() {
-            @Override public boolean preMerakStrategyExecute(MerakTaskContext ctx) { sink = ctx; return true; }
-            @Override public void merakStrategyExecute(MerakTaskContext ctx) { sink = ctx; }
-            @Override public void postMerakStrategyExecute(MerakTaskContext ctx) { sink = ctx; }
-        };
-        try {
-            for (String mode : new String[]{"hooks", "inherited-read", "local-read", "merge"}) {
-                var left = Values.copyOf(inherited); var right = Values.of("extra", 1);
-                Runnable operation = switch (mode) {
-                    case "hooks" -> () -> { task.preStrategyExecute(context); task.strategyExecute(context); task.postStrategyExecute(context); };
-                    case "inherited-read" -> () -> { if (context.getResultInteger("key127").get() != 127) throw new AssertionError(); };
-                    case "local-read" -> () -> { if (context.getResultInteger("local").get() != 999) throw new AssertionError(); };
-                    default -> () -> sink = left.mergedWith(right);
+        report.put("warmup", WARMUP);
+        report.put("runs_per_repeat", RUNS);
+        report.put("repeats", REPEATS);
+        var location =
+                Path.of(Values.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+        report.put("code_source", location.toString());
+        report.put("code_sha256", hash(location));
+        report.put("tool_sha256", hash(Path.of("tools/ContextBaseline.java")));
+        report.put("measurements", measurements);
+        var bean = (ThreadMXBean) ManagementFactory.getThreadMXBean();
+        bean.setThreadAllocatedMemoryEnabled(true);
+        var inherited = new LinkedHashMap<String, Object>();
+        for (int i = 0; i < 128; i++) inherited.put("key" + i, i);
+        TaskContext context = new TaskContext(null, null) {};
+        context.initializeInheritedValues(Values.copyOf(inherited));
+        context.setResultInteger("local", 999);
+        MerakStrategyTask task =
+                new MerakStrategyTask() {
+                    @Override
+                    public boolean preMerakStrategyExecute(MerakTaskContext ctx) {
+                        sink = ctx;
+                        return true;
+                    }
+
+                    @Override
+                    public void merakStrategyExecute(MerakTaskContext ctx) {
+                        sink = ctx;
+                    }
+
+                    @Override
+                    public void postMerakStrategyExecute(MerakTaskContext ctx) {
+                        sink = ctx;
+                    }
                 };
+        try {
+            for (String mode : new String[] {"hooks", "inherited-read", "local-read", "merge"}) {
+                var left = Values.copyOf(inherited);
+                var right = Values.of("extra", 1);
+                Runnable operation =
+                        switch (mode) {
+                            case "hooks" ->
+                                    () -> {
+                                        task.preStrategyExecute(context);
+                                        task.strategyExecute(context);
+                                        task.postStrategyExecute(context);
+                                    };
+                            case "inherited-read" ->
+                                    () -> {
+                                        if (context.getResultInteger("key127").get() != 127)
+                                            throw new AssertionError();
+                                    };
+                            case "local-read" ->
+                                    () -> {
+                                        if (context.getResultInteger("local").get() != 999)
+                                            throw new AssertionError();
+                                    };
+                            default -> () -> sink = left.mergedWith(right);
+                        };
                 for (int i = 0; i < WARMUP; i++) operation.run();
                 for (int repeat = 0; repeat < REPEATS; repeat++) {
-                    long bytes = bean.getThreadAllocatedBytes(Thread.currentThread().getId()), started = System.nanoTime();
+                    long bytes = bean.getThreadAllocatedBytes(Thread.currentThread().getId()),
+                            started = System.nanoTime();
                     for (int i = 0; i < RUNS; i++) operation.run();
-                    long elapsed = System.nanoTime() - started, allocated = bean.getThreadAllocatedBytes(Thread.currentThread().getId()) - bytes;
-                    measurements.add(Map.of("mode", mode, "repeat", repeat, "ns_per_call", elapsed / (double) RUNS, "bytes_per_call", allocated / (double) RUNS));
+                    long elapsed = System.nanoTime() - started,
+                            allocated =
+                                    bean.getThreadAllocatedBytes(Thread.currentThread().getId())
+                                            - bytes;
+                    measurements.add(
+                            Map.of(
+                                    "mode",
+                                    mode,
+                                    "repeat",
+                                    repeat,
+                                    "ns_per_call",
+                                    elapsed / (double) RUNS,
+                                    "bytes_per_call",
+                                    allocated / (double) RUNS));
                 }
             }
             report.put("success", true);
-        } finally { new ObjectMapper().writerWithDefaultPrettyPrinter().writeValue(output.resolve("report.json").toFile(), report); }
+        } finally {
+            new ObjectMapper()
+                    .writerWithDefaultPrettyPrinter()
+                    .writeValue(output.resolve("report.json").toFile(), report);
+        }
     }
+
     private static String hash(Path path) throws Exception {
-        if (Files.isDirectory(path)) throw new IllegalArgumentException("Use an immutable JAR for the measured candidate");
-        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path)));
+        if (Files.isDirectory(path))
+            throw new IllegalArgumentException("Use an immutable JAR for the measured candidate");
+        return HexFormat.of()
+                .formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path)));
     }
 }

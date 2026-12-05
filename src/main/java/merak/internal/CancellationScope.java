@@ -19,34 +19,68 @@ final class CancellationScope {
     private final Set<CancellationDispatcher.Slot> slots = new LinkedHashSet<>();
     private boolean closed, cancelled;
 
-    CancellationScope(CancellationDispatcher dispatcher, AttemptIdentity attempt, BooleanSupplier parentCancelled, Consumer<CancellationScope> detached) {
-        this.dispatcher = dispatcher; this.attempt = Objects.requireNonNull(attempt, "attempt");
-        this.parentCancelled = Objects.requireNonNull(parentCancelled, "parentCancelled"); this.detached = Objects.requireNonNull(detached, "detached");
+    CancellationScope(
+            CancellationDispatcher dispatcher,
+            AttemptIdentity attempt,
+            BooleanSupplier parentCancelled,
+            Consumer<CancellationScope> detached) {
+        this.dispatcher = dispatcher;
+        this.attempt = Objects.requireNonNull(attempt, "attempt");
+        this.parentCancelled = Objects.requireNonNull(parentCancelled, "parentCancelled");
+        this.detached = Objects.requireNonNull(detached, "detached");
     }
+
     synchronized CancellationRegistration register(Runnable action) {
         Objects.requireNonNull(action, "action");
-        if (cancelled || parentCancelled.getAsBoolean()) throw new CancellationException("Attempt cancelled");
+        if (cancelled || parentCancelled.getAsBoolean())
+            throw new CancellationException("Attempt cancelled");
         if (closed) throw new IllegalStateException("Attempt already completed");
-        if (dispatcher == null) throw new UnsupportedOperationException("Cancellation actions require the engine runtime");
-        var slot = dispatcher.register(action, attempt.node().runId(), attempt.node().nodeId()); slots.add(slot);
+        if (dispatcher == null)
+            throw new UnsupportedOperationException(
+                    "Cancellation actions require the engine runtime");
+        var slot = dispatcher.register(action, attempt.node().runId(), attempt.node().nodeId());
+        slots.add(slot);
         return () -> dismiss(slot);
     }
+
     private void dismiss(CancellationDispatcher.Slot slot) {
-        synchronized (this) { slots.remove(slot); }
+        synchronized (this) {
+            slots.remove(slot);
+        }
         slot.dismiss();
     }
-    synchronized boolean isCancelled() { return cancelled || parentCancelled.getAsBoolean(); }
-    void finish() { close(false); }
-    void cancel() { close(true); }
+
+    synchronized boolean isCancelled() {
+        return cancelled || parentCancelled.getAsBoolean();
+    }
+
+    void finish() {
+        close(false);
+    }
+
+    void cancel() {
+        close(true);
+    }
+
     private void close(boolean cancel) {
-        List<CancellationDispatcher.Slot> pending; boolean signal; Consumer<CancellationScope> owner;
+        List<CancellationDispatcher.Slot> pending;
+        boolean signal;
+        Consumer<CancellationScope> owner;
         synchronized (this) {
             if (closed) return;
-            closed = true; cancelled = cancel || parentCancelled.getAsBoolean(); signal = cancelled;
-            pending = List.copyOf(slots); slots.clear();
-            owner = detached; detached = null; dispatcher = null;
+            closed = true;
+            cancelled = cancel || parentCancelled.getAsBoolean();
+            signal = cancelled;
+            pending = List.copyOf(slots);
+            slots.clear();
+            owner = detached;
+            detached = null;
+            dispatcher = null;
         }
-        for (var slot : pending) { if (signal) slot.cancel(); else slot.dismiss(); }
+        for (var slot : pending) {
+            if (signal) slot.cancel();
+            else slot.dismiss();
+        }
         owner.accept(this);
     }
 }

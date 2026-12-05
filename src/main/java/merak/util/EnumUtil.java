@@ -1,6 +1,5 @@
 package merak.util;
 
-
 public class EnumUtil {
 
     /*  get enum from enum value string
@@ -19,7 +18,11 @@ public class EnumUtil {
             }
         }
         throw new IllegalArgumentException(
-                String.format("Illegal type='%s'. Supported type values: %s",
-                        str, java.util.Arrays.stream(constants).map(String::valueOf).collect(java.util.stream.Collectors.joining(", "))));
+                String.format(
+                        "Illegal type='%s'. Supported type values: %s",
+                        str,
+                        java.util.Arrays.stream(constants)
+                                .map(String::valueOf)
+                                .collect(java.util.stream.Collectors.joining(", "))));
     }
 }

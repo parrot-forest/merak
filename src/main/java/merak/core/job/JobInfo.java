@@ -16,8 +16,7 @@ import java.util.Map;
 @Builder
 public class JobInfo {
     private String jobName;
-    @Builder.Default
-    private Map<Integer, TaskNode<?>> taskMap = new java.util.LinkedHashMap<>();
+    @Builder.Default private Map<Integer, TaskNode<?>> taskMap = new java.util.LinkedHashMap<>();
     private JobContext jobContext;
     private JobManager jobManager;
 
@@ -54,15 +53,22 @@ public class JobInfo {
      *      3. check in and out effectiveness and connectivity
      */
     public Try<?> checkJobInfo() {
-        return Try.run(() -> {
-            if (taskMap != null && taskMap.isEmpty()) return;
-            if (jobName == null || jobName.isBlank()) throw new CheckException("jobinfo jobname is empty");
-            CheckUtil.checkName(jobName).get();
-            var topology = merak.internal.GraphTopology.analyze(merak.internal.StrategyGraphValidation.edges(this, false));
-            if (!topology.cycleEdges().isEmpty()) {
-                throw new CheckCircleException(topology.cycleEdges().stream().map(edge -> new io.vavr.Tuple2<>(edge.from(), edge.to())).toList());
-            }
-        });
+        return Try.run(
+                () -> {
+                    if (taskMap != null && taskMap.isEmpty()) return;
+                    if (jobName == null || jobName.isBlank())
+                        throw new CheckException("jobinfo jobname is empty");
+                    CheckUtil.checkName(jobName).get();
+                    var topology =
+                            merak.internal.GraphTopology.analyze(
+                                    merak.internal.StrategyGraphValidation.edges(this, false));
+                    if (!topology.cycleEdges().isEmpty()) {
+                        throw new CheckCircleException(
+                                topology.cycleEdges().stream()
+                                        .map(edge -> new io.vavr.Tuple2<>(edge.from(), edge.to()))
+                                        .toList());
+                    }
+                });
     }
 
     /*

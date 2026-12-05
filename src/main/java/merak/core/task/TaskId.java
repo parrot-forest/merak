@@ -1,6 +1,5 @@
 package merak.core.task;
 
-
 import java.util.concurrent.atomic.AtomicLong;
 
 import static merak.constant.MerakConstant.NAME_RESERVED_WORD;
@@ -26,7 +25,8 @@ public class TaskId {
     }
 
     public void createTaskId() {
-        taskId = jobName + NAME_RESERVED_WORD + taskType + NAME_RESERVED_WORD + taskCountIncAndGet();
+        taskId =
+                jobName + NAME_RESERVED_WORD + taskType + NAME_RESERVED_WORD + taskCountIncAndGet();
     }
 
     public String toString() {
