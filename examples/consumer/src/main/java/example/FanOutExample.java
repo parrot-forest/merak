@@ -72,7 +72,9 @@ public final class FanOutExample {
                                 .node(
                                         "work",
                                         List.of(),
-                                        tasks.resolve("child", "1", Values.empty()))
+                                        tasks.bind(
+                                                new merak.graph.TaskReference("child", "1"),
+                                                Values.empty()))
                                 .build(),
                         null);
         ActorAgentGraph graph;
@@ -96,12 +98,17 @@ public final class FanOutExample {
                                             "items",
                                             child.graph(),
                                             FanOutLimits.defaults(),
-                                            FanOutDefinition.FailurePolicy.FAIL_FAST),
-                                    tasks.resolve("expand", "1", Values.empty()))
+                                            FanOutDefinition.FailurePolicy.FAIL_FAST,
+                                            merak.graph.FanOutDefinition.ResultMode.AGGREGATE),
+                                    tasks.bind(
+                                            new merak.graph.TaskReference("expand", "1"),
+                                            Values.empty()))
                             .node(
                                     "sum",
                                     List.of("expand"),
-                                    tasks.resolve("sum", "1", Values.empty()))
+                                    tasks.bind(
+                                            new merak.graph.TaskReference("sum", "1"),
+                                            Values.empty()))
                             .build();
         try (var engine =
                 MerakEngine.createAndStart(
@@ -117,7 +124,7 @@ public final class FanOutExample {
                     || handle.nodeSnapshots().values().stream()
                             .anyMatch(node -> node.state() != NodeState.SUCCEEDED))
                 throw new IllegalStateException("Invalid child snapshots");
-            return result.getInteger("answer").get();
+            return result.result().get("answer", Integer.class).get();
         }
     }
 }

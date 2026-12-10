@@ -1,8 +1,12 @@
 # P10实施保存与后续接线
 
-本页为历史续接日志，以下“当前/待办/进行中”均指记录时点。最终149项已按
-TASKS逐项验收；公开接入见RUNTIME-GRAPH-EVOLUTION-USAGE，唯一最终制品及
-不可变保存点由releases/1.0.0-SNAPSHOT/manifest.json指定。
+> 历史说明：本页只记录相应旧候选、日期和批次；旧类型、构造器、命令及当时未完成状态均不属于2.0现行用法。当前接入见[运行时指南](PLUGGABLE-RUNTIME-GUIDE.md)，当前资格见[最终验收](RUNTIME-FINAL-ACCEPTANCE.md)。
+
+本页为T13历史续接日志，以下“当前/待办/进行中”、旧构造器和兼容格式均指记录时点。
+T18已撤销旧API/构造器及持久格式兼容要求，现行合同见[统一运行时API](UNIFIED-RUNTIME-API.md)，
+当前接入见[运行时指南](PLUGGABLE-RUNTIME-GUIDE.md)，状态见[TASKS](TASKS.md)。
+历史149项及1.0发布只证明其自身来源；原制品和保存点由
+releases/1.0.0-SNAPSHOT/manifest.json记录，不能作为当前2.0候选的最终制品。
 
 仓库为独立ActorAgentGraph项目，历史实施分支，任务状态以当前验收记录为准。
 T13-01至24全部必需。当前149项、130已验证；旧125项不证明新增动态图已经完成。
@@ -32,13 +36,14 @@ scope效果。需要的是已结束，不可直接复用“停止且无写效果
 ## 历史续接点（2026-12-02，跨阶段效果档案）
 
 本轮新增AttemptEffectCheckpoint与Owner4.effectHistory，按原attempt保存逐SDK事实、
-正常完成写、原绑定与完整覆盖。旧Owner1至3迁移unknownThrough，不能当作无效果。
+正常完成写、原绑定与完整覆盖。当前Owner固定格式5，旧Owner在资源前拒绝；
+旧unknownThrough豁免区间和缺失效果重建路径已删除，完整明细缺失不能当作无效果。
 原实际SDK执行epoch与接管元数据epoch通过Hold5.stopAliases显式映射，旧失败
 attempt保持FAILED/TIMED_OUT，不为了租约恢复改写取消。原AsyncOperations内
 SDK完成/取消确认采用一次锁内快照，避免采样矛盾。正式分解见EXECUTION-PLAN。
 
 新增红例已复现写完成进入重试后接管错误确认停止；读/写在RETRY_WAIT、事件等待、
-FanOut后代及旧格式迁移的完整矩阵已接。安全读停止后可再次保存/接管；原无lease
+FanOut后代及旧格式拒绝的矩阵已接。安全读停止后可再次保存/接管；原无lease
 未确认SDK跨两次JDBC接管保持纯事实。坏档案和alias拒绝早于全局资源准入。
 本阶段不包含历史未确认SDK的新停止请求自动查询；当前仍明确拒绝，必须继续
 使用原版本/意图处理器接线，不能将该拒绝当作最终设计。原本地栈未退窗口仍待。

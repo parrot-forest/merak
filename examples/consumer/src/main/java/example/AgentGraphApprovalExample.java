@@ -30,7 +30,8 @@ public final class AgentGraphApprovalExample {
                                         reference,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 configuration ->
                                         context -> {
                                             taskCalls.incrementAndGet();
@@ -80,7 +81,9 @@ public final class AgentGraphApprovalExample {
                                 ConfigurationSchema.anyObject(),
                                 AgentLimits.defaults().toBuilder()
                                         .maxApprovalWait(Duration.ofSeconds(10))
-                                        .build())
+                                        .build(),
+                                merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                                java.util.Optional.empty())
                         .withGraphPolicy(
                                 AgentGraphPolicy.of(evolution).withAuthorization(authorization));
         try (var engine =

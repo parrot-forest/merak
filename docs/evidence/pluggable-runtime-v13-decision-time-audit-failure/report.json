@@ -1,0 +1,21 @@
+{
+  "success": false,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "60个决策JVM实际成功后，Python3.9汇总时间解析失败原件；不是运行时或原始样本失败。",
+  "error": "ValueError: Invalid isoformat string: '2026-12-09T14:49:34.210096Z'",
+  "source_matrix_report_sha256": "0acee1fbc6c61d10e5f90a20b649c1cb9f5a07f6979fcf3d5c02937859e118e9",
+  "performance_report_sha256": "c84d3c965607e03aa2a7e2f8926c74395af15ed9585e7f3234cdce2eb0f2d270",
+  "decision_capture_report_sha256": "cfca43b6f9748b1a2d659532d9b2032b724e97725fd4691bb068baba93a68809",
+  "successful_jvms": 60,
+  "raw_failures": {
+    "runtime-v13-performance-campaign-v2/decision-matrix/report.json": "cfca43b6f9748b1a2d659532d9b2032b724e97725fd4691bb068baba93a68809",
+    "runtime-v13-performance-campaign-v2/report.json": "c84d3c965607e03aa2a7e2f8926c74395af15ed9585e7f3234cdce2eb0f2d270",
+    "v13-decision-timestamp-audit-fix-v1/z-only-probe/report.json": "06ed294158d95d84e2e3bf5ca51ead3398a09c506997223e422248194971a13a",
+    "v13-decision-timestamp-audit-fix-v1/tool-tests-v2/report.json": "e748104dc33d92d461d4475414e134f034a1cdeba2df76c59b0bdb80cebee780"
+  },
+  "limits": [
+    "原失败保留；修正后在新v3目录对同60个真实JVM重审，不冒充重新执行。",
+    "生产/测试/POM和已验收JAR不变；Java时间小数精度未截断，未放宽任何门槛。"
+  ]
+}

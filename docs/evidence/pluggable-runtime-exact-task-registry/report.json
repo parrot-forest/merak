@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "确切版本任务API与显式完整计划的177项通过",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "exact-task-registry-v4-17",
+      "report_sha256": "4169b901733904cb2d8e139cd1c7545f9fff12d8e3bc9ca68a92532b053df73b",
+      "success": true,
+      "tests": {
+        "tests": 177,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "test_backend": "AKKA",
+      "test_execution": "PLATFORM",
+      "source_changed": false,
+      "source_inputs_sha256": "144790dc8e117ed3ca2c1d52a9d39994cd5e0a1c4bba4baf54dae1776244630d",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "408c348ac239198a7a588ed99637781f41acd8040a771be900e09d212fff7898",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "88e63844f262ad024247c3b4ef09e0c63c9f1823e13ebc3210a72eeccac8a77a",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "0c93475f6eda14a983386429b08c2500a306288b432202df849d3ff512042966",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "2b525ae782711fa010ca785560837ad63937c8bafbc27f6c38c464024bd60e10",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      }
+    }
+  ],
+  "findings": [
+    "TaskRegistry删除无版本登记和两个resolve入口，只保留确切版本bind；TaskBinding描述必需，匿名普通Supplier仍可用于内存图。全部Java调用方及有效JSON已迁移，不在库中默认version=1。",
+    "GraphPlan统一格式17，停止合同与扇出结果模式均显式输出；扇出checkpoint统一2，策略身份/能力文档统一3，无旧默认字段过滤器。",
+    "删除TaskBinding同义recoversStopping，仅使用recoversStop；缺版本及旧API拒绝、当前/历史摘要、扇出恢复、句柄等限定177项通过。"
+  ],
+  "limits": [
+    "限定各自来源及测试范围，不累计跨候选数量，不授予完整T18任务验收。",
+    "原始成功、失败、源ZIP、JAR和XML都保留在对应本地归档。"
+  ]
+}

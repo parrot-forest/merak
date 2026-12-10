@@ -1,0 +1,52 @@
+{
+  "success": true,
+  "scope": "仓库外新目录解压，公共缓存初始为空，全部适用模块源码/测试编译及binary/sources/Javadoc/POM安装成功；核心与两后端9制品逐字节等于v9首个完整阶段。跳过测试的构建预检不替代19阶段矩阵、正式双JDK独立交付或消费者全流程。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "public-rebuild-preflight-jdk17-v1/report.json",
+      "sha256": "93e13be926f1ce98cc0b560f0db0cc68fe8ae7adad5a79ac0ae8ad13e76de2af",
+      "success": true,
+      "artifacts": {
+        "io/github/actoragentgraph/merak-runtime-akka/2.0.0-SNAPSHOT/merak-runtime-akka-2.0.0-SNAPSHOT.jar": "fb3eba09dc63a10bb413dc1f7643cffbcf238fcfd90e2cb30e207a8299069fe4",
+        "io/github/actoragentgraph/merak-runtime-akka/2.0.0-SNAPSHOT/merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "9227013eba0282749aac57224a824fa1c0049133bf82eeeedf7ae06cef3f42ae",
+        "io/github/actoragentgraph/merak-runtime-akka/2.0.0-SNAPSHOT/merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "io/github/actoragentgraph/merak-external-api/2.0.0-SNAPSHOT/merak-external-api-2.0.0-SNAPSHOT-sources.jar": "085a351462815a54ecfce4b6ee9666aa87aafc34a95297f5483957a9f5306c9d",
+        "io/github/actoragentgraph/merak-external-api/2.0.0-SNAPSHOT/merak-external-api-2.0.0-SNAPSHOT-javadoc.jar": "761c5542aa53ed8e849883ea319bc6042e34cb9253b2bb0f82029d6b66be47a1",
+        "io/github/actoragentgraph/merak-external-api/2.0.0-SNAPSHOT/merak-external-api-2.0.0-SNAPSHOT.jar": "457763a01262e3c3f4baf0b70f2020b39446f75f20cd771aadd0e0fd0fcee164",
+        "io/github/actoragentgraph/merak-agentscope/2.0.0-SNAPSHOT/merak-agentscope-2.0.0-SNAPSHOT.jar": "b16bba4263ffcc59ca5cd7f21126110cefc60f113830428c2d8bb4a9583d202b",
+        "io/github/actoragentgraph/merak-agentscope/2.0.0-SNAPSHOT/merak-agentscope-2.0.0-SNAPSHOT-javadoc.jar": "64156b2052cae6eea5482424ffc779160f6ee7fe573653803707f9ea8d5ad553",
+        "io/github/actoragentgraph/merak-agentscope/2.0.0-SNAPSHOT/merak-agentscope-2.0.0-SNAPSHOT-sources.jar": "86b694c62465aec3ee2c810b59d397a67a8b70f8f64488274acec6f583eaea5a",
+        "io/github/actoragentgraph/merak-runtime-conformance/2.0.0-SNAPSHOT/merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "ccac5c07168b7ee8dc572fd9296635646ada443638e41644e5d7d6e7c7d7be71",
+        "io/github/actoragentgraph/merak-runtime-executor/2.0.0-SNAPSHOT/merak-runtime-executor-2.0.0-SNAPSHOT.jar": "5a8b6385ab61a2a56d4a63bc8c135a7b8be042105ea5be7592991df323506f39",
+        "io/github/actoragentgraph/merak-runtime-executor/2.0.0-SNAPSHOT/merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "b10a631ee22881ab76ad19c8a1762bb7918e61dfc6a96ad5e1d2d2ef206ea136",
+        "io/github/actoragentgraph/merak-runtime-executor/2.0.0-SNAPSHOT/merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "io/github/actoragentgraph/merak-runtime-core/2.0.0-SNAPSHOT/merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "f52e08da0cc689c10cb2a1f303eb16a120dc56e205214f2452c3a48cb917466b",
+        "io/github/actoragentgraph/merak-runtime-core/2.0.0-SNAPSHOT/merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "77e04ecc4579a1c7dad9f3d6fbca7db20935cc62a1104da9273736e322d5c2f7",
+        "io/github/actoragentgraph/merak-runtime-core/2.0.0-SNAPSHOT/merak-runtime-core-2.0.0-SNAPSHOT.jar": "a37374f9f85adc8bc46833dd659c8f503e13f3c987d27ea207f487724e513eac",
+        "io/github/actoragentgraph/merak-external-executor/2.0.0-SNAPSHOT/merak-external-executor-2.0.0-SNAPSHOT-tests.jar": "15aac5addddccb2513db1b3c9e0ef33525343c01830b074a6617514d39ea6b11",
+        "io/github/actoragentgraph/merak-external-executor/2.0.0-SNAPSHOT/merak-external-executor-2.0.0-SNAPSHOT-sources.jar": "87903e764ff96417d19eb531f10a9fed11b1cda88ba97a11026b82c3046ec013",
+        "io/github/actoragentgraph/merak-external-executor/2.0.0-SNAPSHOT/merak-external-executor-2.0.0-SNAPSHOT-javadoc.jar": "b3687b01b8c3de81a1163b9e1fb4306ddaeb398086b7dcbffa61cfefcc791b2b",
+        "io/github/actoragentgraph/merak-external-executor/2.0.0-SNAPSHOT/merak-external-executor-2.0.0-SNAPSHOT.jar": "6f8e742190df6f92653c1e942098417d2758d0a9a6d806d47f944048691116cd",
+        "io/github/actoragentgraph/merak-langchain4j/2.0.0-SNAPSHOT/merak-langchain4j-2.0.0-SNAPSHOT-javadoc.jar": "460b7dcfffccc7ebcf24b76ef4320cbec06c09d06e64e4c28d723400dc5bdc24",
+        "io/github/actoragentgraph/merak-langchain4j/2.0.0-SNAPSHOT/merak-langchain4j-2.0.0-SNAPSHOT-sources.jar": "8ec71f77246939a50a9349e90fd2a0fc5df6e4205008eea563396ddfff85471d",
+        "io/github/actoragentgraph/merak-langchain4j/2.0.0-SNAPSHOT/merak-langchain4j-2.0.0-SNAPSHOT.jar": "d8f0c6b2d489ed69fa4ff11515b9dcc1946df3903957e7428b3e70200d33cdda",
+        "io/github/actoragentgraph/merak-model-api/2.0.0-SNAPSHOT/merak-model-api-2.0.0-SNAPSHOT-javadoc.jar": "92d22e6d29d008a9a8c0e51c22c6ef2489961297e878e546f4532f606590ef11",
+        "io/github/actoragentgraph/merak-model-api/2.0.0-SNAPSHOT/merak-model-api-2.0.0-SNAPSHOT-sources.jar": "c571b485d7d147de41b577f1c1c09c58c74725fce0e0ca1ad9964bbee63a9394",
+        "io/github/actoragentgraph/merak-model-api/2.0.0-SNAPSHOT/merak-model-api-2.0.0-SNAPSHOT.jar": "2105146613a31878f398e617eed991d3338cc48f551917ce111f0306f618dd7a",
+        "io/github/actoragentgraph/merak-spring-ai/2.0.0-SNAPSHOT/merak-spring-ai-2.0.0-SNAPSHOT-javadoc.jar": "5050d9248bb515aee9b5724ee6ed28c341218afb527bc56a3d6954a5e970c6ee",
+        "io/github/actoragentgraph/merak-spring-ai/2.0.0-SNAPSHOT/merak-spring-ai-2.0.0-SNAPSHOT-sources.jar": "908aa77785a97116462e7e3d10957a96df908f501b8cddb98c6276a0c09c06fa",
+        "io/github/actoragentgraph/merak-spring-ai/2.0.0-SNAPSHOT/merak-spring-ai-2.0.0-SNAPSHOT.jar": "53ffd9a64acccff85a086c66edd72a95b44bc55e8e5480bf061a0df1b254f404"
+      }
+    },
+    {
+      "batch": "public-rebuild-preflight-jdk17-binding-v1.json",
+      "sha256": "1cb2d0e445ce6e44d522a025a50091f594f574b2407cc9e3055fc9eeb4cb9ab4",
+      "success": true
+    }
+  ],
+  "failed_attempts": [],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "原任务自身intent写入与已冻结SDK恢复视图的受控交错修复",
+  "changes": [
+    "独立诊断来源定位到validateStopRecovery读取缺失intent导致NPE；恢复边界将其正确拒绝为INVALID_CHECKPOINT，不泄露数据或底层异常。",
+    "受控反例先确认无intent的原SDK恢复视图已持久化，再允许原任务写入intent；修复前双JDK各32项中8错误。",
+    "正常原任务写入只更新其原恢复视图中的对应taskState键，保留其它状态、节点、作用域和身份；其它任务写入及迟到settlement不刷新原SDK视图。",
+    "扩大同来源双JDK各394项通过，含原309项owner及历史视图保护、32项持久图段边界与39项非持久边界。"
+  ],
+  "validations": [
+    {
+      "batch": "graph-boundary-reproduction-17",
+      "success": false,
+      "tests": {
+        "tests": 71,
+        "failures": 0,
+        "errors": 7,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "5c0699cbc82ab4ce6f20cd4d46d7a90799b8b92af98d2ae6aba2f9047174f91e",
+      "source_inputs_sha256": "5fe3d6fbecf8d06215c187d644e1f76ad0cd62be40648767d9d8a9d68932ce6c",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "edf01f4fbd42f6975600f7492cace9d1c230aebe1315e479ba2bd41698fa0971",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "55aa8ab0379326305ea1ae0ecec859577a605926522c59e4cee54c4c4c7cc3e9",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "72f13400643d7e35f6f29b37279387a980d39829dab5098a70d740a9567947d1",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "2eaf53839e7743d2b4450ef2825debc4e06a04216652cf4c40fe427ac0b652f5",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "de5bb4c5ff5532771231ebe4220edb5589a73ab933c80e700f6a50ddb43dfcf4",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "05e13042ea428888d6339e5fcc26ef80632765b5680ac7ffe329b38ecd8a3b1f"
+      }
+    },
+    {
+      "batch": "graph-boundary-reproduction-21",
+      "success": false,
+      "tests": {
+        "tests": 71,
+        "failures": 0,
+        "errors": 6,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "8abe721496ed02cafe7cd44ebb2e4663bd3aa1af7020200ddd3ff305eaa43c0c",
+      "source_inputs_sha256": "5fe3d6fbecf8d06215c187d644e1f76ad0cd62be40648767d9d8a9d68932ce6c",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "b2a5571e79f31e71988dbf0fec0c49a1533ec7831f8d0c89e601bfbe0000f22b",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "55aa8ab0379326305ea1ae0ecec859577a605926522c59e4cee54c4c4c7cc3e9",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "a92cc0f92bf16819437e29aca4dae4eb3dd9cad3e32e9d9bdea3b37b5ad465cd",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "8c77fdc585829cced04f6a98490dc20a945412ed6dac8d1f99df6efc297f0094",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "de5bb4c5ff5532771231ebe4220edb5589a73ab933c80e700f6a50ddb43dfcf4",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "044733071acc808e46c4cca69e14e98db158d0b36776871d032292cd5e0ad713"
+      }
+    },
+    {
+      "batch": "intent-view-reproduction-17",
+      "success": false,
+      "tests": {
+        "tests": 32,
+        "failures": 0,
+        "errors": 8,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "73c861e46fa0e2bb84acd0cd6d6e5eda9f51d2b5e56a1710997edfb9bce82504",
+      "source_inputs_sha256": "f0c54cfb26508358941d013c39aad92044c488343178e4c941cbbfa41be4b759",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "d6c66a67942a7570d7ac0aca8b35680f075259621ca1405d9e44eb3b9649a8a0",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "ac57c8fdefdac9058a53fdab420ab558f5eb9f3fbb3e09a32e22e1506ef9cace",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "9d1422ea563536115327814d980cea67dac5187d1a89ae8ecf34a7b7f5ae014f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "0e9a369a5a3fe10b3e36752efee3ebbf51afba9836f79019d732fef59cc79a2a",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "946eeab031fc55f3ddd19af76f4edfd4f01d049fcaa5474f140dc68d3ffa12cc",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "1072b5ebf3e1e904c6cbe4217177ad77f6dddc3a0381f749367029ad96bf01c1"
+      }
+    },
+    {
+      "batch": "intent-view-reproduction-21",
+      "success": false,
+      "tests": {
+        "tests": 32,
+        "failures": 0,
+        "errors": 8,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "835a16d60df59a459c0af9b4997d7652bcd2a33747d75afe75cec7425a523ad3",
+      "source_inputs_sha256": "f0c54cfb26508358941d013c39aad92044c488343178e4c941cbbfa41be4b759",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "e6fa9391e91e28e0cb5e47939ffd0f945e1072b1d96f0cf724f7b03d14afc4bc",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "ac57c8fdefdac9058a53fdab420ab558f5eb9f3fbb3e09a32e22e1506ef9cace",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "366f3b8e4fd49bc2b525edf7b330b62a70941de57b743a6bb13b1171fa1129b0",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "c9a0cb64dd8a70f1f1032534fe14f0ae46565facaafcd4cfdc6e9f882755e8bf",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "946eeab031fc55f3ddd19af76f4edfd4f01d049fcaa5474f140dc68d3ffa12cc",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "0543bc5526c22d8e9d4fe38e5f112575efbcab9155bf3083e0332bfa41be7eda"
+      }
+    },
+    {
+      "batch": "intent-view-fix-17",
+      "success": true,
+      "tests": {
+        "tests": 394,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "84a640de45dd170cabadf9c13f322973a877fda628c5febc7bec7ee46ba860f8",
+      "source_inputs_sha256": "12b86844347e8ab117483c5dd90b78933f93c0273d85b4087d9936cfa9a6bc5f",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "db4f323f324a5557b0da2bbba52ddb89fbbf6452a7ea430459c2213ae351b700",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "438c510123188b0b94291772990459ff1e2bd8f6bb3d2821b0deefc7c2c4b258",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "6e3e04276de15ed4af5fb947e0278ea6510c2bd5f4aaf0ff10ac9685de255de5",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "f97ebfc4c5c8b50e76132434d7d1b030ecd8f093a665bded6174abcd5b5a5011",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "638d28aa291ea023b9c1b060cf71e21c6c41ad719ea5aa91f026e37b8da4007e",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "34cd474dfc04e8c5004fbc4d4eeca96f4da29b796f450345895ab1b285f89e53",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "1d2f0febb0e7c5bce64b1841860db97cfc5ed0906c1d5b6d94c6e5abdc9fb08f"
+      }
+    },
+    {
+      "batch": "intent-view-fix-21",
+      "success": true,
+      "tests": {
+        "tests": 394,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "a2c4a4dc8ea5df25a904e8d7555ca5733934564df487186004aa817c8f8e5ba2",
+      "source_inputs_sha256": "12b86844347e8ab117483c5dd90b78933f93c0273d85b4087d9936cfa9a6bc5f",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "82519972dc68ad650bb9ce36fa158f473141c00d08d23afe132aff5209b6f20b",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "c353bed064f22c33b2b8a3a801cc91c794449a56c5100748707ef14868619890",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "34d3efb44c65b8211850d113b5b89849488c02b6d4b91c96d12f23962e0f51b6",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "e080d976f11cc74d5ab276d59d763c06e3abc9bf3ebfc46761bbf949a7db6d23",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "1cc80dda62f937105f256a6a66fc8e705ef9dff19f9d65dfce4ce39903c71013",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "34cd474dfc04e8c5004fbc4d4eeca96f4da29b796f450345895ab1b285f89e53",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "d68d7953ab6b191f2c1f0b29c08f6c4e52f211cf09050ea2932a0eda4a6b1245"
+      }
+    }
+  ],
+  "limits": [
+    "本批394项是限定相邻，不与502项或其它候选累加。",
+    "此前Java21完整核心一次停止确认失败没有确定根因，不因本次39项通过就声明修复。",
+    "同候选冻结双JDK完整核心及实际JAR继续执行；当前后续控制通知迁移另批，不由此验收。"
+  ]
+}

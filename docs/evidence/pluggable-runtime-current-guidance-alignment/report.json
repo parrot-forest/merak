@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "scope": "当前节点JSON/观察合同明确旧格式副作用前拒绝；历史续接页明确1.0制品及旧构造器不适用于当前2.0。代码块和构建输入未变，历史原件保留。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "runtime-document-current-guidance-v1/report.json",
+      "sha256": "7632b6d7fbdd6dd223e1559b84a4708e44ca56d908bda337d0cab0337147c54a",
+      "success": true
+    }
+  ],
+  "failed_attempts": [],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

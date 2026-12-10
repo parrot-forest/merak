@@ -44,8 +44,9 @@ class JdbcStoreConsumerTest {
                                     .node(
                                             "value",
                                             List.of(),
-                                            tasks.resolve(
-                                                    "value", "1", Values.of("version", version)))
+                                            tasks.bind(
+                                                    new merak.graph.TaskReference("value", "1"),
+                                                    Values.of("version", version)))
                                     .build(),
                             version.equals("3") ? "stable" : null));
         var source = new JdbcDataSource();

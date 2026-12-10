@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "verified_task_ids": [],
+  "scope": "实际JAR多Agent/子图/未来改图/新图段/工具及强杀恢复",
+  "validations": [
+    {
+      "batch": "canonical-contract-consumer-17",
+      "success": false,
+      "tests": {
+        "tests": 331,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "9f2d411ae0cd14cfc8a2e5abd677025bf120947d056c16b41e0be4ee1fccf1e6",
+      "log_sha256": "29e7dac01188f1915b01835ac386b7a1f9a2d768643b31595648b03ffab12646",
+      "source_inputs_sha256": "8a8e65f50f272fc3be10d94211451b030846733f16d3eeeff52989ae3fbc0169",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "96127e8cd43f6644126b592a5aae584abc9e8121f6bd781d00fcd6e567b9c578",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "2bf9117c0852d472fd1bc9bbf28af348694183dcae9a9925614073979d45aa3c",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "2b80688ac9f3fb0f148111155287f27bc46488dd192d1d1ee6174a99dce3d385",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "8b1ab45f18c7f5c5c60962df07e22fa0431e3da5392481b4bf6f270b5299f904",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "71207b3b9b0c03740cc66f7b08a760a43a5131f7b9651e5c2d8b085a64ef33a1",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "bbadf1353fddc04ce33e9c489cf6e3008384e9629fc43a8ef89246ed4cc39195"
+      },
+      "actual_consumer_jar": true,
+      "report_integrity_problems": null
+    },
+    {
+      "batch": "canonical-contract-consumer-21",
+      "success": true,
+      "tests": {
+        "tests": 331,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "e63b5aaf40e3c72842e3484be512ef45222397a95b21cf4df4d3c63129e6ced3",
+      "log_sha256": "ae86799eced8b6267d7841cbaf4db5ab95c7379cd67c43fb3d6f6aac9b435ad7",
+      "source_inputs_sha256": "f920e0b8b2df66dfd1125ca82e8e7811ce603bef4e0c8fdfb079c9c8f0d914df",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1dfdb19335dc917c63da6d9f4c349c1ce394256be8a524fcf8cd8686672277fe",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "578b50457de01da3716775fcb77d776a15ebeea533e3ba5c54827724693d5597",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7cd10b729e10354c977ccc259fb79269c75f9dd9b58a7c34fa07e55a550107c6",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "cbbbbe5f49348108a94b5dc4a4393615f54464128992b4a7fbec978b334b5055",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "4ec34def309bcb6623d38c5741aada3c2babbd962b8c12e17d0ff824cb6f4951",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "b9f84c4a7d7b645bcf05482c54118d8fb49f66c29cd14dc429bd4edcf84913da",
+        "merak-consumer-2.0.0-SNAPSHOT-javadoc.jar": "96805795267b5acb5a5d349a2522a3de918f28512ab066ed1cdd0bb9ea488ae5",
+        "merak-consumer-2.0.0-SNAPSHOT-sources.jar": "076ee59466e59b0d11f4667144bb85783acfd5a0e22e9a97d2fb94b0d215489c",
+        "merak-consumer-2.0.0-SNAPSHOT.jar": "46a802463abf3d50ea31aeec75c4afbea4ae3caa2148d516b7bff54e3fac7c3d"
+      },
+      "actual_consumer_jar": true,
+      "report_integrity_problems": null
+    }
+  ],
+  "findings": [
+    "两例在child等待workflow.verify/patch阶段12秒超时，原数据库与日志保留；后续只读检查和同候选完整复验继续。",
+    "不能把另一JDK或重跑通过视为竞争已经修复。"
+  ],
+  "limits": [
+    "限定证据不关闭G1或总目标；不同候选的测试数不累计。",
+    "全部原始失败、日志、XML、源码ZIP与实际制品保留本地归档。"
+  ]
+}

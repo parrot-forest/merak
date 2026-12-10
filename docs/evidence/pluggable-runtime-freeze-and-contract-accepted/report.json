@@ -1,0 +1,61 @@
+{
+  "success": true,
+  "verified_task_ids": [
+    "T18-02",
+    "T18-03"
+  ],
+  "scope": "仅验收候选/API/删除清单冻结与实验协议及门槛，不验收后续实现、完整回归或性能结果。",
+  "candidate": {
+    "matrix": "runtime-matrix-v11",
+    "source_zip_sha256": "6e540509a975111ac59b6cfdc98bce2b7651003fa260990b6414d29d593ae7f5",
+    "source_manifest_sha256": "b816c730545b29300941e9ad34a812dac5f7a6f2bc6b8e05de48d14234b0606c"
+  },
+  "checks": [
+    {
+      "task": "T18-02",
+      "criterion": "实际工作树冻结",
+      "passed": true,
+      "detail": "冻结ZIP逐项摘要及当前全部构建输入一致，未使用旧HEAD替代。"
+    },
+    {
+      "task": "T18-02",
+      "criterion": "正式API与迁移清单",
+      "passed": true,
+      "detail": "844源码、433公开类型、6583方法条目及122迁移身份、134文件/851声明对账通过；28项删除合同明确，无残留引用或旧路径。"
+    },
+    {
+      "task": "T18-02",
+      "criterion": "制品及依赖输入绑定",
+      "passed": true,
+      "detail": "修复候选11库JAR与API6逐字节一致，各模块POM与v11一致；没有旧ABI、旧字段或旧格式兼容要求。"
+    },
+    {
+      "task": "T18-03",
+      "criterion": "完整功能及同资源测量协议",
+      "passed": true,
+      "detail": "当前206项工具测试原件成功，Python来源仍相同；包含不同功能/资源、简化Future冒充完整合同及失败、重复、短窗、无效样本和摘要漂移反例。"
+    },
+    {
+      "task": "T18-03",
+      "criterion": "成本和决策门槛",
+      "passed": true,
+      "detail": "36 JVM成本、两批六配置各5 JVM决策及吞吐、尾延迟、分配、错误、拒绝门槛固定；未实测不推广AUTO。"
+    },
+    {
+      "task": "T18-03",
+      "criterion": "精确历史基线身份",
+      "passed": true,
+      "detail": "历史确切JAR4504项通过、637类CRC匹配；控制合同差异单列，不当作当前完整功能等价后端。"
+    }
+  ],
+  "original_report": "runtime-freeze-contract-acceptance-v1/report.json",
+  "original_report_sha256": "0c70108f72918e6e829eb0d8a32a1f1f1bd3960a8836ddc38f5ab283eb23e834",
+  "limits": [
+    "T18-04至20最终完整回归及职责审查，包括C07/C08/C09/C10/C11/C27/C28。",
+    "T18-21正式成本、负载、两批决策及收益裁定。",
+    "T18-22双后端各3600秒长稳及JFR/原超时调查。",
+    "T18-23空缓存独立重建和最终全部制品扫描。",
+    "T18-24最终中文文档及不可变交付。"
+  ],
+  "full_objective_complete": false
+}

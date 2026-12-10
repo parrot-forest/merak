@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "唯一MerakTaskContext和单次策略生命周期限定切片",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "canonical-context-v5-17",
+      "success": true,
+      "tests": {
+        "tests": 100,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "b7477606e068173deada181ad9689d80d47660586a8e9c0b89c4991f4d933386",
+      "source_inputs_sha256": "7cbd6af29a3ebcb1c86c33cc48f1e5ad94e9cb9dd4bc989de4bb7e6cc6c3f27d",
+      "log_sha256": "b5b03cad4e203d3add654a9ff23c64e2dc0fa5a3dee35f4d6deac8a22e966d5c",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "28d8c87a5c5976f9b8aa753146b28d3c336f5e5118c2a478adcef1c3807582de",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "13b8e2e86c8c0663a8af99796a3da7773cff6832830d6516c2c5dec2c7206576",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "024ceda9b863a282c69b63513c6005f3a452b404e37b48521c165d749797ab99",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "c4177d21b86ea858552966458e50da5f0c3ae65af94d02801934859e014fb368",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "5057bbddf76017738278f28042f73a22795569d55ee1dd396aa79e10b7777336",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "97bf220e14e001689a4054a1dea02894910d10c5a0260c15ac32619d3f5abb21",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "374b3c97e8c20da059c2abafe83ccff6e147262b92ef4c1334902098b138fe1d"
+      }
+    },
+    {
+      "batch": "canonical-context-v5-21",
+      "success": true,
+      "tests": {
+        "tests": 100,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "73cf99a97dd554071000a9d06988c17d46c4b996da0d80e11384f26b54b01894",
+      "source_inputs_sha256": "0cdf111bc99057e2fd9b9da1b22e754329874bb3ef7341e9bba767a47be9cac3",
+      "log_sha256": "9b996bedbb7dd85dbe622e537f29061a2337c060113826628dfdf694f3be72ff",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "3beffd29550100529247d5d1b61a227afe181bac9e0d4ef23d4d90fef3340230",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "580511f160c56f863b834f1669d852bc3c1af8bdc25b04fce456313cd64c3c1a",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "1dd49ff47d8cbc5ce1efb1d67f7fbd248f3ecec12c2c51fe6e1575b363c5d6bf",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "c6dd1e9887082f6de339506b7ff39c3e0a840b98a53e6c10967b270f3bfd3359",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "69c1826e9d924dcf98622344f63274ec3bc53f9f6e73d948ddafccb8fd513838",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "b75cf9617b6efe73a2a8dad9a96633c3aae481252db03a7bc7f023c7f232f4af",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "228f362bfff4381af420e910dfc2456f191d4ac272f238475f19afebeaebee7a"
+      }
+    }
+  ],
+  "findings": [
+    "旧TaskContext、API视图缓存、复制构造、执行转发、TaskGraphCompiler.Bridge和重复外层pre/post删除。",
+    "DSL和直接图使用同一MerakTaskContext，失败节点不发布部分输出，单次pre/body/post及异步快照保持。"
+  ],
+  "limits": [
+    "不是C08/G1完成证明；后续策略基类、路由/就绪清理及最终完整Actor同候选验收仍待。",
+    "所有原始失败独立保留；不同候选测试数不累加。"
+  ]
+}

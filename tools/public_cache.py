@@ -38,7 +38,7 @@ def seed(catalog_cache, destination, output):
         if not path.is_file() or path.suffix not in (".jar", ".pom"):
             continue
         relative = path.relative_to(catalog_cache)
-        if relative.parts[:4] == ("io", "github", "actoragentgraph", "merak") or path.name.endswith(("-sources.jar", "-javadoc.jar")):
+        if relative.parts[:3] == ("io", "github", "actoragentgraph") or path.name.endswith(("-sources.jar", "-javadoc.jar")):
             continue
         records.append({"path": relative.as_posix(), "expected_sha256": digest(path)})
     report = {"success": False, "created_at": datetime.now(timezone.utc).isoformat(),

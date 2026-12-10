@@ -19,10 +19,19 @@ import java.util.concurrent.atomic.*;
 import jdk.jfr.Recording;
 import jdk.jfr.consumer.RecordingFile;
 
-/** Reproducible local experiment, not a production sizing recommendation. */
+/** 可重复的本机实验，不作为生产容量规划依据。 */
 public final class ThreadComparison {
     private static final int COUNT = 192, WAIT_MS = 20;
+    private static final MerakConfigurator CONFIGURATION =
+            MerakConfigurator.builder()
+                    .workerThreads(4)
+                    .queueCapacity(2048)
+                    .maxActiveJobs(512)
+                    .maxMaterializedNodes(256)
+                    .completionThreads(4)
+                    .build();
     private static final AtomicLong SINK = new AtomicLong();
+    private static final Semaphore COMPUTE_LIMIT = new Semaphore(4);
     private static volatile Object escapedMonitor;
     private static final com.sun.management.OperatingSystemMXBean CPU =
             (com.sun.management.OperatingSystemMXBean) ManagementFactory.getOperatingSystemMXBean();
@@ -49,9 +58,14 @@ public final class ThreadComparison {
     }
 
     private static void compute() {
-        long n = 17;
-        for (int i = 0; i < 1_000_000; i++) n = (n ^ (n << 13)) + i * 31L;
-        SINK.addAndGet(n);
+        COMPUTE_LIMIT.acquireUninterruptibly();
+        try {
+            long n = 17;
+            for (int i = 0; i < 1_000_000; i++) n = (n ^ (n << 13)) + i * 31L;
+            SINK.addAndGet(n);
+        } finally {
+            COMPUTE_LIMIT.release();
+        }
     }
 
     private static void eventually(java.util.function.BooleanSupplier condition) throws Exception {
@@ -221,15 +235,7 @@ public final class ThreadComparison {
         var peakThreads = new AtomicInteger();
         var beforeThreads = ManagementFactory.getThreadMXBean().getThreadCount();
         http.peak.set(0);
-        try (var engine =
-                MerakEngine.createAndStart(
-                        MerakConfigurator.builder()
-                                .workerThreads(4)
-                                .queueCapacity(2048)
-                                .maxActiveJobs(512)
-                                .maxMaterializedNodes(256)
-                                .completionThreads(4)
-                                .build())) {
+        try (var engine = MerakEngine.createAndStart(CONFIGURATION)) {
             var probe =
                     Thread.ofPlatform()
                             .name("benchmark-light")
@@ -301,7 +307,7 @@ public final class ThreadComparison {
                     () ->
                             engine.activeJobCount() == 0
                                     && engine.resourceStatistics().admittedNodes() == 0
-                                    && engine.resourceStatistics().reservedJobActors() == 0
+                                    && engine.resourceStatistics().reservedRunCells() == 0
                                     && dispatcher.snapshot().active() == 0
                                     && nativeControl.idle()
                                     && http.active.get() == 0);
@@ -412,7 +418,16 @@ public final class ThreadComparison {
         report.put("processors", Runtime.getRuntime().availableProcessors());
         report.put("pid", ProcessHandle.current().pid());
         report.put("business_workers", 4);
-        report.put("actor_dispatcher", "existing fork-join dispatcher, unchanged");
+        report.put("cpu_business_concurrency", 4);
+        var coordination = CONFIGURATION.runtime();
+        report.put(
+                "coordination",
+                Map.of(
+                        "backend", coordination.defaultBackend().name(),
+                        "threads", coordination.coordinationThreads(),
+                        "mailbox_capacity", coordination.mailboxCapacity(),
+                        "control_cell_capacity", coordination.controlCellCapacity(),
+                        "events_per_turn", coordination.eventsPerTurn()));
         report.put(
                 "virtual_scheduler_parallelism",
                 System.getProperty("jdk.virtualThreadScheduler.parallelism"));

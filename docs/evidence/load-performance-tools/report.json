@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "scope": "Harness correctness, matching configurations, overload accounting and comparison anti-tamper tests only. Full baseline soak is still running.",
+  "checks": 6,
+  "formalForks": 3,
+  "formalCells": 288,
+  "correctnessFailures": 0,
+  "workflowAdmission": 256,
+  "ioConcurrency": 128,
+  "originalReportSha256": [
+    "c2f8dde0ba398036b17c4feab919fcb5c95e90e890a402cdf53c1b5933337ee7",
+    "f66648f22eafe383cbd8fbdc4c5e644bc46b72053f3978d9db1ce05e1d1c0521",
+    "5ca0415d923430ad092fa0b7b82ebd538b0d6656648feda2bb8cc58a1a608604"
+  ],
+  "toolSha256": {
+    "ConcurrencyBaseline.java": "a6f4601362ce3b81f8be8dfb9c784d596c49084158490bb3da6b53f0af75dfa5",
+    "compare_load_performance.py": "7404be25e714bb1b55c61f2d7ee4f16627f12feb5bac85737b7941e1468ec506",
+    "test_load_performance.py": "d8a022217c60c5de7f959e574362ab6b5d713491da9b86b2d48d08482cdb8149"
+  },
+  "verified_task_ids": [
+    "T17-02"
+  ]
+}

@@ -1,0 +1,3687 @@
+{
+  "scope": "生产源码、显式import与历史标记；字节码依赖另用jdeps核对。",
+  "files": [
+    {
+      "path": "src/main/java/merak/ApplicationInfo.java",
+      "type": "merak.ApplicationInfo",
+      "sha256": "93dd510a4f3d57e90c5d5ffd68d8dc33c9afb2276870de49c3d99bfd74c6583e",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/ExtData.java",
+      "type": "merak.ExtData",
+      "sha256": "8093b0d21d1495a4559abffa809f2cfdf77c31176fc27ebdd01df838cc66eedd",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/ExtensionRegistry.java",
+      "type": "merak.ExtensionRegistry",
+      "sha256": "46e7707aacbbd1dd462b89dd90fb1fdc1a0d56fe9e43166ebee2f27f33ca8abe",
+      "imports": [
+        "merak.api.MerakJob",
+        "merak.api.MerakJobDSL",
+        "merak.core.dag.DAGScheduler",
+        "merak.core.dag.DAGSchedulerCreate",
+        "merak.core.dag.Dag",
+        "merak.core.dag.StaticDAGScheduler",
+        "merak.core.dsl.DSLParser",
+        "merak.core.dsl.DSLParserCreate",
+        "merak.core.dsl.MerakDSLParser",
+        "merak.core.job.JobInfo",
+        "merak.core.job.JobParameter",
+        "merak.core.task.Task",
+        "merak.core.task.TaskFactory",
+        "merak.internal.CompilationExtension",
+        "merak.internal.TaskMetadata",
+        "java.util.Collections",
+        "java.util.LinkedHashMap",
+        "java.util.Map",
+        "java.util.Objects",
+        "java.util.concurrent.atomic.AtomicReference",
+        "java.util.function.Supplier"
+      ],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/MerakConfigurator.java",
+      "type": "merak.MerakConfigurator",
+      "sha256": "e5dfd3c8dc2b5d02a11dcd6de9b916dbe680c764698f776ced47159880733a42",
+      "imports": [
+        "lombok.Builder",
+        "lombok.Data",
+        "java.util.concurrent.TimeUnit"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/MerakEngine.java",
+      "type": "merak.MerakEngine",
+      "sha256": "954f32b6ab6d8291955f19fe8a157f1a704912c3648e91f5986423705e18956e",
+      "imports": [
+        "merak.api.*",
+        "merak.core.dag.DAGScheduler",
+        "merak.core.dag.DAGSchedulerCreate",
+        "merak.core.dsl.DSLParser",
+        "merak.core.dsl.DSLParserCreate",
+        "merak.core.task.TaskFactory",
+        "merak.internal.ActorRuntime",
+        "java.util.Objects",
+        "java.util.UUID",
+        "java.util.concurrent.CompletableFuture",
+        "java.util.concurrent.TimeUnit",
+        "java.util.function.BiConsumer",
+        "java.util.function.Function"
+      ],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentAction.java",
+      "type": "merak.agent.AgentAction",
+      "sha256": "10ff2d2abf28585a7c025e3a6396aac06c3c5d527f283be6131db4f0405f868c",
+      "imports": [
+        "merak.api.Values",
+        "merak.internal.JsonConfiguration",
+        "java.time.Duration",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentActionCodec.java",
+      "type": "merak.agent.AgentActionCodec",
+      "sha256": "7ea0c562071c8acaf92c2bf73a671d7e391d819cbe9afb5942ec80bde05db662",
+      "imports": [
+        "com.fasterxml.jackson.core.JsonFactory",
+        "com.fasterxml.jackson.core.StreamReadConstraints",
+        "com.fasterxml.jackson.databind.DeserializationFeature",
+        "com.fasterxml.jackson.databind.json.JsonMapper",
+        "merak.api.Values",
+        "merak.graph.TaskReference",
+        "merak.internal.JsonConfiguration",
+        "java.time.Duration",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentActionSchema.java",
+      "type": "merak.agent.AgentActionSchema",
+      "sha256": "d4959ba2becff224629f309850a3d13e306ad398cbd858b8d6f63f0a15e6471a",
+      "imports": [
+        "merak.graph.ConfigurationSchema",
+        "java.util.*"
+      ],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentApproval.java",
+      "type": "merak.agent.AgentApproval",
+      "sha256": "14f44ec958bd6512add1385077781a803fadf91abff98c2f10f29f3d6d728548",
+      "imports": [
+        "merak.api.Values",
+        "java.time.Instant",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentBudget.java",
+      "type": "merak.agent.AgentBudget",
+      "sha256": "0f5fb379d65eeb7c8081b821af418610b8b41d49704a3d8b8f93067933a24f64",
+      "imports": [
+        "merak.graph.TaskReference",
+        "java.math.BigInteger",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentBudgetExceededException.java",
+      "type": "merak.agent.AgentBudgetExceededException",
+      "sha256": "34cb9e025d9cea6d6f51f5aea73f4f28d4f2064dd8814388f687cbb377bcaa83",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentCallContext.java",
+      "type": "merak.agent.AgentCallContext",
+      "sha256": "3e4692382ad4fa4dd5daa29f14f74dabcc21922a357ffb05524eccf5568041e0",
+      "imports": [
+        "merak.api.*",
+        "java.util.Objects",
+        "java.util.function.BooleanSupplier"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentCheckpointValidation.java",
+      "type": "merak.agent.AgentCheckpointValidation",
+      "sha256": "36f0c9f8ea269ac8e8c1a6602083bd8c19fc6af21677bcf882f3f17d51a8c8ba",
+      "imports": [
+        "merak.api.*",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentController.java",
+      "type": "merak.agent.AgentController",
+      "sha256": "544aab59f2d69adf256f408e31db76367ad8a6251991a4c6a66ef8afbe3609c0",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.*",
+        "java.time.*",
+        "java.util.*",
+        "java.util.concurrent.*",
+        "java.util.function.Consumer",
+        "java.util.function.BiFunction",
+        "java.util.function.Supplier",
+        "java.util.function.Function"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentData.java",
+      "type": "merak.agent.AgentData",
+      "sha256": "0ace2539b139c4e705697681ae5a30ea6fcd1b0560c2223796ab5df2ddc05e3c",
+      "imports": [
+        "merak.api.Values",
+        "merak.internal.JsonConfiguration",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentDefinition.java",
+      "type": "merak.agent.AgentDefinition",
+      "sha256": "5757298fb26414caf9697dd6e94489cf82b4ff934b47b27e1755fd03194d4cf0",
+      "imports": [
+        "merak.api.Values",
+        "merak.graph.*",
+        "merak.internal.JsonConfiguration",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentDocuments.java",
+      "type": "merak.agent.AgentDocuments",
+      "sha256": "0e02a07b877390d31d57abebc283727aa4636a08734f2032a284c9f63454a6af",
+      "imports": [
+        "merak.api.Values",
+        "merak.internal.JsonConfiguration",
+        "java.math.BigInteger",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentEvent.java",
+      "type": "merak.agent.AgentEvent",
+      "sha256": "fd29336d2aa16a7ba194f37e5d823b3408216f6225f8907ad06060dd366c385b",
+      "imports": [
+        "merak.api.*",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentExecutionException.java",
+      "type": "merak.agent.AgentExecutionException",
+      "sha256": "f65ec7a77219f0da3043fe26b1f88cb96cc36f1dda7fd7a27db929698cea07fa",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentGraphApproval.java",
+      "type": "merak.agent.AgentGraphApproval",
+      "sha256": "dd27806df0730cf2d21241a70eae0024c6d2af681ae390458e2e93f9d5b59ca2",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.TaskReference",
+        "merak.internal.JsonConfiguration",
+        "java.time.Instant",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentGraphAuthorizationPolicy.java",
+      "type": "merak.agent.AgentGraphAuthorizationPolicy",
+      "sha256": "c113eb434ebb15752d4e2e7a1028d1920faa25b763f8cec9055ff3de7c3ce87d",
+      "imports": [
+        "merak.api.Values",
+        "merak.graph.TaskReference",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentGraphAuthorizationRequest.java",
+      "type": "merak.agent.AgentGraphAuthorizationRequest",
+      "sha256": "1f051edce98f6e96d34023397d53476a08f1c01defdf35eebe9aed89274e2ce6",
+      "imports": [
+        "merak.api.*",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentGraphPolicy.java",
+      "type": "merak.agent.AgentGraphPolicy",
+      "sha256": "1fd98997e4ac1ef1fd344bf28c5c93aa643517628066d14b28e9766b84b79281",
+      "imports": [
+        "merak.api.Values",
+        "merak.graph.GraphEvolutionPolicy",
+        "merak.graph.GraphEvolutionAuthorization",
+        "merak.graph.TaskReference",
+        "merak.internal.JsonConfiguration",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentInput.java",
+      "type": "merak.agent.AgentInput",
+      "sha256": "cf7cbbc7233343c375073c74e24ede6e3dd940c9abd7c67a5fd5cb2b6df9b770",
+      "imports": [
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentJobs.java",
+      "type": "merak.agent.AgentJobs",
+      "sha256": "366c1c2ef83ee39cb4e8d5e922ba704a003f6ca1d1a901aa2816b66dfe18f75f",
+      "imports": [
+        "merak.api.MerakJob",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentLimits.java",
+      "type": "merak.agent.AgentLimits",
+      "sha256": "81d9a818e884955ebe9d2bc72495ca1a2358340bf65b744ba62c256e202997de",
+      "imports": [
+        "java.time.Duration"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentMessage.java",
+      "type": "merak.agent.AgentMessage",
+      "sha256": "9132204b8f211f00dad47301858187741696d8c446f7ec8ea11b0a47e1bfa6a9",
+      "imports": [
+        "merak.api.Values",
+        "merak.internal.JsonConfiguration",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentOperationResolution.java",
+      "type": "merak.agent.AgentOperationResolution",
+      "sha256": "0ff19a7879377cc5b5b042c92eff33aba64ae4015087dae49859c4eaf07fd6e9",
+      "imports": [
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentResponseContract.java",
+      "type": "merak.agent.AgentResponseContract",
+      "sha256": "6990434c4abd08dda5303fdfc3eaed85ecfd0e3aa552def5b9c6c408b08e29ef",
+      "imports": [
+        "merak.graph.*",
+        "java.time.Duration",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentResult.java",
+      "type": "merak.agent.AgentResult",
+      "sha256": "3050c589036a01614617ee93b0a443ef13e18f5f495b6566547e3bd397879604",
+      "imports": [
+        "merak.api.Values",
+        "java.util.Map",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentSessionAccess.java",
+      "type": "merak.agent.AgentSessionAccess",
+      "sha256": "117e3e18234775f7efe8510dc2c20ea633ef4f7f7eb7929df3416505b2fe64fc",
+      "imports": [
+        "merak.api.*",
+        "java.util.*",
+        "java.util.concurrent.*",
+        "java.util.function.Function"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentSessionState.java",
+      "type": "merak.agent.AgentSessionState",
+      "sha256": "a4fe4bea2d162786871cf70f9af9f6b3375a561c06074cf7c85e3b68b48672f2",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.TaskReference",
+        "merak.internal.JsonConfiguration",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentUsage.java",
+      "type": "merak.agent.AgentUsage",
+      "sha256": "b09dffcef125df541bab8013ff0869979e5dcb2311dbf254ff2df42c367cb6a0",
+      "imports": [
+        "java.math.BigInteger",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/AgentWindow.java",
+      "type": "merak.agent.AgentWindow",
+      "sha256": "284d8b080405fc154d61c8193823255a751adb4840a1a6bddd18d4a98e37aecc",
+      "imports": [
+        "merak.api.Values",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/CancellationCapability.java",
+      "type": "merak.agent.CancellationCapability",
+      "sha256": "e0940bcf21ec6df172afc7bbbff00343750718a68d096ef8ad21cf095bd0e0ba",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/ModelClient.java",
+      "type": "merak.agent.ModelClient",
+      "sha256": "12199584220c038cdc8c4ab558d14e5a65da160aaebbe020e8e13f457f4786cc",
+      "imports": [
+        "java.util.concurrent.CompletionStage"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/ModelRequest.java",
+      "type": "merak.agent.ModelRequest",
+      "sha256": "b9c570920f4fc5558ae64040640c9211b0863aa3752463ded7e652ba4a8bb0ea",
+      "imports": [
+        "merak.api.Values",
+        "merak.graph.TaskReference",
+        "merak.internal.JsonConfiguration",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/ModelResponse.java",
+      "type": "merak.agent.ModelResponse",
+      "sha256": "815a6b2ea4d80aac4eb16b4bc28701c224548a32bf4483a35719ff9925c828fb",
+      "imports": [
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/ReconcilingModelClient.java",
+      "type": "merak.agent.ReconcilingModelClient",
+      "sha256": "bb233f88c418d30d351c0ea0f9944b582a5ec2a209fc65f9554b2c64c3a6dd9a",
+      "imports": [
+        "merak.graph.TaskReference",
+        "java.util.concurrent.CompletionStage"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/ReconcilingToolClient.java",
+      "type": "merak.agent.ReconcilingToolClient",
+      "sha256": "a2a962ddfd744ef7e14c47d028e9ab9a07a7c4b9fd3792409f18d6841747d9f9",
+      "imports": [
+        "merak.api.Values",
+        "merak.graph.TaskReference",
+        "java.util.concurrent.CompletionStage"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/ToolAuthorizationException.java",
+      "type": "merak.agent.ToolAuthorizationException",
+      "sha256": "1804a3a4ad155d644edd25f79262de8ab63b765a0f81bb426ddcba7d7afef460",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/ToolAuthorizationPolicy.java",
+      "type": "merak.agent.ToolAuthorizationPolicy",
+      "sha256": "4775ca32b38ca134ea6294371fc00145569114746bb83f4e62469264d7e03ae0",
+      "imports": [
+        "merak.graph.TaskReference",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/ToolAuthorizationRequest.java",
+      "type": "merak.agent.ToolAuthorizationRequest",
+      "sha256": "d6cbb319baf6807a8ba89ea648fd6d0dea707b7f30317189c45e215650bc4154",
+      "imports": [
+        "merak.api.AttemptIdentity",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/ToolAuthorizer.java",
+      "type": "merak.agent.ToolAuthorizer",
+      "sha256": "6fed3be8c5b2d645e6e39c72181aa3e76b118d46230c3d8285881fe86ee6692c",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/ToolCall.java",
+      "type": "merak.agent.ToolCall",
+      "sha256": "60cf39dc6aa34cc419b08f48daa0e72b0cedeb64e2412f44ad61e81827e2cdb4",
+      "imports": [
+        "merak.api.Values",
+        "merak.graph.TaskReference",
+        "merak.internal.JsonConfiguration",
+        "java.util.Map",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/ToolClient.java",
+      "type": "merak.agent.ToolClient",
+      "sha256": "ce658a3aa7c10d42609caff9eb9e48d3bbbf70baa0a931ec5e3719ce39a286c2",
+      "imports": [
+        "merak.api.Values",
+        "java.util.concurrent.CompletionStage"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/ToolDescriptor.java",
+      "type": "merak.agent.ToolDescriptor",
+      "sha256": "dcc99daf23cffb7cbf5d15f5daa76e9aa20df33004e816bf0f2763067b3affce",
+      "imports": [
+        "merak.graph.*",
+        "java.time.Duration",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/agent/ToolRegistry.java",
+      "type": "merak.agent.ToolRegistry",
+      "sha256": "438882d86673c5d99688643ade8349683afb8abab4ce6def3643babb3c0ca9cb",
+      "imports": [
+        "merak.graph.TaskReference",
+        "java.util.*",
+        "java.util.concurrent.atomic.AtomicReference"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/algorithm/graph/JobTaskTricolorMarking.java",
+      "type": "merak.algorithm.graph.JobTaskTricolorMarking",
+      "sha256": "f945202d6cac08a612920e908fc876ca5c2b730abe5eb51778185a369ec0554b",
+      "imports": [
+        "merak.core.job.JobInfo",
+        "merak.core.task.TaskNode",
+        "io.vavr.Tuple2",
+        "io.vavr.control.Option",
+        "java.util.ArrayList",
+        "java.util.Arrays",
+        "java.util.LinkedHashMap",
+        "java.util.List"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/algorithm/graph/Tricolor.java",
+      "type": "merak.algorithm.graph.Tricolor",
+      "sha256": "b91ef32b5be3c1bef6732c5bcce11581262d9dda64496929111f69b373f03474",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/annotation/AnnotationProcesser.java",
+      "type": "merak.annotation.AnnotationProcesser",
+      "sha256": "99e24118295d3b6aca1268817343bb4f800a2f37525f46f0739e9088cc1f4483",
+      "imports": [
+        "merak.core.task.Task",
+        "merak.core.task.TaskFactory",
+        "lombok.extern.slf4j.Slf4j",
+        "org.reflections.Reflections",
+        "java.util.Set",
+        "java.util.Comparator",
+        "java.util.LinkedHashMap",
+        "merak.constant.MerakConstant.MERAK_PACKAGE_NAME"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/annotation/RegisterTask.java",
+      "type": "merak.annotation.RegisterTask",
+      "sha256": "75b08eaf55987bec9014f5901c0a144b3991a7e56d4ee3ecbb19399d5a8cc408",
+      "imports": [
+        "java.lang.annotation.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/AsyncOperationStatistics.java",
+      "type": "merak.api.AsyncOperationStatistics",
+      "sha256": "a10af776a4e24de97aa25fac148a1b51feaaf294943cd6b90ddfa1d40be70340",
+      "imports": [
+        "java.util.Map"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/AsyncStatistics.java",
+      "type": "merak.api.AsyncStatistics",
+      "sha256": "38c8eeadd099cfaa5803f3b458cb9883e973070740984c07e087668e5e996c47",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/AsyncStrategyTask.java",
+      "type": "merak.api.AsyncStrategyTask",
+      "sha256": "54f86940b569c90b386c811057a95eb119203c97022747c233fbd1c554b3876c",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/AsyncTask.java",
+      "type": "merak.api.AsyncTask",
+      "sha256": "f2bfc4043ba7553b88603cb437c701d51a0fe98710c28636f635b21d0cb55501",
+      "imports": [
+        "java.util.concurrent.CompletionStage"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/AsyncTaskContext.java",
+      "type": "merak.api.AsyncTaskContext",
+      "sha256": "e5d13cebd76da13ae5f8c863528edb21373f5b135d780668c09362b12c721405",
+      "imports": [
+        "java.util.Collections",
+        "java.util.LinkedHashMap",
+        "java.util.Map",
+        "java.util.NoSuchElementException",
+        "java.util.Objects",
+        "java.util.function.BooleanSupplier",
+        "java.util.function.Function"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/AsyncTaskControl.java",
+      "type": "merak.api.AsyncTaskControl",
+      "sha256": "c42c1daebf4e78d4c70da190b8f681a7ac811eadb68ec89e302e7132686f3237",
+      "imports": [
+        "java.util.Objects",
+        "java.util.function.BooleanSupplier",
+        "java.util.function.Function"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/AttemptIdentity.java",
+      "type": "merak.api.AttemptIdentity",
+      "sha256": "e81583b782af7072aca103168d01b7e1d266dc11fa66a4fde54bcc3276e96ed7",
+      "imports": [
+        "java.util.Objects",
+        "java.util.UUID"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/AttemptSnapshot.java",
+      "type": "merak.api.AttemptSnapshot",
+      "sha256": "c060a5dd78367e13b3d695e471ba9b03c414a664a6ccc3c649bc8c02aa99e4e4",
+      "imports": [
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/AttemptState.java",
+      "type": "merak.api.AttemptState",
+      "sha256": "9307eea58a7abf35c5b643e5e00c487d19858a367a8b15b0c1df2946f4b83846",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/AttemptTimeoutException.java",
+      "type": "merak.api.AttemptTimeoutException",
+      "sha256": "e854ee6d550da73efab4e24f7b92a58c58e20376efd79c4103181e876c2f5e9c",
+      "imports": [
+        "java.util.Objects",
+        "java.util.concurrent.TimeoutException"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/CancellationRegistration.java",
+      "type": "merak.api.CancellationRegistration",
+      "sha256": "d3b24016bcb2f4c75ceee8fd215670dd7d74ca5df68afd17f68e12a90dca0e07",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/CancellationStatistics.java",
+      "type": "merak.api.CancellationStatistics",
+      "sha256": "8f20cf9cd0302c13b324481c74af7d5fa533111648c55ebfd66b1a5348711393",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/CleanupDiagnostic.java",
+      "type": "merak.api.CleanupDiagnostic",
+      "sha256": "fb304d22fe1741fe193cafca18616abdfeb714fe32dd1920725e1d5ecdbf9989",
+      "imports": [
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/CleanupSnapshot.java",
+      "type": "merak.api.CleanupSnapshot",
+      "sha256": "ba425bc5c32b7c0ea8759df0c97bf35424c82591d686c6ea54ec6e6e7a08d9c7",
+      "imports": [
+        "java.util.List"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/CompletionRejection.java",
+      "type": "merak.api.CompletionRejection",
+      "sha256": "521d737d175a1bf3273e56f3778b830aae90d64146b01f4e7498848a36f9efa9",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/DurabilityException.java",
+      "type": "merak.api.DurabilityException",
+      "sha256": "4744774cbc9cb1b4b626923249a816cbd4e34dcc648429a930aecdef291c0c4e",
+      "imports": [
+        "java.util.Objects",
+        "java.util.UUID"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/EventReceipt.java",
+      "type": "merak.api.EventReceipt",
+      "sha256": "2dcb729e4b332164f6dff973c9f0663f336f3852253f12dfbbfeccbd4fce1c1e",
+      "imports": [
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/EventSnapshot.java",
+      "type": "merak.api.EventSnapshot",
+      "sha256": "2bc4260c13bbc9b68eb782ced372fdc547c2d386ec5db0be79579d9066384c7d",
+      "imports": [
+        "java.util.List",
+        "java.util.Objects",
+        "java.util.UUID"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/EventSubscription.java",
+      "type": "merak.api.EventSubscription",
+      "sha256": "cd542e52ed51a27c390131a07cc192868a06133739ea4666027a3db58bd575f1",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/EventWaitTimeoutException.java",
+      "type": "merak.api.EventWaitTimeoutException",
+      "sha256": "e9e5b5d639b31d517399e4ef17c75003a582196c0c97cb0a1942ee09daf8c2fe",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/FanOutItem.java",
+      "type": "merak.api.FanOutItem",
+      "sha256": "67c48790b5c2d5375fd1706bd6cc7123a981b5e95312f8f085feb72de9f977ad",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/FanOutRequest.java",
+      "type": "merak.api.FanOutRequest",
+      "sha256": "8daeb808b409c341cf86e02c426e091b29b7a184b024c10a17abbebcc397ddfc",
+      "imports": [
+        "java.util.List"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/FanOutResult.java",
+      "type": "merak.api.FanOutResult",
+      "sha256": "e9a8f0d3c73a7bf335d63b9a911ef0d7fed4df54b6f7b9b92fbbb6f0b1300fcb",
+      "imports": [
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/FanOutSnapshot.java",
+      "type": "merak.api.FanOutSnapshot",
+      "sha256": "d3d4a423870e7c327526fcc5e7605d6237841d2b3680a91acabaab08bbd92573",
+      "imports": [
+        "java.util.Objects",
+        "java.util.Optional"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/GraphEvolutionAccess.java",
+      "type": "merak.api.GraphEvolutionAccess",
+      "sha256": "90753d4cc3fea792d1b207d4d0727f9a70e20c907c31bd48f8f8060b34085fda",
+      "imports": [
+        "java.util.*",
+        "java.util.concurrent.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/GraphEvolutionCursor.java",
+      "type": "merak.api.GraphEvolutionCursor",
+      "sha256": "47f6d71a6600e223fe09d5d88b5abf2ddeec0c7d7df6b7bd8e44f7726579a272",
+      "imports": [
+        "java.util.Objects",
+        "java.util.UUID"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/GraphEvolutionException.java",
+      "type": "merak.api.GraphEvolutionException",
+      "sha256": "1877ab47078628a08d25b81be5a9645339eb6f21eeec24c6076344a6dec54abb",
+      "imports": [
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/GraphEvolutionMode.java",
+      "type": "merak.api.GraphEvolutionMode",
+      "sha256": "77a58b632c545422e2ba88fc94577da8e5917fcca5d9f658b59bda1770290e22",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/GraphEvolutionPage.java",
+      "type": "merak.api.GraphEvolutionPage",
+      "sha256": "f40509b163ced29950bd83d60bd0470d090c79e21e8c109e27b1627bb4987de2",
+      "imports": [
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/GraphEvolutionQuery.java",
+      "type": "merak.api.GraphEvolutionQuery",
+      "sha256": "4d2e8b81021a904c852eb4615eac0d36da9de665cf1f665b88d84d530c7ba547",
+      "imports": [
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/GraphEvolutionRequest.java",
+      "type": "merak.api.GraphEvolutionRequest",
+      "sha256": "96cf0a58ffe42719bad7699c81062f19cdf17879df3998acf79d9c5559e3f0af",
+      "imports": [
+        "merak.graph.GraphDocument",
+        "merak.graph.GraphPatch",
+        "merak.internal.ExpansionValues",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/GraphEvolutionResult.java",
+      "type": "merak.api.GraphEvolutionResult",
+      "sha256": "f38d683d0893939208edf6c6e0c00f9d3888def7dbc68f8c0da17d4b587b12f8",
+      "imports": [
+        "merak.internal.ExpansionValues",
+        "merak.internal.JsonConfiguration",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/GraphEvolutionSnapshot.java",
+      "type": "merak.api.GraphEvolutionSnapshot",
+      "sha256": "bd7adf9b46c9adf314e886cc7a84fe250947ad7cef69d80ad7168d45e23039b5",
+      "imports": [
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/GraphEvolutionUsage.java",
+      "type": "merak.api.GraphEvolutionUsage",
+      "sha256": "e0b882c1f37ab4718410eed610d1e663bd8f6df12d3f19d1865acf1c0fe4dbf2",
+      "imports": [
+        "java.util.Objects",
+        "java.util.UUID"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/InputOutcome.java",
+      "type": "merak.api.InputOutcome",
+      "sha256": "f6f41847ce804318c78deaef47ae62584dd22ba177f348838982cca7299d5585",
+      "imports": [
+        "java.util.Objects",
+        "java.util.Optional"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/InvalidBranchSelectionException.java",
+      "type": "merak.api.InvalidBranchSelectionException",
+      "sha256": "65e2f6800dbf8889d9a1f21f7af441cedbc9d6dba6a3663e79179340b3739e04",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/InvalidCheckpointException.java",
+      "type": "merak.api.InvalidCheckpointException",
+      "sha256": "5ed87a45112e45719f25408597a181c78acb820be944ffeeffed0a6f97797722",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/InvalidFanOutRequestException.java",
+      "type": "merak.api.InvalidFanOutRequestException",
+      "sha256": "53ea8fd09d80ef538bc7cc38f34c19a43308620719ee76d1df5a796c1e2830d1",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/InvalidLoopRequestException.java",
+      "type": "merak.api.InvalidLoopRequestException",
+      "sha256": "c884260c01ed53fae042a81af51c99f66fb2dd1093d84d7df4609d68243f6667",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/InvalidWaitRequestException.java",
+      "type": "merak.api.InvalidWaitRequestException",
+      "sha256": "4faaca185c69c9e81b8f4b8867e3d404936cb64d6472b5a583022647d05bb1db",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/JobHandle.java",
+      "type": "merak.api.JobHandle",
+      "sha256": "2c3c951e56dab91f6e07277ae7da90b29942b3202b2bb105fdd7af45064d8423",
+      "imports": [
+        "java.util.UUID",
+        "java.util.Objects",
+        "java.util.concurrent.CompletableFuture",
+        "java.util.concurrent.CompletionStage",
+        "java.util.concurrent.ExecutionException",
+        "java.util.function.BooleanSupplier"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/LoopLimitExceededException.java",
+      "type": "merak.api.LoopLimitExceededException",
+      "sha256": "882c409dad1d57ccb0f3f0382314c812cb9a59500849aa132f07b013e42bf293",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/LoopRequest.java",
+      "type": "merak.api.LoopRequest",
+      "sha256": "3b0d48359a2f5492aa8573ae6e6306834fba03f19eb45759b3d848ea513e0904",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/LoopResult.java",
+      "type": "merak.api.LoopResult",
+      "sha256": "4330bd0663c14a54e49cc630ca292d534f23e1df55db2cbe31f54b2569e81132",
+      "imports": [
+        "merak.internal.ExpansionValues",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/LoopSnapshot.java",
+      "type": "merak.api.LoopSnapshot",
+      "sha256": "5c09eac5c4c9a80eb65aca105e1c286dbbf0614fd86854d5b6b29b851c6baa7f",
+      "imports": [
+        "java.util.Objects",
+        "java.util.Optional"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/LoopStep.java",
+      "type": "merak.api.LoopStep",
+      "sha256": "12420e82f78b8a20169ede085fba80358536c76c0b05f1dbbeedb3e2c9550349",
+      "imports": [
+        "merak.internal.ExpansionValues",
+        "java.util.Map",
+        "java.util.Set"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/MerakJob.java",
+      "type": "merak.api.MerakJob",
+      "sha256": "b20c830152859f15ac6a2508c4d79711a07e5b0d05bdff1b3a2f6ee57c684477",
+      "imports": [
+        "merak.ExtData",
+        "merak.core.engine.MerakBaseJob",
+        "merak.core.job.JobParameter",
+        "lombok.Data",
+        "java.util.concurrent.TimeUnit"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/MerakJobDSL.java",
+      "type": "merak.api.MerakJobDSL",
+      "sha256": "75521c1f25a2a0c3727ef3d76937963b812b475a16eced6e46dc27b8b7ffe6f7",
+      "imports": [
+        "com.fasterxml.jackson.databind.JsonNode",
+        "merak.core.dag.Dag"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/MerakJobResourceType.java",
+      "type": "merak.api.MerakJobResourceType",
+      "sha256": "562ced87e0fa76a94ebfd6b77230aee8bbf1521643150b4985bf3015949ce62f",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/MerakJobResult.java",
+      "type": "merak.api.MerakJobResult",
+      "sha256": "a6d7b287c9d6aa40bae35aedf48f2627417c4b81e79612a84afb04f91195ea5a",
+      "imports": [
+        "merak.core.base.ValueMap",
+        "merak.core.job.JobResult",
+        "io.vavr.control.Option",
+        "java.util.concurrent.TimeoutException"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/MerakStatusInfo.java",
+      "type": "merak.api.MerakStatusInfo",
+      "sha256": "6fd12df7d46361cbb02b67d6d158cda0a0796c483b98fceaa117fd415b861f57",
+      "imports": [
+        "lombok.Data"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/MerakStrategyEndTask.java",
+      "type": "merak.api.MerakStrategyEndTask",
+      "sha256": "a14a800222f8008d1ba0bed0aa76fa577a89430f8fc33cb2ebd7059b4950b86a",
+      "imports": [
+        "merak.core.task.TaskContext",
+        "merak.core.task.strategy.StrategyEndTask"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/MerakStrategyStartTask.java",
+      "type": "merak.api.MerakStrategyStartTask",
+      "sha256": "81f28d9887a160ed5f3168b479fbb214a2f921b991627055f583eae985d0b9b2",
+      "imports": [
+        "merak.core.task.TaskContext",
+        "merak.core.task.strategy.StrategyStartTask"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/MerakStrategyTask.java",
+      "type": "merak.api.MerakStrategyTask",
+      "sha256": "3be3d2e42be93d81cc963a1f61d4574ae2c31ac59291711244bce1a65ccc0f2c",
+      "imports": [
+        "merak.core.task.TaskContext",
+        "merak.core.task.strategy.StrategyTask"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/MerakTaskContext.java",
+      "type": "merak.api.MerakTaskContext",
+      "sha256": "0c015dc5c8b938f7f5bbe35c4610f4463817d769aeefe62ae4294aa27857ba88",
+      "imports": [
+        "merak.ExtData",
+        "merak.core.job.JobManager",
+        "merak.core.job.JobParameter",
+        "merak.core.task.TaskContext",
+        "io.vavr.control.Option",
+        "io.vavr.control.Try"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/MerakValue.java",
+      "type": "merak.api.MerakValue",
+      "sha256": "8090231b3d1687b394e9fee31e2890223ab009e43a09aa86e82968ff58a17b11",
+      "imports": [
+        "merak.core.base.ValueMap"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/NodeIdentity.java",
+      "type": "merak.api.NodeIdentity",
+      "sha256": "60d64215558fac63a7089d2576b7d37483ebebef4939d807d947e9aa1263da20",
+      "imports": [
+        "java.util.Objects",
+        "java.util.UUID"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/NodeSnapshot.java",
+      "type": "merak.api.NodeSnapshot",
+      "sha256": "d5eb7aa9f33dffcf87606395551b48bf84cac97724909cfca4257a92a72c4c3c",
+      "imports": [
+        "java.util.Objects",
+        "java.util.Optional"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/NodeState.java",
+      "type": "merak.api.NodeState",
+      "sha256": "0ee7147fdfeb3f29bfae2cd950375898546998c2a15c968b293216c7e63cc209",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/ObservationStatistics.java",
+      "type": "merak.api.ObservationStatistics",
+      "sha256": "b3d89d3da4dcf1151800f3127fe7feed59489682a0c8b7cc304d2f68261a7bb3",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/PrepareEvolutionRequest.java",
+      "type": "merak.api.PrepareEvolutionRequest",
+      "sha256": "d13b9b0fcacacffed8fb10094a83d4da7ff0082ae54d8d00bfc9a7c8849bdac4",
+      "imports": [
+        "java.time.Duration",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/PreparedAsyncTask.java",
+      "type": "merak.api.PreparedAsyncTask",
+      "sha256": "1010048e1ccdf7bbe524e1f9209787f66baa806fda144dec72b70f9dcb4dbf57",
+      "imports": [
+        "java.util.concurrent.CompletionStage"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/PreparedEvolution.java",
+      "type": "merak.api.PreparedEvolution",
+      "sha256": "c8be3a7daf7f26eae49726c9213dd2e2a41539ec17d75abd17f1e66b236e7831",
+      "imports": [
+        "java.time.Instant",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/ResourceStatistics.java",
+      "type": "merak.api.ResourceStatistics",
+      "sha256": "eaba24851c1d3b1824af2910d65b070c3be71764e90d82c2a02972c6956dc161",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/RetryableTaskException.java",
+      "type": "merak.api.RetryableTaskException",
+      "sha256": "22e792392a1096cc461af75c5898cc1e6bd43afea8b5d0d4e9085d72765b7e5e",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/RunEvent.java",
+      "type": "merak.api.RunEvent",
+      "sha256": "61668cc08b5a816d049fc5cf46438b252781c5027cb522b9aaa72364aea3a0c9",
+      "imports": [
+        "java.util.Objects",
+        "java.util.Optional",
+        "java.util.UUID"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/RunIdentitySnapshot.java",
+      "type": "merak.api.RunIdentitySnapshot",
+      "sha256": "193cfae5fc5914f2a32c4ac4539734d7f4d3bc2b24273dd7a2577fdfdf909081",
+      "imports": [
+        "java.util.Map",
+        "java.util.Objects",
+        "java.util.Optional",
+        "java.util.UUID"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/RunSnapshot.java",
+      "type": "merak.api.RunSnapshot",
+      "sha256": "2579001addc0a2a2cade845ba0e2705f53151deaee62afd7ea6b2a109d073aa4",
+      "imports": [
+        "java.util.Objects",
+        "java.util.UUID"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/RunState.java",
+      "type": "merak.api.RunState",
+      "sha256": "56523e6c8ddd19f7576f4f07e96b26fe121c01ed5e52bdcd803b0c7144f64b1f",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/RunSuspendedException.java",
+      "type": "merak.api.RunSuspendedException",
+      "sha256": "e4a1f06987c209a632c25382c4b2ff57f4b621aba14bd8dfd825736b4755c978",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/ScopeTopologySnapshot.java",
+      "type": "merak.api.ScopeTopologySnapshot",
+      "sha256": "b618386043f469a1b7a49d70eb91156c3cf02432fa4fec3d17a09ab796eab38a",
+      "imports": [
+        "merak.graph.GraphPlan",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/StopExecutionSnapshot.java",
+      "type": "merak.api.StopExecutionSnapshot",
+      "sha256": "19f2b5975fc37c983a2ba47e90ef417fe2aa6884487118eb0de1ca3174609514",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/StopRecoveryContext.java",
+      "type": "merak.api.StopRecoveryContext",
+      "sha256": "4d0835195278d162e4e2865981cf39895143593121923015428c963e5c9c243b",
+      "imports": [
+        "java.util.Objects",
+        "java.util.function.BooleanSupplier",
+        "java.util.function.Function"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/StopRecoveryRequest.java",
+      "type": "merak.api.StopRecoveryRequest",
+      "sha256": "44d74b44ebc48ccb0783b0e422b7ebae5461fa1b6f84b0a6c85a3831e2e4a889",
+      "imports": [
+        "java.time.Instant",
+        "java.util.Objects",
+        "java.util.Optional"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/StopRecoveryStatus.java",
+      "type": "merak.api.StopRecoveryStatus",
+      "sha256": "ce6167ba12274edf501b8eedd5aefc8808e37a1472c1d2777018c92b6641b60f",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/Task.java",
+      "type": "merak.api.Task",
+      "sha256": "79ea63995016467a4025f4189acee1f1b43c5ee7b28a406504e87f750289d3e2",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/TaskCheckpointView.java",
+      "type": "merak.api.TaskCheckpointView",
+      "sha256": "4c259851f0e3447272d07bb57a6377a4dab18299257fc60ed0c6d95bdcdd1898",
+      "imports": [
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/TaskDiagnostic.java",
+      "type": "merak.api.TaskDiagnostic",
+      "sha256": "a9569a00beda748b05bf45f48333ed221b8594d390b563b645c41aa37a476e2d",
+      "imports": [
+        "java.util.concurrent.atomic.AtomicReference"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/TaskEvent.java",
+      "type": "merak.api.TaskEvent",
+      "sha256": "b0597075da10ee8b91a1aa0cb5711776313d0f4b4bc9d2cec2f5f8288754d20a",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/TaskEventSink.java",
+      "type": "merak.api.TaskEventSink",
+      "sha256": "8bc2947fefd54a206565b395141cd0aad22054fd2823b9e8741a770cd58b82ce",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/TaskOutcome.java",
+      "type": "merak.api.TaskOutcome",
+      "sha256": "94c25348f8b65825bb02cbaf09a14eb5ce23ecf4c0ae040769adb45757d5376d",
+      "imports": [
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/TaskScopeParent.java",
+      "type": "merak.api.TaskScopeParent",
+      "sha256": "1137975e62b2b211ab6534b95a19a153be68f236c71bdf2da8443bdc4b74264f",
+      "imports": [
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/TaskStateAccess.java",
+      "type": "merak.api.TaskStateAccess",
+      "sha256": "a236efc6e6e4c71c3609c4f305aac3fca7f7d2f7ebd0b83efdd83f5db67bda11",
+      "imports": [
+        "java.util.concurrent.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/TaskStateException.java",
+      "type": "merak.api.TaskStateException",
+      "sha256": "7dff12ab5bcbff63809106218052183184ae8066974d98f75e0bfc8eb0f06ab9",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/TaskStateSnapshot.java",
+      "type": "merak.api.TaskStateSnapshot",
+      "sha256": "a799fa254de76ea4e441cc49525fea6ff50202f1f6821d2d764dc7501c41dc3d",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/UncertainAsyncOperationException.java",
+      "type": "merak.api.UncertainAsyncOperationException",
+      "sha256": "eb867ede0736ba4782a95a44a250bf0707c6541ad8b2b8f1d5c64277f3085c07",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/Values.java",
+      "type": "merak.api.Values",
+      "sha256": "ea7779964d654cbafeb885d493e1e51acff99907bb1a89fc813e01050806b1d1",
+      "imports": [
+        "java.util.Collections",
+        "java.util.LinkedHashMap",
+        "java.util.Map",
+        "java.util.NoSuchElementException",
+        "java.util.Objects",
+        "java.util.Optional"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/WaitEvent.java",
+      "type": "merak.api.WaitEvent",
+      "sha256": "846f9cdad6016e76b09dd3d950820b8c1b0e732edcce4d4a31a0df624702a000",
+      "imports": [
+        "java.time.Instant",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/WaitRequest.java",
+      "type": "merak.api.WaitRequest",
+      "sha256": "e16223cd596473a7bd7355059bc9e742c89285ca4a0ec997c126fb5c78e97303",
+      "imports": [
+        "merak.graph.ConfigurationSchema",
+        "merak.internal.JsonConfiguration",
+        "java.time.Duration",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/WaitResult.java",
+      "type": "merak.api.WaitResult",
+      "sha256": "34f748c9953661ff86b70c3df868975908bd174be48125a851a179aff4ea119c",
+      "imports": [
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/api/WaitSnapshot.java",
+      "type": "merak.api.WaitSnapshot",
+      "sha256": "c5c57e799f5238678f49bf8af260e9d212ab26218a595af7460f946637374d15",
+      "imports": [
+        "java.time.Instant",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/constant/MerakConstant.java",
+      "type": "merak.constant.MerakConstant",
+      "sha256": "08327297f2684a617a266be2683950f3a04c0acef93bd4827fe466906cca6e2e",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/base/ValueMap.java",
+      "type": "merak.core.base.ValueMap",
+      "sha256": "5f8d6359b00aa7a25d7d32d2a252fe6b38678b0ed44b9735b5f8b89a43f0c61c",
+      "imports": [
+        "io.vavr.control.Option",
+        "io.vavr.control.Try",
+        "java.util.HashMap",
+        "java.util.Map",
+        "lombok.extern.slf4j.Slf4j"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/dag/DAGScheduler.java",
+      "type": "merak.core.dag.DAGScheduler",
+      "sha256": "1bd921af964dbad54c02c42e0941d173c154f0eb382586f10ba228d4ad0389a3",
+      "imports": [
+        "merak.core.job.JobInfo",
+        "merak.core.job.JobParameter"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/dag/DAGSchedulerCreate.java",
+      "type": "merak.core.dag.DAGSchedulerCreate",
+      "sha256": "28b51772be8c4d656bdbbf45f9e4cfcd6c5b4887b52d9550c8879aefa8121326",
+      "imports": [
+        "merak.api.MerakJob",
+        "java.util.Map",
+        "merak.internal.CompilationExtension"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/dag/Dag.java",
+      "type": "merak.core.dag.Dag",
+      "sha256": "51814d3a80bfb782dd73f49dced799596d25f68588311d4fdebeb4d74805e65b",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/dag/StaticDAGScheduler.java",
+      "type": "merak.core.dag.StaticDAGScheduler",
+      "sha256": "f1feeba2bd58d0b13f74a09f115f4083ddedc155c51d85f144cfc27c3d512e49",
+      "imports": [
+        "merak.core.job.JobInfo",
+        "merak.core.job.JobParameter"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/dag/StrategyControlDeclaration.java",
+      "type": "merak.core.dag.StrategyControlDeclaration",
+      "sha256": "82908a5c0a91f6ab4ec5a9993e674da7b16b63e5b40d6c47d82ac4d8883f1c34",
+      "imports": [
+        "merak.graph.NodeControls",
+        "java.util.Objects"
+      ],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/core/dag/StrategyNodeDeclaration.java",
+      "type": "merak.core.dag.StrategyNodeDeclaration",
+      "sha256": "15869837871ffba7bc0e7ab5bc55885528d6f0c1ba675ff1974661d9c5f9e316",
+      "imports": [
+        "java.util.List"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/dag/StrategyTaskDeclaration.java",
+      "type": "merak.core.dag.StrategyTaskDeclaration",
+      "sha256": "17532e825e590b0947d6297f0efca69325654c1b87d191acce8fa3985399c7a0",
+      "imports": [
+        "merak.api.Values",
+        "merak.core.task.Task",
+        "merak.graph.TaskDescriptor",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/dsl/DSLParser.java",
+      "type": "merak.core.dsl.DSLParser",
+      "sha256": "99034ea2cdb0fb383e1ce0b61f14ef841516fe7fa64ee5b201f836559e073a9f",
+      "imports": [
+        "merak.api.MerakJobDSL",
+        "merak.core.dag.Dag"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/dsl/DSLParserCreate.java",
+      "type": "merak.core.dsl.DSLParserCreate",
+      "sha256": "a9026de279dc7ea85a51c525042e5d9bb67648df036d55a87d72dc7307836afa",
+      "imports": [
+        "merak.api.MerakJob",
+        "java.util.Map",
+        "merak.internal.CompilationExtension"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/dsl/MerakDSLParser.java",
+      "type": "merak.core.dsl.MerakDSLParser",
+      "sha256": "ca542db90e296aa7ddcb9e2dfddd63f11294157529f42f930631475c7aa07d21",
+      "imports": [
+        "merak.api.MerakJobDSL",
+        "merak.core.dag.Dag"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/engine/EngineApi.java",
+      "type": "merak.core.engine.EngineApi",
+      "sha256": "31775b37f651e034260a59d6aa34d21990232595847983a194f1294f24b603f2",
+      "imports": [],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/core/engine/MerakBaseJob.java",
+      "type": "merak.core.engine.MerakBaseJob",
+      "sha256": "caa48a5c82c6f133213d9f7234c3285a270c63a663b53bfb156e42f54c92b3a3",
+      "imports": [
+        "merak.api.MerakJobResourceType",
+        "lombok.Data"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/job/JobContext.java",
+      "type": "merak.core.job.JobContext",
+      "sha256": "5e7c72263663d2ccfaef31aafc9b8b526ffc6dcb7dce73131a280a7ab2b8553b",
+      "imports": [
+        "lombok.Data",
+        "lombok.NoArgsConstructor",
+        "merak.ApplicationInfo",
+        "merak.ExtData",
+        "merak.MerakConfigurator",
+        "merak.core.engine.EngineApi",
+        "merak.core.store.StoreApi",
+        "merak.metrics.Metrics"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/job/JobInfo.java",
+      "type": "merak.core.job.JobInfo",
+      "sha256": "92da0b569bb255c7b5e3d5c2b60d9bb80dc195d48638adcd4850d2c017824b05",
+      "imports": [
+        "merak.algorithm.graph.Tricolor",
+        "merak.exception.CheckCircleException",
+        "merak.exception.CheckException",
+        "merak.core.task.TaskNode",
+        "merak.util.CheckUtil",
+        "io.vavr.control.Option",
+        "io.vavr.control.Try",
+        "lombok.Builder",
+        "lombok.Data",
+        "java.util.Map"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/job/JobManager.java",
+      "type": "merak.core.job.JobManager",
+      "sha256": "7f6308113ba4dc9c0bcf2fc60bfa98c89b1b20ca5960e95729ad460e8f83578e",
+      "imports": [
+        "merak.MerakConfigurator"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/job/JobParameter.java",
+      "type": "merak.core.job.JobParameter",
+      "sha256": "82b66c77bd2cd46b91b2f708218604ea852eb0ae9618566f829c979ba3ace9cc",
+      "imports": [
+        "merak.core.base.ValueMap"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/job/JobResult.java",
+      "type": "merak.core.job.JobResult",
+      "sha256": "39b7e15dcf45ad0c8be87d4e9ce07a5bee8d49444a116c47553876f2d5f76690",
+      "imports": [
+        "merak.core.base.ValueMap"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/store/StoreApi.java",
+      "type": "merak.core.store.StoreApi",
+      "sha256": "b204bb1a5184d6edc12b9190c74d51bcb5a9225dccf1687b522db7bf52463585",
+      "imports": [],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/core/strategy/StrategyLoader.java",
+      "type": "merak.core.strategy.StrategyLoader",
+      "sha256": "145bdc5f75b1d5626528dffba6f37ef25401ecd892e21da1c6270f5d864d7f57",
+      "imports": [],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/core/strategy/StrategyManager.java",
+      "type": "merak.core.strategy.StrategyManager",
+      "sha256": "598ccd4115cca343b6c14386107a4a87230f07ae691cdb044018853efe263c63",
+      "imports": [],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/core/task/AbstractTaskNode.java",
+      "type": "merak.core.task.AbstractTaskNode",
+      "sha256": "06f6e724aaf4f21e378ab67183e3e40eabd1887eb702e1a9e3c1f4f33b5bb925",
+      "imports": [
+        "merak.algorithm.graph.Tricolor",
+        "lombok.extern.slf4j.Slf4j"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/task/ReadyDetector.java",
+      "type": "merak.core.task.ReadyDetector",
+      "sha256": "d10b1c7b9782b796ba2fd2c261a003442dc79c35a86af6bbf45e74cd44a1abc3",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/task/SimpleReadyDetector.java",
+      "type": "merak.core.task.SimpleReadyDetector",
+      "sha256": "c26c6cf8aa2b3d5f9314e93bf876d579d0f88bbef13c8a73002a0cc702d5b08a",
+      "imports": [
+        "io.vavr.control.Option"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/task/Task.java",
+      "type": "merak.core.task.Task",
+      "sha256": "25ecf2d208b1dcd787531abeb38a245ad3099ca9a7aac34253bfd8a75c693cdf",
+      "imports": [
+        "merak.api.MerakJob",
+        "io.vavr.control.Try"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/task/TaskContext.java",
+      "type": "merak.core.task.TaskContext",
+      "sha256": "6d7ac4ee5210c2823ecb15c052e92c44153b48d19b4deae5188a33eb8389b9e8",
+      "imports": [
+        "merak.ExtData",
+        "merak.core.base.ValueMap",
+        "merak.core.job.*",
+        "io.vavr.Function2",
+        "io.vavr.control.Option",
+        "io.vavr.control.Try",
+        "lombok.extern.slf4j.Slf4j",
+        "java.util.Arrays",
+        "java.util.Map"
+      ],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/core/task/TaskFactory.java",
+      "type": "merak.core.task.TaskFactory",
+      "sha256": "128bd0469c555d81506742cf878aebe51c67e4bf1a447f64c77c04e08cb391aa",
+      "imports": [
+        "merak.api.MerakJob",
+        "merak.exception.AlreadyRegisterTaskException",
+        "io.vavr.control.Option",
+        "io.vavr.control.Try",
+        "merak.internal.TaskMetadata",
+        "java.util.Collections",
+        "java.util.LinkedHashMap",
+        "java.util.Map",
+        "java.util.Objects",
+        "java.util.concurrent.atomic.AtomicReference"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/task/TaskId.java",
+      "type": "merak.core.task.TaskId",
+      "sha256": "3f1cfcc3e2540a2c529c528dead73b99601424512e1c5253edcfbff84f6d129b",
+      "imports": [
+        "java.util.concurrent.atomic.AtomicLong",
+        "merak.constant.MerakConstant.NAME_RESERVED_WORD"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/task/TaskInputs.java",
+      "type": "merak.core.task.TaskInputs",
+      "sha256": "79bc5510a84ee51f13f734950185dce106626eb89e9891526bf73849ce300ae9",
+      "imports": [
+        "java.util.HashMap",
+        "java.util.Map"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/task/TaskNode.java",
+      "type": "merak.core.task.TaskNode",
+      "sha256": "d86885f4148bf0ec31cfa16cf01a134367d88eec199e57b7e582326dd29f56b0",
+      "imports": [
+        "merak.algorithm.graph.Tricolor",
+        "merak.exception.CheckException",
+        "merak.exception.TaskpipelineCheckException",
+        "merak.core.task.systemtask.EndTask",
+        "merak.core.task.systemtask.StartTask",
+        "io.vavr.control.Try",
+        "java.util.List",
+        "java.util.Objects"
+      ],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/core/task/TaskNodeEdge.java",
+      "type": "merak.core.task.TaskNodeEdge",
+      "sha256": "b99f912944a782f5c2a7dba48d29c86a877edddf5825ece948070a574eec818a",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/task/TaskOutput.java",
+      "type": "merak.core.task.TaskOutput",
+      "sha256": "11927afcde828d12ca1f21f95c9cd3089c2caed4de5ba0c9f055fdc58891626e",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/task/strategy/StrategyEndTask.java",
+      "type": "merak.core.task.strategy.StrategyEndTask",
+      "sha256": "6db0c23f51ea436f729696e3574919f638990b68af54fcda0c32ef998d1e80da",
+      "imports": [
+        "merak.annotation.RegisterTask",
+        "merak.core.task.TaskContext",
+        "merak.core.task.systemtask.EndTask"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/task/strategy/StrategyStartTask.java",
+      "type": "merak.core.task.strategy.StrategyStartTask",
+      "sha256": "f8f16787fdc357c828766e45afea6ddd4b50f303d0f9e170052ecbbd8fa97ee6",
+      "imports": [
+        "merak.annotation.RegisterTask",
+        "merak.core.task.TaskContext",
+        "merak.core.task.systemtask.StartTask"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/task/strategy/StrategyTask.java",
+      "type": "merak.core.task.strategy.StrategyTask",
+      "sha256": "6253ee5f3691e5de1b1b4f8c8f407e06408461d388c3a4b77ca0bd0b723157eb",
+      "imports": [
+        "merak.core.task.TaskInputs",
+        "merak.core.task.TaskOutput",
+        "merak.exception.CheckException",
+        "merak.api.MerakJob",
+        "merak.annotation.RegisterTask",
+        "merak.core.task.Task",
+        "merak.core.task.TaskContext",
+        "merak.util.CheckUtil",
+        "io.vavr.control.Try"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/task/systemtask/EndTask.java",
+      "type": "merak.core.task.systemtask.EndTask",
+      "sha256": "e6016e48e6287db8a5e6267c8f6171833f8ce94c2e7b93bec2d8fd61c7205226",
+      "imports": [
+        "merak.annotation.RegisterTask",
+        "merak.api.MerakJob",
+        "merak.core.task.Task",
+        "merak.core.task.TaskContext",
+        "merak.core.task.TaskInputs",
+        "merak.core.task.TaskOutput",
+        "io.vavr.control.Try"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/task/systemtask/StartTask.java",
+      "type": "merak.core.task.systemtask.StartTask",
+      "sha256": "3ff6a596645ef048de8cbd63e43579f5145795225779b0ae0c09a1114f707f6f",
+      "imports": [
+        "merak.annotation.RegisterTask",
+        "merak.api.MerakJob",
+        "merak.core.task.Task",
+        "merak.core.task.TaskContext",
+        "merak.core.task.TaskInputs",
+        "merak.core.task.TaskOutput",
+        "io.vavr.control.Try"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/core/task/tasknode/SerialPipelineTaskNode.java",
+      "type": "merak.core.task.tasknode.SerialPipelineTaskNode",
+      "sha256": "4ae3ee72d80377bb679a866bc7298248ecc046a68bc29b27956a22a4b09b6bfa",
+      "imports": [
+        "merak.core.task.*",
+        "merak.core.task.systemtask.EndTask",
+        "merak.core.task.systemtask.StartTask",
+        "io.vavr.control.Try",
+        "lombok.extern.slf4j.Slf4j",
+        "java.util.Arrays",
+        "java.util.List"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/exception/AlreadyRegisterTaskException.java",
+      "type": "merak.exception.AlreadyRegisterTaskException",
+      "sha256": "9d8a9f6eb1123d4e56abb600c2930e0025748597fcbedb53a4e2379ffe9d2bca",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/exception/CheckCircleException.java",
+      "type": "merak.exception.CheckCircleException",
+      "sha256": "f1e445334cd423a717b40231a1a81f43792cbcecd2d806690c75c9bf3a44456f",
+      "imports": [
+        "io.vavr.Tuple2",
+        "java.util.List",
+        "java.util.stream.Collectors"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/exception/CheckException.java",
+      "type": "merak.exception.CheckException",
+      "sha256": "d9e539cd91b41e6ed4f28c1ffaeae71a33900d385991d56505c0fa86a57c63d8",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/exception/CheckNameException.java",
+      "type": "merak.exception.CheckNameException",
+      "sha256": "e7d0179ea28b12540939d4f7fc21eca9422162a1abcd2215b7f193a75fa563df",
+      "imports": [
+        "merak.constant.MerakConstant.NAME_RESERVED_WORD"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/exception/TaskpipelineCheckException.java",
+      "type": "merak.exception.TaskpipelineCheckException",
+      "sha256": "7cb9ed96a831138a8365df46951fcb1ad3cdd592fe8003c6e8a5304f6dbf5fff",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/extension/Extension.java",
+      "type": "merak.extension.Extension",
+      "sha256": "43b078d7a37120098186edf146f4b7fd73b95abedec0b59af5524c7837b0c0ad",
+      "imports": [],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/graph/ActorAgentGraph.java",
+      "type": "merak.graph.ActorAgentGraph",
+      "sha256": "69f02fa1490d3ca3544f65382327abc6b113c509810142d9be81dfb2b4f000c8",
+      "imports": [
+        "merak.api.Task",
+        "java.util.ArrayList",
+        "java.util.Collections",
+        "java.util.LinkedHashMap",
+        "java.util.LinkedHashSet",
+        "java.util.List",
+        "java.util.Map",
+        "java.util.Objects",
+        "java.util.Set",
+        "java.util.function.Supplier"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/CheckpointTaskFactory.java",
+      "type": "merak.graph.CheckpointTaskFactory",
+      "sha256": "17a2015b12cd8cc499a2a0070147a46250836b4969a778a44e01311e4b083197",
+      "imports": [
+        "merak.api.*",
+        "java.util.function.Function"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/ConfigurationSchema.java",
+      "type": "merak.graph.ConfigurationSchema",
+      "sha256": "d48e13c477cbeb15ffe23f9b93e2c7665687a44f0b6d22f4fe7f2646138130c6",
+      "imports": [
+        "com.fasterxml.jackson.core.JsonFactory",
+        "com.fasterxml.jackson.core.StreamReadConstraints",
+        "com.fasterxml.jackson.databind.DeserializationFeature",
+        "com.fasterxml.jackson.databind.JsonNode",
+        "com.fasterxml.jackson.databind.ObjectMapper",
+        "com.fasterxml.jackson.databind.json.JsonMapper",
+        "com.networknt.schema.JsonSchemaFactory",
+        "com.networknt.schema.OutputFormat",
+        "com.networknt.schema.SchemaLocation",
+        "com.networknt.schema.SchemaValidatorsConfig",
+        "com.networknt.schema.SpecVersion",
+        "merak.api.Values",
+        "java.nio.charset.StandardCharsets",
+        "java.security.MessageDigest",
+        "java.security.NoSuchAlgorithmException",
+        "java.util.HexFormat",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/EvolutionRegion.java",
+      "type": "merak.graph.EvolutionRegion",
+      "sha256": "47858f38f1b560b33d485fd9592bc34edfba69300b375bdd925175b87b8b9784",
+      "imports": [
+        "java.time.Duration",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/ExecutionStopRecoveryTaskFactory.java",
+      "type": "merak.graph.ExecutionStopRecoveryTaskFactory",
+      "sha256": "1a1b627db3eeb48dd1b5f5159a764390e4084a912a20b41d37aaae470c09b49b",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/FanOutDefinition.java",
+      "type": "merak.graph.FanOutDefinition",
+      "sha256": "838eb0a9b93ddcdf7f7c1124a89dfc0dfe2e3b5bd8ae1804779297c2d2b345b8",
+      "imports": [
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/FanOutLimits.java",
+      "type": "merak.graph.FanOutLimits",
+      "sha256": "1dbf59bb94e9d65485117f751a3dee45d9f564d3bdd7346387982d246a8df38e",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/FinalizingTaskFactory.java",
+      "type": "merak.graph.FinalizingTaskFactory",
+      "sha256": "dd2224d1afd08cf0e5725afbb2e7d84655a09aead409f5f7c0419ef50fbf7b4f",
+      "imports": [
+        "merak.api.*",
+        "java.util.Map",
+        "java.util.function.Function"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/GraphBindingManifest.java",
+      "type": "merak.graph.GraphBindingManifest",
+      "sha256": "a4ff4a107faad0fe440dc5637e4d5fd4a9974ee81da46cb8a29a745c894ac5c2",
+      "imports": [
+        "merak.api.Values",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/GraphDefinitionException.java",
+      "type": "merak.graph.GraphDefinitionException",
+      "sha256": "4c5aaed46298c8a5bcd0b20536237192c1b7293f49c8ec9bd211f7d891e29339",
+      "imports": [
+        "merak.api.GraphEvolutionException",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/GraphDocument.java",
+      "type": "merak.graph.GraphDocument",
+      "sha256": "6a587a9f69cae329e4aa92b2419ca2a8af498d4714d886fccd348b4b44564a31",
+      "imports": [
+        "merak.api.Values",
+        "merak.internal.ExpansionValues",
+        "merak.internal.JsonConfiguration",
+        "java.util.Collections",
+        "java.util.IdentityHashMap",
+        "java.util.Map",
+        "java.util.Objects",
+        "java.util.Set"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/GraphEvolutionAuthorization.java",
+      "type": "merak.graph.GraphEvolutionAuthorization",
+      "sha256": "3a033c01c002fd35a06b5d926c02cd3f15369fe35170b26e587a92d31e65d8d0",
+      "imports": [
+        "merak.api.*",
+        "java.time.Duration",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/GraphEvolutionHoldLimits.java",
+      "type": "merak.graph.GraphEvolutionHoldLimits",
+      "sha256": "4ad6e7252dd8423e763827b3b38cfa14b4b2b6292a8d0188433c568bd869fdb2",
+      "imports": [
+        "java.time.Duration",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/GraphEvolutionLimits.java",
+      "type": "merak.graph.GraphEvolutionLimits",
+      "sha256": "a54913e9b70c3188e8d0e5ea7e9e0d298e609644e76030ba7fed5a64f9fc66c4",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/GraphEvolutionPolicy.java",
+      "type": "merak.graph.GraphEvolutionPolicy",
+      "sha256": "af1c2a74405aca753011b0c15138a8e33df7c7f05586af0f02a7c6966c89f0ee",
+      "imports": [
+        "merak.api.GraphEvolutionMode",
+        "merak.api.Values",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/GraphGenerator.java",
+      "type": "merak.graph.GraphGenerator",
+      "sha256": "531095bb97ae2b7cd22cab70defa6a41e8a2d0abf8edd47caaa49998f31717e2",
+      "imports": [
+        "merak.api.Values"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/GraphLimits.java",
+      "type": "merak.graph.GraphLimits",
+      "sha256": "a743ea8c25db17c437619ce48ae3aba696c6a85ef10f0fbe94ebd6ffb5252295",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/GraphPatch.java",
+      "type": "merak.graph.GraphPatch",
+      "sha256": "bd4c488d1c05fe7b3995884ab24ebb8a8b3fb82370216ada4e19d62d8c14c7f2",
+      "imports": [
+        "merak.api.Values",
+        "merak.internal.ExpansionValues",
+        "merak.internal.JsonConfiguration",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/GraphPlan.java",
+      "type": "merak.graph.GraphPlan",
+      "sha256": "19cc6b8e4f73ef21d4247b431b8f310fd1f2b8b0cf93679ad5b91466e45ffce6",
+      "imports": [
+        "merak.internal.GraphTopology",
+        "merak.internal.InputAliases",
+        "java.util.ArrayList",
+        "java.util.Collections",
+        "java.util.LinkedHashMap",
+        "java.util.List",
+        "java.util.Map",
+        "java.util.Objects"
+      ],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/graph/GraphReference.java",
+      "type": "merak.graph.GraphReference",
+      "sha256": "a9e84e9b026d00ed72e9b440a9fef38d8bf49d2ef8482005786019774a972ba1",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/GraphRegistry.java",
+      "type": "merak.graph.GraphRegistry",
+      "sha256": "b9d429b7734973391f5f82772f8fc2316d0b5d356d8e2aa6158f4850c5831db1",
+      "imports": [
+        "java.util.Collections",
+        "java.util.LinkedHashMap",
+        "java.util.List",
+        "java.util.Map",
+        "java.util.Objects",
+        "java.util.concurrent.atomic.AtomicReference"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/GraphStructureCost.java",
+      "type": "merak.graph.GraphStructureCost",
+      "sha256": "d33e893961a8e493a743ccc4890cd3b841861eb7002732b0a36d78698d6903f7",
+      "imports": [
+        "java.util.Collection",
+        "java.util.IdentityHashMap",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/JoinPolicy.java",
+      "type": "merak.graph.JoinPolicy",
+      "sha256": "fb4fac3922e3adc36b1107d2c54d707a8391422ce05ad878d01c04a97e670521",
+      "imports": [
+        "merak.api.NodeState",
+        "java.util.Collection",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/JsonGraphParser.java",
+      "type": "merak.graph.JsonGraphParser",
+      "sha256": "4ded0a6999d2c135ab760c1e2438ef6e8f5839c7eb5d78efedad809976d5fccc",
+      "imports": [
+        "com.fasterxml.jackson.core.JsonProcessingException",
+        "com.fasterxml.jackson.core.JsonFactory",
+        "com.fasterxml.jackson.core.JsonPointer",
+        "com.fasterxml.jackson.core.StreamReadConstraints",
+        "com.fasterxml.jackson.core.JsonParser",
+        "com.fasterxml.jackson.core.util.JsonParserDelegate",
+        "com.fasterxml.jackson.core.type.TypeReference",
+        "com.fasterxml.jackson.databind.DeserializationFeature",
+        "com.fasterxml.jackson.databind.JsonNode",
+        "com.fasterxml.jackson.databind.ObjectMapper",
+        "com.fasterxml.jackson.databind.json.JsonMapper",
+        "merak.api.Task",
+        "merak.api.Values",
+        "java.util.ArrayList",
+        "java.util.Collections",
+        "java.util.LinkedHashMap",
+        "java.util.HashSet",
+        "java.util.List",
+        "java.util.Map",
+        "java.util.Objects",
+        "java.util.Set",
+        "java.util.function.Supplier",
+        "java.nio.charset.StandardCharsets"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/LoopDefinition.java",
+      "type": "merak.graph.LoopDefinition",
+      "sha256": "576e6154d3ca80a66f7129ca0cbac593d3d50d90acb2f6813141911c57aeba6f",
+      "imports": [
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/LoopLimits.java",
+      "type": "merak.graph.LoopLimits",
+      "sha256": "940c1012e5eb8d84b8c5365e6b2cddc1446619d3ae0ef01c3f6575a5dcfd6e7c",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/NodeBindings.java",
+      "type": "merak.graph.NodeBindings",
+      "sha256": "773dc7bf053a9fa4f4270ea490b791e5514a94840fad85a74939cb42c806769d",
+      "imports": [
+        "java.util.Collections",
+        "java.util.LinkedHashMap",
+        "java.util.Map",
+        "java.util.Objects",
+        "java.util.Optional"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/NodeControls.java",
+      "type": "merak.graph.NodeControls",
+      "sha256": "0df5cbd0fe4f76148eeccc6edd37877b9f8efef523a5f090b31f50866e8e2adb",
+      "imports": [
+        "java.util.Collections",
+        "java.util.LinkedHashMap",
+        "java.util.Map",
+        "java.util.Objects",
+        "java.util.Set",
+        "java.util.TreeMap",
+        "java.util.TreeSet"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/NodeExecutionPolicy.java",
+      "type": "merak.graph.NodeExecutionPolicy",
+      "sha256": "d087ff65346e5c99122911fdf29ace3fe6789e494a616dc5c22b9ff316cadfde",
+      "imports": [
+        "merak.internal.Durations",
+        "java.time.Duration",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/PublishedGraph.java",
+      "type": "merak.graph.PublishedGraph",
+      "sha256": "4750e040c18517885bc0bfc0f982b150c9f098cc132ca6c6878f182faf261be6",
+      "imports": [
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/ResumableTaskFactory.java",
+      "type": "merak.graph.ResumableTaskFactory",
+      "sha256": "4f9c9c265fae51a2ab360893935c022395ec26b78edd939cd2c5a2ab3f0c21d4",
+      "imports": [
+        "merak.api.*",
+        "java.util.function.Function"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/RetryPolicy.java",
+      "type": "merak.graph.RetryPolicy",
+      "sha256": "956381fea2db5b6b6af311aa944316d60365b16a26820c22bc8d52a4086f47c4",
+      "imports": [
+        "merak.internal.Durations",
+        "java.time.Duration",
+        "java.util.Collections",
+        "java.util.EnumSet",
+        "java.util.List",
+        "java.util.Objects",
+        "java.util.Set"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/StopRecoveryTaskFactory.java",
+      "type": "merak.graph.StopRecoveryTaskFactory",
+      "sha256": "23831411ba858de25c9160b2923fa97395b47806312af47a006f8bc2e2d18605",
+      "imports": [
+        "merak.api.*",
+        "java.util.concurrent.CompletionStage",
+        "java.util.function.Function"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/StrategyGraphs.java",
+      "type": "merak.graph.StrategyGraphs",
+      "sha256": "ac6f06008994c075fb0864f3fabd0bf2fc89af028af7ab88099b714826485ba9",
+      "imports": [
+        "merak.core.dag.Dag",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/TaskBinding.java",
+      "type": "merak.graph.TaskBinding",
+      "sha256": "dd4ec19a90b8b5067b6fb75b6e39a74ea655de402d91ed1c76a3d051661bcf83",
+      "imports": [
+        "merak.api.Task",
+        "merak.api.Values",
+        "java.util.Optional",
+        "java.util.function.Function",
+        "java.util.function.Supplier"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/TaskComposition.java",
+      "type": "merak.graph.TaskComposition",
+      "sha256": "d3e0d360f2a9140ab0031446243c2186efc8e55007cbbc29d42ac387425ef1d7",
+      "imports": [
+        "java.util.IdentityHashMap"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/TaskDescriptor.java",
+      "type": "merak.graph.TaskDescriptor",
+      "sha256": "16d73a2ca7517faaf66d369b97c88d465492ca8e20fae0b0e1d802ca7244d194",
+      "imports": [
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/TaskReference.java",
+      "type": "merak.graph.TaskReference",
+      "sha256": "417d159cf552906dc7d9fc962d034ddf2c15295623afdc3e00e9ec00e95fac60",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/TaskRegistry.java",
+      "type": "merak.graph.TaskRegistry",
+      "sha256": "e06f83b3b289e97b9903cd31370ece9dd74242a97f55eaef6a66dda54e4f2b40",
+      "imports": [
+        "merak.api.Task",
+        "merak.api.Values",
+        "java.util.Map",
+        "java.util.Objects",
+        "java.util.Collections",
+        "java.util.LinkedHashMap",
+        "java.util.List",
+        "java.util.concurrent.atomic.AtomicReference",
+        "java.util.function.Function",
+        "java.util.function.Supplier"
+      ],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/graph/ValueBinding.java",
+      "type": "merak.graph.ValueBinding",
+      "sha256": "bd6dbb36c9a2bdde4d122a97454e713ab1a99a1cc8d1fa4ee8035b577ff579a7",
+      "imports": [
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/graph/ValueReference.java",
+      "type": "merak.graph.ValueReference",
+      "sha256": "e065d2c72e28f2675e6b20bd8410241e24c7d326f733ed6adab6c0261ec7a7a4",
+      "imports": [
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/ActorRuntime.java",
+      "type": "merak.internal.ActorRuntime",
+      "sha256": "d8a0b61a01a2a8ec8e68349a2d6465d5aaa3a8417ec0cb3c1557323ccc553ba5",
+      "imports": [
+        "akka.actor.typed.ActorSystem",
+        "com.typesafe.config.ConfigFactory",
+        "merak.api.JobHandle",
+        "merak.api.MerakJob",
+        "merak.api.MerakJobResult",
+        "merak.api.Values",
+        "merak.internal.ExecutionActors",
+        "java.util.Objects",
+        "java.util.UUID",
+        "java.time.Duration",
+        "java.util.concurrent.ArrayBlockingQueue",
+        "java.util.concurrent.CompletableFuture",
+        "java.util.concurrent.ConcurrentHashMap",
+        "java.util.concurrent.RejectedExecutionException",
+        "java.util.concurrent.ThreadPoolExecutor",
+        "java.util.concurrent.TimeUnit",
+        "java.util.concurrent.atomic.AtomicInteger"
+      ],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/internal/AsyncCompletion.java",
+      "type": "merak.internal.AsyncCompletion",
+      "sha256": "4a62d364a5cf3480ee90eefad4b804cfd002f07918b5c5d0dc2ba1b412c93ded",
+      "imports": [
+        "merak.api.TaskOutcome",
+        "java.util.concurrent.atomic.AtomicReference"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/AsyncContinuations.java",
+      "type": "merak.internal.AsyncContinuations",
+      "sha256": "9066285480219005928c490d8f30344fe7c61addefe9075ee905e32516e676a4",
+      "imports": [
+        "merak.api.AsyncStatistics",
+        "java.util.ArrayDeque",
+        "java.util.HashSet",
+        "java.util.List",
+        "java.util.Set",
+        "java.util.concurrent.RejectedExecutionException",
+        "java.util.concurrent.ScheduledThreadPoolExecutor",
+        "java.util.concurrent.TimeUnit",
+        "java.util.function.Consumer"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/AsyncOperations.java",
+      "type": "merak.internal.AsyncOperations",
+      "sha256": "50b366bd71ebc3b8ce8a7a5611ecbd8a6c1ca3ec3881a774ab5b56482affcf98",
+      "imports": [
+        "merak.api.AsyncOperationStatistics",
+        "merak.api.AsyncTask",
+        "java.util.HashMap",
+        "java.util.HashSet",
+        "java.util.Map",
+        "java.util.Set",
+        "java.util.concurrent.CancellationException",
+        "java.util.concurrent.RejectedExecutionException"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/AttemptDeadline.java",
+      "type": "merak.internal.AttemptDeadline",
+      "sha256": "e2c370c24bdb4e2e6fdf08e796e21defdb3ec4e6dcd5e14a576cf52155b78b2a",
+      "imports": [
+        "merak.api.AttemptIdentity",
+        "merak.api.AttemptTimeoutException",
+        "merak.graph.NodeExecutionPolicy",
+        "merak.api.Values",
+        "merak.api.InvalidCheckpointException",
+        "java.time.Instant",
+        "java.time.Duration",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/AttemptEffectCheckpoint.java",
+      "type": "merak.internal.AttemptEffectCheckpoint",
+      "sha256": "1c08a58ae28df849e770eae340ab37b31c08d9075e1eceb44fb48eacbfe7e09e",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.*",
+        "java.util.*",
+        "merak.internal.CheckpointValues.*"
+      ],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/internal/AttemptStopProof.java",
+      "type": "merak.internal.AttemptStopProof",
+      "sha256": "00c60fd5f42cb3870d11d9aa2d4ad6a032e0deb1caff93be4a3be4381dde6698",
+      "imports": [
+        "java.util.ArrayList",
+        "java.util.List"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/BindingResolver.java",
+      "type": "merak.internal.BindingResolver",
+      "sha256": "734ea9a1f3dfe3bb9a617ab481c321fd6c381e5d9b0b77deed0e6ff336eebed4",
+      "imports": [
+        "merak.api.Values",
+        "merak.graph.ActorAgentGraph",
+        "merak.graph.NodeBindings",
+        "merak.graph.ValueBinding",
+        "merak.graph.ValueReference",
+        "java.util.LinkedHashMap",
+        "java.util.Map"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/BoundedDispatcher.java",
+      "type": "merak.internal.BoundedDispatcher",
+      "sha256": "2ddc330a89f97b63bed6080a29c37a06235e46731944101a9c204f9fee398ba6",
+      "imports": [
+        "merak.api.ObservationStatistics",
+        "java.util.Objects",
+        "java.util.UUID",
+        "java.util.concurrent.ArrayBlockingQueue",
+        "java.util.concurrent.Executor",
+        "java.util.concurrent.RejectedExecutionException",
+        "java.util.concurrent.ThreadPoolExecutor",
+        "java.util.concurrent.TimeUnit",
+        "java.util.concurrent.atomic.AtomicInteger",
+        "java.util.concurrent.atomic.LongAdder"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/CallbackFuture.java",
+      "type": "merak.internal.CallbackFuture",
+      "sha256": "ae4d0de7eb9aaf7f4b3b4b8112aac6b738f4c9c074821a2f4f0859659afaf091",
+      "imports": [
+        "merak.metrics.Metrics",
+        "java.util.Objects",
+        "java.util.UUID",
+        "java.util.concurrent.CompletableFuture",
+        "java.util.concurrent.CompletionStage",
+        "java.util.concurrent.Executor",
+        "java.util.function.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/CancellationDispatcher.java",
+      "type": "merak.internal.CancellationDispatcher",
+      "sha256": "6fa5472423e0996341874abde06dfed7d19d72b34a7f8f54543fd24ba6b4da08",
+      "imports": [
+        "merak.api.CancellationStatistics",
+        "java.util.Objects",
+        "java.util.UUID",
+        "java.util.concurrent.ArrayBlockingQueue",
+        "java.util.concurrent.RejectedExecutionException",
+        "java.util.concurrent.ThreadPoolExecutor",
+        "java.util.concurrent.TimeUnit",
+        "java.util.concurrent.atomic.AtomicInteger",
+        "java.util.concurrent.atomic.AtomicReference",
+        "java.util.concurrent.atomic.LongAdder"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/CancellationScope.java",
+      "type": "merak.internal.CancellationScope",
+      "sha256": "8af6de436577a325c5c29924f3f5d8108fb6af3e4affa8a42bb85ade6a9f3f76",
+      "imports": [
+        "merak.api.AttemptIdentity",
+        "merak.api.CancellationRegistration",
+        "java.util.LinkedHashSet",
+        "java.util.List",
+        "java.util.Objects",
+        "java.util.Set",
+        "java.util.concurrent.CancellationException",
+        "java.util.function.BooleanSupplier",
+        "java.util.function.Consumer"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/CheckpointFailure.java",
+      "type": "merak.internal.CheckpointFailure",
+      "sha256": "f825c01c52e92bf0a813b7681b3e1361d0f506aee8672d141dc1608764e46bf8",
+      "imports": [
+        "merak.api.InvalidCheckpointException",
+        "merak.api.NodeState",
+        "merak.api.Values",
+        "merak.graph.RetryPolicy",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/CheckpointValues.java",
+      "type": "merak.internal.CheckpointValues",
+      "sha256": "61a176fd2e86170e001c5c395ea4ad0ff1c14da4fe247310ece680596d944956",
+      "imports": [
+        "merak.api.*",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/CleanupJournal.java",
+      "type": "merak.internal.CleanupJournal",
+      "sha256": "f8fb716088cba37e998f66905678c8d1263ec4a6373d62d0992a37eb58faa480",
+      "imports": [
+        "merak.api.AttemptIdentity",
+        "merak.api.CleanupDiagnostic",
+        "merak.api.CleanupSnapshot",
+        "java.util.ArrayDeque",
+        "java.util.List"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/CommittedRunView.java",
+      "type": "merak.internal.CommittedRunView",
+      "sha256": "5422e90b34d5885038e06cbc72f2d463d05be79a64cecb795de79416c97f398c",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.GraphPlan",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/CompilationExtension.java",
+      "type": "merak.internal.CompilationExtension",
+      "sha256": "dc8d2ba6bab475ff4303c1bed8c09ce19c276eb6098af5312e6548f56c1ec00a",
+      "imports": [
+        "java.util.Objects",
+        "java.util.function.Function",
+        "java.util.function.Supplier"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/CompletionCheckpoint.java",
+      "type": "merak.internal.CompletionCheckpoint",
+      "sha256": "88b1d0635903c6cf77eb3dcaaa8aeaf628aa2a42b062a9f67e6834956691ceb3",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.RetryPolicy",
+        "java.util.*",
+        "merak.internal.CheckpointValues.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/CompletionViews.java",
+      "type": "merak.internal.CompletionViews",
+      "sha256": "0bfc113a7a8d7730cfe556686647556706c5e97ec06e4c7b5cc5497713321ac5",
+      "imports": [
+        "merak.metrics.Metrics",
+        "java.util.UUID",
+        "java.util.Objects",
+        "java.util.concurrent.CompletableFuture",
+        "java.util.concurrent.CompletionStage",
+        "java.util.concurrent.atomic.AtomicBoolean",
+        "java.util.function.Supplier"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/ContinuationDeadline.java",
+      "type": "merak.internal.ContinuationDeadline",
+      "sha256": "42d246ea936acd12708e0f8e0a51648e89fb6aa6b19814fcd1a9a7a212e5a9fc",
+      "imports": [
+        "java.time.Duration",
+        "java.util.UUID"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/CoordinatorCheckpoint.java",
+      "type": "merak.internal.CoordinatorCheckpoint",
+      "sha256": "a73a2dc1a80f7eabbb5ffd8589ef0a59471c0aa88a647e99eba953bb51c8af35",
+      "imports": [
+        "merak.api.*",
+        "java.util.*",
+        "merak.internal.CheckpointValues.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/DeadlineBudget.java",
+      "type": "merak.internal.DeadlineBudget",
+      "sha256": "25609f125a271c811cf5bff13a9137bf2c00176731c141fa784b3432b215ce5c",
+      "imports": [
+        "java.time.Duration",
+        "java.time.Instant",
+        "merak.api.Values",
+        "java.util.Objects",
+        "java.util.function.LongSupplier"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/DiagnosticLog.java",
+      "type": "merak.internal.DiagnosticLog",
+      "sha256": "9a56505a1c45e4ccc763c21abbcc32152fcc5a076c58c5af1a9897330b975ff5",
+      "imports": [
+        "merak.metrics.Metrics",
+        "org.slf4j.Logger",
+        "org.slf4j.LoggerFactory",
+        "java.util.UUID",
+        "java.util.concurrent.atomic.AtomicInteger"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/DiagnosticScope.java",
+      "type": "merak.internal.DiagnosticScope",
+      "sha256": "546c6e7a19194cd4fa5cf6e8e7ea3671e4a30a281f12e4f5efe70f43e8ec7f13",
+      "imports": [
+        "org.slf4j.MDC",
+        "org.slf4j.spi.MDCAdapter",
+        "java.util.Map",
+        "java.util.UUID"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/DispatchGate.java",
+      "type": "merak.internal.DispatchGate",
+      "sha256": "23e288c4455f318f81de2784c3b9985bdc0c7bef744292077fb19d0a72202f87",
+      "imports": [
+        "merak.api.*",
+        "java.util.*",
+        "java.util.concurrent.locks.ReentrantLock",
+        "java.util.function.Supplier"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/DurableGraphValidation.java",
+      "type": "merak.internal.DurableGraphValidation",
+      "sha256": "b6030b32b638cc929b52d612df0a8b35a83e174d3edcac66c19d09afc993a74d",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.*",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/DurableRunSession.java",
+      "type": "merak.internal.DurableRunSession",
+      "sha256": "1cde2cc88343040ad480db26a8baac2845fa16f8ac22a6cd591747a014c48cbd",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.TaskReference",
+        "merak.store.*",
+        "java.nio.charset.StandardCharsets",
+        "java.time.Instant",
+        "java.util.*",
+        "java.util.concurrent.CompletableFuture"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/Durations.java",
+      "type": "merak.internal.Durations",
+      "sha256": "25489c4f0ed052314ece9038ed9c43dc490907c51441eda395384a98bcacc843",
+      "imports": [
+        "java.time.Duration",
+        "java.util.Objects",
+        "java.util.concurrent.TimeUnit"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/EventHub.java",
+      "type": "merak.internal.EventHub",
+      "sha256": "aa1d1d34a6395ce583bd3a8aa2c7fcae1595c6e70978fe5482c8dfb702f2b641",
+      "imports": [
+        "merak.api.*",
+        "java.util.ArrayDeque",
+        "java.util.Objects",
+        "java.util.UUID",
+        "java.util.concurrent.ArrayBlockingQueue",
+        "java.util.concurrent.RejectedExecutionException",
+        "java.util.concurrent.ThreadPoolExecutor",
+        "java.util.concurrent.TimeUnit",
+        "java.util.concurrent.atomic.AtomicBoolean",
+        "java.util.concurrent.atomic.AtomicInteger",
+        "java.util.concurrent.atomic.LongAdder",
+        "java.util.function.Consumer",
+        "java.util.function.LongConsumer"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/EventJournal.java",
+      "type": "merak.internal.EventJournal",
+      "sha256": "2098f2c4885744aaeb558b8cd4288c8341877944320c25158997761b3da0b3ff",
+      "imports": [
+        "merak.api.*",
+        "java.util.ArrayDeque",
+        "java.util.LinkedHashSet",
+        "java.util.List",
+        "java.util.Optional",
+        "java.util.Set",
+        "java.util.UUID",
+        "java.util.concurrent.atomic.LongAdder",
+        "java.util.function.Consumer"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/EventWaitValidation.java",
+      "type": "merak.internal.EventWaitValidation",
+      "sha256": "907cfcdf6567642606473afd7037750df4707ea9c615da1bd37bc64f728d75a5",
+      "imports": [
+        "merak.api.*",
+        "java.time.Instant",
+        "java.util.UUID"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/EvolutionBudget.java",
+      "type": "merak.internal.EvolutionBudget",
+      "sha256": "35333dc024e9b961885373ddddc0ab49222e09387a537d92a5b326276565bfef",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.GraphEvolutionLimits",
+        "merak.graph.GraphStructureCost",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/EvolutionChannel.java",
+      "type": "merak.internal.EvolutionChannel",
+      "sha256": "6c48323fca5b481a7200d9dadcb7ae9b5a8b67ca5cac9dbf7952fe33de945b7c",
+      "imports": [
+        "merak.api.*",
+        "java.util.*",
+        "java.util.concurrent.*",
+        "java.util.function.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/EvolutionControlCheckpoint.java",
+      "type": "merak.internal.EvolutionControlCheckpoint",
+      "sha256": "b3d6f2fb8846fac11b5a4a9a3a8a110ba6561813bbbb966a2b26b66fe6cf97ea",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.*",
+        "java.util.*",
+        "merak.internal.CheckpointValues.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/EvolutionHolds.java",
+      "type": "merak.internal.EvolutionHolds",
+      "sha256": "e57f7d99d88f1faa9b82f1b30c0998ccb35625c2ddf089b0e0d1ae43dd0d11c7",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.GraphEvolutionHoldLimits",
+        "merak.graph.ActorAgentGraph",
+        "java.time.Instant",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/EvolutionJournal.java",
+      "type": "merak.internal.EvolutionJournal",
+      "sha256": "b3a02798955c8593c377d1886bcdc02e122363b3c1bfc84401d245202396ed00",
+      "imports": [
+        "merak.api.*",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/EvolutionOperations.java",
+      "type": "merak.internal.EvolutionOperations",
+      "sha256": "a24ff4070824e54d0fde027202b9c992fbf8febdb7841894afaefd07818b748f",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.GraphBindingManifest",
+        "merak.graph.GraphStructureCost",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/EvolutionRequestCheckpoint.java",
+      "type": "merak.internal.EvolutionRequestCheckpoint",
+      "sha256": "783d85aad268d421bdcba3d3c5cfd10f1c16b183c63ca47033c880edb0f8bbf0",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.*",
+        "java.util.*",
+        "merak.internal.CheckpointValues.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/ExecutionActors.java",
+      "type": "merak.internal.ExecutionActors",
+      "sha256": "a756837240e89c6b1e860ee428d3ef33eb6e37ed76c6a99a87a830d334aa6319",
+      "imports": [
+        "akka.actor.typed.ActorRef",
+        "akka.actor.typed.Behavior",
+        "akka.actor.typed.PostStop",
+        "akka.actor.typed.javadsl.AbstractBehavior",
+        "akka.actor.typed.javadsl.ActorContext",
+        "akka.actor.typed.javadsl.Behaviors",
+        "akka.actor.typed.javadsl.Receive",
+        "akka.actor.typed.javadsl.TimerScheduler",
+        "merak.api.MerakJob",
+        "merak.api.MerakJobResult",
+        "merak.api.Task",
+        "merak.api.MerakTaskContext",
+        "merak.api.Values",
+        "merak.api.RunState",
+        "merak.api.RunSnapshot",
+        "merak.graph.ActorAgentGraph",
+        "java.time.Duration",
+        "java.util.HashMap",
+        "java.util.LinkedHashMap",
+        "java.util.List",
+        "java.util.Map",
+        "java.util.Optional",
+        "java.util.Set",
+        "java.util.UUID",
+        "java.util.concurrent.CancellationException",
+        "java.util.concurrent.CompletableFuture",
+        "java.util.concurrent.Future",
+        "java.util.concurrent.ThreadPoolExecutor",
+        "java.util.concurrent.TimeoutException",
+        "java.util.concurrent.atomic.AtomicBoolean",
+        "java.util.function.BiConsumer"
+      ],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/internal/ExecutionCoordinator.java",
+      "type": "merak.internal.ExecutionCoordinator",
+      "sha256": "d698600f3de722f9763abee1b5de3f88e15cb633f4022581b5ecc7df7fcb2130",
+      "imports": [
+        "merak.api.MerakJobResult",
+        "merak.api.Values",
+        "merak.api.NodeIdentity",
+        "merak.api.AttemptIdentity",
+        "merak.api.CompletionRejection",
+        "merak.api.RunIdentitySnapshot",
+        "merak.api.NodeSnapshot",
+        "merak.api.NodeState",
+        "merak.graph.ActorAgentGraph",
+        "java.util.ArrayDeque",
+        "java.util.ArrayList",
+        "java.util.Collections",
+        "java.util.HashMap",
+        "java.util.LinkedHashMap",
+        "java.util.List",
+        "java.util.Map",
+        "java.util.Objects",
+        "java.util.Optional",
+        "java.util.Set",
+        "java.util.EnumMap",
+        "java.util.UUID",
+        "java.util.concurrent.atomic.AtomicReference"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/ExpansionValues.java",
+      "type": "merak.internal.ExpansionValues",
+      "sha256": "7260d1662fd0c3bc4c001f4809064a877c784dd71607f2bdfd0338e3643a7664",
+      "imports": [
+        "merak.api.Values",
+        "java.util.List",
+        "java.util.Map"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/ExtensionScope.java",
+      "type": "merak.internal.ExtensionScope",
+      "sha256": "9a911b33b5234658df3c11bb28aaee2f96361fb071e6e124816fdbd01480ae00",
+      "imports": [
+        "merak.ExtensionRegistry",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/FactoryInstances.java",
+      "type": "merak.internal.FactoryInstances",
+      "sha256": "f9807c120d80cddddb2425a8cdc8ce4ee22da4011c152a64c7732ec8845861b6",
+      "imports": [
+        "java.lang.ref.ReferenceQueue",
+        "java.lang.ref.WeakReference",
+        "java.util.HashMap",
+        "java.util.HashSet",
+        "java.util.Map",
+        "java.util.Set",
+        "java.util.concurrent.locks.ReentrantLock"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/FanOutState.java",
+      "type": "merak.internal.FanOutState",
+      "sha256": "447cab9affd793bd09b309a5be598b76f8a335170f01db6adb3788ae70cf8438",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.FanOutDefinition",
+        "java.nio.charset.StandardCharsets",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/GraphTopology.java",
+      "type": "merak.internal.GraphTopology",
+      "sha256": "85b819f31ab831cdc3dcf6a7b14e1b5c4fdaf313a77156d92cb7ae383743a8db",
+      "imports": [
+        "java.util.ArrayDeque",
+        "java.util.ArrayList",
+        "java.util.Collections",
+        "java.util.HashMap",
+        "java.util.HashSet",
+        "java.util.Iterator",
+        "java.util.LinkedHashMap",
+        "java.util.List",
+        "java.util.Map",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/HoldCheckpoint.java",
+      "type": "merak.internal.HoldCheckpoint",
+      "sha256": "e8ceebe50493f5532aa3518927217f5beb2a640d38ad65129f9ee5de589652d2",
+      "imports": [
+        "merak.api.*",
+        "java.util.*",
+        "merak.internal.CheckpointValues.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/IndexCheckpoint.java",
+      "type": "merak.internal.IndexCheckpoint",
+      "sha256": "dc95ec2154ff2bff8216e063f45bda221b3fe235356b0d623a4f59e0698e3ba0",
+      "imports": [
+        "merak.api.*",
+        "java.util.*",
+        "merak.internal.CheckpointValues.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/InputAliases.java",
+      "type": "merak.internal.InputAliases",
+      "sha256": "532ce97b9727b9583132ac11ab6caa24daa6f6d065c3f29fffabd5a6aee8105c",
+      "imports": [
+        "java.util.Collections",
+        "java.util.LinkedHashMap",
+        "java.util.Map",
+        "java.util.OptionalInt"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/JournalCheckpoint.java",
+      "type": "merak.internal.JournalCheckpoint",
+      "sha256": "ea6265891ef548c2e9355a3ea9945c2d62fdb51a7e88622e6fac291ab087cdba",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.GraphReference",
+        "java.util.*",
+        "merak.internal.CheckpointValues.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/JsonConfiguration.java",
+      "type": "merak.internal.JsonConfiguration",
+      "sha256": "a83cdd8ce204a6bee3c833b41fb8e8948a9ff39eb99637c3f44c00a7b43ba58a",
+      "imports": [
+        "merak.api.Values",
+        "java.math.BigDecimal",
+        "java.math.BigInteger",
+        "java.nio.charset.StandardCharsets",
+        "java.util.ArrayList",
+        "java.util.Collections",
+        "java.util.LinkedHashMap",
+        "java.util.List",
+        "java.util.Map"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/LoopState.java",
+      "type": "merak.internal.LoopState",
+      "sha256": "af2a7af6c997d2c09a377572a4b7b47ce6c441c1a3a2d67ac9a46a133d602303",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.LoopDefinition",
+        "java.nio.charset.StandardCharsets",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/NodeLifecycle.java",
+      "type": "merak.internal.NodeLifecycle",
+      "sha256": "e9ab75fd57063161a56e3c0ca19603d1a1e0b97b9eff098261b90137ffd12ed7",
+      "imports": [
+        "merak.api.*",
+        "java.util.Optional"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/NodeSnapshotIndex.java",
+      "type": "merak.internal.NodeSnapshotIndex",
+      "sha256": "677cc811862ed1d3106779be271edf9a8b3a3ae90d30665bb630db710abeefd1",
+      "imports": [
+        "merak.api.NodeIdentity",
+        "merak.api.NodeSnapshot",
+        "merak.api.NodeState",
+        "merak.graph.ActorAgentGraph",
+        "java.util.Collections",
+        "java.util.LinkedHashMap",
+        "java.util.Map",
+        "java.util.Optional",
+        "java.util.Objects",
+        "java.util.UUID",
+        "java.util.concurrent.atomic.AtomicReference"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/NullTaskFactoryResult.java",
+      "type": "merak.internal.NullTaskFactoryResult",
+      "sha256": "6f8b3a4c40dfe6e8d76b4dac148fca2e8a143ed147fbdf70407ee1b30db9304a",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/OwnerCheckpoint.java",
+      "type": "merak.internal.OwnerCheckpoint",
+      "sha256": "d7ad92646eeee1778f8e00163009453ab7b7b4b3bf4065e1efb55a9bb7a1d29d",
+      "imports": [
+        "merak.api.*",
+        "java.util.*",
+        "java.util.function.Supplier"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/RevokedDispatchCheckpoint.java",
+      "type": "merak.internal.RevokedDispatchCheckpoint",
+      "sha256": "e4cb7bd219ccf13265cbebe1fb37568d2cb8500bd4663d236c691b8d989df60a",
+      "imports": [
+        "merak.api.*",
+        "java.util.*",
+        "merak.internal.CheckpointValues.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/RunLifecycle.java",
+      "type": "merak.internal.RunLifecycle",
+      "sha256": "54b67830046b692534d920df05e4691f61ebc68406f7047b259f592a85548b0e",
+      "imports": [
+        "merak.api.RunSnapshot",
+        "merak.api.RunState",
+        "java.util.Objects",
+        "java.util.concurrent.atomic.AtomicReference"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/RunResources.java",
+      "type": "merak.internal.RunResources",
+      "sha256": "dcbde05b3691df25833cf2c6661370d7146da330c65d6837abb4adede5b1cf7b",
+      "imports": [
+        "java.util.HashSet",
+        "java.util.List",
+        "java.util.Set",
+        "java.util.UUID",
+        "java.util.concurrent.CancellationException"
+      ],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/internal/RuntimeResourceBudget.java",
+      "type": "merak.internal.RuntimeResourceBudget",
+      "sha256": "bc5fcf0a6c0d5d967d0dc3554b9b101452358c0190cf0d824da9e8a9b228a130",
+      "imports": [
+        "merak.MerakConfigurator",
+        "merak.api.ResourceStatistics",
+        "java.util.HashSet",
+        "java.util.LinkedHashMap",
+        "java.util.Set",
+        "java.util.UUID",
+        "java.util.concurrent.RejectedExecutionException",
+        "java.util.concurrent.atomic.AtomicBoolean"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/RuntimeTaskLifecycle.java",
+      "type": "merak.internal.RuntimeTaskLifecycle",
+      "sha256": "95b2613a711674ee06c93daba496e42aa9d1dd993930826c0d751934208f8b8f",
+      "imports": [
+        "merak.api.MerakTaskContext",
+        "merak.api.Task"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/RuntimeTaskSequence.java",
+      "type": "merak.internal.RuntimeTaskSequence",
+      "sha256": "7df5264cbfc683cacbb68674532214dd56f749f475137d4b5e71a27ff959d838",
+      "imports": [
+        "merak.api.MerakTaskContext",
+        "merak.api.Task",
+        "java.util.List"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/RuntimeTopology.java",
+      "type": "merak.internal.RuntimeTopology",
+      "sha256": "b6825fe22c6cae0ead9be7444c2152886da987ccd264dcf6c8a4931b93fb9437",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.ActorAgentGraph",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/SchemaReferenceGuard.java",
+      "type": "merak.internal.SchemaReferenceGuard",
+      "sha256": "9a1d6b6be55cefb5d2876434c73c949deb7b89447bf32491a105793a60e27866",
+      "imports": [
+        "com.fasterxml.jackson.databind.JsonNode",
+        "com.networknt.schema.ExecutionContext",
+        "com.networknt.schema.JsonMetaSchema",
+        "com.networknt.schema.JsonNodePath",
+        "com.networknt.schema.JsonSchema",
+        "com.networknt.schema.JsonValidator",
+        "com.networknt.schema.Keyword",
+        "com.networknt.schema.SchemaLocation",
+        "com.networknt.schema.ValidationContext",
+        "com.networknt.schema.ValidationMessage",
+        "com.networknt.schema.Vocabularies",
+        "com.networknt.schema.Vocabulary",
+        "java.util.HashSet",
+        "java.util.Set",
+        "java.util.function.Supplier"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/ScopeDefinitions.java",
+      "type": "merak.internal.ScopeDefinitions",
+      "sha256": "e14196dd75cccb3dbc7d6bdc1197a3312b40585355436855581a14a359449436",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.ActorAgentGraph",
+        "java.util.*",
+        "merak.internal.CheckpointValues.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/ScopeHistoryCheckpoint.java",
+      "type": "merak.internal.ScopeHistoryCheckpoint",
+      "sha256": "3237db6a236966c133de23ed4d23fd339e572f1df39d0aca0a0b3b3c5ea076e2",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.GraphPlan",
+        "java.nio.charset.StandardCharsets",
+        "java.util.*",
+        "java.util.function.Supplier",
+        "merak.internal.CheckpointValues.*"
+      ],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/internal/StopRecoveryCall.java",
+      "type": "merak.internal.StopRecoveryCall",
+      "sha256": "3b1805806d1e1b566d34f5dfb36626bc663b551478b7b2556d3a53d53990acd2",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.TaskBinding",
+        "java.util.concurrent.*",
+        "java.util.concurrent.atomic.*",
+        "java.util.function.BiConsumer"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/StopRecoveryCheckpoint.java",
+      "type": "merak.internal.StopRecoveryCheckpoint",
+      "sha256": "86c0db8cf4c35c0dc0c0ea093fd69e565dbaba28235911ca7638417aba37c518",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.*",
+        "java.util.*",
+        "merak.internal.CheckpointValues.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/StopRecoveryViewCheckpoint.java",
+      "type": "merak.internal.StopRecoveryViewCheckpoint",
+      "sha256": "9f2d903dd63f05cf466c7c4fdd0419e282d4965569b9907962ec23d64159d963",
+      "imports": [
+        "merak.api.*",
+        "java.util.*",
+        "merak.internal.CheckpointValues.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/StorageDispatcher.java",
+      "type": "merak.internal.StorageDispatcher",
+      "sha256": "7fd5bd62868551bc569e9021826ad898c382ddaf762ca5061b5f4b9d7ce713da",
+      "imports": [
+        "merak.store.DurabilityOptions",
+        "java.util.UUID",
+        "java.util.function.BiConsumer",
+        "java.util.function.Supplier"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/StrategyGraphValidation.java",
+      "type": "merak.internal.StrategyGraphValidation",
+      "sha256": "a8311ef7841f38aae7cf411fbe45c1a883016f5bd67e0f1bd9633afd746bf051",
+      "imports": [
+        "merak.core.job.JobInfo",
+        "merak.core.task.TaskNode",
+        "java.util.Collections",
+        "java.util.LinkedHashMap",
+        "java.util.LinkedHashSet",
+        "java.util.List",
+        "java.util.Map",
+        "java.util.Set"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/StrategyNodeBinding.java",
+      "type": "merak.internal.StrategyNodeBinding",
+      "sha256": "44fe6a53819300757c9bb66f58bd6227fdafa30113a5f13cb75075700f5d40e0",
+      "imports": [
+        "merak.api.Task",
+        "merak.graph.GraphPlan",
+        "java.util.List",
+        "java.util.Objects",
+        "java.util.function.Supplier"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/StrategyNodeTemplate.java",
+      "type": "merak.internal.StrategyNodeTemplate",
+      "sha256": "1b16d63b4663db05901fccd2abcbb42e10c39dba6b7b2cb9cdfff9423b202c3e",
+      "imports": [
+        "merak.core.task.Task",
+        "merak.core.task.TaskNode",
+        "merak.core.task.SimpleReadyDetector",
+        "merak.core.task.tasknode.SerialPipelineTaskNode",
+        "java.lang.ref.WeakReference",
+        "java.util.ArrayList",
+        "java.util.Arrays",
+        "java.util.List",
+        "java.util.Objects",
+        "java.util.function.Supplier"
+      ],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/internal/TaskEventChannel.java",
+      "type": "merak.internal.TaskEventChannel",
+      "sha256": "6c70c468e1b95e8417924f2819ac355ea92482a5537ec9571ebe4e9675e61641",
+      "imports": [
+        "merak.api.*",
+        "java.util.*",
+        "java.util.concurrent.atomic.AtomicReference",
+        "java.util.function.Consumer"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/TaskFinalization.java",
+      "type": "merak.internal.TaskFinalization",
+      "sha256": "5b8f9efa169b9eecedb3a2ee1c55127ab36d141bdde4d801f5c5908951836233",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.*",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/TaskGraphCompiler.java",
+      "type": "merak.internal.TaskGraphCompiler",
+      "sha256": "1cce992a5981753498ba747e1094844f547be69a8e20acdffbe9a93506c4e002",
+      "imports": [
+        "merak.MerakConfigurator",
+        "merak.api.MerakJob",
+        "merak.api.Values",
+        "merak.core.dag.Dag",
+        "merak.core.job.JobContext",
+        "merak.core.job.JobInfo",
+        "merak.core.job.JobManager",
+        "merak.core.job.JobParameter",
+        "merak.core.task.TaskInputs",
+        "merak.core.task.TaskNode",
+        "merak.core.task.TaskOutput",
+        "merak.graph.ActorAgentGraph",
+        "java.util.Arrays",
+        "java.util.LinkedHashMap",
+        "java.util.List",
+        "java.util.Map"
+      ],
+      "historical_marker": true
+    },
+    {
+      "path": "src/main/java/merak/internal/TaskMetadata.java",
+      "type": "merak.internal.TaskMetadata",
+      "sha256": "7a5f733d65396018139c9b355e828bdbb1a4dfd56ca3515d7e60f01f55424c16",
+      "imports": [
+        "merak.api.MerakJob",
+        "merak.core.task.Task",
+        "merak.core.task.strategy.StrategyTask",
+        "java.lang.reflect.Constructor",
+        "java.lang.reflect.Field",
+        "java.lang.reflect.InvocationTargetException",
+        "java.lang.reflect.Modifier",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/TaskStates.java",
+      "type": "merak.internal.TaskStates",
+      "sha256": "974b8354daebb549f0c20959b0a0d47616d2f349e103435a24125dd59a790fb7",
+      "imports": [
+        "merak.api.*",
+        "java.util.*",
+        "java.util.concurrent.*",
+        "java.util.concurrent.atomic.AtomicReference",
+        "java.util.function.Consumer"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/TerminalTaskStates.java",
+      "type": "merak.internal.TerminalTaskStates",
+      "sha256": "a430a4f7f212e7941337caf34507b804ffa3115eda479cf7cdd1fc7fcaeaf12f",
+      "imports": [
+        "merak.MerakConfigurator",
+        "merak.api.*",
+        "merak.metrics.Metrics",
+        "merak.store.*",
+        "java.nio.charset.StandardCharsets",
+        "java.util.*",
+        "java.util.concurrent.*",
+        "java.util.concurrent.atomic.AtomicInteger"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/TopologyCheckpoint.java",
+      "type": "merak.internal.TopologyCheckpoint",
+      "sha256": "6c3e7bb726501ead707918019a037baecd21aaf2b4f70a7dab6aa39dd2c55993",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.ActorAgentGraph",
+        "java.util.*",
+        "merak.internal.CheckpointValues.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/WorkCounters.java",
+      "type": "merak.internal.WorkCounters",
+      "sha256": "7ad93fb5b35144cc8791807f36b87b5cb36ae58343ab1e18056bb62721ce4fcf",
+      "imports": [
+        "java.util.concurrent.atomic.AtomicInteger"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/internal/WorkScope.java",
+      "type": "merak.internal.WorkScope",
+      "sha256": "cf5ec9e0f0e77345dde5939fc251f328162ce5601f24adf88164740a0f6ae1fb",
+      "imports": [
+        "java.util.HashSet",
+        "java.util.List",
+        "java.util.Set",
+        "java.util.concurrent.Future",
+        "java.util.concurrent.FutureTask",
+        "java.util.concurrent.ThreadPoolExecutor",
+        "java.util.concurrent.atomic.AtomicBoolean"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/metrics/Metrics.java",
+      "type": "merak.metrics.Metrics",
+      "sha256": "9193bd8f84f8308b21d8b760dbfb063389ca5f4b49b51b7678065c58eff4211f",
+      "imports": [
+        "merak.api.MerakJobResult",
+        "merak.api.CompletionRejection",
+        "merak.api.DurabilityException",
+        "merak.api.NodeState",
+        "merak.api.RunEvent",
+        "java.util.EnumMap",
+        "java.util.Map",
+        "java.util.concurrent.atomic.LongAdder"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/store/DurabilityOptions.java",
+      "type": "merak.store.DurabilityOptions",
+      "sha256": "b66d36a8bf84206a60be7408841b67b9c678485798d27965faeb71d4ef84cb7e",
+      "imports": [
+        "merak.graph.GraphRegistry",
+        "java.time.Duration",
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/store/JdbcRunStore.java",
+      "type": "merak.store.JdbcRunStore",
+      "sha256": "4d0e54e417862e0cc7a9e7189f776fcea1b0519fe1705bbc325f8dd246420dd2",
+      "imports": [
+        "javax.sql.DataSource",
+        "java.io.*",
+        "java.security.*",
+        "java.sql.*",
+        "java.time.Instant",
+        "java.time.Clock",
+        "java.util.*",
+        "java.util.concurrent.atomic.AtomicBoolean"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/store/RunArchive.java",
+      "type": "merak.store.RunArchive",
+      "sha256": "1ce500872a8ec60e590b3bb631b04cfc2934eecaa9fa39ff6847b5f29d3e4a59",
+      "imports": [
+        "merak.api.Values",
+        "java.io.*",
+        "java.time.Instant",
+        "java.util.*",
+        "java.util.zip.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/store/RunArchiveReceipt.java",
+      "type": "merak.store.RunArchiveReceipt",
+      "sha256": "8d7b2a5cdfb24556dce847887253f06333bf35534b645b681ac9ae4512621c21",
+      "imports": [
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/store/RunDocuments.java",
+      "type": "merak.store.RunDocuments",
+      "sha256": "8946ceda2ed7c88a41216aa7cc587b425472369ea440a6b36361cbb53ab46eca",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.*",
+        "java.time.Instant",
+        "java.security.*",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/store/RunRetirement.java",
+      "type": "merak.store.RunRetirement",
+      "sha256": "41bd3197a9678b0d1942a3025908e859424563d4c3dc0a7076fb7403f0d9df86",
+      "imports": [
+        "java.util.Objects"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/store/RunStore.java",
+      "type": "merak.store.RunStore",
+      "sha256": "d7ff3f9f701aaf8ef9a4ac35de049314e787b07cb85c9d303ca0dd77fed571f9",
+      "imports": [
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/store/RunStoreException.java",
+      "type": "merak.store.RunStoreException",
+      "sha256": "4beab3e70c6f19b5f4889f5a625a1c7e3da742a5af4dc1d1c4b7bdf2ea3da70d",
+      "imports": [
+        "java.util.Optional"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/store/StateReconciliation.java",
+      "type": "merak.store.StateReconciliation",
+      "sha256": "f03c810fcfeca7fc227fd84483b073fab31255c2650c25236f1f552b11b6645a",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.TaskReference",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/store/StoreCommit.java",
+      "type": "merak.store.StoreCommit",
+      "sha256": "e7fc2bf2d4552a9e28098d170cf5e50e4fc21464dbdf39c9e089b98d84a4b53d",
+      "imports": [
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/store/StoreEncoding.java",
+      "type": "merak.store.StoreEncoding",
+      "sha256": "8558887961befb7765470904874af2ca878526772b8bd847a68188971f09b9c3",
+      "imports": [
+        "com.fasterxml.jackson.core.*",
+        "com.fasterxml.jackson.databind.*",
+        "merak.api.Values",
+        "java.io.*",
+        "java.math.*",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/store/StoreLimits.java",
+      "type": "merak.store.StoreLimits",
+      "sha256": "017ef33cea5bda5a1db10d00be437bf7350c9fab9c254bcaf970049d3b253977",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/store/StoredEvent.java",
+      "type": "merak.store.StoredEvent",
+      "sha256": "828a59c6767f17d2b664eb8690e4b54ba7e14071c71dfee83e31bef5b0ebb054",
+      "imports": [
+        "merak.api.Values",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/store/StoredRun.java",
+      "type": "merak.store.StoredRun",
+      "sha256": "dd4b87f4ccdf0b46f459cfa5cffbb505f8191ab551fbecdabc943927b40eaecd",
+      "imports": [
+        "merak.api.*",
+        "merak.graph.*",
+        "java.time.Instant",
+        "java.util.*"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/util/CheckUtil.java",
+      "type": "merak.util.CheckUtil",
+      "sha256": "537beb1306cd39ed22cf38a4fe702c8f19079aafc775af3718f7d4d31b6e9dc3",
+      "imports": [
+        "merak.constant.MerakConstant.NAME_RESERVED_WORD",
+        "merak.exception.CheckException",
+        "merak.exception.CheckNameException",
+        "io.vavr.control.Try"
+      ],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/util/ClassUtil.java",
+      "type": "merak.util.ClassUtil",
+      "sha256": "4d1e9315bbb474f530518410a52107c0766c37ce58392a57138620acda23955d",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/util/EnumUtil.java",
+      "type": "merak.util.EnumUtil",
+      "sha256": "20f10b5c69bf608b16470f77e4cdfb7baafd8806745d0c1bf74499c4971e934b",
+      "imports": [],
+      "historical_marker": false
+    },
+    {
+      "path": "src/main/java/merak/util/TimeUtil.java",
+      "type": "merak.util.TimeUtil",
+      "sha256": "8383c8359fd001b0f68e3ee8d22c2e0db8f26ee3f1c93cbc2258b1f854f7b562",
+      "imports": [],
+      "historical_marker": false
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "节点及异步步骤通知预留、真实worker退出和编译/授权通知的相邻验证",
+  "changes": [
+    "派发前原子预留NodeStarted和NodeCompleted，每一步SDK/准备阶段/续跑分别取得有限进度信用。",
+    "未使用通知显式关闭，已发布通知保留；scope清理、初始化失败及真实节点停止回收所属预留。",
+    "TaskDispatcher单独报告未开始撤回或真实调用栈退出，Future取消视图不提前归还正在执行的通知额度。",
+    "编译、动态图编译和宿主授权在提交工作前取得完成通知；授权超时通知在宿主调用前登记。"
+  ],
+  "validations": [
+    {
+      "batch": "attempt-notifications-17",
+      "success": false,
+      "tests": {
+        "tests": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "251738bd27302d0c21a6ee944057a01db771bc37f9f3f7b956bf1c2889afa934",
+      "source_inputs_sha256": "f773daacfd998cacfcdbad4df48a0ed47cbda5bbc24c289db775e3942d1f71b3",
+      "artifacts": {}
+    },
+    {
+      "batch": "attempt-notifications-21",
+      "success": false,
+      "tests": {
+        "tests": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "ab41a8f8235fcfdad3f848d4dc5ebf7594baa633b5b6ce2e6ad5066522f055af",
+      "source_inputs_sha256": "aa102f9f39cbff5a2a1a22f16a6db96b9f7d2e0ad9f078a01babda260b44534a",
+      "artifacts": {}
+    },
+    {
+      "batch": "attempt-notifications-v2-17",
+      "success": true,
+      "tests": {
+        "tests": 177,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "a382b22da7d77612ccf1f3b3b3f099a7c06f1f571c933f99466da1bd150d872f",
+      "source_inputs_sha256": "1178bcd7710844567dab1b8463780e6bf8c5e4d11d64c5bc5102072d5441432e",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "d131b92ee11f17a0f0279febddfb6f9a8c08d1f5da4c10a64e6b6c6c01cc97f4",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "241e1474236362b7e44c70e5368c6b6106216647a0f3446d5c435bb75e5ffa25",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "de1fe5a7b8dc8679b76910ee58d54b9ad87038b0c202d894448912718dc08e44",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "7a297bc9deaed604342afd6e4007fdf5241c89e2383a2bd51a208d0ee844d868",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "174fb29750e135a6b2e26223bd9376014a9b74971f1f58a3d94415a7a84897a8",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "01246c5a1236e51d94b0151870a779ebaa4eb6d4a5c159fc8cc606064c3f1bef",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "180a8eb6e6eaa25624209b80c27dff1e276fc4869f935c82339d4c8ce317db45"
+      }
+    },
+    {
+      "batch": "attempt-notifications-v2-21",
+      "success": true,
+      "tests": {
+        "tests": 177,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "40afe260f6211d715989dda489f324d7f2609fe3a9b58d6242910a378f039a60",
+      "source_inputs_sha256": "1178bcd7710844567dab1b8463780e6bf8c5e4d11d64c5bc5102072d5441432e",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "fe8176bf3f4da1fd7118d643b30c71d8367ad28baf6fd32ca21133097c796a19",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "88092f0559a20182b889679b9f45d7b12ea70ca83ad2fd42e65c3caf526b3d80",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "84a7b0111cf0a3352837fa9a86ff76fb6f2b428af086b7fae4428d952e9ea4d3",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "1e959b6e9c171cd9b5c503b33ce9a4ae8be30ae67da55d7b450bf1a1e0e37370",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "2d05cac69f363dfb95535299d9ba316045ce9fedb1c51efd30a738023e30ccb8",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "416b26afd47552cb6fbf8bd126b5dbf1c6fd5b6a7775e96b09e46ee9cbfecc3e",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "fd164464771afc32645e6af9e71ff22f30017d353c4b4d503db88518199c02b8"
+      }
+    }
+  ],
+  "failures": [
+    "初次双JDK命令包含不存在的DurableRuntimeTest，采集器在Maven启动前拒绝；纠正选择器后以新目录执行。"
+  ],
+  "limits": [
+    "同来源双JDK各177项，不与83项承载合同累加为完整通过。",
+    "存储、宿主两级转发、资源等待和外部通道仍需迁移；不验收全部可靠容量。",
+    "后续存储/关闭通知修改未包含在本批候选。"
+  ]
+}

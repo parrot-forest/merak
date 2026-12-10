@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "created_at": "2026-12-09T22:52:41.709480+00:00",
+  "scope": "正式专项计划镜像保存点的分发绑定：接受完整已登记镜像，拒绝未登记/遗漏、保存字节及实时计划漂移。",
+  "exit_code": 0,
+  "tests": 5,
+  "raw_log_sha256": "e0d8c3e468b5f12c6dd97e9c7439ceda8b91a4f263a90f91146bdd387502d412",
+  "source_files": {
+    "tools/finalize_delivery.py": "47048bb584491c0ade76dbb8250ed1a9dbced052dd0fa4b3ed7e1f8d16f73d0b",
+    "tools/test_delivery_checkpoint.py": "cf9f76bd4ffa7a40a68acd7b237885ca628e168260def7a719a17441dc9257c2"
+  },
+  "actual_checkpoint_probe_report_sha256": "d359d18856dba66eab36bd303034329bb1cbdbac1d72a9a8ac22334ec9177d33",
+  "raw_report_sha256": "e5e62a21b6b861c45979f0c734342a5bc019368dc3c8c4d940c620f8c796f9fb"
+}

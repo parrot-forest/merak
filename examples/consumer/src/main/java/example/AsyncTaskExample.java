@@ -21,7 +21,8 @@ public final class AsyncTaskExample {
                 new TaskReference(type, "1"),
                 ConfigurationSchema.anyObject(),
                 TaskDescriptor.Effect.PURE,
-                TaskDescriptor.Recovery.REPLAY_SAFE);
+                TaskDescriptor.Recovery.REPLAY_SAFE,
+                merak.graph.TaskDescriptor.StopContract.NONE);
     }
 
     public static int run() throws Exception {
@@ -68,7 +69,13 @@ public final class AsyncTaskExample {
                 """);
         var published = PublishedGraph.prepare("async", "1", "handlers-1", definition);
         var graphs = new GraphRegistry().publish(published, "stable");
-        try (var engine = MerakEngine.createAndStart(new MerakConfigurator(1, 16, 4))) {
+        try (var engine =
+                MerakEngine.createAndStart(
+                        MerakConfigurator.builder()
+                                .workerThreads(1)
+                                .queueCapacity(16)
+                                .maxActiveJobs(4)
+                                .build())) {
             var handle =
                     engine.submit(
                             MerakJob.referenced("async_read", graphs.selectAlias("async", "stable"))
@@ -82,7 +89,12 @@ public final class AsyncTaskExample {
                                     List.of(),
                                     () -> context -> context.setResult("quick", 7))
                             .build();
-            if (engine.submit(MerakJob.of("quick", other)).await().getInteger("quick").get() != 7)
+            if (engine.submit(MerakJob.of("quick", other))
+                            .await()
+                            .result()
+                            .get("quick", Integer.class)
+                            .get()
+                    != 7)
                 throw new IllegalStateException("Waiting async task occupied the only worker");
             response.complete(TaskOutcome.result(Values.of("value", 21)));
             var result = handle.await();
@@ -90,7 +102,7 @@ public final class AsyncTaskExample {
                     || posts.get() != 1
                     || !handle.graphReference().orElseThrow().equals(published.reference()))
                 throw new IllegalStateException("Async pipeline contract failed");
-            return result.getInteger("answer").get();
+            return result.result().get("answer", Integer.class).get();
         }
     }
 

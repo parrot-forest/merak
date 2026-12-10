@@ -1,0 +1,84 @@
+{
+  "success": true,
+  "scope": "逐项验收T18-06至10共享owner、通知/资源、等待/停止、动态图和正式持久合同；性能/长稳/独立交付另验。",
+  "verified_task_ids": [
+    "T18-06",
+    "T18-07",
+    "T18-08",
+    "T18-09",
+    "T18-10"
+  ],
+  "full_objective_complete": false,
+  "requirements": {
+    "T18-06": {
+      "实现": "从JobActor提取Run/Attempt控制器、事件与效果，明确owner断言、共享状态与已提交投影，保持执行协调器独立。",
+      "验证": "仍用Actor承载做逐块差分，强制回调并发、重入、旧owner/代际及重复事件交错。",
+      "退出": "控制状态无Akka引用，worker不能直接修改运行状态；被抽离的旧控制分支即时删除，单一身份与终态语义经过功能回归。",
+      "交付物": "共享控制内核、事件/效果类型、owner与等价测试。"
+    },
+    "T18-07": {
+      "实现": "共享工厂/pre/body/post/清理、DispatchGate、WorkScope和RuntimeServices；全局准入、完成通知及回调预留统一。",
+      "验证": "按正式背压合同验证同步队列拒绝、异步续接、工厂隔离、借用执行器、关闭和资源不足回滚；差异同步修改调用方/测试，不设旧模式且不得CallerRuns。",
+      "退出": "无业务代码在owner执行，已接受结果不因控制队列满丢失，多后端不能复制全局限额。",
+      "交付物": "统一派发和服务、额度矩阵、满队列/清理证明。"
+    },
+    "T18-08": {
+      "实现": "提取等待/审批/信号、定时、取消、重试及外部操作不确定账本；保留时间预算和真实退出的区分。",
+      "验证": "取消与领取/完成竞争、定时取消后迟到、审批精确参数、迟到用量只结算一次、等待/通知额度归还。",
+      "退出": "没有用Future.cancel或中断当停止证明，排队/作业期限不因重新派发重置。",
+      "交付物": "统一生命周期协议、等待与迟到结算回归。"
+    },
+    "T18-09": {
+      "实现": "共享四模式演进、七类patch、scope/节点代际、结构事务、授权、配额及已领取任务停止确认。",
+      "验证": "任意允许任务组合的新图、Agent计划、未来结构修改、QUEUED撤回与领取强制交错、授权过期及失败回滚。",
+      "退出": "两后端将使用同一演进实现，不能用固定模板或重新构造Future静态DAG替代运行时改图。",
+      "交付物": "Evolution控制器、事务边界及原演进合同结果。"
+    },
+    "T18-10": {
+      "实现": "统一持久会话、提交后派发、checkpoint和ExecutionDescriptor，采用一套正式新codec与存储格式，删除旧reader/writer和双格式分支。",
+      "验证": "新格式恢复、存储超时/未知提交、ownerEpoch、不确定效果；旧格式在owner/存储变更/派发前拒绝且原件不变，单独验证备份与隔离。",
+      "退出": "持久格式显式标识且只有一个正式执行合同；无双读双写或降级模式，未提交状态不可见，不持久化ActorRef/线程/Future/业务闭包。",
+      "交付物": "正式codec与存储合同、新格式恢复/旧格式拒绝及提交屏障报告。"
+    }
+  },
+  "findings": {
+    "T18-06": {
+      "实现": "Run/Attempt/Guardian、ExecutionProtocol与ExecutionCoordinator在runtime-core中唯一实现；CellController在每次消息/停止入口验证中立owner并用processing原子位拒绝并发或重入。Worker只持有尝试局部上下文和线程安全租约，通过封闭事件回到owner。已提交投影经CommittedRunView独立冻结。",
+      "验证": "CellController、TopologyMessageIdentity、NodeLifecycle、ExecutionCoordinator和受控分支交错在十个完整核心配置均通过。原共享Actor差分阶段保留，新完整Actor五组及Executor五组共同回归通过；重复事件、旧owner/节点代际、在飞未受影响节点、回调重入与提交前后观察分别有直接断言。",
+      "退出": "控制器和协调状态没有Akka/Scala引用，后端模块仅承载中立cell；旧JobActor/NodeActor等重复分支不保留。单一身份和终态合同由全量原XML、来源方法对账及实际JAR消费者共同证明。",
+      "交付物": "共享Run/Attempt/Guardian内核、封闭事件与效果、中立owner守卫、不可变已提交投影及完整等价/错误回归。"
+    },
+    "T18-07": {
+      "实现": "RuntimeServices唯一持有引擎派发、编译/存储/SDK续接/取消/回调/观察及资源预算；两后端使用同一ControlCapacity。TaskLifecycle统一策略与普通流水线收尾，DispatchGate和WorkScope统一尝试领取、结束及清理。通知权在运行/子单元/SDK/存储效果前领取并随原操作传递。",
+      "验证": "同步排队拒绝、调用方线程执行拒绝、异步续接拥塞/重复回调、借用执行器所有权、工厂隔离、部分启动失败、真实清理后归还均在最终全矩阵及消费者通过。SharedControlCapacity/MultiBackendRuntime直接验证混合后端共享额度及独立故障；Attempt/Storage/Run/WorkNotifications和ControlDeferred强制普通邮箱满、存储屏障与迟到结果，通知不事后抢占。",
+      "退出": "工厂/pre/body/post与SDK发起在工作执行域，owner仅维护状态/生成效果；TaskSubmission明确拒绝CallerRuns。已接受完成/SDK结算/存储回执使用预留信用，延迟消息移交原信用且有界，不复制多后端全局限额。性能与公平性正式负载仍由T18-21承担，当前功能验收没有取消后置门禁。",
+      "交付物": "唯一RuntimeServices、派发/生命周期/WorkScope、全局额度与通知生产者清单，真实满队列和关闭清理原XML。"
+    },
+    "T18-08": {
+      "实现": "等待/审批/信号、重试、定时和取消在共享RunController/AttemptController协议内。AttemptStopProof分别记录本地worker退出、控制单元停止、SDK真实结算和写入事实；确认无效果的写入必须有明确取消回执，正常完成写事实不可被后续取消擦除。",
+      "验证": "取消/领取/完成、定时取消后迟到、事件等待额度、续接排队期限、重试总预算、未知外部效果和模型迟到结算在十完整配置通过。AgentSdkSettlement直接断言取消终态不重开、原操作只调用一次、实际迟到用量归账且inFlight/uncertain归零；精确工具参数审批和撤权/过期负例也在完整Agent及跨后端回归中通过。",
+      "退出": "Future取消和线程中断只是请求，不参与停止证明的充分条件；TaskSubmission在run实际finally才发exited。AttemptDeadline.resumeStart不重新开始已启动尝试，续跑保留原执行/重试和作业期限，ContinuationDeadline独立限制本次续接排队。额度只在原租约真实结算时释放，旧通知不释放新代际。",
+      "交付物": "统一等待/审批/取消/重试及迟到结算协议，真实停止证明和完整交错/期限原XML。"
+    },
+    "T18-09": {
+      "实现": "四模式及七类patch共用RunController、RuntimeTopology、ExecutionCoordinator、EvolutionOperations/Budget/Holds。新子图/图段/自身重写可使用本次允许任务任意组合，继承原run期限和权限/资源；未来结构以候选修订和节点代际校验后原子发布。",
+      "验证": "任意生成结构、嵌套新计划、Agent返回图、多次自身重写/图段、七类patch、区域导入导出/Join与分支在十完整配置通过。QueuedGraphPatch/QueuedPatchOwnerRace与140项RuntimePatchAdmissionRace强制QUEUED领取/撤回、停止/授权/取消/预算/修订冲突；候选失败保留原拓扑且撤回资源，迟到授权不能提交。",
+      "退出": "两个后端只调用一份演进实现，没有固定模板替代或第二份静态Future DAG。DispatchGate在单run批次围栏下先锁定并验证全部ISSUED租约，再进行准入和整体撤回；已CLAIMED必须真实停止，未受影响在飞节点继续按原有效身份完成。授权、累计用量、墓碑和修订保留原合同。",
+      "交付物": "共享演进控制器、原子拓扑/派发边界、四模式与七操作、权限/预算/失败回滚及真实竞争证据。"
+    },
+    "T18-10": {
+      "实现": "唯一正式codec/ExecutionDescriptor、JDBC schema2及当前各族显式版本；C07的48文件职责已绑定同候选全量回归，不保留旧reader/writer、字段推断、双读双写或自动重置。运行、图定义、动态正文、预算、操作/停止及owner状态组成正式恢复输入。",
+      "验证": "新格式暂停/恢复、四方向接管、强杀、提交确认前后、存储超时/UNKNOWN_COMMIT及不确定效果查询在十配置与全部调用方通过。六种真实P9原件负例直接断言INVALID_CHECKPOINT、原StoredRun不变、零任务工厂/模型调用。JDBC先验schema/结构，错误旧版本不升级；原数据及备份独立归档。",
+      "退出": "prepareDispatch对持久运行只登记dispatchAfterCommit；confirmStored核原token和错误后才确认投影/事件、处理取消/期限/暂停并发放下一步。存储失败不发布未确认视图，屏障消息使用有界原信用。恢复先核版本/图/身份/权限与能力，再claim和准入；不持久化ActorRef、线程、Future或业务闭包。",
+      "交付物": "正式数据/存储合同、唯一codec、提交屏障及已提交投影，新格式强杀恢复/旧格式副作用前拒绝和原数据隔离报告。"
+    }
+  },
+  "raw_report_sha256": "41d434fef24031c5edf42b772b29bb0154b37349172ecff085d730eb370b3ded",
+  "matrix_report_sha256": "01da5f57690f19fdc586db54cf568b5a3fdb747dda233fa73a094e5e9ae8d8d0",
+  "source_zip_sha256": "6e540509a975111ac59b6cfdc98bce2b7651003fa260990b6414d29d593ae7f5",
+  "limits": [
+    "代表XML索引不是缩小范围；完整19阶段、全方法、覆盖率和制品均已另行固定。",
+    "性能/容量/公平性及两后端60分钟长稳和最终空缓存交付继续独立验收。",
+    "历史15秒自身重写超时原因仍未确定，不据功能或单个成本样本宣布根因消除。"
+  ]
+}

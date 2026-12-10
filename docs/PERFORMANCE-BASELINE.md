@@ -1,5 +1,7 @@
 # 优化前性能基线
 
+> 历史说明：本页只记录相应旧候选、日期和批次；旧类型、构造器、命令及当时未完成状态均不属于2.0现行用法。当前接入见[运行时指南](PLUGGABLE-RUNTIME-GUIDE.md)，当前资格见[最终验收](RUNTIME-FINAL-ACCEPTANCE.md)。
+
 候选主源码：`f7dd96b`，源码与制品摘要见 `evidence/baseline-initial`。测量工具为 `tools/PerformanceBaseline.java`，原始4500个串行延迟及15组聚合在 `evidence/performance-initial/report.json`。测量完成后才新增测试，不混入后续运行时修改。
 
 ## 方法与限制

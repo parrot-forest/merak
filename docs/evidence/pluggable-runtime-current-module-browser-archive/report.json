@@ -1,0 +1,40 @@
+{
+  "success": true,
+  "scope": "C28后模块路径v5双JDK及小说浏览器v5六配置限定成功；447份旧强杀数据库无损压缩释放约30.6GB，原报告不变。模块/浏览器尚待v10 Java21实际JAR绑定，不代表完整矩阵或正式独立重建。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "module-path-qualification-v5/report.json",
+      "sha256": "85812aa868338166554503ca300d0e2f6e1087e7bfa63ab39c5f77581bf8fffd",
+      "success": true
+    },
+    {
+      "batch": "novelist-runtime-browser-v5/report.json",
+      "sha256": "53945fdde8e673f1ae23b3b989065ca628be09d71819ef1100c216bf14cd155e",
+      "success": true,
+      "artifacts": {
+        "merak-external-api-2.0.0-SNAPSHOT.jar": "45d42f4c27febe99944db0ee9f7b985b257b2b91a0a919c82426e33b07a6ea7a",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "d7137fd8e1905be91f85d2014a94be48342bb640eb3c416546cf2ab4f8ef233c",
+        "merak-external-virtual-2.0.0-SNAPSHOT.jar": "a0d08a2aff067571f0a9624955695f04c449a8d148f3accd73e4aab201497e35",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "d5f4205fde5fafad257485cabcd1021790ca59fc5502982d2b402f613f1d8d45",
+        "novelist-2.0.0-SNAPSHOT.jar": "6f6c478929bf3d5f0e86293daa4569f6363b962a9c9ad17b3fd175ae4640b2fe",
+        "merak-spring-ai-2.0.0-SNAPSHOT.jar": "2d010e6a6ab3a64d40d1d289a099d1e227cc6429d5775ac0843a42139e94c31b",
+        "merak-agentscope-2.0.0-SNAPSHOT.jar": "f8166c647b1602a2b5513262f510828885f8c8d9bb18041adaef9173fb5de22e",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "11d55fd9e51d0c3077ab269aab7cd6e9a713fe97c57bf89ae2100c6aefa29301",
+        "merak-external-executor-2.0.0-SNAPSHOT.jar": "994beef8f70c35060ae7d2f23c28058ec234890e719c95c9128626bc1d115380",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+        "merak-langchain4j-2.0.0-SNAPSHOT.jar": "9a36cbb5f2fda4599b55c1da4df9b5de03708597bb0b05ff6109bfe662b77f59",
+        "merak-model-api-2.0.0-SNAPSHOT.jar": "f077fbcef0d50275a4f30956c52327a568ddfb8a130e046796e299c1c48f8562"
+      }
+    },
+    {
+      "batch": "closed-database-archival-v3/report.json",
+      "sha256": "1f7842ffe82fa4e3976ead4e32a2e1fd07defb4ac40928e5597130aada44af30",
+      "success": true
+    }
+  ],
+  "failed_attempts": [],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

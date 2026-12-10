@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "四模式Agent、审批与远端未知效果跨后端恢复",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "cross-agent-evolution-v2-17",
+      "report_sha256": "879e09a4ccc946ce17f2fa68a63a0ed364e2fd52664526783713243af1c2ba9e",
+      "success": true,
+      "tests": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "test_backend": "AKKA",
+      "test_execution": "NATIVE_ASYNC",
+      "fork_count": null,
+      "source_changed": false,
+      "source_inputs_sha256": "e77c3920f397212c440906f759de4204548f12d1c0c9ed419537647dcdb949c7",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "408c348ac239198a7a588ed99637781f41acd8040a771be900e09d212fff7898",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "43f96aeaab074fcd27e781060028829f3db89c092ad89cb2cf4bacf7b3b0e44f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "9f7dd3c3ccdcf5dfa91e5f84de4bf2ffb36c6915d07430b927e848bbc07b5649",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "1d6b0241fb2ef6ce62b8acfc165edb5a5e436bae563f9bfcaf2ed53401dbc70d",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      }
+    },
+    {
+      "archive": "cross-agent-evolution-v2-21",
+      "report_sha256": "574eaa5c0f06f18c14599411f891f78c2c38a6e6ab28ec7dfa0020cd283bf8d1",
+      "success": true,
+      "tests": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "test_backend": "EXECUTOR",
+      "test_execution": "VIRTUAL",
+      "fork_count": null,
+      "source_changed": false,
+      "source_inputs_sha256": "29e2376e37e15d4cc73cca87088206b098457a6436d85173daa2e728ae1e159c",
+      "artifacts": {
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-javadoc.jar": "2e663be308a3235fefb3ca440d0c329cf24e1d946d7f4263389b4061c982b2df",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-sources.jar": "461b53860bdf8afaf94b6c57ee8c34149fcd9528ca2c8e0b7f98c6fba1a7c9b8",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "4cb7af3a6f00de5e632373b8046903f840633c4b251fee31b8822c3bdd8d3999",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ffb6f35643eeb678224f3852e118f89b1f8b41979a460a55d50b9ce64e4e136e",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "b91a7e080479245c77134d66a1a5ac9831c8ae25978ebdd4bb48ae3f4d161f5f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "fe2bf4e9a992dbb079a85059a878c488a92490d7d6e0c33cd89f8bf52ecece5d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "9f7dd3c3ccdcf5dfa91e5f84de4bf2ffb36c6915d07430b927e848bbc07b5649",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "5a56b3ddb767b1c3aa35a88bcfcd2275b46a1da99ad27afb4674cba1e114f90a",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "bb2240101907b516d8559755f0644e76279dede55224562eaab9648f108c4ee6",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "f45a2a4577251c9681909c40627ef87cfcbd4a30569f580eddf4bc9ebc4da9be"
+      }
+    },
+    {
+      "archive": "cross-agent-evolution-v3-21",
+      "report_sha256": "05c53a840ad0ba79f93eb6f84de64193926b63322872e3a55ae04a0886e9f035",
+      "success": true,
+      "tests": {
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "test_backend": "EXECUTOR",
+      "test_execution": "VIRTUAL",
+      "fork_count": null,
+      "source_changed": false,
+      "source_inputs_sha256": "56f07ef2dda25615fd7b5cf3562ff326c9c5ca9d01ab55889c555b55f682a39e",
+      "artifacts": {
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-javadoc.jar": "2e663be308a3235fefb3ca440d0c329cf24e1d946d7f4263389b4061c982b2df",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-sources.jar": "461b53860bdf8afaf94b6c57ee8c34149fcd9528ca2c8e0b7f98c6fba1a7c9b8",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "4cb7af3a6f00de5e632373b8046903f840633c4b251fee31b8822c3bdd8d3999",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ffb6f35643eeb678224f3852e118f89b1f8b41979a460a55d50b9ce64e4e136e",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "b91a7e080479245c77134d66a1a5ac9831c8ae25978ebdd4bb48ae3f4d161f5f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "fe2bf4e9a992dbb079a85059a878c488a92490d7d6e0c33cd89f8bf52ecece5d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "9f7dd3c3ccdcf5dfa91e5f84de4bf2ffb36c6915d07430b927e848bbc07b5649",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "5a56b3ddb767b1c3aa35a88bcfcd2275b46a1da99ad27afb4674cba1e114f90a",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "bb2240101907b516d8559755f0644e76279dede55224562eaab9648f108c4ee6",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "f45a2a4577251c9681909c40627ef87cfcbd4a30569f580eddf4bc9ebc4da9be"
+      }
+    }
+  ],
+  "findings": [
+    "v2同测试来源双JDK各16项通过：四模式生成任务等待、双次后端接管、精确工具审批、预算保持和旧身份拒绝。",
+    "v3增加8项模型/工具远端已提交但响应丢失的四方向接管；Java21共24项通过，稳定操作键/attempt保留、按键查询一次、效果不重复和旧回调隔离。",
+    "不同来源及数量不累计为新的完整回归；当前新冻结矩阵包括全部24项。"
+  ],
+  "limits": [
+    "只裁定列出的限定来源和范围，不授予完整T18验收；原始成功、失败、源码、JAR及XML本地保留。"
+  ]
+}

@@ -104,7 +104,8 @@ class DurableEvolutionObservationConsumerTest {
                                         gate,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 (ResumableTaskFactory)
                                         config ->
                                                 context -> {
@@ -124,7 +125,8 @@ class DurableEvolutionObservationConsumerTest {
                                         finish,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 (ResumableTaskFactory)
                                         config ->
                                                 context -> {
@@ -182,7 +184,11 @@ class DurableEvolutionObservationConsumerTest {
                                                     1,
                                                     "nodes",
                                                     nodes.stream().map(Values::asMap).toList()))),
-                            Values.of("secret", "private-parameter-marker"));
+                            Values.of("secret", "private-parameter-marker"),
+                            null,
+                            null,
+                            merak.api.GraphEvolutionRequest.FailurePolicy.FAIL_NODE,
+                            null);
         var policy =
                 GraphEvolutionPolicy.builder(tasks, "consumer.observation.handlers")
                         .allowTask(gate)
@@ -194,7 +200,8 @@ class DurableEvolutionObservationConsumerTest {
                         planner,
                         ConfigurationSchema.anyObject(),
                         TaskDescriptor.Effect.PURE,
-                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                        merak.graph.TaskDescriptor.StopContract.NONE),
                 (ResumableTaskFactory)
                         config ->
                                 context -> {
@@ -233,9 +240,10 @@ class DurableEvolutionObservationConsumerTest {
             GraphEvolutionPage before;
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle =
                         await(
                                 engine.submitDurable(
@@ -253,9 +261,10 @@ class DurableEvolutionObservationConsumerTest {
             for (int takeover = 0; takeover < 2; takeover++)
                 try (var engine =
                         MerakEngine.createAndStart(
-                                config,
-                                new ExtensionRegistry(),
-                                DurabilityOptions.using(store, graphs))) {
+                                config.toBuilder()
+                                        .extensions(new ExtensionRegistry())
+                                        .durability(DurabilityOptions.using(store, graphs))
+                                        .build())) {
                     var handle = await(engine.resume(id));
                     var wait = waiting(handle);
                     var restored = page(handle);

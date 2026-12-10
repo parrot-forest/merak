@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "图段边界、持久边界、停止证明、原子撤回与生命周期限定候选",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "segment-cleanup-controlled-green-17",
+      "success": true,
+      "tests": {
+        "tests": 162,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "ec7fe4468af43b0ae21ff6f47ee61d3018bb285ed6bdf8d623fd6d528e841ac7",
+      "source_inputs_sha256": "ac3be89c18ef8091d2911117d033e9e6d753e28ea63ab0166cdf82c42a5fba27",
+      "log_sha256": "3b004b6de71ebecc8b111802c6d6dcb1588b4de45ac449736b121657aec81f42",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "59982838b17113b7501c8a6705db5036affc565a40471bf258624f9900f48130",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "aae992402b8b44b1d6075d4f6e7e09bcf9a5840522dc6c1ccc66d00fd4014af4",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "c0f2eb58f42e8a9ce688cd2fa5a54a8b654dd46e8fd4ef5d06b60b5ae7885cfa",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "a6d3b8650e762826604ca17a952e066a952e7f4ae528a13715364229acc88c6b",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "0d08a83030192ce40ff5b1184f987fe6115abfacc9d004f0201a3f1530243732",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "3b3275b95c70287dd202b0f98ed606499b0f00c75c010f6b2b3238f43ef3ef3b",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "0772877884c10408c7bd2fbbd081223d25e67a5e342a639d0df5d530f38f88ba"
+      },
+      "coverage": {},
+      "missing_coverage": []
+    },
+    {
+      "batch": "segment-cleanup-controlled-green-21",
+      "success": true,
+      "tests": {
+        "tests": 162,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "a97bf539cb6231bb2d8b4eaa492064250d735ebab92b48bb3fd56e171be16da5",
+      "source_inputs_sha256": "ac3be89c18ef8091d2911117d033e9e6d753e28ea63ab0166cdf82c42a5fba27",
+      "log_sha256": "4463af5ede88b7060b893b727759c995db300038b89c41827843eb4f53f657ac",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "094475b24e7d44ab16b5af689d03697a4d335a231dd5c61250a7a770314ac65d",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "aae992402b8b44b1d6075d4f6e7e09bcf9a5840522dc6c1ccc66d00fd4014af4",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "6d88f5b3fce6acaf36b0e9a96de3b60bc1df659e341bd83f773f96eddf4a2e12",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "b9df2483cc43b241dabd6b3fd7bb511152852a08f0d52e7306a10b983a4d0319",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "731314fd7be72c88b6e4b46fb8af17161decc0e5b84c5d1e045074334f727570",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "3b3275b95c70287dd202b0f98ed606499b0f00c75c010f6b2b3238f43ef3ef3b",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "d8d7d4cc31c83f8e13684a71e3b40f9966fe41b94b6857be4fb993a1379adae5"
+      },
+      "coverage": {},
+      "missing_coverage": []
+    }
+  ],
+  "findings": [
+    "原参数化39项保留，新加门控两项，分别证明已结算但本地清理未退出应拒绝、真实退出后允许。",
+    "没有放宽STOP_NOT_CONFIRMED、预算或超时；原15秒REWRITE_SELF压力超时是另一问题，仍待T18-22调查。"
+  ],
+  "limits": [
+    "不关闭G1或任何尚有必需退出条件的T18任务。",
+    "失败与成功各归原候选，不把重跑通过作为未定位问题的修复。"
+  ]
+}

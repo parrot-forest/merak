@@ -155,7 +155,9 @@ class GatewayBridgeTest {
                             Set.of(),
                             Set.of(),
                             ConfigurationSchema.anyObject(),
-                            AgentLimits.defaults());
+                            AgentLimits.defaults(),
+                            merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                            java.util.Optional.empty());
             var handle = engine.submit(AgentJobs.job("late", definition, AgentInput.goal("query")));
             try {
                 assertTrue(entered.await(5, TimeUnit.SECONDS));
@@ -207,7 +209,21 @@ class GatewayBridgeTest {
                             List.of(),
                             List.of(),
                             100,
-                            100);
+                            100,
+                            merak.graph.ConfigurationSchema.anyObject(),
+                            new merak.agent.AgentUsage(
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    false),
+                            0,
+                            0,
+                            merak.api.Values.empty());
             var response =
                     gateway.execute(
                                     request,

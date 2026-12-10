@@ -1,0 +1,71 @@
+{
+  "success": true,
+  "counts": {
+    "tests": 226,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reports": [
+    {
+      "name": "merak.AsyncTaskIntegrationTest",
+      "sha256": "354e8dea83b91015d124ef65784f2d7c33e47b47b89c5e0d9bcaa1f93f9f7e77"
+    },
+    {
+      "name": "merak.DurableRuntimeIntegrationTest",
+      "sha256": "3c02b01686e2db0297925abe11d9b10a40d9217b3fcc37563a96e9ee5276155a"
+    },
+    {
+      "name": "merak.MerakEngineTest",
+      "sha256": "f2c63badf8d12cc23960585f2c6d52e89ff5a379a8ba43ce5c742b7a612934f8"
+    },
+    {
+      "name": "merak.RuntimeEvolutionControlStopTest",
+      "sha256": "dc1c8ef1605f8a457bea8d409588e997fb8f698cab0be77e9d71b5de6f587153"
+    },
+    {
+      "name": "merak.RuntimeEvolutionWriteStopTest",
+      "sha256": "8cd3933881cbb90d32d07a0e24302ee609b236ece6a9d6ec38861a2f9cf2f3be"
+    },
+    {
+      "name": "merak.RuntimeGraphContinuationContractTest",
+      "sha256": "1a42ad7c2742ad1ea080b5276b0a177563b2221aec957b0b882dc76d1a429d80"
+    },
+    {
+      "name": "merak.RuntimeGraphPatchTest",
+      "sha256": "f6c5628b36f287bbe6219791f7bca85fce229c7df54b029855e3718793e964bd"
+    },
+    {
+      "name": "merak.UnifiedExecutionTest",
+      "sha256": "b557146568e9475bb46f64a936e21979a71b9931f9d9a2802fe96e404b68a12d"
+    },
+    {
+      "name": "merak.agent.AgentRuntimeGraphTest",
+      "sha256": "6876e251a6df21278e6d6b346a5ee2d6cb204f1d31e35da270507c30dd985723"
+    },
+    {
+      "name": "merak.agent.AgentRuntimeTest",
+      "sha256": "bc5ec6f68af050907c7f8546ecbcd97ece174f871733a467835aa4c871408329"
+    },
+    {
+      "name": "merak.internal.QueuedEvolutionStopTest",
+      "sha256": "47eca49371e4f3d8580cfff91aae7b8c9b43e37d785d66d5b28cd8a6e826a93f"
+    },
+    {
+      "name": "merak.internal.QueuedGraphPatchIntegrationTest",
+      "sha256": "70f61dcb70e130ce7624412d71e198ad34ff3100f07ee0297c2a84774baae9e2"
+    },
+    {
+      "name": "merak.internal.QueuedPatchOwnerRaceTest",
+      "sha256": "2daac669e2869333e5facca45e90689efb5a291888f1c624224ffaa023e5b11b"
+    },
+    {
+      "name": "merak.internal.StartupCleanupTest",
+      "sha256": "1869d836a43dc3152d08a19208336451804d9f86cc225e31f796595b1a95332f"
+    },
+    {
+      "name": "merak.internal.WorkCountersTest",
+      "sha256": "0165d39cd05af1faff6e0c91b2fc6e3e6b0cde5ce3d3a90adf9a8ec1d0722d27"
+    }
+  ]
+}

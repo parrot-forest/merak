@@ -26,7 +26,8 @@ class TaskCompositionConsumerTest {
                                         privateRef,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.READ_ONLY,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 ignored ->
                                         context -> {
                                             calls.incrementAndGet();
@@ -57,7 +58,8 @@ class TaskCompositionConsumerTest {
                                         publicRef,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.READ_ONLY,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 body,
                                 config ->
                                         context ->
@@ -133,9 +135,9 @@ class TaskCompositionConsumerTest {
                                 .workerThreads(1)
                                 .maxMaterializedNodes(1)
                                 .build())) {
-            var result = engine.runJob(MerakJob.of("composed.jar", graph));
+            var result = engine.submit(MerakJob.of("composed.jar", graph)).await();
             assertTrue(result.isSucceed(), () -> String.valueOf(result.cause()));
-            assertEquals(42, result.getInteger("answer").get());
+            assertEquals(42, result.result().get("answer", Integer.class).get());
             assertEquals(1, calls.get());
         }
     }

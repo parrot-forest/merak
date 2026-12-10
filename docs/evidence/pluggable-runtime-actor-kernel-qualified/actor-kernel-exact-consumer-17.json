@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "full-consumer",
+  "requested_tests": [
+    "*"
+  ],
+  "missing_tests": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "tests": {
+    "tests": 331,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reports": [
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.AgentContractConsumerTest.xml",
+      "sha256": "f1422d9682d15acb10e090edf64b3f6a479f19c80c5b4e8990340b2965a69655",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.AgentGraphToolConsumerTest.xml",
+      "sha256": "d64ead58d8ca811bb8553ec82142646997b49a1adc3de754a0a9b4d27539a00d",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.BatchStopConflictConsumerTest.xml",
+      "sha256": "1be7ef0c2076db5e86cf7af03a58fb001c2250db1ee25fa441fcd1fdc5e46a68",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.ComposedEvolutionWorkflowConsumerTest.xml",
+      "sha256": "567fb4bbc989d10f6e1e4ba3efee64b62605c78a7f59d8f566d2bf30859ea84d",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.ConsumerTest.xml",
+      "sha256": "a6d749e002809bf848fbbbf0920b5276612adcb9ddeb60dd12884960389485e3",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 41,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.DurableAgentConsumerTest.xml",
+      "sha256": "bf4510734c8c16033db3fd3e6e4e4bb7f99a488aa7c2155d1dc69969ed8cc939",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.DurableAgentGraphToolRecoveryConsumerTest.xml",
+      "sha256": "2e2435c7e866505637998ac58e11729a92f84df39e62fda7a566d4837bbc3dd2",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.DurableAgentPlanFeedbackConsumerTest.xml",
+      "sha256": "41bd20a95dcd3a0ba9024840e3cdd2837cea96a05cdd011673dbdcf138d13c17",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.DurableEvolutionBudgetConsumerTest.xml",
+      "sha256": "1265681a2f527e54068e11843b28ff92844245786944a31e56bb781cd01efad6",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.DurableEvolutionObservationConsumerTest.xml",
+      "sha256": "dcf7dfbb5fc7b565d983af8c05093f82f262ce361729335548469beea91fb2d4",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.DurableEvolutionPreflightConsumerTest.xml",
+      "sha256": "221274c41f70d594d5798a83e494ff45b1d27ac6ddb48d7609a7b7b6df3f5f23",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 32,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.DurableEvolutionTransactionConsumerTest.xml",
+      "sha256": "8c33177f2851aeb67d1d407c1393194c42bad26224a06b310fab92e4a0c0cf08",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.DurableGeneratedToolApprovalConsumerTest.xml",
+      "sha256": "60fd765e8072c9f111ac625621a6e64623598db19eaee6364f1a5f96be5710b4",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.DurableRuntimeConsumerTest.xml",
+      "sha256": "7ef750a176eed5bfebf6efc3c729510eb12db20ce3764a27a3ada1a54a75c80f",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.DynamicCancellationConsumerTest.xml",
+      "sha256": "458cca7e3518ef7f6fa1e68fc5fbcd3dd204bff5e572dd84d38565ee06bf39ab",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.EvolutionCoordinationConsumerTest.xml",
+      "sha256": "588a4d48efe6b163f6e7b5015c54e1de237436c4886baf5c652601ee95427992",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.EvolutionEntryConsumerTest.xml",
+      "sha256": "9e1c30db69f4fbcd3fbee0d508aa6e219784df563af325bf93d4f29fb47bda0e",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.EvolutionFailureConsumerTest.xml",
+      "sha256": "841546a1a3d2434d231f32a4a6a5c9f60c7e10417f561bc0f2ba6483556dee94",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.EvolutionObservationConsumerTest.xml",
+      "sha256": "b0e87aef21a060f32f202e01555676646b3dc8bdc6c4b9ab2af14f74d46fb6f0",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.EvolutionSegmentConsumerTest.xml",
+      "sha256": "37a41203d1997abc87f154373a8122526fdccc815319f7f2cb18ca72a5d0def8",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.EvolutionSegmentExportConsumerTest.xml",
+      "sha256": "aa683ba6eb24c89f3331f11f739a46942ba0e3ff4f2d5e19aa8b7b892e7317b9",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.EvolutionUsageConsumerTest.xml",
+      "sha256": "ed4e11cb94da34c2e7b48107ada64f2058f718ffb293ab907594b92fa5bda56e",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.EvolvingAgentWorkflowConsumerTest.xml",
+      "sha256": "7c63df9f10137a46419219c8741e8618e2b36c05d81df0674d16f7553bee7c69",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.ExecutionStopContractConsumerTest.xml",
+      "sha256": "23175663b972591211341f4bc941e3aec80bc78f4b48dcfb5a8fc88fb42f9472",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.GeneratedToolCrashConsumerTest.xml",
+      "sha256": "93c41a7941daf93c5e3fe97ca09c8d45d63c3b1d2a1d2bf368695727148ec1b1",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.HttpModelConsumerTest.xml",
+      "sha256": "2fa13cc136273b6fedcb3120b8662fd0ea5513279fdd9e06bafcef6a87ac8f79",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.JdbcStoreConsumerTest.xml",
+      "sha256": "e53f8ec47f65a4245b909903023037d308a6ebd0da87b6b08fb917fec1734eba",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.PatchAdmissionConsumerTest.xml",
+      "sha256": "15da95dc964f9dfe1ab74f04b5f59be954f2249ccd5c0c55f11e71a6bcd908d8",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.PatchOperationsConsumerTest.xml",
+      "sha256": "86f46d75a99908771000169372379b47b2e6e3374c1893be195b192d1f0fdc1d",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.PreparedAsyncConsumerTest.xml",
+      "sha256": "19512358e2521fdf74ae406df5a2fac36ec1210d89b8b53f30cfc54bdd69a413",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.QueuedDispatchConsumerTest.xml",
+      "sha256": "d9b8abe11e2f9f25f9b8a017e5b8b6996c5ecbb9391cd3b5c53e5e31f1975371",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.RecoveryRecordConsumerTest.xml",
+      "sha256": "24ea7aa40ae0e658f13b761e082a667f0be1d84d4b5c7bbba3430b5efb74b8bf",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.RunningBranchRecoveryConsumerTest.xml",
+      "sha256": "aa500cf28a9cb9a4da833df82edb71406d49900eced6fc27ffb954b8d3d7521b",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.StopRecoveryContractConsumerTest.xml",
+      "sha256": "bc236b004fba4cd3a71e8b6a5db86a5445b2c882feb104a80dab8bc90bea8265",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.TaskCompositionConsumerTest.xml",
+      "sha256": "36be5fe8f43a022f6a7700ff09e6511e73c8020a9de4f8f8e78e26d7859220d4",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.TaskDiscoveryConsumerTest.xml",
+      "sha256": "1e5d934a695fa4ea0aaca15bc1b2bc824d7f86ec4946620f07509e6e497222f2",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/consumer/target-verification-c2f03b4b188e4f86/surefire-reports/TEST-example.TopologyIdentityConsumerTest.xml",
+      "sha256": "0b6c5bb4db35ce0b1884f1e52e7cd177288283a5cb0468a0af9263a54f205bc8",
+      "module": "examples/consumer",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    }
+  ],
+  "report_integrity_problems": [],
+  "source_changed": false,
+  "actual_consumer_jar": true,
+  "artifacts": {
+    "merak-runtime-core-2.0.0-SNAPSHOT.jar": "7dad0b473318b9dda96e6fe12ea544df9b8424c79132b987913aa1067ac6ac1b",
+    "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7be150e98ced595861a0577ab8306105677b895235af6ec20e966edfd0a00156"
+  },
+  "build_output": "target-verification-c2f03b4b188e4f86",
+  "source_inputs_sha256": "99de1cbf3dbd76dec89f845138e25219336a90eaf61fb2e6296ddb4811aa6f91",
+  "log_sha256": "fd4ae488f4bcf6f6f2b4e4fa55c6f423fc4bdd86d1ee3d310624699d1c5bd757",
+  "binding": "Consumer classpaths contain the exact binary JAR files saved by the matching complete core batch",
+  "command": [
+    "mvn",
+    "-B",
+    "-ntp",
+    "-s",
+    "<local-workspace>/merak-archives/control-mailbox-20261208/actor-kernel-reviewed-frozen-source/.mvn/settings.xml",
+    "-f",
+    "<local-workspace>/merak-archives/control-mailbox-20261208/actor-kernel-reviewed-frozen-source/examples/consumer/pom.xml",
+    "-Dmaven.repo.local=<local-workspace>/merak-archives/control-mailbox-20261208/canonical-isolated-maven-17",
+    "-Dmerak.build.output=target-verification-c2f03b4b188e4f86",
+    "verify"
+  ]
+}

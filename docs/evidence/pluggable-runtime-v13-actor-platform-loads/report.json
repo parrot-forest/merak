@@ -1,0 +1,140 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "v13实际JAR的AKKA/PLATFORM四类原负载及原始样本审计；不是六配置/完整成本/长稳/独立交付资格。",
+  "matrix_report_sha256": "0acee1fbc6c61d10e5f90a20b649c1cb9f5a07f6979fcf3d5c02937859e118e9",
+  "measurement_revision": 2,
+  "capacity_control_budget_contract": 1,
+  "cohorts": [
+    {
+      "id": "akka-platform-concurrency",
+      "capture_sha256": "6d058699be82e640758ea25149d7b9e825aa8964e2b2e731ab3dc0d187a6d942",
+      "audit_sha256": "7f005603a4d9ba1f2868cbf98decd2ef346ad1750f784ab0d7b2930b819db255",
+      "jvms": 3
+    },
+    {
+      "id": "akka-platform-capacity",
+      "capture_sha256": "fee60e7ec37406ee94a96a67d972282f5ced79739373478e9b78cc8b910759aa",
+      "audit_sha256": "92451e7f149c13f4603bcdf4d4b69ddfac5dbe3c63a8dff89446f46c2fc9d32a",
+      "jvms": 12
+    },
+    {
+      "id": "akka-platform-burst",
+      "capture_sha256": "b6ea9ef99047e18cdfc1e76c10fe2bf8cbe44fcffde7a4bdc9d6240dbc549e87",
+      "audit_sha256": "69eb1588ff5d56ef29c3aa9f41eb8dc7714a0c747ca96b207b6a1ebf305fe92b",
+      "jvms": 3
+    },
+    {
+      "id": "akka-fairness",
+      "capture_sha256": "737eb02ceed20f513546a9dd02e245f73c14fd39d9a51968bcd4473c7e13a31b",
+      "audit_sha256": "389d622ff2731d05d47d8b89c55eeb76eef4cdc92112e1a758b48cf30f7fbf8f",
+      "jvms": 3
+    }
+  ],
+  "observed_merak_capacity": [
+    {
+      "shape": "independent",
+      "requested": 256,
+      "acceptedPerFork": [
+        256,
+        256,
+        256
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "shape": "independent",
+      "requested": 2048,
+      "acceptedPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "shape": "independent",
+      "requested": 8192,
+      "acceptedPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "shape": "independent",
+      "requested": 32768,
+      "acceptedPerFork": [
+        16384,
+        16384,
+        16384
+      ],
+      "capacityStops": [
+        "60-percent-retained-heap-watermark",
+        "60-percent-retained-heap-watermark",
+        "60-percent-retained-heap-watermark"
+      ]
+    },
+    {
+      "shape": "wide",
+      "requested": 256,
+      "acceptedPerFork": [
+        256,
+        256,
+        256
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "shape": "wide",
+      "requested": 2048,
+      "acceptedPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "shape": "wide",
+      "requested": 8192,
+      "acceptedPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "limits": [
+    "32768目标三轮均在16384触及原60%堆水位，未宣称32768全部进入等待。",
+    "只授予本限定负载批次，不自动更新任务状态或总目标。"
+  ],
+  "created_at": "2026-12-09T12:58:18.835102+00:00"
+}

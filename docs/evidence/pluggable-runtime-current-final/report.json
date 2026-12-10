@@ -1,0 +1,291 @@
+{
+  "success": true,
+  "scope": "当前工作树最终双JDK核心、小说、适配器和实际JAR消费者分层回归；绑定本次源码输入与原始XML/制品。",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "current-final-17",
+      "success": true,
+      "tests": {
+        "tests": 4554,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "module_tests": {
+        "modules/runtime-conformance": {
+          "tests": 4554,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "actual_consumer_jar": null,
+      "source_changed": false,
+      "report_sha256": "12b980ab289c94b9368786693815c00e80a2f781ef989f01eabb778c6aa96d25",
+      "source_snapshot_sha256": "e6282a5764e1c7b95ea478cae0d76e3b7ede942fcd0902c4dabde3049cda472b",
+      "source_inputs_sha256": "a6b82f3fdded5496421608bdb61880510cd7922f4a809d7fe4f95af85c115795",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "3516b6705a61dbb704c5a1367afcae221583ac6ce710b87fa9ebab2859eda958",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "413fd3ad113aef45f7fac3d67248c9082c663ca6defa8c989379a629bb83a4a8",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "b76225b0b19ca7d6055c9c08ef7236f862ff2baf9be60cb48131a9e71bd36a20",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "a5a7070b771719a31dfc2a8faf12f3cd92eb9641350c7b6951724ec4836be1d3",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "7d5bb3626aedf52f64056f67bdf3679b7a71e90a71b61b9c65ed29dcc47f8b62",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "907e7470e5235b37cfe77579f19717c37c0397726a1892e911ef69f243941f4b",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "84693618d0caacf957543d02deef42ec34ecc2d0788658981981b0049ff183f5"
+      },
+      "coverage": {
+        "execution_data": {
+          "path": "coverage/jacoco.exec",
+          "sha256": "7a5fcf7e868342dbedacb949af3b28fd524d01d3ce906a3dac882fdb5ec1f6e1"
+        },
+        "aggregate_xml": {
+          "path": "coverage/jacoco.xml",
+          "sha256": "e9bb69ae9d46fce787fca3bb8dddf90219690451b13a38ee3927066c1e631842"
+        }
+      }
+    },
+    {
+      "batch": "current-final-21",
+      "success": true,
+      "tests": {
+        "tests": 4554,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "module_tests": {
+        "modules/runtime-conformance": {
+          "tests": 4554,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "actual_consumer_jar": null,
+      "source_changed": false,
+      "report_sha256": "58fc49b4e334af2ea28b6b302015af07777b272f1665d44f8cb6339e0d9bffc5",
+      "source_snapshot_sha256": "e6282a5764e1c7b95ea478cae0d76e3b7ede942fcd0902c4dabde3049cda472b",
+      "source_inputs_sha256": "a6b82f3fdded5496421608bdb61880510cd7922f4a809d7fe4f95af85c115795",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "a9a6ec3015ba48fa1847bab50a7061e0a0573158d2c586d3c19d79d2d25613d6",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "413fd3ad113aef45f7fac3d67248c9082c663ca6defa8c989379a629bb83a4a8",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ccb72e607cd6cc95f1ccbda1373993c6ebb2fd9001548cc1fe92798cfe453278",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "d7c7fcbc9de4fb1db4d2fdefe3e4b398ebb82bb3fb25883694d49fe63cb74179",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "5f29deb4e5fd3aecb86c1ba3d67c8712f962ec147bf19a231ef290b6fcab5ac9",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "907e7470e5235b37cfe77579f19717c37c0397726a1892e911ef69f243941f4b",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "fe0fbe8f41cfe7183d515bdbf4790a8027818d0b0a8c1fb500d32ba81a170b48"
+      },
+      "coverage": {
+        "execution_data": {
+          "path": "coverage/jacoco.exec",
+          "sha256": "2613b1574f62f8936281ba23a802aa9ae1a03727b5c4df23e2ea16d738cea0dc"
+        },
+        "aggregate_xml": {
+          "path": "coverage/jacoco.xml",
+          "sha256": "fea057e50696e54b7d9bc9f0b9581056745a70267570eb4443f33107fa3afaf6"
+        }
+      }
+    },
+    {
+      "batch": "current-final-novelist-17",
+      "success": true,
+      "tests": {
+        "tests": 39,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "module_tests": {
+        "adapters/external-api": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "adapters/external-executor": {
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "adapters/model-api": {
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "examples/novelist": {
+          "tests": 24,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "actual_consumer_jar": null,
+      "source_changed": false,
+      "report_sha256": "e647f7b6b5fd0d4825673fcb46ce95f15ce96e21b485ddcddeb0323f582a67b3",
+      "source_snapshot_sha256": "e6282a5764e1c7b95ea478cae0d76e3b7ede942fcd0902c4dabde3049cda472b",
+      "source_inputs_sha256": "387039e2d19932bda9827c2ae502dff6a1c6456c0e75a78e139aa2f9b31577b6",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "c3f13d4266f1fe395fb700cb85099aa3fe1260b3f23867ef679030a0a9305b91",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "4e8df4e54b1fc3d742482255fe2c6c61874156d1cc71cebc1ba16d8bc530eb55",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "1ea3c4d24e292fd309c8071092f2f9cefdab49a508bca6e25b0179a25a6f6243",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "a03c07b4453eb64d0042ea80d6d8a1dfec11ce3f3b4a5a1297e7957fa1d8a209",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "3d160d6571c9c7d7e5672511c052f46fa0828414f4b471dd1dd1d9bde36b2062",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "ea174820f889a24666747e198cc4ee943904d626d11cee929afc01e9e6828921",
+        "merak-external-api-2.0.0-SNAPSHOT-javadoc.jar": "4f057a3deef5c46f9fe9a0e9175e9482fbbbf3aa7615eec598c68d47afed9916",
+        "merak-external-api-2.0.0-SNAPSHOT-sources.jar": "7a1ea87518edecc4df0b806ce72ae530954aa1d485fdb8d52c7ac52a6d3a9cae",
+        "merak-external-api-2.0.0-SNAPSHOT.jar": "5bb4fb5abf6f8967b73638cab0f7562f660add25a602660971249cd485ba76ea",
+        "merak-external-executor-2.0.0-SNAPSHOT-javadoc.jar": "b12e245ef229a01e84c4bdfb760766be821ba86b9c23dabe88eea292e797ae5a",
+        "merak-external-executor-2.0.0-SNAPSHOT-sources.jar": "9db9518a3cd6cfad8a729222711e0aaa0c3bb537d0e317d93d3b309e348ac714",
+        "merak-external-executor-2.0.0-SNAPSHOT-tests.jar": "e0d444c923ebfb875835d2b3cca4a8292483621959ed115fc04248f28ad6a26a",
+        "merak-external-executor-2.0.0-SNAPSHOT.jar": "18a126dbc4a9c3004f7df09e1a6ffbdbef4bed3bd676f88df01f8f2cbe27f926",
+        "merak-model-api-2.0.0-SNAPSHOT-javadoc.jar": "f8e9c765655a875f0fb3ae5a8eb7b37e34212fc802cac9e1a5fd8acc31ca39f9",
+        "merak-model-api-2.0.0-SNAPSHOT-sources.jar": "93ba58c9fedcc42c68edef1aae13f5dec5a15820429045918d7f59794df66f6a",
+        "merak-model-api-2.0.0-SNAPSHOT.jar": "9339d665c4f638cbc41339292929b7d958c29e05173ad35d82889012004d3da5",
+        "novelist-2.0.0-SNAPSHOT-javadoc.jar": "d12c22c24a1725a18b9891023a3cac59bee0d88c37cb27f6ea5ffccfe5ee8914",
+        "novelist-2.0.0-SNAPSHOT-sources.jar": "461f96f5f8d2b69e0125db7e5eb46da3ab4e063c2d1c8fee3ae5d72fb145ee4a",
+        "novelist-2.0.0-SNAPSHOT.jar": "9c5be49081e677c9779ca39ab1f593559caf9bfc27cfacfe301405d7c6b0688c"
+      },
+      "coverage": {}
+    },
+    {
+      "batch": "current-final-novelist-21",
+      "success": true,
+      "tests": {
+        "tests": 39,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "module_tests": {
+        "adapters/external-api": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "adapters/external-executor": {
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "adapters/model-api": {
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "examples/novelist": {
+          "tests": 24,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "actual_consumer_jar": null,
+      "source_changed": false,
+      "report_sha256": "c8dfcc9ed3b09477465349495d6a10219369c3cc181be6cd0f82d08d191aa66c",
+      "source_snapshot_sha256": "e6282a5764e1c7b95ea478cae0d76e3b7ede942fcd0902c4dabde3049cda472b",
+      "source_inputs_sha256": "387039e2d19932bda9827c2ae502dff6a1c6456c0e75a78e139aa2f9b31577b6",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "91a41f515c2b3eb34c5363ed1a48d27492d2748daf6094475e17cbd562f283f1",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "4e8df4e54b1fc3d742482255fe2c6c61874156d1cc71cebc1ba16d8bc530eb55",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "a62850beb934267ee52319e82bc40d135c480f3943bb0b4f66bd15c2b793da8c",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "92556b1ab583be3888ff8f054fc63dde9de4bb7390640312a4c8f4c4b5871874",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "3d160d6571c9c7d7e5672511c052f46fa0828414f4b471dd1dd1d9bde36b2062",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "e7b30ae7e2f06fcc9f56805c8725580558d9d6ed1e2aa3dfe61e9f0ef698dd45",
+        "merak-external-api-2.0.0-SNAPSHOT-javadoc.jar": "9c5772dd2a100b427741bf56e649f125ae27032c1cbbc3dcc14f395ba885ded2",
+        "merak-external-api-2.0.0-SNAPSHOT-sources.jar": "7a1ea87518edecc4df0b806ce72ae530954aa1d485fdb8d52c7ac52a6d3a9cae",
+        "merak-external-api-2.0.0-SNAPSHOT.jar": "cadd6192c43f892f98bcfce2f031aaba5393a1d5dc49f32a35b4776bc00649b8",
+        "merak-external-executor-2.0.0-SNAPSHOT-javadoc.jar": "f74b93391ee364ddb88b2e2d58f1abbac3d67cac29d56ed07ce20c49133df1e3",
+        "merak-external-executor-2.0.0-SNAPSHOT-sources.jar": "9db9518a3cd6cfad8a729222711e0aaa0c3bb537d0e317d93d3b309e348ac714",
+        "merak-external-executor-2.0.0-SNAPSHOT-tests.jar": "d17a975da772d1df290fae2e40361411f24ca5768cf1654fb465f65517c2a786",
+        "merak-external-executor-2.0.0-SNAPSHOT.jar": "5cc19ba28e70bcef2439e3346590638a3230449cd25431220196141d2d548a00",
+        "merak-model-api-2.0.0-SNAPSHOT-javadoc.jar": "0b1358910c7f063661bf77f0bb3a5bba4be79253d08385fd29f0f4b8199cb30a",
+        "merak-model-api-2.0.0-SNAPSHOT-sources.jar": "93ba58c9fedcc42c68edef1aae13f5dec5a15820429045918d7f59794df66f6a",
+        "merak-model-api-2.0.0-SNAPSHOT.jar": "1aa5b5e95ef61085e00ab8466dc5979cf336e2f1751e3db5a1613820f85dcdee",
+        "novelist-2.0.0-SNAPSHOT-javadoc.jar": "42f861127969e88d49c9f21bc82e2f9f3bff15f9c0b1cd1bebd0138cf32efb6a",
+        "novelist-2.0.0-SNAPSHOT-sources.jar": "461f96f5f8d2b69e0125db7e5eb46da3ab4e063c2d1c8fee3ae5d72fb145ee4a",
+        "novelist-2.0.0-SNAPSHOT.jar": "e12a9c123aa5081d8cc7bec0227be397821ac8068d4755a61df8b3cd656a7d72"
+      },
+      "coverage": {}
+    },
+    {
+      "batch": "current-final-adapters",
+      "success": true,
+      "tests": {
+        "stages": [
+          [
+            "core-adjacent-jdk17",
+            {
+              "tests": 172,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            }
+          ],
+          [
+            "adapters-jdk17",
+            {
+              "tests": 27,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            }
+          ],
+          [
+            "consumer-jdk17",
+            {
+              "tests": 25,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            }
+          ],
+          [
+            "core-adjacent-jdk21",
+            {
+              "tests": 172,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            }
+          ],
+          [
+            "adapters-jdk21",
+            {
+              "tests": 36,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            }
+          ],
+          [
+            "consumer-jdk21",
+            {
+              "tests": 25,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            }
+          ]
+        ]
+      },
+      "actual_consumer_jar": true,
+      "source_changed": false,
+      "report_sha256": "a8d12a959c8638307aae0866ad2ae2d869116cc15904a1e804f4c11d0e36c2fb",
+      "source_snapshot_sha256": "6d7669e02b53e0954cbafd19263b38fbcccdb8969c53d26703fd337619d3a21d",
+      "source_inputs_sha256": null,
+      "artifacts": {},
+      "coverage": null
+    }
+  ],
+  "limits": [
+    "核心双JDK各4554项、小说各39项、适配器包装器各172/27或36/25；各批次独立计数，不相加为能力数量。",
+    "当前回归覆盖单一Akka后端和现行完整功能；EXECUTOR、虚拟执行资源、多后端路由、全局ready队列容量及长期负载仍未验收。",
+    "当前测试没有调用付费模型。"
+  ]
+}

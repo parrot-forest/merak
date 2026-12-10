@@ -56,7 +56,8 @@ class AgentContractConsumerTest {
                 Set.of("read"),
                 ConfigurationSchema.anyObject(),
                 AgentLimits.defaults(),
-                policy);
+                policy,
+                java.util.Optional.empty());
     }
 
     private static void eventually(java.util.function.BooleanSupplier condition) {
@@ -162,7 +163,9 @@ class AgentContractConsumerTest {
                         Set.of(),
                         Set.of(),
                         ConfigurationSchema.anyObject(),
-                        AgentLimits.defaults());
+                        AgentLimits.defaults(),
+                        merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                        java.util.Optional.empty());
         try (var engine =
                 MerakEngine.createAndStart(MerakConfigurator.builder().workerThreads(1).build())) {
             var handle =
@@ -268,7 +271,9 @@ class AgentContractConsumerTest {
                         Set.of(),
                         Set.of(),
                         ConfigurationSchema.anyObject(),
-                        AgentLimits.defaults());
+                        AgentLimits.defaults(),
+                        merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                        java.util.Optional.empty());
         var published =
                 PublishedGraph.prepare("agent", "1", "handlers.1", AgentJobs.graph(definition));
         try (var engine = MerakEngine.createAndStart()) {
@@ -311,7 +316,9 @@ class AgentContractConsumerTest {
                         Set.of(),
                         Set.of(),
                         ConfigurationSchema.anyObject(),
-                        AgentLimits.defaults());
+                        AgentLimits.defaults(),
+                        merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                        java.util.Optional.empty());
         var graphs = new GraphRegistry();
         var graph = graphs.publish("agent", "1", "handlers.1", AgentJobs.graph(definition), null);
         var data = new org.h2.jdbcx.JdbcDataSource();
@@ -319,9 +326,11 @@ class AgentContractConsumerTest {
         try (var store = new merak.store.JdbcRunStore(data);
                 var engine =
                         MerakEngine.createAndStart(
-                                MerakConfigurator.builder().build(),
-                                new merak.ExtensionRegistry(),
-                                merak.store.DurabilityOptions.using(store, graphs))) {
+                                MerakConfigurator.builder().build().toBuilder()
+                                        .extensions(new merak.ExtensionRegistry())
+                                        .durability(
+                                                merak.store.DurabilityOptions.using(store, graphs))
+                                        .build())) {
             var failure =
                     assertThrows(
                             ExecutionException.class,

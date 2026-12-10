@@ -5,7 +5,7 @@ import merak.MerakEngine;
 import merak.api.*;
 import merak.core.dag.*;
 import merak.core.task.Task;
-import merak.core.task.TaskContext;
+import merak.api.MerakTaskContext;
 import merak.core.task.tasknode.SerialPipelineTaskNode;
 import merak.graph.*;
 import java.util.List;
@@ -18,7 +18,7 @@ public final class AsyncStrategyExample {
     private AsyncStrategyExample() {}
 
     public static class Begin extends MerakStrategyStartTask {
-        public void merakStrategyStartExecute(MerakTaskContext context) {
+        public void execute(MerakTaskContext context) {
             context.setOutput("seed", 21);
         }
     }
@@ -38,7 +38,7 @@ public final class AsyncStrategyExample {
             return "http";
         }
 
-        public boolean preStrategyExecute(TaskContext context) {
+        public boolean preExecute(MerakTaskContext context) {
             context.setOutputInteger("pre", 1);
             return true;
         }
@@ -52,7 +52,7 @@ public final class AsyncStrategyExample {
             return response;
         }
 
-        public void postStrategyExecute(TaskContext context) {
+        public void postExecute(MerakTaskContext context) {
             if (!Thread.currentThread().getName().startsWith("merak-worker-")
                     || context.getResultInteger("answer").get() != 42)
                 throw new IllegalStateException(
@@ -63,13 +63,13 @@ public final class AsyncStrategyExample {
     }
 
     public static class Tail extends MerakStrategyTask {
-        public boolean preMerakStrategyExecute(MerakTaskContext context) {
+        public boolean preExecute(MerakTaskContext context) {
             return true;
         }
 
-        public void postMerakStrategyExecute(MerakTaskContext context) {}
+        public void postExecute(MerakTaskContext context) {}
 
-        public void merakStrategyExecute(MerakTaskContext context) {
+        public void execute(MerakTaskContext context) {
             if (context.result().require("post", Integer.class) != 1)
                 throw new IllegalStateException("Tail ran before strategy post");
             context.setOutput("answer", context.result().require("answer", Integer.class));
@@ -77,7 +77,7 @@ public final class AsyncStrategyExample {
     }
 
     public static class End extends MerakStrategyEndTask {
-        public void merakStrategyEndExecute(MerakTaskContext context) {
+        public void execute(MerakTaskContext context) {
             context.setResult("answer", context.inputIsInteger(7, "answer").get());
         }
     }
@@ -136,7 +136,9 @@ public final class AsyncStrategyExample {
                             .addDeclaredTaskNode(
                                     begin,
                                     new StrategyNodeDeclaration(
-                                            "nodes-1", List.of(declaration(Begin.class, "begin"))),
+                                            "nodes-1",
+                                            List.of(declaration(Begin.class, "begin")),
+                                            merak.graph.NodeControls.defaults()),
                                     frozen -> {
                                         factories.incrementAndGet();
                                         return node(0, List.of(new Begin()));
@@ -147,7 +149,8 @@ public final class AsyncStrategyExample {
                                             "nodes-1",
                                             List.of(
                                                     declaration(Read.class, "read"),
-                                                    declaration(Tail.class, "tail"))),
+                                                    declaration(Tail.class, "tail")),
+                                            merak.graph.NodeControls.defaults()),
                                     frozen -> {
                                         factories.incrementAndGet();
                                         return node(
@@ -159,7 +162,9 @@ public final class AsyncStrategyExample {
                             .addDeclaredTaskNode(
                                     end,
                                     new StrategyNodeDeclaration(
-                                            "nodes-1", List.of(declaration(End.class, "end"))),
+                                            "nodes-1",
+                                            List.of(declaration(End.class, "end")),
+                                            merak.graph.NodeControls.defaults()),
                                     frozen -> {
                                         factories.incrementAndGet();
                                         return node(-1, List.of(new End()));
@@ -187,20 +192,25 @@ public final class AsyncStrategyExample {
                     ActorAgentGraph.builder()
                             .node("q", List.of(), () -> context -> context.setResult("quick", 7))
                             .build();
-            if (engine.submit(MerakJob.of("quick", quick)).await().getInteger("quick").get() != 7)
+            if (engine.submit(MerakJob.of("quick", quick))
+                            .await()
+                            .result()
+                            .get("quick", Integer.class)
+                            .get()
+                    != 7)
                 throw new IllegalStateException("Async strategy occupied the only worker");
             if (!engine.asyncOperationStatistics().inFlightByCategory().equals(Map.of("http", 1)))
                 throw new IllegalStateException("Strategy category was not admitted");
             response.complete(TaskOutcome.result(Values.of("answer", 42)));
             var result = handle.await();
             if (posts.get() != 1
-                    || result.getInteger("post").get() != 1
+                    || result.result().get("post", Integer.class).get() != 1
                     || (!json && factories.get() != 3)
                     || !handle.graphReference().orElseThrow().equals(publication.reference())
                     || handle.cleanupDiagnostics().recorded() != 0)
                 throw new IllegalStateException(
                         "Strategy lifecycle or publication contract failed");
-            return result.getInteger("answer").get();
+            return result.result().get("answer", Integer.class).get();
         }
     }
 

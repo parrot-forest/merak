@@ -7,11 +7,13 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import uuid
 import xml.etree.ElementTree as ET
 
 
-CORE_TESTS = "PublicApiCompatibilityTest,MerakEngineTest,UnifiedStrategyContractTest,AsyncTaskIntegrationTest,AgentRuntimeTest,NamedAgentGraphTest,DeadlineBudgetTest,RuntimeCheckpointMetadataTest,GraphDocumentContractTest,TaskCompositionContractTest"
+CORE_TESTS = "PublicApiContractTest,MerakEngineTest,UnifiedStrategyContractTest,AsyncTaskIntegrationTest,AgentRuntimeTest,NamedAgentGraphTest,DeadlineBudgetTest,RuntimeCheckpointMetadataTest,GraphDocumentContractTest,TaskCompositionContractTest"
 CONSUMER_TESTS = "ConsumerTest,AgentContractConsumerTest,PreparedAsyncConsumerTest,HttpModelConsumerTest,DurableAgentConsumerTest,TaskCompositionConsumerTest"
+JAVA21_TOOLS = frozenset({"ConcurrencyBaseline.java", "TaskScaleBaseline.java"})
 
 
 def digest(path):
@@ -37,6 +39,8 @@ def collect(directories, output):
 def main(args):
     root = Path(__file__).resolve().parents[1]
     output = args.output.resolve()
+    if output.is_relative_to(root):
+        raise ValueError("Raw verification evidence must be outside the checkout")
     output.mkdir(parents=True, exist_ok=False)
     maven = [args.maven, "-B", "-ntp", "-s", ".mvn/settings.xml",
              "-Dmaven.repo.local=" + str(args.repository.resolve())]
@@ -63,42 +67,54 @@ def main(args):
     try:
         for version, jdk in ((17, args.jdk17), (21, args.jdk21)):
             suffix = "-jdk" + str(version)
-            core = output / ("core" + suffix)
-            run("core" + suffix, maven + ["-Dmerak.build.directory=" + str(core),
-                "-Djacoco.skip=true", "-Dtest=" + CORE_TESTS, "clean", "install"], jdk,
-                [core / "surefire-reports"])
-            run("adapters" + suffix, maven + ["-f", "adapters/pom.xml", "clean", "install"], jdk,
-                [path / "target/surefire-reports" for path in sorted((root / "adapters").iterdir())
-                 if path.is_dir() and path.name not in ("consumer", "thread-benchmark")
-                 and not (version == 17 and path.name == "external-virtual")])
-            run("adapter-consumer" + suffix, maven + ["-f", "adapters/consumer/pom.xml", "clean", "verify"],
-                jdk, [root / "adapters/consumer/target/surefire-reports"])
-            consumer = output / ("consumer" + suffix)
-            run("existing-consumer" + suffix, maven + ["-f", "examples/consumer/pom.xml",
-                "-Dmerak.build.directory=" + str(consumer), "-Dtest=" + CONSUMER_TESTS,
-                "clean", "verify"], jdk, [consumer / "surefire-reports"])
-            novel = output / ("novelist" + suffix)
-            run("novelist" + suffix, maven + ["-f", "examples/novelist/pom.xml",
-                "-Dnovelist.build.directory=" + str(novel), "clean", "verify"],
-                jdk, [novel / "surefire-reports"])
+            build = "target-formatting-" + uuid.uuid4().hex[:16]
+            reactor = maven + ["-Dmerak.build.output=" + build,
+                               "-Dmerak.coverage.skip=true", "-Dmerak.tests.required=false",
+                               "-Dsurefire.failIfNoSpecifiedTests=false"]
+            core = root / "modules/runtime-core" / build
+            run("core" + suffix, reactor + ["-pl", "modules/runtime-conformance", "-am",
+                "-Dtest=" + CORE_TESTS, "install"], jdk,
+                [root / "modules/runtime-conformance" / build / "surefire-reports"])
+            adapter_modules = ["adapters/" + name for name in
+                ("external-api", "external-executor", "model-api", "spring-ai", "langchain4j", "agentscope")]
+            if version == 21:
+                adapter_modules.append("adapters/external-virtual")
+            run("adapters" + suffix, reactor + ["-pl", ",".join(adapter_modules), "-am", "install"],
+                jdk, [root / module / build / "surefire-reports" for module in adapter_modules])
+            run("adapter-consumer" + suffix, reactor + ["-f", "adapters/consumer/pom.xml", "verify"],
+                jdk, [root / "adapters/consumer" / build / "surefire-reports"])
+            run("existing-consumer" + suffix, reactor + ["-pl", "examples/consumer", "-am",
+                "-Dtest=" + CONSUMER_TESTS, "verify"], jdk,
+                [root / "examples/consumer" / build / "surefire-reports"])
+            run("novelist" + suffix, reactor + ["-pl", "examples/novelist", "-am", "verify"],
+                jdk, [root / "examples/novelist" / build / "surefire-reports"])
             classpath_file = output / ("core" + suffix + "-classpath.txt")
-            run("tool-classpath" + suffix, maven + ["dependency:build-classpath",
+            run("tool-classpath" + suffix, reactor + ["-f", "modules/runtime-conformance/pom.xml",
+                "dependency:build-classpath", "-Dmdep.includeScope=test",
                 "-Dmdep.outputFile=" + str(classpath_file)], jdk)
-            classpath = os.pathsep.join([str(core / "classes"), str(core / "test-classes"),
-                                        classpath_file.read_text().strip()])
+            novel_classpath = output / ("novelist" + suffix + "-classpath.txt")
+            run("novelist-tool-classpath" + suffix, reactor + ["-f", "examples/novelist/pom.xml",
+                "dependency:build-classpath", "-Dmdep.includeScope=test",
+                "-Dmdep.outputFile=" + str(novel_classpath)], jdk)
+            classpath = os.pathsep.join([str(core / "classes"),
+                str(root / "modules/runtime-conformance" / build / "test-classes"),
+                str(root / "examples/novelist" / build / "classes"),
+                str(root / "examples/novelist" / build / "test-classes"),
+                classpath_file.read_text().strip(), novel_classpath.read_text().strip()])
             tool_sources = [str(path.relative_to(root)) for path in sorted((root / "tools").glob("*.java"))
-                            if path.name != "JavaLexicalFingerprint.java"]
-            run("tools-compile" + suffix, [str(jdk / "bin/javac"), "-proc:none", "--release", "17",
+                            if path.name != "JavaLexicalFingerprint.java"
+                            and (version >= 21 or path.name not in JAVA21_TOOLS)]
+            report.setdefault("tool_compilation", []).append(dict(jdk=version, release=version,
+                sources=tool_sources, requires_java21=sorted(JAVA21_TOOLS)))
+            run("tools-compile" + suffix, [str(jdk / "bin/javac"), "-proc:none", "--release", str(version),
                 "-cp", classpath, "-d", str(output / ("tools" + suffix)), *tool_sources], jdk)
             run("scanner-compile" + suffix, [str(jdk / "bin/javac"), "--add-exports",
                 "jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED", "--add-exports",
                 "jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED", "-d",
                 str(output / ("tools" + suffix)), "tools/JavaLexicalFingerprint.java"], jdk)
-            run("persistence-spike-compile" + suffix,
-                maven + ["-f", "tools/persistence-spike/pom.xml", "clean", "test-compile"], jdk)
             if version == 21:
                 run("thread-benchmark-compile" + suffix,
-                    maven + ["-f", "adapters/thread-benchmark/pom.xml", "clean", "test-compile"], jdk)
+                    reactor + ["-f", "adapters/thread-benchmark/pom.xml", "test-compile"], jdk)
         report["success"] = True
     finally:
         report["finished_at"] = datetime.now(timezone.utc).isoformat()

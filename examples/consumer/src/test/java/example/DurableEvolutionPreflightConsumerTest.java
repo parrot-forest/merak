@@ -240,7 +240,8 @@ class DurableEvolutionPreflightConsumerTest {
                                         leaf,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 new Leaf());
         var first =
                 Values.copyOf(
@@ -293,7 +294,11 @@ class DurableEvolutionPreflightConsumerTest {
                                                         1,
                                                         "nodes",
                                                         List.of(first.asMap(), second.asMap())))),
-                                Values.empty());
+                                Values.empty(),
+                                null,
+                                null,
+                                merak.api.GraphEvolutionRequest.FailurePolicy.FAIL_NODE,
+                                null);
         ReconcilingModelClient model =
                 new ReconcilingModelClient() {
                     @Override
@@ -366,7 +371,9 @@ class DurableEvolutionPreflightConsumerTest {
                                 Set.of(),
                                 Set.of("graph.execute"),
                                 ConfigurationSchema.anyObject(),
-                                AgentLimits.defaults())
+                                AgentLimits.defaults(),
+                                merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                                java.util.Optional.empty())
                         .withGraphPolicy(AgentGraphPolicy.of(policy).withAuthorization(permission));
         var graphs = new GraphRegistry();
         var originalGraph = AgentJobs.graph(definition);
@@ -397,9 +404,10 @@ class DurableEvolutionPreflightConsumerTest {
             GraphEvolutionUsage usage;
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle =
                         await(
                                 engine.submitDurable(
@@ -428,13 +436,15 @@ class DurableEvolutionPreflightConsumerTest {
             int initialPermissions = permissions.size();
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(
-                                    store,
-                                    scenario.equals("missingGraph")
-                                            ? new GraphRegistry()
-                                            : graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(
+                                            DurabilityOptions.using(
+                                                    store,
+                                                    scenario.equals("missingGraph")
+                                                            ? new GraphRegistry()
+                                                            : graphs))
+                                    .build())) {
                 var failure =
                         assertInstanceOf(
                                 DurabilityException.class,
@@ -478,9 +488,10 @@ class DurableEvolutionPreflightConsumerTest {
             for (int takeover = 0; takeover < 2; takeover++)
                 try (var engine =
                         MerakEngine.createAndStart(
-                                config,
-                                new ExtensionRegistry(),
-                                DurabilityOptions.using(store, graphs))) {
+                                config.toBuilder()
+                                        .extensions(new ExtensionRegistry())
+                                        .durability(DurabilityOptions.using(store, graphs))
+                                        .build())) {
                     var handle = await(engine.resume(id));
                     var wait = waiting(handle);
                     assertEquals(published.reference(), handle.graphReference().orElseThrow());

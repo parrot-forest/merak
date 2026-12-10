@@ -140,7 +140,8 @@ class RecoveryRecordConsumerTest {
                                         reference,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.WRITE,
-                                        TaskDescriptor.Recovery.RECONCILE),
+                                        TaskDescriptor.Recovery.RECONCILE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 factory);
         var policy =
                 GraphEvolutionPolicy.builder(tasks, "handlers.1")
@@ -168,9 +169,10 @@ class RecoveryRecordConsumerTest {
             if (recovering)
                 try (var engine =
                         MerakEngine.createAndStart(
-                                config,
-                                new ExtensionRegistry(),
-                                DurabilityOptions.using(store, graphs))) {
+                                config.toBuilder()
+                                        .extensions(new ExtensionRegistry())
+                                        .durability(DurabilityOptions.using(store, graphs))
+                                        .build())) {
                     var handle =
                             engine.submitDurable(job)
                                     .toCompletableFuture()
@@ -185,9 +187,10 @@ class RecoveryRecordConsumerTest {
             store.armed = true;
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var submission =
                         (recovering ? engine.resume(id) : engine.submitDurable(job))
                                 .toCompletableFuture();
@@ -264,7 +267,8 @@ class RecoveryRecordConsumerTest {
                                         reference,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 factory);
         var policy =
                 GraphEvolutionPolicy.builder(registry, "handlers.1")
@@ -302,9 +306,10 @@ class RecoveryRecordConsumerTest {
                 entered.set(new CompletableFuture<>());
                 try (var engine =
                         MerakEngine.createAndStart(
-                                config,
-                                new ExtensionRegistry(),
-                                DurabilityOptions.using(store, graphs))) {
+                                config.toBuilder()
+                                        .extensions(new ExtensionRegistry())
+                                        .durability(DurabilityOptions.using(store, graphs))
+                                        .build())) {
                     var handle =
                             (turn == 0
                                             ? engine.submitDurable(
@@ -339,9 +344,10 @@ class RecoveryRecordConsumerTest {
             }
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 entered.set(new CompletableFuture<>());
                 var handle = engine.resume(id).toCompletableFuture().get(7, TimeUnit.SECONDS);
                 var result = handle.completion().toCompletableFuture().get(7, TimeUnit.SECONDS);

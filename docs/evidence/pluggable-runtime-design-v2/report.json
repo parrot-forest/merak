@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-07T10:48:55.400832+00:00",
+  "success": true,
+  "scope": "仅验收方案修订2、允许破坏旧API的执行原则及任务验收调整；不验收生产实现或代码清理。",
+  "scope_revision": "merak-20261207-pluggable-runtime-v2-clean-contract",
+  "verified_task_ids": [
+    "T18-01"
+  ],
+  "supersedes_batch": "pluggable-runtime-design",
+  "supersession_reason": "用户明确撤销旧API/实现向后兼容要求，要求单一干净实现。原报告及快照仅作为历史证据保留。",
+  "implementation_tasks_not_started": 23,
+  "implementation_remaining_person_days": [
+    45,
+    75
+  ],
+  "checks": [
+    {
+      "name": "24项任务的标题/状态/依赖/实施/验证/退出一致",
+      "passed": true
+    },
+    {
+      "name": "203项范围与依赖无环",
+      "passed": true
+    },
+    {
+      "name": "实施剩余45–75人日核对",
+      "passed": true
+    },
+    {
+      "name": "中文文档链接及交付文本检查",
+      "passed": true
+    },
+    {
+      "name": "旧兼容门禁已撤销并增加删除验收",
+      "passed": true
+    },
+    {
+      "name": "节点Actor与执行资源分层明确",
+      "passed": true
+    },
+    {
+      "name": "历史报告与设计快照摘要保持",
+      "passed": true
+    },
+    {
+      "name": "原方案绑定的六个生产Java输入未修改",
+      "passed": true
+    }
+  ],
+  "documents": {
+    "docs/PLUGGABLE-RUNTIME-DESIGN.md": "3264ae8578910cfc44373e9116963830388db09773ba36ed62edee0bfddb5f0f",
+    "docs/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md": "7d3ce1a32e86effdca8cdf9359f5afd58e09a1068ff9821ee95af8a5842e7695"
+  },
+  "input_snapshots": {
+    "docs/evidence/pluggable-runtime-design-v2/input-snapshot/PLUGGABLE-RUNTIME-DESIGN.md": "3264ae8578910cfc44373e9116963830388db09773ba36ed62edee0bfddb5f0f",
+    "docs/evidence/pluggable-runtime-design-v2/input-snapshot/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md": "7d3ce1a32e86effdca8cdf9359f5afd58e09a1068ff9821ee95af8a5842e7695"
+  },
+  "task_contract": {
+    "path": "docs/evidence/pluggable-runtime-design-v2/task-contract.json",
+    "sha256": "118aa0f9c8f086bca94a91a5c3c200113602a843fd24e0e902d9eafb5e2e7f29"
+  },
+  "prior_tracker_selftest": {
+    "report": "docs/evidence/pluggable-runtime-design/tracker-selftest.json",
+    "sha256": "3a49f86fe989e947f97f1d59b4f631c70f8ed1f31fb5aa65be83cf5dc7a49bd2",
+    "tests": 21,
+    "success": true,
+    "note": "追踪工具未修改，沿用同日已执行自测；本次另做项目数据及设计校验。"
+  },
+  "limitations": [
+    "没有修改生产Java或执行旧实现删除；后续23项实施均未开始。",
+    "没有重跑核心、模型或压力测试，不将方案通过当实现通过。",
+    "旧源码/二进制/配置/持久格式兼容已撤销；现有必要功能与可靠性覆盖仍需迁入新合同。"
+  ]
+}

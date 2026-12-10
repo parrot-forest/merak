@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "整个派发期间续跑压力代际与当前图格式断言",
+  "validations": [
+    {
+      "batch": "dispatch-pressure-formats-v1-17",
+      "success": true,
+      "tests": {
+        "tests": 121,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "f250fde154aa9e6db15fd3d7765e9942dea4902476b69e18ced17e08ff5cafea",
+      "log_sha256": "b2c6902b58a9e2c040e3d4f1ce9d36a03af9019fb8f0dbc345fe647a92ccfded",
+      "source_inputs_sha256": "a1e6b9e211c6112d11358a678c9fe264f7054a0d420490a6f8414cbd7694a6fe",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "c0f46e1250b3f0b5ee50d539f777ffbe180dc37d0009fff6d2491d60826ea1de",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "4778e27dd10ceec54c4064678a1c0541ed537ae2b7f59808fa921d63c5906665",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "a48aa1fd1ed813858755057200e973c7ec3e70dce1e43d1434a9751b84b54757",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "fcf7370ba9a976ba968c8003b5be2924083668c85e757620232ffa17ebdae071",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "1bd91b78e4d623b932e02ec9e9d2956bc05b48ef9a838161c96fc8b65936d1f7",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "6e6a07bb27b2e7567c4da11a93ed379ba41dc5da40061913bea001b0094eee1f",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "d4e52bcc2e898cb89a7d55a40e0e4d668ced3f34de660556e12c1894738dee0d"
+      },
+      "actual_consumer_jar": null,
+      "report_integrity_problems": null
+    },
+    {
+      "batch": "dispatch-pressure-formats-v1-21",
+      "success": true,
+      "tests": {
+        "tests": 121,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "9234a23271e00eb23dc19b0ef9871e56307b2d4ee9f91839aa5e6dcbdc2aeb2e",
+      "log_sha256": "69de7715691acee7a28da3ca4535fb174a327032fd683f16e41161dc91e6e367",
+      "source_inputs_sha256": "a1e6b9e211c6112d11358a678c9fe264f7054a0d420490a6f8414cbd7694a6fe",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "63774415985adac9768c48cbecffbafd5c7e63821650851b1f0f692aa3d51510",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "cce313fe1f3bfb4d2bb91435a92cab28568c8cee7eebc1701c2a1506d690c46c",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "aed1d01d0da40d91d7d09ceac79ceb9ac7364a59f931e5b0d9685212a7dcc4c6",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "38ee7d9c431a6c6fe2de814aaf43b6bd68c6ecf87c4f269ff66bb86476dadcb1",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "e8bc3af1ceac50e388ae06dd052fd6607a49bb9638c87e020e8e92ff180e7f88",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "55cdfcc6f6ce9a10702928244016f04cadab1fe18da81e1af8704a577c70549a",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "c318a7f27e8c4311dc48e2078a7b8dade2907e380b7eaae5ca066ddead3b450c"
+      },
+      "actual_consumer_jar": null,
+      "report_integrity_problems": null
+    }
+  ],
+  "findings": [
+    "不无条件重试全部执行器拒绝；续跑开始或撤回也递增代际，覆盖offer期间短暂出现后消失的压力。",
+    "原GraphPlan5至9摘要对照保留，当前参考摘要按15计算；原P9输入不变且INVALID_CHECKPOINT前零claim/任务构造。"
+  ],
+  "limits": [
+    "限定证据不关闭G1或总目标；不同候选的测试数不累计。",
+    "全部原始失败、日志、XML、源码ZIP与实际制品保留本地归档。"
+  ]
+}

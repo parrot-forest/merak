@@ -264,7 +264,11 @@ public class GeneratedToolCrashConsumerTest {
                                         1,
                                         "nodes",
                                         nodes.stream().map(Values::asMap).toList()))),
-                Values.empty());
+                Values.empty(),
+                null,
+                null,
+                merak.api.GraphEvolutionRequest.FailurePolicy.FAIL_NODE,
+                null);
     }
 
     private record Fixture(GraphRegistry graphs, MerakJob job, Provider provider) {}
@@ -329,7 +333,8 @@ public class GeneratedToolCrashConsumerTest {
                         1,
                         3,
                         Set.of("write"),
-                        true);
+                        true,
+                        merak.agent.CancellationCapability.REQUEST_ONLY);
         var model =
                 new ReconcilingModelClient() {
                     @Override
@@ -409,7 +414,9 @@ public class GeneratedToolCrashConsumerTest {
                                 Set.of(TOOL),
                                 Set.of("write"),
                                 ConfigurationSchema.anyObject(),
-                                limits)
+                                limits,
+                                merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                                java.util.Optional.empty())
                         .withGraphPolicy(
                                 AgentGraphPolicy.of(policy, Map.of(EXPOSED, TOOL))
                                         .withAuthorization(
@@ -554,9 +561,12 @@ public class GeneratedToolCrashConsumerTest {
                     var store = new JdbcRunStore(source(directory));
                     var engine =
                             MerakEngine.createAndStart(
-                                    CONFIG,
-                                    new ExtensionRegistry(),
-                                    DurabilityOptions.using(store, fixture.graphs()))) {
+                                    CONFIG.toBuilder()
+                                            .extensions(new ExtensionRegistry())
+                                            .durability(
+                                                    DurabilityOptions.using(
+                                                            store, fixture.graphs()))
+                                            .build())) {
                 var saved = store.load(id).orElseThrow();
                 assertEquals(saved.graph(), fixture.job().graphReference().orElseThrow());
                 var handle = await(engine.resume(id));
@@ -669,9 +679,11 @@ public class GeneratedToolCrashConsumerTest {
                 var store = new JdbcRunStore(source(directory));
                 var engine =
                         MerakEngine.createAndStart(
-                                CONFIG,
-                                new ExtensionRegistry(),
-                                DurabilityOptions.using(store, fixture.graphs()))) {
+                                CONFIG.toBuilder()
+                                        .extensions(new ExtensionRegistry())
+                                        .durability(
+                                                DurabilityOptions.using(store, fixture.graphs()))
+                                        .build())) {
             var handle = await(engine.submitDurable(fixture.job()));
             drive(handle, directory, nonce, window, true);
             new CountDownLatch(1).await();

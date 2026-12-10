@@ -110,7 +110,9 @@ class ReferenceToolTest {
                             Set.of(NovelTools.SEARCH),
                             Set.of("novel.tools"),
                             ConfigurationSchema.anyObject(),
-                            AgentLimits.defaults());
+                            AgentLimits.defaults(),
+                            merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                            java.util.Optional.empty());
             var handle =
                     engine.submit(
                             AgentJobs.job("research", definition, AgentInput.goal("research")));

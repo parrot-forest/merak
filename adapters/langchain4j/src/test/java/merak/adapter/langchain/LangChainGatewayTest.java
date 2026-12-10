@@ -55,7 +55,9 @@ class LangChainGatewayTest {
                             Set.of(),
                             Set.of(),
                             ConfigurationSchema.anyObject(),
-                            AgentLimits.defaults());
+                            AgentLimits.defaults(),
+                            merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                            java.util.Optional.empty());
             var result =
                     engine.submit(AgentJobs.job("langchain", definition, AgentInput.goal("test")))
                             .completion()
@@ -95,7 +97,21 @@ class LangChainGatewayTest {
                             List.of(),
                             List.of(),
                             100,
-                            100);
+                            100,
+                            merak.graph.ConfigurationSchema.anyObject(),
+                            new merak.agent.AgentUsage(
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    false),
+                            0,
+                            0,
+                            merak.api.Values.empty());
             assertThrows(
                     ExecutionException.class,
                     () ->

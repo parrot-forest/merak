@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "首次STOP快照与本地/SDK结算竞争",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "ordinary-stop-controlled-green-17",
+      "success": true,
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "d2a569cc9802599cc00a822580407033417d77554c856d52a606b2b762cfc383",
+      "source_inputs_sha256": "b0df50d7e9dd2ba40a8b6f1b1c231e959195842673a8cc6668208c938af05e68",
+      "log_sha256": "12f8f1f9f7caddf9ce826dbafb2e1f5815d70c3d3c8d325cf10d3698e289abc0",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "b27e97844078190ae0c761179045fa9c07c0e63687e2c44b385aa41285472324",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "c7a4b47fca734d15a251fedc02252c348eabe3dc15cc1816afcc146d3aee078e",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "1fd46b5bcc76cda0cd5b0add74b04548eeda2befef9e7d58ff730f76e80cf290",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "a4691701d2c99b9c844c3d8139fae3a6ed73709a30b253bc71b91a8640aac390",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "63af4dcb989e09d60410f389c50bb48b0fad5ed39c809fa2377fa6fab3f1be52",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "52224008e7d3b380a4c8747491908458970ff5dacd9d007b9a3208f99b4984fb",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "d2dd459d5361f1c6cf19b3aff6079790a90be538773a7f2765b43453dded115e"
+      }
+    },
+    {
+      "batch": "ordinary-stop-controlled-green-21",
+      "success": true,
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "b59191bc929c5a79e24f7f610d60034bfe5e82b91d2f7fcd28f9c87634e92749",
+      "source_inputs_sha256": "56f61813cceeb443bda98f98dbaa73186e6592d222bb26ec4c3f9df3ac5ad2fa",
+      "log_sha256": "70c5f94100dfc06382af24a4521320c2b88e42ea6abecb3ac6d8f273c7964b8e",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "73c88e99a6b3adb13201b53259a6598b38bec9ac0f368a1deda6246001f997e7",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "5812b208ce80baab5e45b07f9956b5db76c1c11b3780bb9c6c4ebd95998c9c4c",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ab17456ca50199370a758704b28e0ac6ecfd7ddd79fe46ed320846e22af690ed",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "cce68612beae35c90273e3e2ee394eec669f544223ca54cbe105166179c7772b",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "511681c95683f73819227ed8932eed49c8c02c00852486d05d2f38b48112a711",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "50f1eec363ea6d0f46ad5fdaa6476874f5f0d234cc0691e934ba373e7c3407f6",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "a7d0a50b84642cdf3097ad8877343f3e4a10fc072a00732114d71917df8f2630"
+      }
+    },
+    {
+      "batch": "stop-snapshot-expanded-17",
+      "success": true,
+      "tests": {
+        "tests": 572,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "c8343d43d6a7937fb9f711c94dc529306c3a43e5f35fe91424a16cb48970ee67",
+      "source_inputs_sha256": "434fb100b95206ebeb0cc0083bf27b9b0424e15fd9405f4c4bfc692750a79487",
+      "log_sha256": "3310a0eab2b9548337d29420eb4c7641da536f6898b63e34747b84c34b6b13ca",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "e4c95558a8df42b99924169bcbc353d46179e246953ca698c7b608c664ea1744",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "9624d7c94dc67d8c278751a4e0e4fee40bb00f26aea3256121bdeea5ebde8fe6",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "c5a33cc5cffe844f1224cb69b5b9a6d42d87c52f4d2a562e9b6fb98154e65bc4",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "a10e9be389b4eaa2b87736ec0b2bcdee7ebcec46873f9952a2821f6821d3c0eb",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "a9c80b5408c33447268fe84954a826d3f2cee270b8b28e502e767b0d06287acd",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "a06c5db85c074184413d2f6fc8e77a30550fb56261d5c566ab6449aa4f9d8a6c",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "aaad248feaa6c8704be37d9ff9f2f917e2dba9f81eb688f5ea532fe6226936cf"
+      }
+    },
+    {
+      "batch": "stop-snapshot-expanded-21",
+      "success": true,
+      "tests": {
+        "tests": 572,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "ff9b7fb19691f852eb996cc3435cfda159b255625751c936f122618ea5a59c57",
+      "source_inputs_sha256": "d55e697d4ec755730efc1813d7c8bb603b3325eb2d9dc167be0bd2ce5348106b",
+      "log_sha256": "38eb42b58c6f318dedb82f06cdc28a5bbba331e1c964212fdce8e4ddb0fa60e6",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "686e581be6f0c85c8acea0fe5f785ebb9e3e9d8d83303e39f797128f9a05d7ba",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "057110ec6e4f854de9e575491b1d8e387ee13f2ec53a0100a07e58e202acb360",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "864753bf385042c2f2eecbb1e0a591afc3d5af1572e7d4e86793c8b5539d604e",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "ddbe152e2060577ab988a4804d12c9513c78e8165a5539f87ee5fd1e1f022f80",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "a1a73376a85608e195a65381d94208d6d7aa1e000f035cbf18d226e7713b63c9",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "a06c5db85c074184413d2f6fc8e77a30550fb56261d5c566ab6449aa4f9d8a6c",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "6f5564345a47eee77580586cf6a7008e667a80a7f6e49c53b6430a03a2efffe5"
+      }
+    }
+  ],
+  "findings": [
+    "复用AttemptEffectCheckpoint.Entry的真实不可变事实和编码，删除确认后重新读取活跃Lease的路径，不靠捕获异常重试或缺省填充通过。",
+    "增加SDK在捕获后结算的不可变快照合同；停止证明与pending编码始终使用原同一快照。",
+    "同时删除内部策略展开容器的无行为外层pre/post调用，仅实际任务参与唯一生命周期。"
+  ],
+  "limits": [
+    "诊断源码中的调度闸门与异常栈仅存在独立本地诊断目录，未进入生产源码。",
+    "不关闭G1；后续停止准入一致收敛及最终完整同候选回归仍待。",
+    "原Java21完整失败没有底层STATE栈；已证明同一路径的一条真实竞争缺陷，不能据诊断排除其它失败路径。"
+  ]
+}

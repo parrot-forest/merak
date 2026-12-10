@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "scope": "取消能力与操作身份首轮失败原件",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "explicit-cancellation-v2-17",
+      "report_sha256": "535cbccb6b4987f36b2d8ccc7c5e6148cf42314e24e6352aa8fcdb1ff06b6bb1",
+      "success": false,
+      "tests": {
+        "tests": 204,
+        "failures": 2,
+        "errors": 24,
+        "skipped": 0
+      },
+      "exit_code": 1,
+      "timed_out": false,
+      "test_backend": "AKKA",
+      "test_execution": "PLATFORM",
+      "source_changed": false,
+      "source_inputs_sha256": "43e234d49dd1f1315f8a6e4e18f9ac68a466b4e69cdc348fbc18b0fe644226b3",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "43f96aeaab074fcd27e781060028829f3db89c092ad89cb2cf4bacf7b3b0e44f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "1094e3f4178586519359644d03163532ad1e5d70a32efe8d24874b391781e893",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "5b6aabe6ad5831812ba5ae8e9a55ef654a8307be740bcdb97b856c3b6a1543f4",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      }
+    }
+  ],
+  "findings": [
+    "模型默认REQUEST_ONLY，工具取消能力必需声明；只有明确CONFIRMABLE且已取消的实际调用接受停止确认。",
+    "操作身份统一含零代际的operation.v2，会话正式版本7；恢复前置校验和读写共用版本常量，旧1至6在SDK调用前拒绝。",
+    "Java17的222项与Java21的228项绑定不同测试来源；后者增加六个旧会话前置拒绝用例，不累计测试数或充完整双JDK验收。"
+  ],
+  "limits": [
+    "全部原始成功、失败、源码ZIP、实际JAR及XML本地保留。",
+    "完整Actor、所有业务组合、适配器和SDK强杀仍须同候选验收。"
+  ]
+}

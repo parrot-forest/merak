@@ -72,15 +72,83 @@ public final class RuntimeQualification {
                 null);
         engine =
                 MerakEngine.createAndStart(
-                        MerakConfigurator.builder()
-                                .workerThreads(4)
-                                .queueCapacity(512)
-                                .maxActiveJobs(64)
-                                .maxMaterializedNodes(128)
-                                .eventHistoryCapacity(64)
-                                .build(),
-                        new ExtensionRegistry(),
-                        DurabilityOptions.using(store, graphs));
+                        QualificationRuntime.configure(
+                                MerakConfigurator.builder()
+                                        .workerThreads(4)
+                                        .queueCapacity(512)
+                                        .maxActiveJobs(64)
+                                        .maxMaterializedNodes(128)
+                                        .eventHistoryCapacity(64)
+                                        .build()
+                                        .toBuilder()
+                                        .extensions(new ExtensionRegistry())
+                                        .durability(DurabilityOptions.using(store, graphs))
+                                        .build()));
+        QualificationRuntime.record(report, engine);
+        var configuration = engine.configuration();
+        report.put(
+                "resource_contract",
+                Map.ofEntries(
+                        Map.entry("heap_bytes", Runtime.getRuntime().maxMemory()),
+                        Map.entry("cpu_budget", Runtime.getRuntime().availableProcessors()),
+                        Map.entry("max_active_runs", configuration.maxActiveJobs()),
+                        Map.entry(
+                                "max_nodes",
+                                List.of(
+                                        configuration.maxNodesPerRun(),
+                                        configuration.maxAdmittedNodes(),
+                                        configuration.maxMaterializedNodes())),
+                        Map.entry("worker_threads", configuration.workerThreads()),
+                        Map.entry(
+                                "max_async_operations", configuration.maxInFlightAsyncOperations()),
+                        Map.entry("remote_concurrency", sdk.getCorePoolSize()),
+                        Map.entry("history_capacity", configuration.eventHistoryCapacity()),
+                        Map.entry("storage_mode", "H2_FILE"),
+                        Map.entry(
+                                "coordination_threads",
+                                configuration.runtime().coordinationThreads()),
+                        Map.entry(
+                                "timer_threads",
+                                Map.of(
+                                        "backend_budget",
+                                        1,
+                                        "async_control_budget",
+                                        1,
+                                        "sdk_budget",
+                                        1)),
+                        Map.entry(
+                                "queue_limits",
+                                List.of(
+                                        configuration.queueCapacity(),
+                                        configuration.compilerQueueCapacity(),
+                                        configuration.cancellationQueueCapacity(),
+                                        configuration.callbackQueueCapacity(),
+                                        configuration.completionQueueCapacity(),
+                                        configuration.observerQueueCapacity(),
+                                        configuration.runtime().mailboxCapacity(),
+                                        configuration.runtime().controlCellCapacity())),
+                        Map.entry(
+                                "support_threads",
+                                List.of(
+                                        configuration.compilerThreads(),
+                                        configuration.cancellationThreads(),
+                                        configuration.callbackThreads(),
+                                        configuration.completionThreads(),
+                                        configuration.observerThreads())),
+                        Map.entry(
+                                "payload_limits",
+                                Map.of("max_event_bytes", configuration.maxEventBytes())),
+                        Map.entry("permission_policy", "fixture-explicit-read-tool-allowlist"),
+                        Map.entry(
+                                "budget_limits",
+                                "fixture-AgentLimits-defaults-with-5-second-deadline"),
+                        Map.entry(
+                                "retention_policy",
+                                Map.of(
+                                        "attempts",
+                                        configuration.maxRetainedAttemptRecords(),
+                                        "events",
+                                        configuration.eventHistoryCapacity()))));
         fixtures();
         sdk.setRemoveOnCancelPolicy(true);
         THREADS.setThreadAllocatedMemoryEnabled(true);
@@ -98,6 +166,10 @@ public final class RuntimeQualification {
                         "futures",
                         256,
                         "actor_cells",
+                        64,
+                        "control_cells",
+                        64,
+                        "executor_carriers",
                         64,
                         "handles",
                         16,
@@ -119,7 +191,8 @@ public final class RuntimeQualification {
                         new TaskReference(name, "1"),
                         ConfigurationSchema.anyObject(),
                         TaskDescriptor.Effect.PURE,
-                        TaskDescriptor.Recovery.REPLAY_SAFE);
+                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                        merak.graph.TaskDescriptor.StopContract.NONE);
         return new TaskRegistry()
                 .registerVersion(descriptor, ignored -> factory.get())
                 .bind(descriptor.reference(), Values.empty());
@@ -141,15 +214,15 @@ public final class RuntimeQualification {
 
     public static final class Strategy extends MerakStrategyTask {
         @Override
-        public boolean preMerakStrategyExecute(MerakTaskContext context) {
+        public boolean preExecute(MerakTaskContext context) {
             return true;
         }
 
         @Override
-        public void postMerakStrategyExecute(MerakTaskContext context) {}
+        public void postExecute(MerakTaskContext context) {}
 
         @Override
-        public void merakStrategyExecute(MerakTaskContext context) {
+        public void execute(MerakTaskContext context) {
             context.setOutput("value", 42);
             context.setResult("answer", 42);
         }
@@ -238,7 +311,8 @@ public final class RuntimeQualification {
                                         "items",
                                         child,
                                         FanOutLimits.defaults(),
-                                        FanOutDefinition.FailurePolicy.FAIL_FAST),
+                                        FanOutDefinition.FailurePolicy.FAIL_FAST,
+                                        merak.graph.FanOutDefinition.ResultMode.AGGREGATE),
                                 () ->
                                         context ->
                                                 context.requestFanOut(
@@ -287,7 +361,9 @@ public final class RuntimeQualification {
                                         context ->
                                                 context.requestLoop(
                                                         new LoopRequest(
-                                                                "rounds", Values.of("n", 0))))
+                                                                "rounds",
+                                                                Values.of("n", 0),
+                                                                java.util.Optional.empty())))
                         .node(
                                 "tail",
                                 List.of("loop"),
@@ -316,7 +392,8 @@ public final class RuntimeQualification {
                         2,
                         0,
                         Set.of("read"),
-                        false);
+                        false,
+                        merak.agent.CancellationCapability.REQUEST_ONLY);
         var tools =
                 new ToolRegistry()
                         .register(
@@ -354,7 +431,9 @@ public final class RuntimeQualification {
                         Set.of(tool.reference()),
                         Set.of("read"),
                         ConfigurationSchema.anyObject(),
-                        limits);
+                        limits,
+                        merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                        java.util.Optional.empty());
         fixtures.put("agent", () -> AgentJobs.job("agent", definition, AgentInput.goal("answer")));
     }
 
@@ -371,7 +450,8 @@ public final class RuntimeQualification {
     }
 
     private MerakJobResult finish(JobHandle handle, String fixture) throws Exception {
-        var result = handle.completion().toCompletableFuture().get(15, TimeUnit.SECONDS);
+        QualificationRuntime.verify(handle);
+        var result = QualificationRuntime.await(handle, engine);
         check(
                 result.isSucceed(),
                 fixture
@@ -384,7 +464,7 @@ public final class RuntimeQualification {
                         ? AgentResult.from(result.result())
                                 .output()
                                 .require("answer", Integer.class)
-                        : result.getInteger("answer").get();
+                        : result.result().get("answer", Integer.class).get();
         check(answer == 42, "Wrong result: " + fixture);
         runs++;
         return result;
@@ -527,8 +607,8 @@ public final class RuntimeQualification {
                             && resources.admittedNodes() == live
                             && resources.retainedAttemptRecords() == live
                             && resources.activeEventWaits() == live
-                            && resources.reservedNodeActors() == 0
-                            && resources.materializedNodeActors() == 0
+                            && resources.reservedNodeCells() == 0
+                            && resources.materializedNodeCells() == 0
                             && resources.waitingRuns() == 0
                             && engine.asyncStatistics().liveOperations() == 0
                             && engine.asyncOperationStatistics().inFlight() == 0
@@ -558,8 +638,14 @@ public final class RuntimeQualification {
         check(process.waitFor(30, TimeUnit.SECONDS), "Histogram timeout");
         check(process.exitValue() == 0, "Histogram failed");
         var result = new LinkedHashMap<String, Long>();
-        for (var key : List.of("futures", "actor_cells", "handles", "metadata"))
-            result.put(key, 0L);
+        for (var key :
+                List.of(
+                        "futures",
+                        "actor_cells",
+                        "control_cells",
+                        "executor_carriers",
+                        "handles",
+                        "metadata")) result.put(key, 0L);
         var line = Pattern.compile("\\s*\\d+:\\s+(\\d+)\\s+\\d+\\s+(\\S+).*");
         for (var text : Files.readAllLines(path)) {
             var match = line.matcher(text);
@@ -574,7 +660,12 @@ public final class RuntimeQualification {
                     || name.equals("akka.actor.UnstartedCell")
                     || name.equals("akka.actor.typed.internal.adapter.ActorAdapter"))
                 result.merge("actor_cells", count, Long::sum);
-            if (name.equals("merak.api.JobHandle")) result.merge("handles", count, Long::sum);
+            if (name.equals("merak.runtime.control.ControlCells$Cell"))
+                result.merge("control_cells", count, Long::sum);
+            if (name.equals("merak.runtime.executor.ExecutorBackend$BackendSystem$Carrier"))
+                result.merge("executor_carriers", count, Long::sum);
+            if (name.equals("merak.internal.DefaultJobHandle"))
+                result.merge("handles", count, Long::sum);
             if (name.startsWith("merak.api.")
                     || name.startsWith("merak.graph.GraphPlan")
                     || name.startsWith("merak.internal.NodeSnapshotIndex"))
@@ -611,6 +702,10 @@ public final class RuntimeQualification {
                                         256L,
                                         "actor_cells",
                                         64L,
+                                        "control_cells",
+                                        64L,
+                                        "executor_carriers",
+                                        64L,
                                         "handles",
                                         16L,
                                         "metadata",
@@ -622,6 +717,7 @@ public final class RuntimeQualification {
                             "Retained " + limit.getKey() + " exceeded predefined tolerance");
             }
         }
+        row.put("process_rss_bytes", QualificationRuntime.residentBytes());
         samples.add(row);
         JSON.writerWithDefaultPrettyPrinter()
                 .writeValue(output.resolve("progress.json").toFile(), report);
@@ -630,12 +726,15 @@ public final class RuntimeQualification {
     }
 
     private void benchmark(int warmup, int count) throws Exception {
+        report.put("requested", Map.of("warmup", warmup, "runs", count));
+        report.put("allocation_counter", "JDK21_ALL_THREADS_APPROXIMATE_TOTAL");
         var measurements = new ArrayList<Map<String, Object>>();
         report.put("measurements", measurements);
         for (var fixture : fixtures.entrySet()) {
             for (int index = 0; index < warmup; index++)
                 finish(engine.submit(fixture.getValue().get()), fixture.getKey());
             var before = allocations();
+            long cpuBefore = processCpu();
             long start = System.nanoTime();
             long[] latency = new long[count];
             for (int index = 0; index < count; index++) {
@@ -644,22 +743,29 @@ public final class RuntimeQualification {
                 latency[index] = System.nanoTime() - began;
             }
             long elapsed = System.nanoTime() - start;
+            long serialCpu = processCpu() - cpuBefore;
             long allocated = allocationDelta(before, allocations());
             var result = measurement(fixture.getKey(), latency, elapsed);
+            result.put("process_cpu_ns", serialCpu);
             result.put("allocated_bytes_per_run", allocated / (double) count);
+            long parallelCpuBefore = processCpu();
             long parallel = System.nanoTime();
             batch(List.of(fixture.getKey()), Math.max(32, count));
-            result.put(
-                    "parallel_runs_per_second",
-                    Math.max(32, count) * 1e9 / (System.nanoTime() - parallel));
+            long parallelElapsed = System.nanoTime() - parallel;
+            result.put("parallel_process_cpu_ns", processCpu() - parallelCpuBefore);
+            result.put("parallel_runs_per_second", Math.max(32, count) * 1e9 / parallelElapsed);
             measurements.add(result);
             sample("benchmark-" + fixture.getKey(), false);
         }
         long[] latency = new long[count];
+        long recoveryCpu = 0;
+        long recoveryAllocated = 0;
         for (int index = 0; index < warmup + count; index++) {
             startDurable();
             var first = durable;
             engine.suspend(first.id()).toCompletableFuture().get(15, TimeUnit.SECONDS);
+            long allocatedBefore = allocations();
+            long cpuBefore = processCpu();
             long start = System.nanoTime();
             durable = engine.resume(first.id()).toCompletableFuture().get(15, TimeUnit.SECONDS);
             var wait = waiting(durable);
@@ -673,13 +779,71 @@ public final class RuntimeQualification {
             finish(durable, "recovery");
             durable = null;
             long elapsed = System.nanoTime() - start;
-            if (index >= warmup) latency[index - warmup] = elapsed;
+            long cpu = processCpu() - cpuBefore;
+            long allocated = allocationDelta(allocatedBefore, allocations());
+            if (index >= warmup) {
+                latency[index - warmup] = elapsed;
+                recoveryCpu += cpu;
+                recoveryAllocated += allocated;
+            }
             acknowledge(first.id());
         }
-        measurements.add(measurement("recovery", latency, Arrays.stream(latency).sum()));
+        var recovery = measurement("recovery", latency, Arrays.stream(latency).sum());
+        recovery.put("process_cpu_ns", recoveryCpu);
+        recovery.put("allocated_bytes_per_run", recoveryAllocated / (double) count);
+        measurements.add(recovery);
         report.put(
                 "recovery_scope",
                 "Existing engine: resume admission, restored wait, event confirmation and final result; setup/suspend excluded");
+    }
+
+    /** 与完整成本负载共用任务定义；每格按真实时间采集全部请求，不截掉慢值。 */
+    private void decision(long seconds, int warmup) throws Exception {
+        report.put("requested", Map.of("seconds", seconds, "warmup", warmup));
+        report.put("allocation_counter", "JDK21_ALL_THREADS_APPROXIMATE_TOTAL");
+        var measurements = new ArrayList<Map<String, Object>>();
+        report.put("measurements", measurements);
+        for (var name : List.of("noop", "blocking", "async", "wide", "deep", "agent")) {
+            for (int index = 0; index < warmup; index++)
+                finish(engine.submit(fixtures.get(name).get()), name);
+            quiet();
+            var latency = new ArrayList<Long>();
+            long allocatedBefore = allocations();
+            long cpuBefore =
+                    ((com.sun.management.OperatingSystemMXBean)
+                                    ManagementFactory.getOperatingSystemMXBean())
+                            .getProcessCpuTime();
+            long start = System.nanoTime();
+            long deadline = start + TimeUnit.SECONDS.toNanos(seconds);
+            do {
+                long requestStart = System.nanoTime();
+                finish(engine.submit(fixtures.get(name).get()), name);
+                latency.add(System.nanoTime() - requestStart);
+            } while (System.nanoTime() < deadline);
+            long elapsed = System.nanoTime() - start;
+            long allocated = allocationDelta(allocatedBefore, allocations());
+            long cpu =
+                    ((com.sun.management.OperatingSystemMXBean)
+                                            ManagementFactory.getOperatingSystemMXBean())
+                                    .getProcessCpuTime()
+                            - cpuBefore;
+            var row =
+                    measurement(
+                            name, latency.stream().mapToLong(Long::longValue).toArray(), elapsed);
+            row.put("measurement_seconds", elapsed / 1e9);
+            row.put("allocated_bytes_per_run", allocated / (double) latency.size());
+            row.put("process_cpu_ns", cpu);
+            quiet();
+            var live = histogram();
+            row.put("live_heap_bytes", live.get("heap_used"));
+            row.put("platform_threads", live.get("threads"));
+            row.put("errors", 0);
+            row.put("rejections", 0);
+            row.put("load", "serial-closed-loop");
+            row.put("resources", JSON.convertValue(engine.resourceStatistics(), Map.class));
+            measurements.add(row);
+            sample("decision-" + name, false);
+        }
     }
 
     private static Map<String, Object> measurement(String fixture, long[] latency, long elapsed) {
@@ -695,20 +859,22 @@ public final class RuntimeQualification {
         return result;
     }
 
-    private static Map<Long, Long> allocations() {
-        var result = new HashMap<Long, Long>();
-        for (long id : THREADS.getAllThreadIds()) {
-            long n = THREADS.getThreadAllocatedBytes(id);
-            if (n >= 0) result.put(id, n);
-        }
-        return result;
+    private static long processCpu() {
+        long value =
+                ((com.sun.management.OperatingSystemMXBean)
+                                ManagementFactory.getOperatingSystemMXBean())
+                        .getProcessCpuTime();
+        check(value >= 0, "Process CPU counter is unavailable");
+        return value;
     }
 
-    private static long allocationDelta(Map<Long, Long> before, Map<Long, Long> after) {
-        return after.entrySet().stream()
-                .mapToLong(
-                        row -> Math.max(0, row.getValue() - before.getOrDefault(row.getKey(), 0L)))
-                .sum();
+    private static long allocations() {
+        return QualificationRuntime.totalAllocatedBytes();
+    }
+
+    private static long allocationDelta(long before, long after) {
+        check(after >= before, "Total JVM allocation counter regressed");
+        return after - before;
     }
 
     private void soak(long seconds, int shortRuns, int cancelledRuns) throws Exception {
@@ -721,7 +887,8 @@ public final class RuntimeQualification {
                         "loop",
                         "strategy",
                         "generated",
-                        "wide");
+                        "wide",
+                        "agent");
         batch(new ArrayList<>(fixtures.keySet()), 64);
         cancelBatch(32);
         startDurable();
@@ -786,6 +953,8 @@ public final class RuntimeQualification {
         try {
             if (mode.equals("benchmark"))
                 benchmark(Integer.parseInt(arguments[2]), Integer.parseInt(arguments[3]));
+            else if (mode.equals("decision"))
+                decision(Long.parseLong(arguments[2]), Integer.parseInt(arguments[3]));
             else if (mode.equals("soak"))
                 soak(
                         Long.parseLong(arguments[2]),
@@ -799,6 +968,7 @@ public final class RuntimeQualification {
             throw failure;
         } finally {
             try {
+                QualificationRuntime.closeDiagnostics();
                 engine.close();
                 store.close();
                 sdk.shutdownNow();
@@ -816,6 +986,8 @@ public final class RuntimeQualification {
                 report.put("success", false);
                 report.put("close_error", failure.toString());
             }
+            report.put("total_runs", runs);
+            report.put("total_cancellations", cancellations);
             report.put("finished_at", Instant.now().toString());
             JSON.writerWithDefaultPrettyPrinter()
                     .writeValue(output.resolve("report.json").toFile(), report);

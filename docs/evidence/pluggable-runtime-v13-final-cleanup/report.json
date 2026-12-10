@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "删除清单现状扫描；不代表完整实现、功能或性能验收。",
+  "contract_sha256": "06f6fe39e71bff156a5cc943f776d0563a106375e6979f2cf88ce78a472cbabe",
+  "candidate_sha256": "e2e551e4ead6a5b776e67a9b0681070bf9713f3cf95d1706f251287d4b91fd59",
+  "require_clean": true,
+  "scanned_files": 971,
+  "pending_items": 0,
+  "items": [
+    {
+      "id": "C01",
+      "owner_task": "T18-05",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C02",
+      "owner_task": "T18-05",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C03",
+      "owner_task": "T18-05",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C04",
+      "owner_task": "T18-04",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C05",
+      "owner_task": "T18-06",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C06",
+      "owner_task": "T18-10",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C07",
+      "owner_task": "T18-10",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": true,
+      "manual_review_status": "verified"
+    },
+    {
+      "id": "C08",
+      "owner_task": "T18-04",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": true,
+      "manual_review_status": "verified"
+    },
+    {
+      "id": "C09",
+      "owner_task": "T18-16",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": true,
+      "manual_review_status": "verified"
+    },
+    {
+      "id": "C10",
+      "owner_task": "T18-23",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": true,
+      "manual_review_status": "verified"
+    },
+    {
+      "id": "C11",
+      "owner_task": "T18-19",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": true,
+      "manual_review_status": "verified"
+    },
+    {
+      "id": "C12",
+      "owner_task": "T18-05",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C13",
+      "owner_task": "T18-05",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C14",
+      "owner_task": "T18-05",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C15",
+      "owner_task": "T18-05",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C16",
+      "owner_task": "T18-16",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C17",
+      "owner_task": "T18-05",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C18",
+      "owner_task": "T18-10",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C19",
+      "owner_task": "T18-11",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C20",
+      "owner_task": "T18-04",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C21",
+      "owner_task": "T18-10",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C22",
+      "owner_task": "T18-08",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C23",
+      "owner_task": "T18-10",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C24",
+      "owner_task": "T18-04",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C25",
+      "owner_task": "T18-04",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C26",
+      "owner_task": "T18-19",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": false,
+      "manual_review_status": "not-required"
+    },
+    {
+      "id": "C27",
+      "owner_task": "T18-04",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": true,
+      "manual_review_status": "verified"
+    },
+    {
+      "id": "C28",
+      "owner_task": "T18-05",
+      "pending": false,
+      "references": [],
+      "remaining_paths": [],
+      "manual_review_required": true,
+      "manual_review_status": "verified"
+    }
+  ],
+  "raw_report_sha256": "070a27055e0ad6061eba564ab7f95df11885456ac312bdd736a090b94b8c13b6"
+}

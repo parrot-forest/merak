@@ -1,5 +1,9 @@
 # 图计划查询、汇聚与摘要成本
 
+> 历史说明：本页只记录相应旧候选、日期和批次；旧类型、构造器、命令及当时未完成状态均不属于2.0现行用法。当前接入见[运行时指南](PLUGGABLE-RUNTIME-GUIDE.md)，当前资格见[最终验收](RUNTIME-FINAL-ACCEPTANCE.md)。
+
+> 本页为历史候选的分析/测量原件说明，保留当时类型、命令、格式和未完成状态，不是2.0当前接入或兼容合同。当前入口见[运行时指南](PLUGGABLE-RUNTIME-GUIDE.md)，实际资格见[最终验收](RUNTIME-FINAL-ACCEPTANCE.md)。
+
 本记录属于 T04-10。测量静态图的祖先查询、纯协调状态和声明摘要，不替代异步、
 控制策略、恢复或最终生产容量验收。图仍经唯一 MerakEngine / ActorRuntime 执行。
 

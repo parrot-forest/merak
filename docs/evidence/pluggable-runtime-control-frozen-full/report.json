@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "分别固定冻结消息候选的双JDK完整核心回归，以及后续子格式候选的双JDK实际JAR消费者；不合并候选资格。",
+  "validations": [
+    {
+      "batch": "current-consumer-17",
+      "success": true,
+      "tests": {
+        "tests": 331,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": true,
+      "report_sha256": "70376eafd0d1d2c73e39e1a32016837a7434d3a1ca21b8cf9bc5d2e552e8732e",
+      "source_inputs_sha256": "483fd910ac8f65cb924b805d04a368a05d2c5e49841159c7f950643fbe48e4fc",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "e0e70d60e5b5155d3071923fc75db42e219fc72f4015c0a2816269ebcf418ac6",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "9226058b490692c97ef9e2a9b4fd681d4a6289cb5c8d262cd66825a8a6016093",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "6ce0659e510d42afe77c0886da3aeb3f79a395dc976b6a5e2baab012e6e178a2",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "d56ad4bf80c791c291a5f9ab6abd6e111b39d444325fc4736c949d7ebe7fe06d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "61d494110b87e6d36b4d8d0392e7a688ab2a5bfa93636618a50a7837fdbe6b2d",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "09d7e6cd49564ee1182fb947c081ea38b2c65652e06ad64e9df65e3c373a815d",
+        "merak-consumer-2.0.0-SNAPSHOT-javadoc.jar": "ee369d3742848feaedc5d5c68a6971857b56668ab255f5f523972d2f257618f3",
+        "merak-consumer-2.0.0-SNAPSHOT-sources.jar": "bba83442bb03d87491a5f52aa3f9415bde31c69693ecf454b938b2af43dd6ac7",
+        "merak-consumer-2.0.0-SNAPSHOT.jar": "5c89f96ec40ece6fdbcbd3b48361737a26eacd21e88b13ef37408de2d995833e"
+      },
+      "coverage": {},
+      "candidate": "资源格式5、窗口和作用域格式2之后的源码；后续修改须重新绑定。"
+    },
+    {
+      "batch": "current-consumer-21",
+      "success": true,
+      "tests": {
+        "tests": 331,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": true,
+      "report_sha256": "ca425cb60a2cfbf74d77a62c46529f42880ca32ffb8afbd92d6857175d50428e",
+      "source_inputs_sha256": "41936f4659f5df56838590f8c70f38430ca3d53f6700e06b9c7cb110865c08d1",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "54daa8071b73841e9985f6f5488c17c17a43e828fd7e9629af4f90f2b9bb0678",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "dc51c6f39f4207bf5e2e200b95f51b5e1b13be4aa9b01043da3113fb862a9d81",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "97ee658bf1b9253b7fc0cf2b8427dd357d08492379b96f743f15d4625c817b9a",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "27e9c5efa8e948ce914e5ecd4b922dd6a415d615025c7c93ccfa4bcaa6d6ed0b",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "68500fe35f2c9aae00a12c85836f535ff670d114feda18832336dbf92e77f5a8",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "431734ea91f715db687c1baeaa35e7e6971753d581bab03127491056bc4aff0c",
+        "merak-consumer-2.0.0-SNAPSHOT-javadoc.jar": "6a81f3144d51e632f81aab4e296a2ccafa432099a434611d3e63d295957003a3",
+        "merak-consumer-2.0.0-SNAPSHOT-sources.jar": "5b64f88a87501d82a41421580f9f5461fda082fbb1a0c5b1fa781d5ca10409fa",
+        "merak-consumer-2.0.0-SNAPSHOT.jar": "719425de234935914bcfd35f033555aaf275dd768c2eaf019a0ba94e6e9dc9ae"
+      },
+      "coverage": {},
+      "candidate": "资源格式5、窗口和作用域格式2之后的源码；后续修改须重新绑定。"
+    },
+    {
+      "batch": "frozen-full-17",
+      "success": true,
+      "tests": {
+        "tests": 4592,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "f10763995b6b3536543446a9d6ad585aa1f0b4baf2dd3093295404dc01989ba5",
+      "source_inputs_sha256": "c5e99d08b61c840f2fe00d908a2cd6bf3f5eaa3d64744d97babe185ee254e44e",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "838e489301a66a266255ef7051ce803b50a6a49aa41164af769f354a6a4ec2d7",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "4494d9d144e56039bf7d00918bc6507dea49012c617f8000ba881b1f01dfd1b3",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "599b81f7664a928cc7bcd85f0c76212edfa2942629a9792d56440f7c312a4a85",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "027153b6119cd8397341e15cf7d92b6ec3da6c6eb6c33ea4d2dad0ed408ee59a",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "afc5d4ff75ed4a9387104afa19d8fae13006a14344b9e2045743177825b19bfd",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "9f0f918f46a64d1b78acec98234ec49abdda959b838be9dd2247aae5beb7a1dd",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "3cc1249fa048f1feb00735ca99336eb99a7f15739310d72cda49b44d6f9dfbac"
+      },
+      "coverage": {
+        "execution_data": {
+          "path": "coverage/jacoco.exec",
+          "sha256": "98d4f9e3ec3194cccdf0d61ce9be1bc90de0a1ed60f09826cb8b56a10d714fc0"
+        },
+        "aggregate_xml": {
+          "path": "coverage/jacoco.xml",
+          "sha256": "66d055b1fd20f4e6bf20217735ae204cb4c00e7b695c5358955fb36ea381304e"
+        }
+      },
+      "candidate": "较早冻结的共享控制消息与close候选，不包含后续持久子格式清理。",
+      "coverage_percent": {
+        "INSTRUCTION": 94.54185921242878,
+        "BRANCH": 80.14964788732394,
+        "LINE": 94.17478991596639,
+        "COMPLEXITY": 74.0890361153753,
+        "METHOD": 95.24783992723965,
+        "CLASS": 98.46153846153847
+      }
+    },
+    {
+      "batch": "frozen-full-21",
+      "success": true,
+      "tests": {
+        "tests": 4592,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "03e49055d3615f68e349bea74dec9ee639848deb01fc1ef47fd4de469eb25740",
+      "source_inputs_sha256": "c5e99d08b61c840f2fe00d908a2cd6bf3f5eaa3d64744d97babe185ee254e44e",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "de10aa1859f5bd2bf09bac6ab1c2843be1d2a32c7929c26018f84bc98e23db3c",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "4494d9d144e56039bf7d00918bc6507dea49012c617f8000ba881b1f01dfd1b3",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "761fa2ab7f3c4a52c3ce7450e6a48674c37ca7e2ff43948c4f20fbdcde8596cf",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "1440680cfbc9ee342d23f5c762c53cd561b6e9ef5a44daa9db9a6ccba8493440",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "14bb36e09157c6f71b6e5d1c0509d4fe08afe741716c22fdfa0c8dcdddd6d86d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "9f0f918f46a64d1b78acec98234ec49abdda959b838be9dd2247aae5beb7a1dd",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "a742b9f35d9967fa48bc9e7398896a6349e91475a10e3efcf7facbf757dcdd11"
+      },
+      "coverage": {
+        "execution_data": {
+          "path": "coverage/jacoco.exec",
+          "sha256": "321faa0d0339e57fcfef8cffe6113110fb20e388b1eb53b5418da2d8d57da6e5"
+        },
+        "aggregate_xml": {
+          "path": "coverage/jacoco.xml",
+          "sha256": "a611c4b2c7ebb5bc2a7873442d430362b82551825e28dbb17a20d4804d92ceb9"
+        }
+      },
+      "candidate": "较早冻结的共享控制消息与close候选，不包含后续持久子格式清理。",
+      "coverage_percent": {
+        "INSTRUCTION": 94.54676829786631,
+        "BRANCH": 80.17479879275653,
+        "LINE": 94.20504201680673,
+        "COMPLEXITY": 74.12135412458592,
+        "METHOD": 95.24783992723965,
+        "CLASS": 98.46153846153847
+      }
+    }
+  ],
+  "limits": [
+    "冻结完整核心双JDK各4592项无失败、错误或跳过；不包含其后AgentWindow、ScopeHistory、RunResources及调用方修改。",
+    "后续资源子格式候选双JDK专项各653项和实际JAR消费者各331项通过，但尚无该候选完整核心回归，不与冻结全量相加。",
+    "原40分钟尝试的超时和H2关闭断言仍保留，后续全量通过不证明H2问题修复。",
+    "共享容量组件未接真实后端，不能验收Actor容量；其它子格式、EXECUTOR、六组合、路由、跨后端恢复、长稳和独立交付未完成。"
+  ]
+}

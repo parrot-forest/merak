@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "scope": "正式模块来源及测试方法审计工具13项及真实来源对账；非总目标验收",
+  "source_files": {
+    "tools/audit_inventory.py": "24394e98b12d3f7f0cb309536a4f494a63736fa1d4ed93d59213342ac3e01466",
+    "tools/test_audit_inventory.py": "bb86bbc0dd76e3edad03bcf4ac5bba49f905b77162c6141da78340ac389aaf62",
+    "tools/check_test_inventory.py": "284dc48bc8b8e5a7f62e29fed6d44192c514d8e628bfa9055c0f7549be981e86",
+    "tools/test_test_inventory.py": "685b80f80e2f643a97fabd910b513dafe6593895c7f27d2c47751ce5aae0fc3f"
+  },
+  "stages": [
+    {
+      "pattern": "test_audit_inventory.py",
+      "exit_code": 0,
+      "log_sha256": "484819fc6115ded4f95980c301dc1cb3bd42b75d97061c070633332d47142c79"
+    },
+    {
+      "pattern": "test_test_inventory.py",
+      "exit_code": 0,
+      "log_sha256": "4784c448796f80cab2b7625b9fd54f88cd35bbe61c44536e88108801b85243f3"
+    },
+    {
+      "scope": "actual-source-and-public-jars",
+      "exit_code": 0
+    }
+  ]
+}

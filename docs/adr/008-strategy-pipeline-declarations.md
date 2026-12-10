@@ -1,19 +1,9 @@
-# ADR-008：旧策略逻辑流水线与声明式运行节点
+# ADR 008：策略逻辑流水线与声明式节点
 
-状态：采纳，静态内存运行、显式声明和发布已实施；控制策略、异步及恢复组合继续推进。
+状态：2.0正式合同，采用唯一上下文和生命周期。
 
-将原节点执行包装为内部StrategyNodeBinding，继续执行整段节点生命周期，同时把真实有序
-Task列表描述给公共GraphPlan。区分逻辑任务数和实际执行工厂数，公共规模校验按逻辑槽位
-计算，避免旧流水线绕过任务限制。未声明版本仅给LEGACY实现类型，不猜测或反射业务字段。
+策略Dag与TaskNode经TaskGraphCompiler转为同一ActorAgentGraph；MerakStrategyTask及起止/输入输出钩子使用MerakTaskContext，AsyncStrategyTask使用相同生命周期及不可变异步body输入。不保留同义策略基类、上下文包装或重复pre/post。
 
-宿主用StrategyTaskDeclaration复用TaskDescriptor及schema冻结配置，再以
-StrategyNodeDeclaration声明节点钩子版本和任务顺序。同图同类型/版本描述须一致。
-addDeclaredTaskNode的工厂实际接收冻结声明，提交快照保留这种绑定；元数据旁注与无参工厂
-继续作为兼容入口，但不能据此获得发布身份。
+GraphPlan分别计量逻辑任务数、pipelineSize与实际executionFactoryCount。StrategyTaskDeclaration及StrategyNodeDeclaration提供完整确切描述、冻结配置和NodeControls；发布/持久要求声明式每运行工厂，原型和任务实例不并发复用。
 
-声明式工厂每次创建节点和Task，执行前核对结构、类型及已知管理字段，拒绝原型和重复实例。
-节点实现/管理字段摘要进入GraphPlan格式5和definitionHash，不把可变展示TaskId或任意
-Task.getJob对象序列化。实现版本仍由宿主声明，不证明外部效果或任意闭包行为。
-
-StrategyGraphs显式编译复用同一TaskGraphCompiler及内置定义适配，不创建执行器；
-发布后仍提交唯一MerakEngine。原标准实例入口保留浅引用合同，持久准入另行验证。
+当前工厂类别为TASK_INSTANCES、PER_RUN_NODE、DECLARED_PER_RUN_NODE。匿名对象的明确内存合同不自动成为发布/恢复合同；不提供旧构造器省略字段或版本推断。具体边界见[策略元数据](../STRATEGY-METADATA.md)与[策略生命周期](../STRATEGY-TASK-MIGRATION.md)。

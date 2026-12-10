@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "verified_task_ids": [],
+  "scope": "错误源码目录参数引起的来源漂移验证；全部排除正式验收。",
+  "validations": [
+    {
+      "batch": "frozen-format-full-17",
+      "success": false,
+      "tests": {
+        "tests": 1293,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": true,
+      "exit_code": 143,
+      "actual_consumer_jar": null,
+      "report_sha256": "1809b2c0eb029a2eb7d2f8df7497fc096418a9100e2c5a7ac3574b7b9342ff21",
+      "source_inputs_sha256": "70a9cf28bd13143c3534942a4de6178ed65bf2b035a91502add844365844a8a5"
+    },
+    {
+      "batch": "frozen-format-full-21",
+      "success": false,
+      "tests": {
+        "tests": 1293,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": true,
+      "exit_code": 143,
+      "actual_consumer_jar": null,
+      "report_sha256": "18e6c283771ac07541f4c3d4447ca3456a0b4a5aaebcf99e2e24199948cbc1fd",
+      "source_inputs_sha256": "70a9cf28bd13143c3534942a4de6178ed65bf2b035a91502add844365844a8a5"
+    },
+    {
+      "batch": "final-format-consumer-21",
+      "success": false,
+      "tests": {
+        "tests": 331,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": true,
+      "exit_code": 0,
+      "actual_consumer_jar": true,
+      "report_sha256": "b55c7372d9f242ba6c3bcc89aca0764b8942c2049ca8380f4e802cb23483bcc0",
+      "source_inputs_sha256": "abef81a8a7ff200029a2475ea2648f373f58d2105934b8935683e7ffa981058b"
+    }
+  ],
+  "incomplete": true,
+  "diagnosis": "采集器--repository实际为Maven本地依赖仓库，执行目录由脚本位置决定；错误调用主仓库采集器导致后续控制组件修改被标记source_changed。两次全量明确结束，消费者虽331项通过也不晋级。",
+  "correction": "从最初ZIP摘要还原独立frozen-format-source目录，逐文件核验1242文件和885项来源，执行该目录内的tools/capture_tests.py，不使用--repository改变源码路径。新批次frozen-format-source-full-17/21及frozen-format-source-consumer-21。"
+}

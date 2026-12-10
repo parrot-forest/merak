@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "scope": "344测试类/1756声明JUnit方法在七份完整原XML中无遗漏；Java21每组区分4861项共同合同与14项上游虚拟派发，不累计为任务完成。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "v11-conformance-method-inventory-v1/first-seven-report.json",
+      "sha256": "338e2eacd48591f62c7160f9f94a2320180d70bc4744f6e1618de03db7239a26",
+      "success": true
+    }
+  ],
+  "failed_attempts": [],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

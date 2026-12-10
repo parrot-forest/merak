@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "演进控制7、操作4与图绑定4的限定回归；不含后续旧效果豁免删除及任务状态测试迁移。",
+  "validations": [
+    {
+      "batch": "evolution-records-v2-17",
+      "success": true,
+      "tests": {
+        "tests": 516,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "27213c719e5d6ad4733fe8acd266e74e07e2cf16a087b295ec94d89484955e60",
+      "source_inputs_sha256": "3b5e49e4a9fc2dd8d8b22fe4010c0dcf62654959b7e738401e8b4886eadbd8d9",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "652b2664c5e0ed3e1a53e230e61c4c6a15a3530c8ab036d3b264ad1a4ddcc306",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "26182becd8f3d56f530aff18c02599d654b2a64ca9f248a52dc6638ada0e3198",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "333d79b214047b88fd2066daefe91e99a22e404faa8249f96077ea30d8bc2066",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "f51708003d88635ad282719280fba876e990ecce2fbd224cc757bffafc4f4ddc",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "7dc30080711deb1a49d453511aa741794d27a86f0803b838534cbcad7c844934",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "78762d7b3e90f81c12f0b8cb580486f490a3e9339b8d1282f823aef95bce165a",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "1724a29c048fbab790bdb708d2112e8c4670f14f6e47b495fb2858eaabf0df9e"
+      }
+    },
+    {
+      "batch": "evolution-records-v2-21",
+      "success": true,
+      "tests": {
+        "tests": 516,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "9e210a3e7f2c3ba42fe0fb388c9b13777f813a95532a4b6a4b40327cd0662116",
+      "source_inputs_sha256": "3b5e49e4a9fc2dd8d8b22fe4010c0dcf62654959b7e738401e8b4886eadbd8d9",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "ef72b28616434c8dd8b55de2ed9693e50a9fc1b975b31b210d74d9ec90f3c7b1",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "26182becd8f3d56f530aff18c02599d654b2a64ca9f248a52dc6638ada0e3198",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "3d0e3bfbec324e547c4e2131696195524417b92a91e657ad45666e3109049b49",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "c60a30b99fa2eb40a2219415c0028e83290481416df4697592dd0909c0860657",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "0ad2abb81963b8886a38c6ccb9b3e03417af3f2b640f77a3285c4474a9fe1198",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "3a878cc418f9e154182768f2135243f3c430e997418331951ce961f958f8ce26",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "55d7d484dee8b4dfd6d388f5c584e8f3fd37eb58041dd950cb7a462ede468024"
+      }
+    },
+    {
+      "batch": "complete-format-consumer-17",
+      "success": true,
+      "tests": {
+        "tests": 331,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "source_changed": false,
+      "actual_consumer_jar": true,
+      "report_sha256": "793c04cc26b3e16533afa51f67517458ffda962e8ca329ac43bcd51abd06e955",
+      "source_inputs_sha256": "3b5e49e4a9fc2dd8d8b22fe4010c0dcf62654959b7e738401e8b4886eadbd8d9",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "ebc4a430c4b7ebc416d2939fc15e49597d99180348cf9b676bf8a9cdb26a2910",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "a8a484ef43975dc70af15e9578f8bfd11a6cf8ad503564fc18bbfe95a59cdebb",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "792673125bf3dea2b5658783c2701ea55d9c26d82c51a63e9f603c5ef8e32ff6",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "942b7ae983ec7bdb25af06797efb6c3e4d2bc55ef449b05d23f6e5d69e54cb35",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "78762d7b3e90f81c12f0b8cb580486f490a3e9339b8d1282f823aef95bce165a",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "a1accd11777a52a6548318acf9b837b64793e60515280b5d52bdcb0968813656",
+        "merak-consumer-2.0.0-SNAPSHOT-javadoc.jar": "aa226578890d96758522fdf8ebd173057c7b97185d2f4d00fbeb56ecdf111037",
+        "merak-consumer-2.0.0-SNAPSHOT-sources.jar": "c79fc83d86daf1ab36f7e4a5d2b9db540678f0ebf876ec83311b897e0d9ca3a0",
+        "merak-consumer-2.0.0-SNAPSHOT.jar": "c577a04b9c08f545a65ddb3f9df97dab6ec389040c520ac91bf29da484417e60"
+      }
+    }
+  ],
+  "changes": [
+    "控制、操作和图绑定记录各使用一个完整格式，显式保存空可选列表、序号0、退休区域、停止合同及组合hash。",
+    "删除旧1至6控制、1至3操作及1至3绑定读写，journal夹具改走正式admit，原游标/去重/接管保持。",
+    "双JDK各516项通过，含生成图及Agent归档和维护强杀；Java17真实JAR消费者331项通过。"
+  ],
+  "limits": [
+    "后续删除旧unknownThrough豁免和迁移空taskStates合同，不在本候选验收内。",
+    "完整核心首次尝试出现旧taskStates字段存在性假设，已明确结束并保存部分报告；该报告不构成完整执行或通过。",
+    "原子格式、容量、六配置、EXECUTOR、长稳与独立交付等仍按总目标执行。"
+  ]
+}

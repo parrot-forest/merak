@@ -39,14 +39,20 @@ public class DiagnosticBaseline {
                                                         ctx.input("first")
                                                                 .require("n", Integer.class)))
                         .build();
-        try (var engine = MerakEngine.createAndStart(new MerakConfigurator(2, 64, 8))) {
+        try (var engine =
+                MerakEngine.createAndStart(
+                        MerakConfigurator.builder()
+                                .workerThreads(2)
+                                .queueCapacity(64)
+                                .maxActiveJobs(8)
+                                .build())) {
             var job = MerakJob.of("diagnostic-baseline", graph);
-            for (int i = 0; i < 50; i++) check(engine.runJob(job));
+            for (int i = 0; i < 50; i++) check(engine.submit(job).await());
             for (int repeat = 0; repeat < 3; repeat++) {
                 long[] samples = new long[200];
                 for (int i = 0; i < samples.length; i++) {
                     long started = System.nanoTime();
-                    check(engine.runJob(job));
+                    check(engine.submit(job).await());
                     samples[i] = System.nanoTime() - started;
                 }
                 long[] sorted = samples.clone();

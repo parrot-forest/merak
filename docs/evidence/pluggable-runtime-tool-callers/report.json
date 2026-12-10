@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "根Java工具及独立线程模块的API迁移/编译；性能驱动和运行时选择仍待收口",
+  "validations": [
+    {
+      "batch": "actor-tool-callers-v2-17",
+      "success": true,
+      "scope": "编译验证",
+      "source_count": 17,
+      "report_sha256": "8a1dc7ae81521dab4c0af477521672cd3b1dfbdd0a479154cabba2fc00717d57",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_files": {
+        "tools/AlternatingRuntimeReview.java": "b736c542fd67064f27030ae743dfea0393c9c18765988a3092b39fb35f23f311",
+        "tools/ApiInventory.java": "6b69a31832a38477fd51fe107a770da5d0aefe0d66c5fe7df647ee96360e24b6",
+        "tools/CompilationCosts.java": "f6ca5157487d762f711a0cf8e3083247ad38a8a4239c0bd69bb81d5c132bd0dd",
+        "tools/ContextBaseline.java": "9783b11fd7a8e322364e7f813091beafa226dbf9b6f495c9e98fb8ada0ef8025",
+        "tools/ControlFormatProbe.java": "70cb3aaecf373851947f6397c09dbdc66fdb9f11ca1f46dba7b462d3747bae17",
+        "tools/DiagnosticBaseline.java": "53f516061c357fa1c203b6ae017d2ffe65d6554c719ba02ba7d10c5be9ae195b",
+        "tools/EvolutionQualification.java": "3f001e63789c7fe62fd44d8fcedba471aad784890d6bfc0d5184f49bba659d23",
+        "tools/FactoryBaseline.java": "b3cde5d0e5e4b9c1d48346d26c71831e931c8ece012173a7df38b3905cf07dd2",
+        "tools/JavaLexicalFingerprint.java": "ccb2b3746d4a4118c072e0591acc15889ec64cbd40883094fdcf9f7003f467a2",
+        "tools/LoadReview.java": "e23a90a5e0a090624b3b91c7f2e4c7dbc34f85267e34bec4f925ebe6e31f76ea",
+        "tools/LoggingBudgetProbe.java": "c3a3cac4ff75e916e2955d389a9d94bca8026a19671e9ba32c6b47bf1f123e0a",
+        "tools/OverloadRecoveryBaseline.java": "8147ff360c0016385378eaff33a8e672c1959be94014d2cfea97b0056d008f99",
+        "tools/PerformanceBaseline.java": "8d917517ff436babedfd17cf889801a3f6b0ba5f6d8738ea0885dfe488f5da9b",
+        "tools/RuntimeQualification.java": "c9f0ee9d7a2e91e8e15aef27f73fd24b057326f7d6e9d72b2bc6c395012a2d20",
+        "tools/SourceInventory.java": "26fc6b6f5b9e5bdddb2f2cdf436d8502c01206007e1499b29e36418bcba71ad3",
+        "tools/TopologyCosts.java": "b45d4ef3e9e6d908234d2fcdb4e78534db0d46adc17397a0ee888bd0658d8a38",
+        "tools/TopologyRuntimeCosts.java": "899c20599ea493d69aa05fee5946a1c60d2962f04ed0aabb3d670931474023ec"
+      },
+      "artifact_files": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "b6e4ed1f479b8e1838990cfdfdd149b464cfd1f44bf88da4673053168feb3a26",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "89d1379f740d82de9dc10254e6081b267e133b3aca03d439f582a9005d9977cd",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "a335370b510ff7b82f1426286e7a1eeaa48980c459c31b15a0e906f41fdb8987"
+      }
+    },
+    {
+      "batch": "actor-tool-callers-v2-21",
+      "success": true,
+      "scope": "编译验证",
+      "source_count": 19,
+      "report_sha256": "3717f9b926bab550c12666586fe6c97fd5fa9162ce1573a5fa0c0e9472e29451",
+      "log_sha256": "5cbf94a585784f00ef31c1d10db44f2b4f94a0c5d9b018ac6189a3a3c0b2f7d0",
+      "source_files": {
+        "tools/AlternatingRuntimeReview.java": "b736c542fd67064f27030ae743dfea0393c9c18765988a3092b39fb35f23f311",
+        "tools/ApiInventory.java": "6b69a31832a38477fd51fe107a770da5d0aefe0d66c5fe7df647ee96360e24b6",
+        "tools/CompilationCosts.java": "f6ca5157487d762f711a0cf8e3083247ad38a8a4239c0bd69bb81d5c132bd0dd",
+        "tools/ConcurrencyBaseline.java": "3e38966782642b02a4162f6bceb61f34e355a99dc896b36ea6f13f08795763f3",
+        "tools/ContextBaseline.java": "9783b11fd7a8e322364e7f813091beafa226dbf9b6f495c9e98fb8ada0ef8025",
+        "tools/ControlFormatProbe.java": "70cb3aaecf373851947f6397c09dbdc66fdb9f11ca1f46dba7b462d3747bae17",
+        "tools/DiagnosticBaseline.java": "53f516061c357fa1c203b6ae017d2ffe65d6554c719ba02ba7d10c5be9ae195b",
+        "tools/EvolutionQualification.java": "3f001e63789c7fe62fd44d8fcedba471aad784890d6bfc0d5184f49bba659d23",
+        "tools/FactoryBaseline.java": "b3cde5d0e5e4b9c1d48346d26c71831e931c8ece012173a7df38b3905cf07dd2",
+        "tools/JavaLexicalFingerprint.java": "ccb2b3746d4a4118c072e0591acc15889ec64cbd40883094fdcf9f7003f467a2",
+        "tools/LoadReview.java": "e23a90a5e0a090624b3b91c7f2e4c7dbc34f85267e34bec4f925ebe6e31f76ea",
+        "tools/LoggingBudgetProbe.java": "c3a3cac4ff75e916e2955d389a9d94bca8026a19671e9ba32c6b47bf1f123e0a",
+        "tools/OverloadRecoveryBaseline.java": "8147ff360c0016385378eaff33a8e672c1959be94014d2cfea97b0056d008f99",
+        "tools/PerformanceBaseline.java": "8d917517ff436babedfd17cf889801a3f6b0ba5f6d8738ea0885dfe488f5da9b",
+        "tools/RuntimeQualification.java": "c9f0ee9d7a2e91e8e15aef27f73fd24b057326f7d6e9d72b2bc6c395012a2d20",
+        "tools/SourceInventory.java": "26fc6b6f5b9e5bdddb2f2cdf436d8502c01206007e1499b29e36418bcba71ad3",
+        "tools/TaskScaleBaseline.java": "bc67850c9772dd431cfec524d5347cae0528a0c23fd22ec6b475bdb083df151b",
+        "tools/TopologyCosts.java": "b45d4ef3e9e6d908234d2fcdb4e78534db0d46adc17397a0ee888bd0658d8a38",
+        "tools/TopologyRuntimeCosts.java": "899c20599ea493d69aa05fee5946a1c60d2962f04ed0aabb3d670931474023ec"
+      },
+      "artifact_files": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "b6e4ed1f479b8e1838990cfdfdd149b464cfd1f44bf88da4673053168feb3a26",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "89d1379f740d82de9dc10254e6081b267e133b3aca03d439f582a9005d9977cd",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "a335370b510ff7b82f1426286e7a1eeaa48980c459c31b15a0e906f41fdb8987"
+      }
+    },
+    {
+      "batch": "novelist-tool-callers-v2-17",
+      "success": true,
+      "scope": "两份小说本地夹具工具编译；不调用模型",
+      "source_count": null,
+      "report_sha256": "46321a27328373b5c9d75bb1eed4b0820f83892ad2f89d091f34335514657261",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_files": {
+        "tools/NovelistPerformanceBaseline.java": "902ce041cd6dbfef6764a8e629d543829ba9966f6645e56109f636fe8886829b",
+        "tools/NovelistWebQualification.java": "98dd87b159a5004d108a362fe0c9f58f289f3938e023c558547e11e03df973c3"
+      },
+      "artifact_files": {}
+    },
+    {
+      "batch": "novelist-tool-callers-v2-21",
+      "success": true,
+      "scope": "两份小说本地夹具工具编译；不调用模型",
+      "source_count": null,
+      "report_sha256": "7367a68856f05cb45330c9d9df661fcbea4506dae325f518c4172c34b41ee492",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_files": {
+        "tools/NovelistPerformanceBaseline.java": "902ce041cd6dbfef6764a8e629d543829ba9966f6645e56109f636fe8886829b",
+        "tools/NovelistWebQualification.java": "98dd87b159a5004d108a362fe0c9f58f289f3938e023c558547e11e03df973c3"
+      },
+      "artifact_files": {}
+    },
+    {
+      "batch": "thread-benchmark-module-21",
+      "success": true,
+      "scope": "Java21独立线程对照模块编译打包，不是性能测量",
+      "source_count": null,
+      "report_sha256": "9174268b07d199bbfcef4b44eb1cc064e8f4ac2563acc3400a50c068643010da",
+      "log_sha256": "4aaa2b74e58d80d2f70529237ea91c7ed22c13420a716eb9c2e026f0676356d1",
+      "source_files": {
+        "adapters/thread-benchmark/pom.xml": "7e0727a50ee6a500f49444018d57435c3a5e13cc8fb200844eb41f8fed1f0b02",
+        "adapters/thread-benchmark/src/main/java/merak/benchmark/ThreadComparison.java": "677208e0c45f10cef035384fbf19c1d33c9a3166658fadabd10a6b308e031b57"
+      },
+      "artifact_files": {
+        "merak-thread-benchmark-2.0.0-SNAPSHOT.jar": "161eaf1b4a53dbad55871570ba8f08756e336bbc0542b2e7b13a8c0ecec7148a",
+        "merak-thread-benchmark-2.0.0-SNAPSHOT-sources.jar": "62b923d5966d5e25b309c8a2dfd59bb3911792f32773e0bac7902cd421fa6a18",
+        "merak-thread-benchmark-2.0.0-SNAPSHOT-javadoc.jar": "994d779175a9d7ec76fcc765d7c156e697f0a3c45f9984fec1d608499068afe6"
+      }
+    },
+    {
+      "batch": "context-tool-caller-smoke",
+      "success": true,
+      "scope": "迁移后上下文微测工具可运行性，不是T18性能资格",
+      "source_count": null,
+      "report_sha256": "76d76ab7de424f13040db7a733d897da1364bfba7b9dc73cd9dcd1784121bf2e",
+      "log_sha256": null,
+      "source_files": {},
+      "artifact_files": {}
+    },
+    {
+      "batch": "context-tool-caller-smoke-17",
+      "success": true,
+      "scope": "Java17完整初始化上下文微测工具可运行性；不作性能验收",
+      "source_count": null,
+      "report_sha256": "0f083ede0ff800df9eeedbdb0a1a5ee880a991d801d9e5bba88bca50cedd93ee",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_files": {},
+      "artifact_files": {}
+    }
+  ],
+  "original_failures": [
+    {
+      "batch": "actor-tool-callers-17",
+      "success": false,
+      "scope": "编译验证",
+      "source_count": 19,
+      "report_sha256": "f63c1876a443a6899674f24f07c4483f657bc4f9cf8a79216434e18847ee44c8",
+      "log_sha256": "ad3f7d9e64ce47b0bb5f06f3b438c448a3eb41b74edd0ea31793340b5e79815e",
+      "source_files": {
+        "tools/AlternatingRuntimeReview.java": "b736c542fd67064f27030ae743dfea0393c9c18765988a3092b39fb35f23f311",
+        "tools/ApiInventory.java": "6b69a31832a38477fd51fe107a770da5d0aefe0d66c5fe7df647ee96360e24b6",
+        "tools/CompilationCosts.java": "f6ca5157487d762f711a0cf8e3083247ad38a8a4239c0bd69bb81d5c132bd0dd",
+        "tools/ConcurrencyBaseline.java": "3e38966782642b02a4162f6bceb61f34e355a99dc896b36ea6f13f08795763f3",
+        "tools/ContextBaseline.java": "872427a7e1cd5cd1a08a09194ea1225f79f07e5e1835c14c71efaa832a0d3529",
+        "tools/ControlFormatProbe.java": "70cb3aaecf373851947f6397c09dbdc66fdb9f11ca1f46dba7b462d3747bae17",
+        "tools/DiagnosticBaseline.java": "53f516061c357fa1c203b6ae017d2ffe65d6554c719ba02ba7d10c5be9ae195b",
+        "tools/EvolutionQualification.java": "3f001e63789c7fe62fd44d8fcedba471aad784890d6bfc0d5184f49bba659d23",
+        "tools/FactoryBaseline.java": "b3cde5d0e5e4b9c1d48346d26c71831e931c8ece012173a7df38b3905cf07dd2",
+        "tools/JavaLexicalFingerprint.java": "ccb2b3746d4a4118c072e0591acc15889ec64cbd40883094fdcf9f7003f467a2",
+        "tools/LoadReview.java": "e23a90a5e0a090624b3b91c7f2e4c7dbc34f85267e34bec4f925ebe6e31f76ea",
+        "tools/LoggingBudgetProbe.java": "c3a3cac4ff75e916e2955d389a9d94bca8026a19671e9ba32c6b47bf1f123e0a",
+        "tools/OverloadRecoveryBaseline.java": "8147ff360c0016385378eaff33a8e672c1959be94014d2cfea97b0056d008f99",
+        "tools/PerformanceBaseline.java": "8d917517ff436babedfd17cf889801a3f6b0ba5f6d8738ea0885dfe488f5da9b",
+        "tools/RuntimeQualification.java": "c9f0ee9d7a2e91e8e15aef27f73fd24b057326f7d6e9d72b2bc6c395012a2d20",
+        "tools/SourceInventory.java": "26fc6b6f5b9e5bdddb2f2cdf436d8502c01206007e1499b29e36418bcba71ad3",
+        "tools/TaskScaleBaseline.java": "bc67850c9772dd431cfec524d5347cae0528a0c23fd22ec6b475bdb083df151b",
+        "tools/TopologyCosts.java": "b45d4ef3e9e6d908234d2fcdb4e78534db0d46adc17397a0ee888bd0658d8a38",
+        "tools/TopologyRuntimeCosts.java": "899c20599ea493d69aa05fee5946a1c60d2962f04ed0aabb3d670931474023ec"
+      },
+      "artifact_files": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "d67be7b67365f63ea23abde00e8970dbdfde29bf01bc9551d123549a2386b939",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "21c423839989eecd9791d7ea35c49ee7149aae3ebe2124d9e3b56fa0da2f309b",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "b6e4ed1f479b8e1838990cfdfdd149b464cfd1f44bf88da4673053168feb3a26",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "a335370b510ff7b82f1426286e7a1eeaa48980c459c31b15a0e906f41fdb8987",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "2913cca7e11cf15d98d9a7f7e65e001c1954be88d52295c69064f29dfc830075",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "c4ea2a40307e2632c550359ac236929dbf731f0e13d1f0d4b7e0e593625907c0",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "89d1379f740d82de9dc10254e6081b267e133b3aca03d439f582a9005d9977cd"
+      }
+    },
+    {
+      "batch": "actor-tool-callers-21",
+      "success": false,
+      "scope": "编译验证",
+      "source_count": 19,
+      "report_sha256": "126a4d5ca82be43b43b58d8edb5899130b9e3f42bc8394902147134f3fb8995a",
+      "log_sha256": "491c5f6ac4750ec6c49656be069f234409c07fbd9b9230fa1e111247ce28c9b7",
+      "source_files": {
+        "tools/AlternatingRuntimeReview.java": "b736c542fd67064f27030ae743dfea0393c9c18765988a3092b39fb35f23f311",
+        "tools/ApiInventory.java": "6b69a31832a38477fd51fe107a770da5d0aefe0d66c5fe7df647ee96360e24b6",
+        "tools/CompilationCosts.java": "f6ca5157487d762f711a0cf8e3083247ad38a8a4239c0bd69bb81d5c132bd0dd",
+        "tools/ConcurrencyBaseline.java": "3e38966782642b02a4162f6bceb61f34e355a99dc896b36ea6f13f08795763f3",
+        "tools/ContextBaseline.java": "872427a7e1cd5cd1a08a09194ea1225f79f07e5e1835c14c71efaa832a0d3529",
+        "tools/ControlFormatProbe.java": "70cb3aaecf373851947f6397c09dbdc66fdb9f11ca1f46dba7b462d3747bae17",
+        "tools/DiagnosticBaseline.java": "53f516061c357fa1c203b6ae017d2ffe65d6554c719ba02ba7d10c5be9ae195b",
+        "tools/EvolutionQualification.java": "3f001e63789c7fe62fd44d8fcedba471aad784890d6bfc0d5184f49bba659d23",
+        "tools/FactoryBaseline.java": "b3cde5d0e5e4b9c1d48346d26c71831e931c8ece012173a7df38b3905cf07dd2",
+        "tools/JavaLexicalFingerprint.java": "ccb2b3746d4a4118c072e0591acc15889ec64cbd40883094fdcf9f7003f467a2",
+        "tools/LoadReview.java": "e23a90a5e0a090624b3b91c7f2e4c7dbc34f85267e34bec4f925ebe6e31f76ea",
+        "tools/LoggingBudgetProbe.java": "c3a3cac4ff75e916e2955d389a9d94bca8026a19671e9ba32c6b47bf1f123e0a",
+        "tools/OverloadRecoveryBaseline.java": "8147ff360c0016385378eaff33a8e672c1959be94014d2cfea97b0056d008f99",
+        "tools/PerformanceBaseline.java": "8d917517ff436babedfd17cf889801a3f6b0ba5f6d8738ea0885dfe488f5da9b",
+        "tools/RuntimeQualification.java": "c9f0ee9d7a2e91e8e15aef27f73fd24b057326f7d6e9d72b2bc6c395012a2d20",
+        "tools/SourceInventory.java": "26fc6b6f5b9e5bdddb2f2cdf436d8502c01206007e1499b29e36418bcba71ad3",
+        "tools/TaskScaleBaseline.java": "bc67850c9772dd431cfec524d5347cae0528a0c23fd22ec6b475bdb083df151b",
+        "tools/TopologyCosts.java": "b45d4ef3e9e6d908234d2fcdb4e78534db0d46adc17397a0ee888bd0658d8a38",
+        "tools/TopologyRuntimeCosts.java": "899c20599ea493d69aa05fee5946a1c60d2962f04ed0aabb3d670931474023ec"
+      },
+      "artifact_files": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "b6e4ed1f479b8e1838990cfdfdd149b464cfd1f44bf88da4673053168feb3a26",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "89d1379f740d82de9dc10254e6081b267e133b3aca03d439f582a9005d9977cd",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "a335370b510ff7b82f1426286e7a1eeaa48980c459c31b15a0e906f41fdb8987"
+      }
+    },
+    {
+      "batch": "novelist-tool-callers-21",
+      "success": false,
+      "scope": "两份小说本地夹具工具编译；不调用模型",
+      "source_count": null,
+      "report_sha256": "0e9008650f4a51a9402185c4522eb4aa07eb16d1379dc526cc699cb6353f3344",
+      "log_sha256": "84b80dcc51cc6dbd59daed3b5b33716e5930de400a8e75ea1407662e14507cdc",
+      "source_files": {
+        "tools/NovelistPerformanceBaseline.java": "902ce041cd6dbfef6764a8e629d543829ba9966f6645e56109f636fe8886829b",
+        "tools/NovelistWebQualification.java": "98dd87b159a5004d108a362fe0c9f58f289f3938e023c558547e11e03df973c3"
+      },
+      "artifact_files": {}
+    }
+  ],
+  "findings": [
+    "ContextBaseline旧匿名子类/两参数构造器改为final正式上下文的完整初始化，未改四个工作量、预热或循环次数；双JDK各20行可运行性样本通过，不作为性能数据。",
+    "Java21编译全部19个非小说工具，Java17编译支持的17个；两个直接虚拟线程对照程序明确要求21。JDK词法工具按已有合同导出parser/util。",
+    "两个小说工具双JDK编译，首次probe误绑定依赖模块而非examples/novelist测试classpath，原失败保留，修正classpath后通过；未调用模型。",
+    "独立线程对照模块Java21打包通过，但其运行时POM及报告中的旧fork-join硬编码尚待修正，不能宣称性能资格。",
+    "capture_application_performance的1.0坐标与旧夹具路径须迁移或在完整替代后正式归档；不保留旧ABI入口来让工具通过。"
+  ],
+  "limits": [
+    "只修改根工具ContextBaseline；当前fac342a1的855个运行时测试输入保持完全一致。",
+    "旧候选编译时的非公开构造器报错为真实迁移遗漏；JDK17未加导出及试编21程序是probe范围错误，两者分别记录。",
+    "不授予G1或T18-02/03/12/23完整验收。"
+  ]
+}

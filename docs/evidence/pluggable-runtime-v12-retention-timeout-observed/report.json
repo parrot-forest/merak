@@ -1,0 +1,24 @@
+{
+  "success": false,
+  "scope": "v12首阶段运行中观察到17个归档/接管超时失败；不是完整阶段结果，也没有根因修复裁定。",
+  "verified_task_ids": [],
+  "raw_report_sha256": "5b57c236b8bd2133b592ce9b7105265dd6acbc6ed7d9f30e691a2be7f4a61543",
+  "observed_failed_cases": 17,
+  "observed_at": "2026-12-09T07:56:53.307553+00:00",
+  "host_load_average": [
+    104.87841796875,
+    106.45458984375,
+    87.4326171875
+  ],
+  "free_disk_bytes": 17872752640,
+  "direct_facts": [
+    "首个混合归档8秒超时的采样栈在StoreEncoding.decode→JdbcRunStore.retire。",
+    "另一组8秒超时在等待公开WAITING状态；三项45秒总期限超时。",
+    "已见H2写错误的底层原因为ClosedByInterruptException，出现在超时中断后的清理；未见本次No space错误。",
+    "观察时主机8逻辑CPU，load约105；该时点信息不能倒推所有历史失败或证明唯一原因。"
+  ],
+  "limits": [
+    "原8秒/45秒期限不放宽，原失败XML及完整日志保留。",
+    "完整阶段尚未结束；后续性能与交付必须等待全部完整功能通过，不能从局部成功绕过。"
+  ]
+}

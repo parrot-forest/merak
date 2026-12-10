@@ -1,0 +1,39 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "两份构建插件依赖的POM/父POM和JAR无许可声明；通过官方对应发布标签源文件头固定Apache-2.0声明。不是运行时依赖，也不重打包进分发。",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/codehaus-plexus/plexus-i18n/plexus-i18n-1.0-beta-10/src/main/java/org/codehaus/plexus/i18n/DefaultI18N.java",
+      "status": 200,
+      "path": "i18n-source.txt",
+      "sha256": "aa8b428860ac80384dba628c2494943e28bbfa12ac1c985ce6605fbbec994bf0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/codehaus-plexus/plexus-classworlds/plexus-classworlds-1.2-alpha-9/src/main/java/org/codehaus/plexus/classworlds/ClassWorld.java",
+      "status": 200,
+      "path": "classworlds-source.txt",
+      "sha256": "5333afc948dc7f708ebc6050b42d583a345766736fd680ff8d31f920bd54e25c"
+    }
+  ],
+  "original_missing_declarations": [
+    "org.codehaus.plexus:plexus-i18n:1.0-beta-10",
+    "org.codehaus.plexus:plexus-classworlds:1.2-alpha-9"
+  ],
+  "failed_requests": [
+    {
+      "url": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-i18n/1.0-beta-10/plexus-i18n-1.0-beta-10-sources.jar",
+      "status": 404
+    },
+    {
+      "url": "https://raw.githubusercontent.com/codehaus-plexus/plexus-i18n/plexus-i18n-1.0-beta-10/LICENSE.txt",
+      "status": 404
+    }
+  ],
+  "license": "Apache-2.0",
+  "limits": [
+    "保留缺失的Maven许可声明，不把官方源文件头伪装成原POM字段；发布标签内容按本次下载SHA固定。"
+  ],
+  "raw_report_sha256": "81504d009a15e71b9543fdac44eeb0b2f7784400875d028e89cc855a1c14918e"
+}

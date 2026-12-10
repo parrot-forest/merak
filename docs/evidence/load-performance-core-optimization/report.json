@@ -1,0 +1,210 @@
+{
+  "success": true,
+  "scope": "Core allocation hotspot treatment and compatibility, plus bounded external HTTP/overload contracts only; performance review and application UI are separate.",
+  "verified_task_ids": [
+    "T17-04",
+    "T17-06"
+  ],
+  "candidateSha256": "733665798694bb1e47206be75176312d362443514465df1ec737eee4d8631e50",
+  "coreRegressionReportSha256": "0cad6e07a869324316b6b67ba6b777f62613db3aa792248cfdd64f0dbc8bcb95",
+  "applicationReportSha256": "d4c7d78e64690e51408226040b3c8bb48ba6a5ce271e88946f2c2ba85912a87c",
+  "diagnosticProfileSummary": {
+    "success": true,
+    "scope": "Diagnostic samples only; not formal throughput",
+    "allocationWeightedBytesTop": [
+      [
+        "merak/api/InputOutcome.state:23",
+        171958472
+      ],
+      [
+        "merak/core/base/ValueMap.snapshot:54",
+        134090296
+      ],
+      [
+        "merak/api/RunIdentitySnapshot.<init>:22",
+        108689680
+      ],
+      [
+        "merak/MerakConfigurator$MerakConfiguratorBuilder.build:10",
+        87016256
+      ],
+      [
+        "merak/api/MerakTaskContext.createNode:717",
+        86576120
+      ],
+      [
+        "merak/MerakConfigurator.toBuilder:10",
+        84956656
+      ],
+      [
+        "merak/internal/AttemptDeadline.<init>:35",
+        81103032
+      ],
+      [
+        "merak/internal/RuntimeTopology.<init>:47",
+        66077792
+      ],
+      [
+        "merak/api/Values.<init>:22",
+        63972856
+      ],
+      [
+        "merak/internal/ExecutionActors$JobActor.scheduleReady:1436",
+        61525568
+      ],
+      [
+        "merak/internal/WorkScope.submit:119",
+        59012672
+      ],
+      [
+        "merak/api/Values.<init>:28",
+        58853040
+      ],
+      [
+        "merak/internal/AttemptDeadline.start:43",
+        55638288
+      ],
+      [
+        "merak/internal/ExecutionActors$JobActor.scheduleReady:1495",
+        55605072
+      ],
+      [
+        "merak/internal/InputAliases.index:15",
+        54798264
+      ],
+      [
+        "merak/api/MerakTaskContext.<init>:445",
+        53833488
+      ],
+      [
+        "merak/api/MerakTaskContext.initializeControls:543",
+        53067736
+      ],
+      [
+        "merak/internal/ExecutionActors$JobActor.lambda$12:1574",
+        52977832
+      ]
+    ],
+    "cpuSampleTop": [
+      [
+        "merak/internal/ExecutionActors$NodeActor$Pipeline.pump:8902",
+        65
+      ],
+      [
+        "merak/internal/ExecutionCoordinator.resolvePending:858",
+        5
+      ],
+      [
+        "merak/internal/WorkScope$1.run:133",
+        3
+      ],
+      [
+        "merak/api/Values.toValueMap:54",
+        3
+      ],
+      [
+        "merak/internal/DispatchGate$Lease.finish:56",
+        3
+      ],
+      [
+        "merak/api/MerakTaskContext.executionContext:22",
+        3
+      ],
+      [
+        "merak/api/MerakTaskContext.<init>:445",
+        3
+      ],
+      [
+        "merak/internal/ExecutionCoordinator.takeReady:661",
+        3
+      ],
+      [
+        "merak/internal/EventJournal.append:177",
+        3
+      ],
+      [
+        "merak/internal/ExecutionActors$NodeActor$Pipeline.start:8599",
+        2
+      ],
+      [
+        "merak/api/MerakTaskContext.initializeControls:543",
+        2
+      ],
+      [
+        "merak/internal/RuntimeTopology.<init>:47",
+        2
+      ],
+      [
+        "merak/core/base/ValueMap.snapshot:54",
+        2
+      ],
+      [
+        "merak/api/MerakTaskContext.snapshotResult:38",
+        2
+      ],
+      [
+        "merak/internal/CancellationScope.isCancelled:54",
+        2
+      ],
+      [
+        "merak/internal/ExecutionActors$NodeActor$Pipeline.finish:9112",
+        2
+      ],
+      [
+        "merak/internal/ExecutionCoordinator.lambda$24:679",
+        2
+      ],
+      [
+        "merak/internal/ExecutionCoordinator.complete:783",
+        2
+      ]
+    ],
+    "eventCount": 6459
+  },
+  "basicMatrixAllocationChanges": [
+    {
+      "fixture": "chain8",
+      "concurrency": 256,
+      "estimatedAllocationRatio": 0.9569080860861174
+    },
+    {
+      "fixture": "cpu8",
+      "concurrency": 256,
+      "estimatedAllocationRatio": 0.9558168153903314
+    },
+    {
+      "fixture": "deep128",
+      "concurrency": 256,
+      "estimatedAllocationRatio": 0.9655819171012416
+    },
+    {
+      "fixture": "io-wide64",
+      "concurrency": 256,
+      "estimatedAllocationRatio": 0.8521160127040249
+    },
+    {
+      "fixture": "io8",
+      "concurrency": 256,
+      "estimatedAllocationRatio": 0.9377242066212393
+    },
+    {
+      "fixture": "tiny",
+      "concurrency": 256,
+      "estimatedAllocationRatio": 0.9554347206195675
+    },
+    {
+      "fixture": "wide64",
+      "concurrency": 256,
+      "estimatedAllocationRatio": 0.8615085511078815
+    }
+  ],
+  "preservedContracts": [
+    "Synchronous full worker queue rejects immediately.",
+    "Only contention with ready asynchronous continuations permits same-attempt deferred dispatch.",
+    "Cancellation and queue deadlines remain active; no user code runs on actor dispatchers."
+  ],
+  "limits": [
+    "JFR allocation weights and platform-thread allocation counters are estimates.",
+    "One original optimized evolution fork timed out; this scoped report does not verify T17-07 or full capture acceptance."
+  ]
+}

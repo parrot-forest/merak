@@ -91,7 +91,8 @@ class ExecutionStopContractConsumerTest {
                                         replacement,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 ignored -> context -> replacements.incrementAndGet());
         assertTrue(tasks.bind(old, Values.empty()).recoversExecutionStop());
         var policy =
@@ -149,7 +150,8 @@ class ExecutionStopContractConsumerTest {
                         plannerRef,
                         ConfigurationSchema.anyObject(),
                         TaskDescriptor.Effect.PURE,
-                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                        merak.graph.TaskDescriptor.StopContract.NONE),
                 planner);
         var graphs = new GraphRegistry();
         var graph =
@@ -174,9 +176,10 @@ class ExecutionStopContractConsumerTest {
                 var engine =
                         durable
                                 ? MerakEngine.createAndStart(
-                                        configuration,
-                                        new ExtensionRegistry(),
-                                        DurabilityOptions.using(store, graphs))
+                                        configuration.toBuilder()
+                                                .extensions(new ExtensionRegistry())
+                                                .durability(DurabilityOptions.using(store, graphs))
+                                                .build())
                                 : MerakEngine.createAndStart(configuration)) {
             try {
                 var job =
@@ -214,11 +217,25 @@ class ExecutionStopContractConsumerTest {
         var id = UUID.randomUUID();
         var attempt =
                 new AttemptIdentity(
-                        new NodeIdentity(id, "/", "target", 0), 1, UUID.randomUUID(), 1, 1);
+                        new NodeIdentity(id, "/", "target", 0, 0), 1, UUID.randomUUID(), 1, 1);
         var checkpoint =
-                new TaskCheckpointView(id, 1, true, Values.empty(), Map.of(), Map.of(), Map.of());
+                new TaskCheckpointView(
+                        id,
+                        1,
+                        true,
+                        Values.empty(),
+                        Map.of(),
+                        Map.of(),
+                        Map.of(),
+                        java.util.Map.of());
         var legacy =
-                new StopRecoveryRequest(attempt, 2, 0, Instant.now().plusSeconds(5), checkpoint);
+                new StopRecoveryRequest(
+                        attempt,
+                        2,
+                        0,
+                        Instant.now().plusSeconds(5),
+                        checkpoint,
+                        java.util.Optional.empty());
         assertTrue(legacy.execution().isEmpty());
         var facts = new StopExecutionSnapshot(false, false, 1, 0, false);
         assertFalse(facts.hasExited());
@@ -256,7 +273,8 @@ class ExecutionStopContractConsumerTest {
                                         reference,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.READ_ONLY,
-                                        TaskDescriptor.Recovery.RECONCILE),
+                                        TaskDescriptor.Recovery.RECONCILE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 sdkOnly)
                         .bind(reference, Values.empty());
         assertFalse(binding.recoversExecutionStop());

@@ -1,0 +1,4006 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "full-conformance",
+  "requested_tests": [
+    "*"
+  ],
+  "missing_tests": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "tests": {
+    "tests": 4724,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "module_tests": {
+    "modules/runtime-conformance": {
+      "tests": 4724,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "reports": [
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.AsyncContinuationQueueTest.xml",
+      "sha256": "8735f879ee167b39aa63effaafd409b523c362b3ce159165f4b0404a7de4a5e7",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.AsyncOperationAdmissionTest.xml",
+      "sha256": "2b5dc2b09f85bb7483e1a4be7c85b4895b65c07d38394f1d20f5267764f2d2c8",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.AsyncRaceMatrixTest.xml",
+      "sha256": "cb9e213749c88bed278fd127eb3ff27dd4606be7b38ded231d517bcd6dca39ce",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.AsyncRetentionTest.xml",
+      "sha256": "652d49dc5ea9b49864ead392a3d7d05c915aa58987152132388dbf19f04c76ee",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.AsyncStrategyLifecycleTest.xml",
+      "sha256": "5462f5c77c8cb3fa5ab5f070ae27b1bb7e0263097b7d297b22e33c35a93f6c43",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.AsyncTaskIntegrationTest.xml",
+      "sha256": "80f812c8d6175c14ba08642850d4964481b1c8ae6d408b5ecccc41b2a48f64ed",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.AttemptAdmissionTest.xml",
+      "sha256": "071758c5343e234e32419bdfe6c8d8cef96e58be8962bddbb6326fe91121da5e",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.BaselineDefectAcceptanceTest.xml",
+      "sha256": "6d185d7bc9827b53221a71744ff31840821bde7d3c9c1fb392f2aa09833acbe5",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.BranchExecutionTest.xml",
+      "sha256": "962dbb8f1f4962910583ba8b1f2d20c750c517563b4651e735d032a156b84f69",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.BranchRaceMatrixTest.xml",
+      "sha256": "71018df7b5151ea452df0a777ea24a99079a967bee961f42f15741a523f10d42",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.BranchRetryBudgetTest.xml",
+      "sha256": "fd90126b9d72337a1bcc5199318352852b797573d940fffca12eeb4f79f7ca34",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.CallbackIsolationTest.xml",
+      "sha256": "4e8797dd2da3933cda20b037a70e0b7a3fdb734c72700fff8a0ea590fc3ad363",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.CancellationActionIntegrationTest.xml",
+      "sha256": "429ec573a7374067efba10c51f3643f2371b9a587e9e61497c59f6986d599ba3",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.CheckpointTaskFactoryTest.xml",
+      "sha256": "e0b46b2a8f297d02279840e86c3229b9134b8b5ff1231655134fb7d47ce2815a",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.CleanupDiagnosticsTest.xml",
+      "sha256": "d0a5a389452fa9b78e8d60e0e895ed1e9ed668e04c0d4cd83f62b8fe84fa8639",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.CompilationLifecycleTest.xml",
+      "sha256": "c3a8049ac44c56ad7730487215ab6dfae4125b18786c85ebbf315df333c23af7",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.ContextReuseTest.xml",
+      "sha256": "4640067e9ff3e5e2e7c99b0d9a68ba269ab31ed6ed3c5e7c8cdc7e5cc7420829",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DataOwnershipTest.xml",
+      "sha256": "d70051488807798b733f49b30bea49f3a0b8bc93f6760eb2cc0362ab2915626f",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DocumentationExamplesTest.xml",
+      "sha256": "25518c95b77ac53c31561a6b537b721f81cc7e0d279b6ba2bed9213d38006283",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableAsyncRecoveryCrashTest.xml",
+      "sha256": "c668144e2ef9dee39f046d35cac58758bec7585e4268006b85a84aa5f20886bd",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 28,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableCheckpointFormatTest.xml",
+      "sha256": "25da53741be517731be81d6e7b801366fe14550050ad68233cc00db260700525",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableDiagnosticRebuildTest.xml",
+      "sha256": "73c3aa8a9824f4c670f83d59681daf0305bd0ce10e3637416e4c73fb27577ff4",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableEvolutionFailurePolicyTest.xml",
+      "sha256": "705406d796d5c85bd196052138c63996f4a6eb7fb1050761836e554bf2cc722a",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableEvolutionIdempotencyTest.xml",
+      "sha256": "460e21fcd12341c80ac7847aa51278afdf8953e77a6165bce690ae12c5bd0daa",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableGraphContinuationBudgetTest.xml",
+      "sha256": "f22666d6e8957f2bad6a988ef2fc70b743cf0a0593239032ca9cb853e1390374",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableGraphEvolutionTest.xml",
+      "sha256": "e5c2be088219513b37ce8707e86f417bb94cd2e181b66a9a3460e8fd717dcaf2",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 69,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableGraphSegmentBoundaryTest.xml",
+      "sha256": "0c9481e4ee229909852529ecb83141a4dc9c5144110d2ba5a04ddfcafc78c04a",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 32,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableGraphSegmentExportTest.xml",
+      "sha256": "bc3d0335a808fea0e3965d33f8e37ee36f53aa2797f7c05cb8722332f33d7dbf",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableInitialTopologyIdentityTest.xml",
+      "sha256": "5e8754acd8990caf613d456cd3326ab23844368741a84b1ea7f8b7d9e2c793bb",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableMetricsIntegrationTest.xml",
+      "sha256": "ad49c61e8201cf817abdbb8cf94b1db9f064fb8ea7289c4b50858423eebb24f7",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableOutboxCrashTest.xml",
+      "sha256": "bd6f79854f11230163e0d0bdd84630681c3c736c7f4ab153c24bb0af52f1b55f",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurablePatchRejectionTest.xml",
+      "sha256": "4cc82c962afc1aa47ecc510f79ee3824e1dec0addd722ac901213c68ee6899e0",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableResourceOwnershipTest.xml",
+      "sha256": "967712e92864cd86d1ccc4bb20bf6bcab3bb4bf99fe65815ac980f511bae5df1",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableResumePreflightTest.xml",
+      "sha256": "361cd984a9dd776df85297654d1671ca1c503a94c9859afa340fd4422676220c",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableRuntimeCrashTest.xml",
+      "sha256": "b971334a30f804d6d4d397dded6e0d96dd84315486914e445d7efe06cda71023",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 35,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableRuntimeIntegrationTest.xml",
+      "sha256": "a16b1e12c8c1ac4ced4500736cbbe8b14eedd20f507f80ed0ca6d19e5ec5304a",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 36,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableStaticScopeTopologyTest.xml",
+      "sha256": "14bf9397628a21c20f6218e1d61b735b1085f600d1018932b5b2d58b8a1bcabc",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableStopAdmissionTest.xml",
+      "sha256": "26a49527bf1ab4c0f4eb20e4088a5e9d8225e9a94f2811913052c1ebaca525e9",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DurableTopologyRevisionChainTest.xml",
+      "sha256": "18ef4e7a7d5d1325e4f9662e43f72bb19de54bed9a0af8d12325897efbfdb722",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.DynamicRuntimeBoundaryTest.xml",
+      "sha256": "fa818a9a8ee13efd9b1a61c2ab2ce7320767ce6b7416bb22db57e375be68e892",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.EntryValidationTest.xml",
+      "sha256": "490555511d9c6e1e52165f31bb88b81fa5ecd1ee72453531157323577e9a78d1",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.EventObservationTest.xml",
+      "sha256": "e309e69f814e58cca84bbfe1b6bb6285a5a58cada44e918e32a57990d2703465",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.EventWaitContractTest.xml",
+      "sha256": "36dd80d82c1719017f487dffe985a337f031b691b2c279c47d8d5c6319776390",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.EventWaitIntegrationTest.xml",
+      "sha256": "45a4d68131a4049ac4110eb50aae107912d03a9028129ac17f45516bb5638636",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 29,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.ExecutionIdentityIntegrationTest.xml",
+      "sha256": "fcbbc5bc71461954e4faaa19a90891d45323ed01810f834acc2de3442a09b7df",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.ExtensionIsolationTest.xml",
+      "sha256": "db698d1fc80d6d4eb480b6ee3a57bf47d35598eb99d570077524b3a8909d1fb6",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.ExtensionRetentionTest.xml",
+      "sha256": "bbcb81f535c0320a96deed5f6046f76b76ba7418f70f07fa0a960bf03359f340",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.FanOutCompositionTest.xml",
+      "sha256": "fecfaf744638cfe88f2abafb0b397d8bdfeea0fb5f3107eeb43cea5e9a28dc01",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.FanOutIntegrationTest.xml",
+      "sha256": "952dcdeba7be75fda590ed18e6a680ab02733e19369614875e4bc6ca41d1bf1f",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.FinalizingTaskFactoryTest.xml",
+      "sha256": "6d483187e3a3c5c4f0b20336ec568886a725ff9a73910b19d263b897f2193819",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.FrozenStrategyGraphTest.xml",
+      "sha256": "2169fab9989b68595cb92c9ecba52ce6bbc3c238ac67bc026256ea30002740db",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.GeneratedGraphTest.xml",
+      "sha256": "cb43e1abb1f718148b77eed53f99ec279d4e362b7bed4d606df7028f2a821eeb",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.GraphEvolutionControlContractTest.xml",
+      "sha256": "018ae9ff7bb203338d426d5fedc4002e66ce6623ef81a624a0f1719542b1b067",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.GraphEvolutionEntryContractTest.xml",
+      "sha256": "df7bee9ae42c53fa491847884a70a088ce7ae54e83af12f1c22a219ad644e33c",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.GraphMaterializationTest.xml",
+      "sha256": "2578bdad807ce8cef6ee5bb76690d3e95cac1236b99dc279d7972445ada01e44",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.GraphPublicationRecoveryTest.xml",
+      "sha256": "9bd16d6b2ba90e2591701ee9c150f33c45148528383cedbe83e762ff6bb82435",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.GraphValidationContractTest.xml",
+      "sha256": "51faf04f683c8c5832dfafd0a19dcf34de1a738aa19d893caf24aa538c6bcb1c",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.HandleOwnershipTest.xml",
+      "sha256": "6707da4c3e950fd2735d36c308c5a459f5ab2bf720ffa2370fc42ab1eddcd845",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.HistoricalCheckpointCompatibilityTest.xml",
+      "sha256": "584d47619b426054650f30c19794f15332d0d9ded5e745ed1c9b78c5f4c31ec0",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.ImmutableConfigurationTest.xml",
+      "sha256": "57c483ced30cdc358d9f140fd3493b08ec5e32c65f5d0e7cbaeb49053ee24059",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.InitialDispatchBackpressureTest.xml",
+      "sha256": "e62fe50cdd405777c7571b6a03424363d86cb56e2be02e7a72b984545cc78f4d",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.InputAliasContractTest.xml",
+      "sha256": "5af446c9bbca9eec2e4b92a0265efa55f2eaadf67bd5821ad547f8364f470f91",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.LoopIntegrationTest.xml",
+      "sha256": "fccadc3b942f2e248466bdcfe3fb541d189ea0289842899cb1349d87e53ac72b",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.MerakEngineTest.xml",
+      "sha256": "dcb024c08552463ccd0deb0b96ad201e9b8a352a474e075c142ba51c033c0df2",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.MerakJobResultTest.xml",
+      "sha256": "e757f20ddde685a5a7a2e9370168ebf54b5cc50f3b69b96acee0077fb49f1f5e",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.MetricsIntegrationTest.xml",
+      "sha256": "005bd2a80644cb5b19d705241d0fbf296b734e1f05d3548cd620f4a401af7d6c",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.MigrationCompletenessTest.xml",
+      "sha256": "d48d8d0e7c52ca83055d1a9621c6aef3a755e9a0bd1ce9df27ee8f3f0a3ad9b1",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.NodeExecutionPolicyIntegrationTest.xml",
+      "sha256": "2fa0ad82e28968e8cc28fa5b6faa6377767dc5f38e9b2b2734a265c6db9c98d5",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.NodeStateIntegrationTest.xml",
+      "sha256": "8a55cb9f7ff5b5de76302f01eb60fc850b3c2d4f333dd7606970e6ee523f7880",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.OriginalRegressionTest.xml",
+      "sha256": "0a66798b9823333046a6f85c4f08d148bf7e398473a76d5773e5417113eb1073",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.PreparedAsyncTaskTest.xml",
+      "sha256": "c15491ed6b83631e0a82d380ea2546aa17d8c3481e3cdc0bcc63ff98dce425ec",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.PublicApiContractTest.xml",
+      "sha256": "435f772b5f37fbc0379a755d0479265907c90b01ba5e88127ed1485147442ee0",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.PublicationRetentionTest.xml",
+      "sha256": "4c4be1f4c46f239da702f54943d327e616f0ec4c4820d35334edc7604d989421",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.PublishedGraphExecutionTest.xml",
+      "sha256": "871fb7c594bd8aabecd186b6f3324e1ae8694acd83add59507d2f7dec1beb654",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.QueuedDispatchLifecycleTest.xml",
+      "sha256": "1b807cb777ecc516c34065f4135f9da86137d5a45f0cefac8957306f7cd007d6",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.ResourceAdmissionTest.xml",
+      "sha256": "2e9706cd9456ee4e2df333bbb9f05ac4139da1f7fa825de19f3ebeda89934784",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.ResourceOwnershipTest.xml",
+      "sha256": "a0cc19ff56603b7973bba00c62f39847c79e24b7a778f33bab708b1e62608e85",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.ResultContractTest.xml",
+      "sha256": "d861dc7d3c0709de288d36e05b72d81651e60edb1a4019f9611e823bcb1c2178",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.ResultDiagnosticsTest.xml",
+      "sha256": "e74cc51b5ae05f4c5a41e784af8269b737b050582ee7786bae2cd217718619c6",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RunOptionsTest.xml",
+      "sha256": "7d974b1bbfcd0f5c7e939b2662f02c46a7af30488c9acf51536b8219e0192438",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionAdmissionDeadlineTest.xml",
+      "sha256": "99b6135e34f583937180cd2551268617ba91aee7e68e40fee9787e5b7998f432",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionAuthorizationTest.xml",
+      "sha256": "e080afe66c2b17ac0ca4da6f9743ad2a166c988499a2a6f961ea4bab5b343c13",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionBatchStopRaceTest.xml",
+      "sha256": "0c5e40c217529e7dc51ef0f03c53be2aa9dbf26dd220a7841af67fdbd3264534",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 108,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionConcurrencyTest.xml",
+      "sha256": "2b86825558dfd5903554565bf27b587f6fbd337db7b1e59f3aad77fb8785c4e7",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionControlStopTest.xml",
+      "sha256": "41dea15c1ed80c07e865d154a63c95472c88441ac3fb22eb2a81d51b0b4564f4",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionCrossScopeAuthorityTest.xml",
+      "sha256": "6dbaa1dfa17bad646dcd9a8b4ff6b9e2731910884fd470aa6cbdb2ef7afdcc9d",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionEntryLifecycleTest.xml",
+      "sha256": "dcf6cb86ea66f42d905a78fc86ec79a482b1f5d98bce90a41a3e1a94a333712c",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 72,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionFailureContractTest.xml",
+      "sha256": "78bd633a208cb0de04e41c37ce8875b160664918aef62fdc3f0a657a4da04f81",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 49,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionHeldControllerStopTest.xml",
+      "sha256": "1291b2d772c1e2d141a2e7b0c354a4c8216cf40e79d9cdbe3ce4085153ff190d",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionHoldTest.xml",
+      "sha256": "8f3ad1a8b4a789286a86278da2f9729a6d679c6fe3a7af0e4ad1720d5b8d11f7",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionIdempotencyTest.xml",
+      "sha256": "b9271941ce8166f8783cea6ffa5df5afbf879dbe28e22ad2596f9a8caf410b8a",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionNestedAdmissionTest.xml",
+      "sha256": "8aa33f7731ddc1fc6b2ae3f9cfc4e2a6d592df1a8da8e2605a7575f465e2e795",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionObservationTest.xml",
+      "sha256": "74c9f402dfddce011f7fd1beb30d97e405d91f266ecac4bfe0e955911a2c1767",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionOutputSchemaTest.xml",
+      "sha256": "ab4742d1dce011d8c9db9e8f22d7427dd6204e19d7408fcca3340dc67d9350fd",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionPreAdmissionOutcomeTest.xml",
+      "sha256": "6e2a37991bec6e34fbb344369ad83217c3c10fa578f8fd087b4cc26cebac4725",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionRegionTest.xml",
+      "sha256": "dcd0229dfcb251dd8eb1d7dbc9e23f58ba0007d7db446958914e147dd7a18e52",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionStopTest.xml",
+      "sha256": "5a0e72a246dfdb512776df236c141bec58772ba4e3828e32bb8fe5a512a71c9f",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionUsageTest.xml",
+      "sha256": "becb55de4dda3c3c8c488af9a4f9775a5411f8f3a2e6e9a63d67cbe94c78f4fe",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeEvolutionWriteStopTest.xml",
+      "sha256": "2d11a2570d2743014e80dcfa14a0c3dec8e38fdc70ac1969347138cc2b2c9e5a",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeGeneratedGraphTest.xml",
+      "sha256": "2e33eba29b62db098f38b56d52e4eab311ccac72ebfd4e7949872fbe18753d37",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeGraphContinuationContractTest.xml",
+      "sha256": "8e5c52504680c11e8fda31485eeb376aad6c002e1a49cd4d859c783f357d2815",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 48,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeGraphPatchTest.xml",
+      "sha256": "a3b97a17e4220b2d8fcc9ec9ed982faca7eeeece8c0c84cfa14932df7382be24",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeGraphSegmentBoundaryTest.xml",
+      "sha256": "153d3c6903684f047cb2f4eaecdbb4356ad01d969d9ba090e7ab2ed8afa2cf7f",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 41,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeGraphSegmentExportTest.xml",
+      "sha256": "7a43822f3fa88f584edc986645fb4c503beba63ea2e915a1cc08310ba890a482",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeGraphSegmentNamespaceTest.xml",
+      "sha256": "88600c33daaff7600944eda6260ce4923c2cc3ab6d5957184d25ceab9a5af069",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeInFlightSuccessorPatchTest.xml",
+      "sha256": "13206928ff8c093f167ac57e48d80295bfa3e89b3123252850cbcd15b8264fdd",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 108,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeInitialPlanTest.xml",
+      "sha256": "e73072e449bfe2431c56465dbc02235258ae99d55bb19df3393e064820550387",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeMdcIsolationTest.xml",
+      "sha256": "1cf6317fa3fe9cef220e34849fb818f4ba34186991d8c035d3a2b0e2fd30a87c",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimePatchAdmissionRaceTest.xml",
+      "sha256": "c413e204b56895e0bea2a0ae371a545e58225e52f123d4e9443f3cca34d3ebb5",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 140,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimePatchBudgetBoundaryTest.xml",
+      "sha256": "a454da412e9b509f472549f67c5091afd363a699c487549e7d2daf9ad3555557",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 48,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimePatchInputContractTest.xml",
+      "sha256": "847b2e94848db370fcc8029058f47140bf63b055c0fe3bc4f46506f7bf6be4a8",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimePatchJoinContractTest.xml",
+      "sha256": "ff95829084bafff19bc93376a356cea77536dd41b8f91ffdf07d40792eb19748",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 68,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimePatchOperationsTest.xml",
+      "sha256": "fbf78ad539e9f5e41d152ed6de94f195b04dd680dd61f78740ac566f9853d9ef",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 104,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimePatchStartedTargetTest.xml",
+      "sha256": "c7b753eec02ab5b95a78b6d47e8ecff8e015db9fa6bde653448d5fa6ac9970ee",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 40,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeRunningBranchPatchTest.xml",
+      "sha256": "09d7e4620b92008fa6e2c9eed4d08637828b0aa2d129a8efdae443f032e988ba",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 72,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.RuntimeTopologyLiveMessageTest.xml",
+      "sha256": "18dcb54b2bb2dfe9f1e56dc9156b70dff95afd05c8578e1ddb978fe4912e52b7",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.SchedulingFairnessTest.xml",
+      "sha256": "6e54fad27654c7061274ffdaa64b994d63dbcc18ef13518001cdb295ceee946e",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.StrategyContextAlignmentTest.xml",
+      "sha256": "34b536dbb31b74137511680c3618eb58e1bff509abcb2b4d17f7b8d0b30d41a1",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.StrategyContributionTest.xml",
+      "sha256": "35dd21c51b8e5bde10222d8761034ea6ef23ebdf886fd08d0d55675c8e229210",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.StrategyControlAdaptationTest.xml",
+      "sha256": "37784242a1f4631d1d77daf2f1c1120b67200fa4113b72b63ba6fe90f05e72a5",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.StrategyMetadataTest.xml",
+      "sha256": "df0b2eb7eb4102b91c7744a194243022675b2ce3b2381b990a8767aed067a37d",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.StrategyProjectionPolicyTest.xml",
+      "sha256": "ba78cbf4ea9ab495d1d93f9e8ed5d66356e6b498a19a39dfec2a6f1237001863",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.SubmissionLifecycleTest.xml",
+      "sha256": "4a0651ae5e2e4de1b2836d9644c5fea6e8cac7de0571dcfa04ae3e82d1e2c7e1",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.TaskCompositionIntegrationTest.xml",
+      "sha256": "630d90cb73c727d1c8801d289e1a84b0a446bc007097a4f729e59b0057b81a00",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.TaskDiagnosticAcquisitionTest.xml",
+      "sha256": "cb678c4923f588e9c0567aed1bdc312d7d88166428b09038599f7b8f5e3b534e",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.TaskHookContractTest.xml",
+      "sha256": "93af0fcd52b36f5670257f2272c7b90bda9948a58155293b37631850c0b4f224",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.TaskProcessEventsTest.xml",
+      "sha256": "13d7a61e4ec044d436f223c10a80d291a2069e57c35be1fa6cc805c4586cf1c8",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.TaskSettlementRuntimeTest.xml",
+      "sha256": "0571cd80b344caa55ca3902ec0536d80fd210913fac40d62da5eab07d2773823",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.TaskStateRuntimeTest.xml",
+      "sha256": "7bf5ceaddc5df34c53e276a420f1a749ffb4046621c79c7431a626c8e2e941ea",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.TerminalStateCrashTest.xml",
+      "sha256": "e70c7183998acd5b4e9c5655caca38cd7aebe69d12a81f8c1734527071ecfc3b",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.TerminalStateIntegrityTest.xml",
+      "sha256": "500e072fbb2f882604761b8537c28a66edada1734d158f0a8536d7ca6c4009b3",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.TerminalTaskStateTest.xml",
+      "sha256": "37b7e753efe1e7f8d0ce4e29bd010635bf2d99297715ef80fff88a1e3655fdde",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.TimerCleanupTest.xml",
+      "sha256": "8b7edb69ce66c7b3b41ca474bffbfdef12d08f45fc51c43b82975cd4a3829624",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.UncertainAsyncOperationTest.xml",
+      "sha256": "d09903879b8a02d69932e5709417edbfa9810b6f692f8a9ffc48d45749fd63f6",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.UnifiedExecutionTest.xml",
+      "sha256": "5789bd0592a04f8f0562dd3e986c1632b84813c29a7d9a19b03834a2220fbe94",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.UnifiedStrategyContractTest.xml",
+      "sha256": "5b952dda3b9c5640bf52e9ff6ec7c3a5796db45622e6392b8528fdb73020d30d",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 22,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentActionCodecTest.xml",
+      "sha256": "05f55acc87859ece7c95dce0676eb623a08bde388f304ebc1057a63169eab809",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 22,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentAuthorizationTest.xml",
+      "sha256": "721ee6c49521216c1490bc2038f3fe0953e56a8c4ee49a73674080a9060b78b1",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentBoundaryRuntimeTest.xml",
+      "sha256": "6b07671d2059d96d0992593c0607bb890ad43522f43d0a4fe59631a6e84ec37c",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentBudgetCheckpointTest.xml",
+      "sha256": "01ad24baa7afa140f4c15a69bdb572119997b3cfa19995cafefdd6d269c9bba9",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentBudgetTest.xml",
+      "sha256": "1a29cbe66e0b1a06edb2e161fe610649aa7642a3f2cae1974bfb2bd33ed1355b",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentCheckpointValidationTest.xml",
+      "sha256": "312bc0759469227cc60bb6f85442cd4d208e1ee858d9dabf997fae3e2d96c95d",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentContractDeterminismTest.xml",
+      "sha256": "b36745398c7fba3823993bfbd039edf5a8785e6bc105fffd6551d49a94c8ee03",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentContractTest.xml",
+      "sha256": "d7cf96206320681532f46f12da03955400efa6af62cbe781b32a1d37675e1828",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentControllerSessionTest.xml",
+      "sha256": "e3c80454c94f219e9070f46ed12792adf27cc1c0babd627a259a06f75bc2bd8e",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentGraphActionContractTest.xml",
+      "sha256": "a1e924dacd2b983fd2ad67c34667d3a006c6f28cf3fb1de1d255fa0c0a97692d",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentGraphApprovalContractTest.xml",
+      "sha256": "b99ea9aaa1fd2922069bcc32e1cdb31732a313c8e356ecaae897e0d2df881837",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentGraphAuthorizationCompositionTest.xml",
+      "sha256": "5da928671e104a1e6133a867ca2cfaf5efce0b8c9b5ccb571fd693ddf6f7e033",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentGraphAuthorizationTest.xml",
+      "sha256": "e9a54390086c5a4f7dad90b2d06de444d1d3462156c4c78eba3c6d9f02ec1a23",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentGraphEvolutionCostTest.xml",
+      "sha256": "62b0a3c93e2c3aec2a63bd4d385774445272080f421c9d21f0c3ecf07cedf340",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentGraphResponseContractTest.xml",
+      "sha256": "4dc9ea8e38ba5accfc3b22342b6c3eb201df125656728f64b50ec8533e9bbed0",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentGraphToolCheckpointValidationTest.xml",
+      "sha256": "ffd56f212eb571ad9b4c6ce13348f59656ce7d3ba71648844c831dd6029e4b63",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 48,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentGraphToolContractTest.xml",
+      "sha256": "0681faaed17ea07bffc59354004893bdde4463ad8db3a4d3ff246f0bda7e2f6f",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentGraphToolRuntimeTest.xml",
+      "sha256": "db84d2783c4cbeb11d4eeedcc80753b3260ff1ea7d79a5bdfebbe926a87cbeb3",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 31,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentGraphToolSessionTest.xml",
+      "sha256": "c38c977d3f851f795a4c9fafc799329e5b128b176c3489b76f2d1d4d312fa9b9",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentInputDataTest.xml",
+      "sha256": "a33695c479d20eac8eb58e028487566dba61ba3f298c116929c0b13feb481246",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentInvalidResponseCrashTest.xml",
+      "sha256": "49b3b2f89f8e950db38960d51d39544d137fe5edf90dd72dee0f607bc343119f",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentPlanFeedbackStateTest.xml",
+      "sha256": "fb790d512f0e95b56dafae0833b441d7faff4d14dc8bb7427310528345711990",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentProcessEventsTest.xml",
+      "sha256": "cb214bcf0f03b9f3a7809e29dd161daf6555a943e13e20fb2cf6bc8f72ba147c",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentReconciliationFailureTest.xml",
+      "sha256": "675e4c31f5b486feca7b69aa1d0979a372b6570ceb60578d24c189ebbc1cecbf",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 29,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentRuntimeGraphTest.xml",
+      "sha256": "dbd71409a44b6cd9de1cbd92454f6642c6c43f25120a5bf6aa239e1e1ba4c0ae",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentRuntimeTest.xml",
+      "sha256": "df8f41720d2736218a8c6a91c8ec25251c43cc494285368285e14e0ec3829d33",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 35,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentSdkSettlementTest.xml",
+      "sha256": "b5c1c4b1d33f8e3517735a92a6b73b8e5ed731d92fdab8dc24a7e6405b5e566d",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentSessionAccessTest.xml",
+      "sha256": "42ebb626c4b67253afee8b3c3dc7d9b1f6283e19b68a181e934f496f642757ec",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentSessionRuntimeTest.xml",
+      "sha256": "377f7dcc1261d47bc5c4632f8f9e05c3e054380f8652fc39110c5bb0d232ce4c",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentSessionStateTest.xml",
+      "sha256": "890e90d78d5a96611167d4e096250ba4076258dd95b06fbf3c869d1aa49fa06f",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 37,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentStateContractTest.xml",
+      "sha256": "98911e78bdbe030783320b6f0d5e2a4b6860b816a3fcd646381e466bad06486f",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.AgentWindowTest.xml",
+      "sha256": "afd4d310f9c183fa921cd33c6fb43b3ea141eaa77b34722c11272fcb04fe81af",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.DurableAgentCrashTest.xml",
+      "sha256": "b33aa767e92c6d5296b988c26ac9382cafc986ec661f63dd279f82015433624b",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.DurableAgentRecoveryTest.xml",
+      "sha256": "630b407a2ef24b35343be53992d423ae57c628165f98486fe6f90893e1da71f2",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.LateAgentGraphPlanTest.xml",
+      "sha256": "0e74e5ecd8069c8e0c373fda33a1b7f9ae2883f957ad76c9772e56e4b8845f16",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.NamedAgentGraphTest.xml",
+      "sha256": "522f8e0b121f3bdf15a465a5f2457398cf72df5c0273c122c3351b0c32a27748",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.agent.ToolCancellationCapabilityTest.xml",
+      "sha256": "bd7cefb80b88bca82efe5f35fa6161a5a36361f02512b387bacfbc6420e96a33",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.algorithm.graph.JobTaskTricolorMarkingTest.xml",
+      "sha256": "2cdd9fc350f336c33de5dac68778836db0abbb0108bac18369342e1075177b44",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.annotation.AnnotationProcesserTest.xml",
+      "sha256": "49aa275fa80c855df98ab059506b10c2d8271193f161f17bc60c69f8448f6635",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.annotation.AnnotationRegistrationContractTest.xml",
+      "sha256": "f2da8eecf34f8bd3f5a055b7b34563abb59f9968199408dbf0ee20d0febe7059",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.api.AsyncTaskControlTest.xml",
+      "sha256": "ac6835891c9fa46fbed8269381c0688f7454e9936222c4863b2c4c4cf9fa4040",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.api.IdentityContractTest.xml",
+      "sha256": "c0a1b589f9108d1fbfc0eaefb32051d95ed7fdd1aa1d0e714421d3e03b655651",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.api.MerakTaskContextContractTest.xml",
+      "sha256": "b5e04b4248eae3c5e7e527ba1915f1dcab17dee32413a3d87b13f42af43db3af",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.core.job.ValueMapTest.xml",
+      "sha256": "269347a731039772e52e6127f2c154836420f61512a9a9f7ccf38a204eb425bb",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.ConcurrencyRegressionTest.xml",
+      "sha256": "0118deaa450855258d2d7d92d42c5cc26a86b3cda4a1a61dd0aef4a47a269f4c",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.ConfigurationRecursionTest.xml",
+      "sha256": "1e04e3e8dd524b7f14aee1ba21dd919f675745153b1c8e17ce3591b2cc8a4f3c",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.ConfigurationSchemaTest.xml",
+      "sha256": "4dfaeb61a100ba6dba5558b53ecc999b4b57920758337f2dcb2f01288b1620d8",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.EvolutionRegionContractTest.xml",
+      "sha256": "1d438b911b64cbbfc331d4dac674a2d16513bdbd9c27223f16a81b60fe6ebeb8",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.FailureAndLifecycleTest.xml",
+      "sha256": "8758e81c9dcdf3cbd58406c3933d8f0ac24df03bfea3ef78fee6d823ab659376",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.FanOutContractTest.xml",
+      "sha256": "9c53c122fb52df5359104a1325b32b72b227443b21de1c602408b90b85742c98",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.FanOutDefinitionTest.xml",
+      "sha256": "2fa52da167c7f5a4c046b1107ba8639a23290cd51acc9862f30118132604a3db",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.GraphBindingValidationTest.xml",
+      "sha256": "d6217d7c259ca0dd5457bea7e9d5773c5c5be03d9af81471c479ac60322893da",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.GraphBindingsTest.xml",
+      "sha256": "2e9f24338aba1e58def6236974c3343f64d22f517b0e807ba941e58d7a8e3f33",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.GraphCapabilityDocumentTest.xml",
+      "sha256": "aa1ea12f5ab3cd5dade48fb89fb8360c973d13ace535df7ced88b146bc099440",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.GraphDefinitionIdentityTest.xml",
+      "sha256": "347979e6ee264cff44fe7edd3ea2f033ef8f2679d9bd0cc59990279bb422f353",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.GraphDocumentContractTest.xml",
+      "sha256": "c7df66efd6b1183fce34d6a2bd8f577e303577d8a73421f9435d873fb9bee1d5",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.GraphDocumentValidationTest.xml",
+      "sha256": "ad83f179ed9683d70cc68d29e0305fc9b99a3f0216e7377d46ff5ba5204b0abd",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.GraphEvolutionAuthorizationContractTest.xml",
+      "sha256": "7699034d013aea564b5b8ea9e2524744c02473b4e38cfb68d073231b3422c6e7",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.GraphEvolutionPolicyTest.xml",
+      "sha256": "6484dd59a36567c0f47ad2ae269c72ee3e782a7d74011d6b158ebe50bb8f87a5",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.GraphHashCacheContractTest.xml",
+      "sha256": "bd08f0f4fcbc150a1ff615595690c0f12398da9f60eb7d5ae7f3ad66f87f41ba",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.GraphPatchTest.xml",
+      "sha256": "2e3d0fd263058b0437b885a6c9fb548456a5b6c580661749d0a9b29d7d5fd8f0",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.GraphPlanTest.xml",
+      "sha256": "6c9f6b54f9858fc1a3b840ddf66695b6385c230775a8ea8492788a812fbafb16",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.GraphRegistryTest.xml",
+      "sha256": "1d8f2b145cdf89fcc8b3b9edef1e4afa2e9a12448ac693a479d7ed188ad64137",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.GraphStructureCostTest.xml",
+      "sha256": "ffcd86eceaeb7da314572fba4b96a4c85b5c254251813b961a7d5210de63d3f8",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.GraphTest.xml",
+      "sha256": "602bd3f64fa958f57ea95caa0fc884a5bf1c82fd95f0402919a64a56b5027574",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.GraphTraversalContractTest.xml",
+      "sha256": "ac2c8d285b6e4b56075c7d793326aa490b23cbae2cfc788444ec7778bc146b3f",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.ImmediateCancellationRegressionTest.xml",
+      "sha256": "c8173bc97008885b0e886edd497f3a559fd0bbdb8121f813dc95aac1cf50c6d8",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.JoinPolicyTest.xml",
+      "sha256": "ae2ad12ba5a976f3b8aa9cde2b7793572144e0f65802497d195a82b477d8854c",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.JsonGraphParserTest.xml",
+      "sha256": "6464620803c3f417f3fe50b2f1309621bb5abfa25dbc5da89d06ecac961674d5",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 29,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.JsonParserLimitsTest.xml",
+      "sha256": "c1ed532af250bf70eb3de74192e3dc0e2d41896cd2011eb053fa3456e91ff0b3",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.JsonResourceContractTest.xml",
+      "sha256": "6c428554bd9349601cb4a2516051eaf6c9af0c151b05da9694c37b8bc8e19576",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.LoopContractTest.xml",
+      "sha256": "11bc97820312aa52b92a500a4fe74165c1d4074e49184cbb24f6cd26771b605f",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.NodeControlsTest.xml",
+      "sha256": "0abd5f84c033f2c33ce9a1fb4193b0a202534cec75fb4a1ea1e944cf178578c4",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.NodeExecutionPolicyTest.xml",
+      "sha256": "dbbf982ba86d288b51e1b5be7016147546af5494855586fe3b979b9a33bf4161",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.PipelineExecutionTest.xml",
+      "sha256": "908e9278f00221b14b46419430a86acfbc953b367640b38433600fcac1b0a1fe",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.TaskCompositionContractTest.xml",
+      "sha256": "e173cba23b92c0008e915f94d9682226108a5255487642a6cd6566a235425ddc",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.TaskContextTest.xml",
+      "sha256": "1719ef584442278fe0391efea39e598e1f564f46d8b7879d8c64b8859227ef53",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.ValuesTest.xml",
+      "sha256": "a939eab32374a25c9c188b2207dbd52d95047786e16f965f0cedcac6a99392f9",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.VersionedTaskRegistryTest.xml",
+      "sha256": "f5d0aab7c79940823ddc43bb534192bae1745b9cf1bd96539ad764bfa6333cd4",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.graph.WriteStopContractTest.xml",
+      "sha256": "bf045e5b7964db292eaf27df201bfbdf2ed665deacb9f88ae71408c06720f2c3",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.AgentGraphCrashTest.xml",
+      "sha256": "cb11710793e49a5ab0981b02a37e71b7ae1e1358d350bb378410dd782558c510",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 46,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.AsyncOperationsTest.xml",
+      "sha256": "8eaba7390e644b736b37049081256c61f61ddc4d38b9708d6b7ac31a1f0b01a9",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.AttemptDeadlineTest.xml",
+      "sha256": "5a0b04d78fb41e31028ef21b277bc7d6d0e653d0f47136d8ce574d33094f3806",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.AttemptEffectCheckpointTest.xml",
+      "sha256": "b387141e555d1fb2297fd89dfc35892e14e1041baa8915141758ff81c3a1a03d",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.AttemptNotificationsTest.xml",
+      "sha256": "6e7199693615aaa82314bd1813afc2c7c35510958305549ed27b68fec116c7c1",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.AttemptResourceBudgetTest.xml",
+      "sha256": "9bd234489d6a2289479c8ebcefcc7b877f47976d105d004321d757713f874ee0",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.AttemptStopProofTest.xml",
+      "sha256": "ca530c04e3c5fc95ad00bbdafae792cf38d691270ba17737dd5d7ecf2f621420",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.BranchCoordinatorTest.xml",
+      "sha256": "3646a10be7ceeed6310dfb22c054cb2b8a1717076c311e1ae61d4857f23f469d",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.CallbackFutureTest.xml",
+      "sha256": "08be942b4380cc880792fb78743b71dcbe7b5ff3ad03cdb4882fb2321ceaa91d",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.CancellationScopeTest.xml",
+      "sha256": "e9e900f3a467a2dca163e2481ecc83b83f86fbd676fa4bd58ffcef8ff0d5bbfa",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.CellControllerTest.xml",
+      "sha256": "66a9b2b5d1fa3010b6fa7c7e0735921fa53bc676b9807065c5e595d48bff2bab",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.CleanupJournalTest.xml",
+      "sha256": "8e6098f7e4b415668a486309ece242f36cd5c1944647f24ac97244c44c0552bd",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.CommittedEvolutionViewTest.xml",
+      "sha256": "c6c3cda71e7596b0af399b20764ed810abff1ae5cfbed982ddb8c32a090ef4d6",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.CommittedMetricsTest.xml",
+      "sha256": "3ecdc09515ea0d232a926910ea5734561c8d2a79c22ff49d8e76039d5e8b7127",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.CompletionCheckpointTest.xml",
+      "sha256": "6f743ddd4c20e130c0342e1e6b5f744f1de5fce9e9f77f31d6ef927c60c38c16",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.ContinuationDeadlineTest.xml",
+      "sha256": "2b259923819c70e2d5eed7c9d39e2c89c819ef0e7707308f2eecb907e243e2c6",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.CoordinatorCheckpointTest.xml",
+      "sha256": "506c233ba71e8d4d9ad14e4836864e63c38601f9eadeea16bd6056fce32b7a5d",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 41,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.CoordinatorNodeStateTest.xml",
+      "sha256": "9f8ab9f275900066b4c42edf5dd77185cc63f4cf89e64a46bf558298822303b2",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.CoordinatorScopeTest.xml",
+      "sha256": "9264aa7256aeae6fda391e5248c35c6755532fc2df5be16631816944b59fd1e9",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.DeadlineBudgetTest.xml",
+      "sha256": "fe81d7eaf6a41ba0f9aad233e2d1300dfc9e2c51d6cfbccbb794d4a20357ff6d",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.DefaultJobHandleTest.xml",
+      "sha256": "c85faa46482e809f982d0802e5d04f4e757f3fe0030e42a381ca67e4009c259a",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.DeferredResourceRestoreTest.xml",
+      "sha256": "56a33ebac63deaec6982f2c6176ded6abdc186ba5a16b786c793d9248b836c3d",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.DiagnosticContractTest.xml",
+      "sha256": "da82ef19039223ecb9cb62410534d17bb2c685c23c3efb24b0179dbf6a0b9acb",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.DispatchGateTest.xml",
+      "sha256": "46c6221720d9c74950644fe9f13b38899c64f75cc1cad7c49400bc6424dfe4f3",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 53,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.DurableControlPressureTest.xml",
+      "sha256": "fea2eaf35a833e31a8aba4629a27b9d005638809617b8f39f530a07899e6d23a",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.DurableDispatchCrashTest.xml",
+      "sha256": "1b5add0b9f432b99f2782acba282a110347ec9311f37ae6930e7a65e55f113b1",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.DynamicCheckpointTest.xml",
+      "sha256": "edb12677c79d255c339941443bc041ccc34245b17a30d2c174556a721533db0b",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 30,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.EventJournalTest.xml",
+      "sha256": "22fe2fdbd2e2eae43792352de4e11902c2e51c3e357f4f2080e14db00a1f3628",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.EventWaitResourcesTest.xml",
+      "sha256": "ceb9e62f19d60c6a3819cf6cbff668117bf1fc87e0dfffa6c895c379381e5901",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.EvolutionAdmissionCheckpointTest.xml",
+      "sha256": "93707db95a0388cab4cd5a6fb8250236467a3fa221c05578085ba011bd382266",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 43,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.EvolutionBudgetCheckpointTest.xml",
+      "sha256": "c9a87e3d17b25df1fda7ed68fef9cf0b840eb0611db31a59d8f844903647e489",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 34,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.EvolutionBudgetTest.xml",
+      "sha256": "040ad066d89a8fd814e468a5c2406f67d52f0c3e6a2a5e4f9f4bd253b512c55d",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.EvolutionChannelTest.xml",
+      "sha256": "2ccd896a592f462e0e1dd21445f4dd479a6f6361d42bcea9c3e5390df11a6977",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.EvolutionControlCheckpointTest.xml",
+      "sha256": "02ea4df79d8c23f4390736c23122c85de8d066b14887d9c41568ffbf1dafe37c",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.EvolutionHoldsTest.xml",
+      "sha256": "4157fad57e6285fdce24320e479b4f668e3f278eb8b83fdd625d6404d0bcf6a8",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.EvolutionJournalCheckpointTest.xml",
+      "sha256": "90ffaad05fab37a2fae58e9b0707b7415000a81b2232b15797906e88bb188bff",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.EvolutionJournalTest.xml",
+      "sha256": "96ad30fb6a0fc6a31b30bd4bfc827949f067353f582cf99954e30704cea8bd12",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.EvolutionOperationsCheckpointTest.xml",
+      "sha256": "25a439df90d082b5b8c7af6b6c60e47c8bb525552a3f49a864dc6d665394fc2d",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 52,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.EvolutionOperationsTest.xml",
+      "sha256": "814ed9b1eb7f93264f99823b1b0eeb85811edcb10e9b331d682a02e5cada032b",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.EvolvedCoordinatorCheckpointTest.xml",
+      "sha256": "f17ba9ff9d8c17b5c1325994cb9a597e2fd8d1cae196cbe914a2c27be3fe2c16",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 49,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.ExecutionCoordinatorTest.xml",
+      "sha256": "b817a86d06215aadb83ed4a5e67b65e0de7ad6c3125c1e902630cdaa5def4116",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.ExecutionIdentityTest.xml",
+      "sha256": "a8b0063b2ca992364c26cd3860b70ccfc322b8e7b8e408b9d25ebb536eb07312",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.ExecutionStopImageCheckpointTest.xml",
+      "sha256": "6f25b3fc3cb68f5d562ab794cba9cfd1e13205552ebadf3e7c7463c93923222e",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.ExpansionReservationRestoreTest.xml",
+      "sha256": "08c2c61770b4ddffc3d863a1d41fa41e67c5f3880323174d7c71a37201b788fc",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.ExpansionResourceTest.xml",
+      "sha256": "bb09aec99fe1c1c4eb5f3b93d9d0425f6a3af75ccb995f1642c051fffd084729",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.ExpansionValuesTest.xml",
+      "sha256": "4ecb7ab8089add420332d6aabd531e72debec01b2351e9ed6dab5a1496a144de",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.FanOutStateTest.xml",
+      "sha256": "28543cad0dad70ad3590ad3fd5b4084c877a024ece4da2434a7ae9606bbd0c3e",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.GeneratedToolCrashTest.xml",
+      "sha256": "047be69811934385a7dcaa7cb0b6c03337befa830eae17477e6b4eb34ff4fa8b",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 128,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.GeneratedToolReconciliationCrashTest.xml",
+      "sha256": "46b8090697499cb59f4c54bd2c82a721fc180c7a83835d79d0adb13c078a8c49",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 144,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.GraphEvolutionCrashTest.xml",
+      "sha256": "a5c1ce14daeaf4f7d8c152688f8e245950cbf69613201d387ba28d3c2c19bb5e",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 50,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.GraphEvolutionMixedRetentionTest.xml",
+      "sha256": "6f26f0af6dbda31b25576ee92b933c6e4e770c353f3550f166960c06ca31ab15",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.GraphEvolutionRetentionTest.xml",
+      "sha256": "95c71fdeea97b5a0b6af0c6e915f6cc86fd759f27c9f218534bc630f245e5ab1",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 56,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.GraphTopologyTest.xml",
+      "sha256": "e33d615139151153da632b7f40dc3845db46c7ad9901eab832fa7308d2a6f3ce",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.HistoricalCheckpointDiagnosticsTest.xml",
+      "sha256": "922ff5de0aefc0288615e1a444866fafeab3df8905889f17d83e53f14d170d48",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.HoldCheckpointTest.xml",
+      "sha256": "d8e3c2a217dca4eebfd8012313a06402d7154f865e0e07b287d43c85e80597eb",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.IndexCheckpointTest.xml",
+      "sha256": "c972fffb989fc6c656c3f750832757b4215bc236abf48484828107fc907c2033",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.LoopStateTest.xml",
+      "sha256": "16f1722fa770f89fcaff8324bda54f8d6b838d9329d868be1795e60ee720bff5",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.MixedStopCheckpointTest.xml",
+      "sha256": "834db39e6af4badd71839df4060bdc7851a33225446e52c7d59d088ab0e89e7f",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.NodeLifecycleTest.xml",
+      "sha256": "a6a4d5b390dea9d3b402b494d7529c09e30f23378e79fce1ccb8cd7b6f71a35a",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.OrdinaryStopCommitRaceTest.xml",
+      "sha256": "c550714955f758237bd8378e2488e6ebe8db1cf379f245e9759cb5e014129709",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 32,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.OrdinaryStopCrashTest.xml",
+      "sha256": "eca4f6992138115936d28828c2d9b15485e916a059b253dd1aa3f7a119b12083",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.OwnerCheckpointIntegrationTest.xml",
+      "sha256": "ebfc055560cfdad50f5b76045a3b92a7b6d014638eb6fd0ed50c15a727ced139",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 313,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.QueuedEvolutionStopTest.xml",
+      "sha256": "0a3827d8b95ab15e147de97717b193a1d65134acd8d3ddfc14f324ab8800575a",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.QueuedGraphPatchIntegrationTest.xml",
+      "sha256": "bbb44f1a44334b7725aa1646c19d75c922115ede93966ba616c8a0820628c7f3",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.QueuedPatchOwnerRaceTest.xml",
+      "sha256": "b1fdb8d0297f69911c9a714a8385de673c25578ae474eca80c9b787b616f500f",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.RevokedDispatchCheckpointTest.xml",
+      "sha256": "86ac1a75f4c7127bbb2fc030e92405f3288d99791ac3e61cd4b668024ad41dd1",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.RevokedDispatchCrashTest.xml",
+      "sha256": "9737e0742ee2acdba6d39aa1fc9c43667e39cac6bf7e3f61b12d9a4ee69fc3e6",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.RunAdmissionTest.xml",
+      "sha256": "a633d3209e89243e9c014e5c2b9e27cd5977e2661447bebb186f6098cc914063",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.RunLifecycleTest.xml",
+      "sha256": "9e7920780f6f680a461b71242c361feacc0bfdfcd4e50324393a1c9e28e95003",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.RunNotificationsTest.xml",
+      "sha256": "8d74bc5a7060767c2b5fe45390f40cb2ad7ac9785a82ac5ab1a13115af736940",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.RuntimeAssemblyTest.xml",
+      "sha256": "42cdbf36acea9adc87618674ab16eec9e5ed5570fe45750c5aa764b235749407",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.RuntimeCheckpointMetadataTest.xml",
+      "sha256": "d51d731139ceedbbd259cea3a02ab38c04a2347e8c335cabf27f54d78912ab53",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 57,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.RuntimeResourceBudgetTest.xml",
+      "sha256": "8b09db7d9e431213b8429e164f57045129b5b1b806bd2245f102a8d22458990b",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.RuntimeTopologyCoordinatorTest.xml",
+      "sha256": "f329ec5230d84086d198249a269b73ad9a3f5c06a2edf446b468ec9936b00a01",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.RuntimeTopologyTest.xml",
+      "sha256": "339ff981ca01718045b112bc2d44a3254e478d9bc7ee94b84b385addb5c1fd81",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.ScopeDefinitionsTest.xml",
+      "sha256": "ecc7c49ca85b156956382d01b6b9079c1e66bb238dcb3e0cce0a014fc000e87c",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.ScopeResourceCheckpointTest.xml",
+      "sha256": "f9d3946c04ca6e6953d592487f5ef2fcf39d3223bc081d762a69d58c25777a19",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.StartupCleanupTest.xml",
+      "sha256": "b85b9fafdd1d25aa1dfc5269049a81397c7906d6312f1f7ec9f4050134e33708",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.StopRecoveryCallTest.xml",
+      "sha256": "e68ba4a431c736fc7121d8de8c3d2d505cdc9153f2e8668a37cda1c94927888e",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.StopRecoveryCheckpointTest.xml",
+      "sha256": "f881e2e1855171b76f470aded520efe00ba914b917f263205c583c98dd454b02",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.StopRecoveryViewCheckpointTest.xml",
+      "sha256": "6abf841e521772e4c995df1a1bb01691ec59f4fbbe7d5bb52748a65fc089ba1c",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.StorageMetricsTest.xml",
+      "sha256": "296aea9f1773c1b2b6163bd3952f82225d490b918c5ed0de10ab4f4fb73cc6b7",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.StorageNotificationTest.xml",
+      "sha256": "e8b0a247b76fccc751ece416ecfcdc5e4b649064f2a8d528500af57f133e400e",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.TaskEventChannelTest.xml",
+      "sha256": "1ce841570f6107a78972cc2580e30213dd69de6fa45e4ba997df865caf82fc10",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.TaskStatesTest.xml",
+      "sha256": "ab4905c2c2dc8767f11ff1246757329c16cf7f86360619d8834ee7ad6900f3bc",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.TopologyMessageIdentityTest.xml",
+      "sha256": "5a11e94c51b7a4ef0e723161ca3c1990f6c2f39e10afee20f1a6b4232bf660c3",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 88,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.TopologyPublicationAtomicityTest.xml",
+      "sha256": "2b96fa0153e4f28284470e630adf1eb8a1ed02b941f30dc36d917ffc95d2beef",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.WorkCountersTest.xml",
+      "sha256": "ad181f40012ddd971e548e46c0b0203ffd2a560c6c9e36826b8267f46431a843",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.WorkNotificationTest.xml",
+      "sha256": "4159130cec3c174153b477a45284f6e64ee03bb59d5156532a48c5a3e43a89e2",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.WorkScopeFailureTest.xml",
+      "sha256": "decc785d06a39ff0400e10c37ee0be4312003a4ea968c6c9b3485dd22f77e524",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.internal.WorkScopeTest.xml",
+      "sha256": "96e6188874c1f42980ef89921c0eae74a6c2aed5b38494e674c7fd83b5695f7f",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.qualification.AggregateCoverageGateTest.xml",
+      "sha256": "70fb0dad23cf4f88ed33f98812ba39836638a00e655297881f1a107a0537e29d",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.runtime.CellBackendContractTest.xml",
+      "sha256": "8492dbd1882d624148f8131c8870bf1c9258e241e86899449a5aa0bb730c164c",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.runtime.control.CellNotificationMappingTest.xml",
+      "sha256": "032ed2ff34fca90eefaa1119538d8138a3413a48bcca01a251ee96ae8a5142e4",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.runtime.control.ControlCellsTest.xml",
+      "sha256": "81923b526b03ba2632a95cb314b228246bd101c6a7ab8561cccdd417b7f8b476",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.runtime.control.ControlDeferredTest.xml",
+      "sha256": "4c8a5553f401c4687bb1f0ec1d8573ad138a09ac3db3a2feace943f370f92066",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.runtime.control.ControlMailboxTest.xml",
+      "sha256": "3de72ab5bf6217f4781ff20d7928d4efe829d0ba58bcc241f956dd15f0555e65",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.runtime.control.ControlPumpTest.xml",
+      "sha256": "2fa80c5b54cd10c184d78cade57f7b3d83d31f66ae5a4d40de359de2807d42bf",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.runtime.control.ControlRetirementTest.xml",
+      "sha256": "004cc93e8f27fe0bf611f114ee14aa6b2f4e002696335aee8728a920750525ad",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.runtime.control.ControlSchedulerTest.xml",
+      "sha256": "5395474fc4c7d0fcd7171006691cb53a34d3c95bb2719971b5ea096453ca45b9",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 22,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.runtime.control.ControlTimersTest.xml",
+      "sha256": "1083eb8f77810c46c205e1048e9e6bbbc4a4a08095d99918ee72403f8e0e9c6b",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.store.JdbcRunRetentionCrashTest.xml",
+      "sha256": "da5e9acb830a792c35d892b7ecf5c2397e62a45110feaf035750d18b6285233f",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.store.JdbcRunRetentionTest.xml",
+      "sha256": "c01d45e9a5cd74514e678891849e098c494d5e968f9746d9ab8bcb37002f2210",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 34,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.store.JdbcRunStoreCrashTest.xml",
+      "sha256": "df4c9433bd7744bbfff70885a0160c7a1fd9475096e75e84870c0e8dad4ed93b",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.store.JdbcRunStoreTest.xml",
+      "sha256": "480d7f57b7eaf6097e5a3743ddeb285bd42a83a14c3b30525f1c6abf97caf907",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 41,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.store.RunArchiveTest.xml",
+      "sha256": "03da993cb919485810a5d916855dffa3ef04ec21ec5347257ab4c43a3c9c688f",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.store.StoreEncodingTest.xml",
+      "sha256": "646aab9d26c0281345fc1506e838a7345f53da3a816550b9b78481e6bb053d89",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.support.ControlledExecutionTest.xml",
+      "sha256": "5833ffc8bf5790d0bd51e53e457548202c86941619feb48b8ac244c76e03d22e",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.task.SerialTaskPipelineTest.xml",
+      "sha256": "75d5063f35f86a8ca2e4f7e0128a720911e08a26b7cb5e619052ec3434ed8be7",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.task.TaskFactoryClassLoaderTest.xml",
+      "sha256": "a43401afe91e424e2a3891e82c55214477c421a3077d6e65ffab4db1632d3dfa",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.task.TaskFactoryContractTest.xml",
+      "sha256": "07c70fb75d136fd2d0b6bfd61276613cafa03dd2448e7ec64bb9116628723922",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.task.TaskFactoryTest.xml",
+      "sha256": "113ea04000fd1dc4ec7048007595b34f7895f626439b6ed604e5c554886d26fa",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-5147d8bf873b4e36/surefire-reports/TEST-merak.task.strategy.StrategyTaskTest.xml",
+      "sha256": "0e0d15698f08da36bf0ca3fb58f516de506cc1d13022d4800167d0e5352ed366",
+      "module": "modules/runtime-conformance",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    }
+  ],
+  "report_integrity_problems": [],
+  "temporary_directory": "<local-workspace>/merak-archives/control-mailbox-20261208/actor-kernel-reviewed-full-17/temporary",
+  "coverage": {
+    "execution_data": {
+      "path": "coverage/jacoco.exec",
+      "sha256": "67820ac47e03fdb7b0a8b9689aead3f2621db5a30452d514c1b4bfd5b5f64e09"
+    },
+    "aggregate_xml": {
+      "path": "coverage/jacoco.xml",
+      "sha256": "89a9f6b89bd738f393d38d9cf3b4d9ee4151d3f83efd93e066f63b31707f4a56"
+    }
+  },
+  "missing_coverage": [],
+  "source_changed": false,
+  "actual_consumer_jar": null,
+  "artifacts": {
+    "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "d93da400aa7102f2c43b2f9269830e4cd02c67bb106a3a171e26774ecc4ad101",
+    "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "c8e560ddf0fc080d1bb1ddc0edb317b1cc8303cbff8fdb36b31c85a0b0fd6351",
+    "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7be150e98ced595861a0577ab8306105677b895235af6ec20e966edfd0a00156",
+    "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "465cd81e8c28e81d1743ed302aadfeb7988e82ab2a915768650d9fe565f037d6",
+    "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "529e6ff116325c52633ef5f7d5cedcbc328553df41a503d79c081910ab827a8f",
+    "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "89c3dc7dccd6fb1c2f7572f50c839491d9d89995e6242403029d6be5aa7d751b",
+    "merak-runtime-core-2.0.0-SNAPSHOT.jar": "7dad0b473318b9dda96e6fe12ea544df9b8424c79132b987913aa1067ac6ac1b"
+  },
+  "build_output": "target-verification-5147d8bf873b4e36",
+  "source_inputs_sha256": "4eb20eb819902e41ed666efc98fb3a1b712e0f0f288397db9ed1930d15d1963b",
+  "log_sha256": "ea9f95402405b3331fa82416f005068e5b077b51ef4602c553afb2af14596c8a",
+  "limitations": [
+    "A single module/JDK run does not qualify all runtime combinations.",
+    "Dependencies and sources must be bound again for final delivery."
+  ]
+}

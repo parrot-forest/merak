@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "scope": "仅Akka协调接口与配置的4项合同，不覆盖完整后端或性能。",
+  "verified_task_ids": [],
+  "tests": 4,
+  "xml_sha256": "882c49a4893241e7c1e7e25ab237991c1975ed98e6190f596b223f91c3436f02",
+  "source_sha256": "07ccda0d9a668ce84b03a49dcbfe4b0c91dfaca64186add8dc21d6756abf7f92"
+}

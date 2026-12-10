@@ -1,69 +1,55 @@
 # 任务版本与配置合同
 
-TaskRegistry是实例注册表。旧register(type, factory)和resolve(type, configuration)
-保留无版本兼容入口；新增registerVersion(descriptor, factory)登记确切版本，
-bind(TaskReference, configuration)或三参resolve解析版本化任务。类型和版本必须非空、
-最多256字符，不存在隐式latest、自动版本选择或降级。同类型不同版本可共存，
-同类型/版本重复登记失败。旧无版本入口是独立登记，不能自动解析某个版本。
+`TaskRegistry` 是实例注册表。唯一任务登记入口为 `registerVersion(descriptor, factory)`，按 `bind(TaskReference, configuration)` 选择确切版本；宿主组合任务使用 `registerComposedVersion`。类型和版本必须非空且不超过256字符。同类型不同版本可共存，同类型/版本重复登记失败，没有隐式 latest、自动降级、无版本登记或 resolve 入口。
+
+匿名内存任务通过代码图的 `Supplier<Task>` 使用，不通过 JSON 注册表。策略流水线尚未声明版本的任务可以保留名称元数据，但不会获得发布或持久恢复身份。
 
 ## 描述与绑定
 
-TaskDescriptor包含TaskReference、ConfigurationSchema、Effect和Recovery。
-Effect为UNKNOWN、PURE、READ_ONLY或WRITE；Recovery为NONE、REPLAY_SAFE、IDEMPOTENT
-或RECONCILE。这些是宿主声明，不证明外部效果或已经实现持久恢复。UNKNOWN只能声明
-NONE；WRITE不能声明通用REPLAY_SAFE，须明确幂等或查账合同。inMemory(type, version)
-使用任意对象配置schema，效果UNKNOWN、恢复NONE。
+`TaskDescriptor` 包含任务引用、配置 Schema、效果、恢复及停止合同。描述必需，`TaskBinding` 不再允许空描述。
 
-解析时固定工厂、描述和配置，返回TaskBinding。只有实际运行调用get才创建Task，
-注册、解析、构图或导出时不试构造。初始化异常或返回null属于实际运行失败。
-计划不引用工厂或配置正文。工厂闭包仍可能可变，并发安全由宿主保证。
+| 字段 | 值与约束 |
+| --- | --- |
+| `Effect` | `UNKNOWN`、`PURE`、`READ_ONLY`、`WRITE` |
+| `Recovery` | `NONE`、`REPLAY_SAFE`、`IDEMPOTENT`、`RECONCILE` |
+| `StopContract` | `NONE` 或写任务明确承诺的 `CANCEL_ACK_NO_EFFECT` |
 
-登记使用不可变状态的原子发布，重复版本竞争只有一个成功。snapshot返回只读快照，
-descriptors返回只读版本描述列表。JSON每次parse取得一个注册快照，整份文档使用同一
-状态。不同注册表完全隔离；旧TaskFactory、parser、scheduler现由[引擎实例扩展](EXTENSION-REGISTRY.md)固定快照，单例串行或每次编译工厂均进入同一运行时。
+`UNKNOWN` 只能声明 `NONE`；写任务不能使用通用 `REPLAY_SAFE`，必须明确幂等或查账合同。`CANCEL_ACK_NO_EFFECT` 要求工厂、钩子及同步代码不提交效果，且每个写操作只在实际取消、确认没有提交效果后提供证明。这些是宿主保证，框架不会从声明推导供应商行为。
+
+`TaskDescriptor.inMemory(type, version)` 使用任意对象配置 Schema、`UNKNOWN/NONE`，可用于内存图，不能发布为可恢复任务。
+
+绑定固定工厂、描述和配置，只有运行时调用 `get()` 才创建任务；注册、解析、构图及导出不会试构造业务对象。初始化异常或返回空任务属于实际运行失败。工厂闭包仍可能可变，并发安全由宿主保证。
+
+登记使用不可变状态原子发布；重复版本竞争只有一个成功。`snapshot()` 返回只读快照，`descriptors()` 返回只读描述列表。每次 JSON 解析使用一个完整注册快照，不读取随后发生的注册修改。
 
 ## 配置 Schema
 
-ConfigurationSchema使用公共networknt JSON Schema validator 1.5.3，采用2020-12方言，
-先用内置meta-schema检查schema，再初始化校验器。标准meta-schema从JAR资源读取；
-用户schema不加载外部网络、文件或任意classpath资源。本地文档引用可用。
-format断言启用，不宽松转换类型，也不把default写入配置。
+配置使用公开的 networknt JSON Schema validator 1.5.3，方言为2020-12。标准 meta-schema 从 JAR 资源读取；用户 Schema 不加载外部网络、文件或任意 classpath 资源，允许本地文档引用。
 
-引用校验使用库的keyword扩展包装原$ref/$dynamicRef，不重写schema语义。每次配置校验
-独立维护引用栈，同一schema位置和输入位置重复进入时明确拒绝，同时限制活跃引用64层；
-finally清理登记，不污染其它分支或并发校验。沿属性消耗输入的普通递归仍可使用。
-失败探针确认原库的无进展自引用会StackOverflow，原报告保留；新增守卫直接检测循环，
-库内部其它极深求值的StackOverflow另转为明确的深度拒绝，不附原始schema或配置链。
+启用 format 断言，不宽松转换类型，不把 default 写入配置。引用守卫保留 `$ref/$dynamicRef` 语义：每次校验独立维护引用栈，同一 Schema 和输入位置重复进入明确拒绝，活跃引用上限64；正常消耗输入的递归仍可用，finally 清理不影响并发校验。
 
-schema UTF-8上限65536字节、嵌套64、数值token128字符，拒绝重复属性、尾随文档和
-其它方言。不暴露可变JsonNode；json显式返回规范化文档，sha256按对象字段排序计算，
-数组顺序保留。toString只给摘要，不输出正文。
+Schema 的 UTF-8 上限为65536字节，嵌套64，数值 token 128字符；拒绝重复属性、尾随文档和其它方言。不暴露可变 JsonNode，规范文档摘要按对象键排序计算，数组顺序保持；toString 不输出正文。
 
-版本化配置只接收不含null的JSON值：字符串、布尔、标准JDK数值、字符串键Map和List。
-没有Values默认槽，不接收任意POJO或自定义Number来触发getter/序列化。递归冻结容器，
-保留标准不可变数值；NaN/无穷、浮点范围溢出和非零下溢拒绝。限制嵌套64、值数量100000、
-单字符串65536字符及约1MiB文字/数值与节点记账预算；这不是转义后编码长度承诺。
-JSON入口另有原UTF-8文档上限。原无版本resolve保留浅引用兼容合同。
+版本化配置只接收不含 null 的 JSON 值，包括标准 JDK 数值、字符串键 Map 和 List；不接收 Values 默认槽、任意 POJO 或自定义 Number。容器递归冻结，共享引用保留，循环、超过64层或1024个新容器均在 Schema 求值前拒绝；字符串及键按 UTF-8 字节记账并受1 MiB预算约束，JSON 入口另校验原始文档大小。
 
-配置不匹配抛IllegalArgumentException，不返回原值或schema断言正文。JSON错误定位到
-任务config；未知类型定位type，缺失/未知版本定位version，不附带原解析器异常链。
+配置不匹配抛 `IllegalArgumentException`，不返回原值或断言正文。JSON 错误包含受限 Pointer：缺版本属于无效文档，已提供但未登记的类型/版本属于未知任务；动态图还会按宿主白名单拒绝未获授权的任务。
 
-## JSON与计划
+## JSON 与计划
 
-任务新增version字符串，例如`{"type":"double","version":"2","config":{"value":21}}`。
-原不带version格式继续解析旧登记；图级schemaVersion=1及显式绑定见[图绑定合同](GRAPH-BINDINGS.md)，完整引用见[图发布合同](GRAPH-PUBLICATION.md)。
+图 JSON 显式包含 `schemaVersion=1`，每个任务显式包含版本：
 
-GraphPlan导出formatVersion=6，NodePlan.taskBindings区分OPAQUE、LEGACY和VERSIONED。
-OPAQUE为任意Supplier或尚未翻译的策略适配；LEGACY有登记名但没有版本/效果/恢复承诺；
-VERSIONED保存确切类型/版本、配置schema及配置摘要、效果和恢复声明，不包含配置正文。
-equals比较结构及这些绑定元数据，sameStructure只比较结构；两者都不证明宿主工厂行为
-相同，也不能替代宿主实现版本或恢复校验；版本化图的definitionHash包括配置与绑定，handlerVersion仍由宿主声明。
+```json
+{"schemaVersion":1,"nodes":[{"id":"double","tasks":[{"type":"double","version":"2","config":{"value":21}}]}]}
+```
 
-独立JAR示例见examples/consumer/src/main/java/example/VersionedTaskExample.java：
-按version=2解析JSON，校验整数配置，在原运行时得到42并读取版本与schema摘要。
-旧策略内部流水线现逐Task描述；显式StrategyTaskDeclaration复用同一TaskDescriptor，
-冻结配置由声明式节点工厂实际接收，同图同类型/版本实现和描述必须一致，见[策略合同](STRATEGY-METADATA.md)。
-版本化图及声明式旧Dag已支持内存发布和回退。同步节点重试已核对效果声明：
-PURE/READ_ONLY可用，WRITE仅接受IDEMPOTENT，UNKNOWN/匿名/无版本及WRITE+RECONCILE拒绝，
-不试构造任务；每次实际尝试还要求新Task实例。合同与实际JAR示例见[节点执行策略](NODE-EXECUTION-POLICY.md)。
-异步/其它控制策略和实际持久恢复仍由对应任务推进。
+`GraphPlan` 只导出格式17。`NodePlan.taskBindings` 使用三种正式元数据类别：
+
+- `OPAQUE`：匿名代码任务，没有宿主可校验的版本合同。
+- `UNVERSIONED`：具备名称但未声明版本的策略流水线任务；不是无版本 JSON 注册入口。
+- `VERSIONED`：确切类型/版本、配置 Schema 及配置摘要、效果、恢复和显式停止合同。
+
+计划不包含配置正文、工厂、任务对象、参数或结果。策略原流水线可以由一个执行工厂承载，但每个逻辑任务按序描述及计数。`equals` 比较结构和绑定元数据，`sameStructure` 只比较结构；两者都不能独自证明业务工厂行为或替代宿主实现版本。
+
+完整版本声明可以生成 `definitionHash(handlerVersion)` 并发布。宿主代码或闭包变化时须更新实现版本，不能保留旧版本号冒充相同行为。匿名或未版本化的任务不会因此获得发布及持久恢复能力。
+
+详见[图发布](GRAPH-PUBLICATION.md)、[策略元数据](STRATEGY-METADATA.md)、[节点执行策略](NODE-EXECUTION-POLICY.md)、[图绑定](GRAPH-BINDINGS.md)，实际 JAR 示例为 `VersionedTaskExample`。

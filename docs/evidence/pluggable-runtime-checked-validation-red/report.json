@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "verified_task_ids": [],
+  "scope": "统一策略生命周期任意Throwable的前置失败释放",
+  "validations": [
+    {
+      "batch": "strategy-checked-validation-red-17",
+      "success": false,
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 1,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "b11b0f56bcd04f4e41471ca13eecefaa2a6b6005e9df177274dcd2d47c88ca00",
+      "log_sha256": "e37299da79722f3e3adc58fcd42e43a6b5ef5595fad165edec28af2bceff7e27",
+      "source_inputs_sha256": "6ff956ba334b63f406ed8278d3a3e755868c4c46905e9457b6dc0ab604872bc2",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "eb3469284ab57eaf49b0fb386dc4e80d98237d0ed67e646ab8415344cbfc8d9c",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "1de4a2f9de5de834c64b42502c3c8d4b28a52246262d42779a27e32914145c07",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "9672ed6ba334fea1124157c8867ce43670b7494f3f92a7fad9fff106c5c398b1",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "5e849930942777035ec8aa12e17246abf5460f201ef396646e53174783252c33",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "4be58debd2bb19a17bc7c76bc906741aa952972e07e667dfb1b75cb9e786d369",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "6cbe4165c4f3558b929b1d22cd5c411ab1dc5f2d6c491f73543146df62ac052f"
+      },
+      "actual_consumer_jar": null,
+      "report_integrity_problems": null
+    }
+  ],
+  "findings": [
+    "Try.failure允许受检异常；原catch RuntimeException/Error无法覆盖，通过真实策略/直接图合同验证捕获漏洞。"
+  ],
+  "limits": [
+    "限定证据不关闭G1或总目标；不同候选的测试数不累计。",
+    "全部原始失败、日志、XML、源码ZIP与实际制品保留本地归档。"
+  ]
+}

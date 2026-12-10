@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "同一正式TaskPlan承载策略效果/恢复/停止合同",
+  "validations": [
+    {
+      "batch": "strategy-stop-contract-v2-17",
+      "success": true,
+      "tests": {
+        "tests": 238,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "3ff113f0c7e1a5429d7c3986b89d83de4bad769cdac36762047b5f2e074010af",
+      "log_sha256": "ffe6b56f91adcef6670de6ec89d75982060b89ea598da496c17f1f9e09e17726",
+      "source_inputs_sha256": "5c6d81e2c33ab745c7756202d391b50737ead0b043a5b294cd0ce6f10e9cdb72",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "d67be7b67365f63ea23abde00e8970dbdfde29bf01bc9551d123549a2386b939",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "21c423839989eecd9791d7ea35c49ee7149aae3ebe2124d9e3b56fa0da2f309b",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "b6e4ed1f479b8e1838990cfdfdd149b464cfd1f44bf88da4673053168feb3a26",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "a335370b510ff7b82f1426286e7a1eeaa48980c459c31b15a0e906f41fdb8987",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "2913cca7e11cf15d98d9a7f7e65e001c1954be88d52295c69064f29dfc830075",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "c4ea2a40307e2632c550359ac236929dbf731f0e13d1f0d4b7e0e593625907c0",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "89d1379f740d82de9dc10254e6081b267e133b3aca03d439f582a9005d9977cd"
+      },
+      "actual_consumer_jar": null
+    },
+    {
+      "batch": "strategy-stop-contract-v2-21",
+      "success": true,
+      "tests": {
+        "tests": 238,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "cd295259cb191f3a3d6b6646d67b85a16caaf4cbf239c4d7d05fc12ca4422f0d",
+      "log_sha256": "f2755eb40326db7385fd7887e4892b125d9063fc2e932b513676b15c53391d98",
+      "source_inputs_sha256": "5c6d81e2c33ab745c7756202d391b50737ead0b043a5b294cd0ce6f10e9cdb72",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "509527b94a2cdce758247765f48cd88e1539854c838144489872a2d785dd31a9",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "21c423839989eecd9791d7ea35c49ee7149aae3ebe2124d9e3b56fa0da2f309b",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "c9232832efea1cce26194381dadce901ceb427f14749df961b3a7d0a8706e00b",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "a45f11e8e787a3c21abe79a5a38722da2ded37db9f02270859b050e31ab52a99",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "ffc3453d6d23660da05fcf5a06b57e2b0331287052c68c20f07440021d2030d3",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "c4ea2a40307e2632c550359ac236929dbf731f0e13d1f0d4b7e0e593625907c0",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "62f228f3f57a3897a44ee7609d380f5bb836c75961d80db70c301a84496014e0"
+      },
+      "actual_consumer_jar": null
+    }
+  ],
+  "findings": [
+    "StrategyNodeTemplate完整传递descriptor.stopContract，默认NONE保持语义，显式停止合同改变正式定义身份。",
+    "临时根通过JAVA_TOOL_OPTIONS传入后，Java会在stderr打印诊断。四个以stdout为协议的子进程测试改为独立stderr，原摘要/边界值、退出检查及超时保持。",
+    "829个Java来源最终排版检查零变化，词法序列核验通过；新fac342a1冻结候选完整回归另行进行。"
+  ],
+  "limits": [
+    "限定候选不代替同候选完整Actor、全部职责审查和G1；不关闭总目标。",
+    "不同候选/测试范围不累计测试数，全部原始成功与失败均本地保留。"
+  ]
+}

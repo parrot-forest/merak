@@ -1,0 +1,1497 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "同一60个真实JVM的完整再审计；不是重新执行60 JVM，未改原始样本/报告或候选。",
+  "created_at": "2026-12-09T16:03:35.498088+00:00",
+  "source_capture_report_sha256": "cfca43b6f9748b1a2d659532d9b2032b724e97725fd4691bb068baba93a68809",
+  "source_capture_success": false,
+  "source_capture_error": "ValueError: Invalid isoformat string: '2026-12-09T14:49:34.210096Z'",
+  "matrix_report_sha256": "0acee1fbc6c61d10e5f90a20b649c1cb9f5a07f6979fcf3d5c02937859e118e9",
+  "stages": [
+    {
+      "id": "batch-0-fork-0-akka-platform",
+      "batch": 0,
+      "fork": 0,
+      "candidate": "akka-platform",
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "7bbd7a60c1d33f0fd456da818988dc38385dee3c8ddf7eb469665c88bcb7ea4b"
+    },
+    {
+      "id": "batch-0-fork-0-akka-native_async",
+      "batch": 0,
+      "fork": 0,
+      "candidate": "akka-native_async",
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "7ba38c1c755098635ae0d064e6fe98f58e73e49e9459abb4aae9ac743a903983"
+    },
+    {
+      "id": "batch-0-fork-0-akka-virtual",
+      "batch": 0,
+      "fork": 0,
+      "candidate": "akka-virtual",
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "fd0c91e21689db07a592855042178f9e3de829ac1e00e2ab7a6b335e58934176"
+    },
+    {
+      "id": "batch-0-fork-0-executor-platform",
+      "batch": 0,
+      "fork": 0,
+      "candidate": "executor-platform",
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "765416a2c60b56c1fe8c837d45e2d0677dadbe9e7fe5a7387f06fb832a0e58bf"
+    },
+    {
+      "id": "batch-0-fork-0-executor-native_async",
+      "batch": 0,
+      "fork": 0,
+      "candidate": "executor-native_async",
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "02731944415c3778eb3fa948543e991cc89ba364ec60888386a9cc013b2df6d9"
+    },
+    {
+      "id": "batch-0-fork-0-executor-virtual",
+      "batch": 0,
+      "fork": 0,
+      "candidate": "executor-virtual",
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "9affaa566b65904e961dcba74c028c3c411570b81cf4bf6154f58eae5d7b53db"
+    },
+    {
+      "id": "batch-0-fork-1-akka-native_async",
+      "batch": 0,
+      "fork": 1,
+      "candidate": "akka-native_async",
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "336aa1007036794a784b2513de69e7d9a9b877c5d768cec94a2731b647c7e831"
+    },
+    {
+      "id": "batch-0-fork-1-akka-virtual",
+      "batch": 0,
+      "fork": 1,
+      "candidate": "akka-virtual",
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "2a23862983478b88fe642a9c8c1481b1d13ed2399f37808d3ec759da7a9471f0"
+    },
+    {
+      "id": "batch-0-fork-1-executor-platform",
+      "batch": 0,
+      "fork": 1,
+      "candidate": "executor-platform",
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "3597885c7a9774ab5dcd0ff80fa702eadc742049292768279d4c548e4dc10572"
+    },
+    {
+      "id": "batch-0-fork-1-executor-native_async",
+      "batch": 0,
+      "fork": 1,
+      "candidate": "executor-native_async",
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "0d502de9b465bd67c49c5380f07fa25aadc664cf7271087ec92252a67f4d7d69"
+    },
+    {
+      "id": "batch-0-fork-1-executor-virtual",
+      "batch": 0,
+      "fork": 1,
+      "candidate": "executor-virtual",
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "99b940f251315858248b184f7337e38f7291b287c877b1719ee2d43b71652e83"
+    },
+    {
+      "id": "batch-0-fork-1-akka-platform",
+      "batch": 0,
+      "fork": 1,
+      "candidate": "akka-platform",
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "f78d61a01699726277cac25fbbb01d0d429782c0808ac6035b0b534cb0fb07f2"
+    },
+    {
+      "id": "batch-0-fork-2-akka-virtual",
+      "batch": 0,
+      "fork": 2,
+      "candidate": "akka-virtual",
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "9d5191b8637801dbd180ea578b6a13fff8144783495b147f63f7aa761edec301"
+    },
+    {
+      "id": "batch-0-fork-2-executor-platform",
+      "batch": 0,
+      "fork": 2,
+      "candidate": "executor-platform",
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "d490ca463e10a0fbe02b140311a68c627f56133d330a04c41d3b1ab268eac422"
+    },
+    {
+      "id": "batch-0-fork-2-executor-native_async",
+      "batch": 0,
+      "fork": 2,
+      "candidate": "executor-native_async",
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "c765416672d8da772d9b344ccbd24e397c69003e974fbd82db83407048ffe8cc"
+    },
+    {
+      "id": "batch-0-fork-2-executor-virtual",
+      "batch": 0,
+      "fork": 2,
+      "candidate": "executor-virtual",
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "016fc8f1c31e4c143ebdef568bc92f7136cabeb77a1dd1f4145a68f02cf1633d"
+    },
+    {
+      "id": "batch-0-fork-2-akka-platform",
+      "batch": 0,
+      "fork": 2,
+      "candidate": "akka-platform",
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "b109584b90546b6d9fc8ddefe3bf8a6a71d7c529984e2955f1bba5b68b7b882d"
+    },
+    {
+      "id": "batch-0-fork-2-akka-native_async",
+      "batch": 0,
+      "fork": 2,
+      "candidate": "akka-native_async",
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "0533fd34b2ab827709c59a2739ec1dc45c56aa70c00133788c79b86dadc2f4e8"
+    },
+    {
+      "id": "batch-0-fork-3-executor-platform",
+      "batch": 0,
+      "fork": 3,
+      "candidate": "executor-platform",
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "800af347d131baab66a4b764158650456f61e905991ffd19f1ab98356c97d0d0"
+    },
+    {
+      "id": "batch-0-fork-3-executor-native_async",
+      "batch": 0,
+      "fork": 3,
+      "candidate": "executor-native_async",
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "5dc323036a5205db95dd1cc2259b86ad149a4db02f0542d80fde48fe919fc6d4"
+    },
+    {
+      "id": "batch-0-fork-3-executor-virtual",
+      "batch": 0,
+      "fork": 3,
+      "candidate": "executor-virtual",
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "19209b2390272a8342344447283b818dd815e07243cc4ab288481ef6902291d7"
+    },
+    {
+      "id": "batch-0-fork-3-akka-platform",
+      "batch": 0,
+      "fork": 3,
+      "candidate": "akka-platform",
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "9ec107aabc67ecd31831cbc05aadb86f8a0abb8a9bbb83df09c5d10f35c0d5c6"
+    },
+    {
+      "id": "batch-0-fork-3-akka-native_async",
+      "batch": 0,
+      "fork": 3,
+      "candidate": "akka-native_async",
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "65c78b3470866fb9eaef8342be819902d39bb4d174f837fa8035c7ca14958755"
+    },
+    {
+      "id": "batch-0-fork-3-akka-virtual",
+      "batch": 0,
+      "fork": 3,
+      "candidate": "akka-virtual",
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "0c8e035f867e98b8a3e35c5dac4f54f2ecf2a96ad99dd3819c45409e0d6feac9"
+    },
+    {
+      "id": "batch-0-fork-4-executor-native_async",
+      "batch": 0,
+      "fork": 4,
+      "candidate": "executor-native_async",
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "47ca7d01f31798bff079878c3b72672026c69e547443084cea85057e7481c0de"
+    },
+    {
+      "id": "batch-0-fork-4-executor-virtual",
+      "batch": 0,
+      "fork": 4,
+      "candidate": "executor-virtual",
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "958afba8f9d2fddce97d714138e99365b50f7ef506c42cc7bad4bc041c42f45a"
+    },
+    {
+      "id": "batch-0-fork-4-akka-platform",
+      "batch": 0,
+      "fork": 4,
+      "candidate": "akka-platform",
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "fbce269f438a5036c47061c91805a81bb90a2bad813bdc47cbcf77cc51bfad01"
+    },
+    {
+      "id": "batch-0-fork-4-akka-native_async",
+      "batch": 0,
+      "fork": 4,
+      "candidate": "akka-native_async",
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "827a77fc61ff2915f0eaa1a4ad6c6c21d6f69e776aab75191941b86037780662"
+    },
+    {
+      "id": "batch-0-fork-4-akka-virtual",
+      "batch": 0,
+      "fork": 4,
+      "candidate": "akka-virtual",
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "7016c5c10aadcd9cd7863e135f193609ee5787c463760812399d3252f810faef"
+    },
+    {
+      "id": "batch-0-fork-4-executor-platform",
+      "batch": 0,
+      "fork": 4,
+      "candidate": "executor-platform",
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "a01cae1e2d06f5f97d9b4bdaac5437967b65fe2f14bfb4b26a52ade0faf7784f"
+    },
+    {
+      "id": "batch-1-fork-0-executor-virtual",
+      "batch": 1,
+      "fork": 0,
+      "candidate": "executor-virtual",
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "c68b391e0ff42aba9833c7a8a928058bfad9365066f6c64e7397c7dec5372b2c"
+    },
+    {
+      "id": "batch-1-fork-0-akka-platform",
+      "batch": 1,
+      "fork": 0,
+      "candidate": "akka-platform",
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "f4990427a0f2f88aff285c583279d597837737c6e3258f3636d8998d52b4ddbd"
+    },
+    {
+      "id": "batch-1-fork-0-akka-native_async",
+      "batch": 1,
+      "fork": 0,
+      "candidate": "akka-native_async",
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "d5db8915bfa8f56a3e67fdc770d7321cf3504da9cf4fe6568e90bb33868f50fc"
+    },
+    {
+      "id": "batch-1-fork-0-akka-virtual",
+      "batch": 1,
+      "fork": 0,
+      "candidate": "akka-virtual",
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "fa6cd55f71e29a5e353643ed93bf599564acb7ed05a3ed1d6889d679f4f8d791"
+    },
+    {
+      "id": "batch-1-fork-0-executor-platform",
+      "batch": 1,
+      "fork": 0,
+      "candidate": "executor-platform",
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "2b13ec8e0c2d6ed4477fda116b00c3fcc96f33c21dc4b9d9f98db335099cecbf"
+    },
+    {
+      "id": "batch-1-fork-0-executor-native_async",
+      "batch": 1,
+      "fork": 0,
+      "candidate": "executor-native_async",
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "1cb0ab71125652897a0d93697b76719e589b0474d3b334b948082c5677b8b0f6"
+    },
+    {
+      "id": "batch-1-fork-1-akka-platform",
+      "batch": 1,
+      "fork": 1,
+      "candidate": "akka-platform",
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "adccfae5240a62925738f4d2d802adc59c2adc09a0a0b3b8670e762d93715ba0"
+    },
+    {
+      "id": "batch-1-fork-1-akka-native_async",
+      "batch": 1,
+      "fork": 1,
+      "candidate": "akka-native_async",
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "560a7a66f9131bac7ef3edb329bc90e4d0c3dbce8eabef4e3e61f99ad7e36007"
+    },
+    {
+      "id": "batch-1-fork-1-akka-virtual",
+      "batch": 1,
+      "fork": 1,
+      "candidate": "akka-virtual",
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "48d7dfc167bfa3b3eff3892d4421b6afcb945735edb3c05ecf0420dcd865b1ce"
+    },
+    {
+      "id": "batch-1-fork-1-executor-platform",
+      "batch": 1,
+      "fork": 1,
+      "candidate": "executor-platform",
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "d77a08677a514c8c06e3eac6e9b730f2e89187bd0f38a0672917aa1ed69bf8d3"
+    },
+    {
+      "id": "batch-1-fork-1-executor-native_async",
+      "batch": 1,
+      "fork": 1,
+      "candidate": "executor-native_async",
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "4c63c0561bd038e719670c58cc5bab4a1145c0c4ff0be4e5edc7a7b4e404f4b5"
+    },
+    {
+      "id": "batch-1-fork-1-executor-virtual",
+      "batch": 1,
+      "fork": 1,
+      "candidate": "executor-virtual",
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "a4dd5b0be5353742cbe507abb7e2a7a24f764a2150f255cf7677c5edcb6f37d8"
+    },
+    {
+      "id": "batch-1-fork-2-akka-native_async",
+      "batch": 1,
+      "fork": 2,
+      "candidate": "akka-native_async",
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "8343ca3b8a3c385db2b59ba7ccfdfb07164c89c31ff89ba70714deb301724b5c"
+    },
+    {
+      "id": "batch-1-fork-2-akka-virtual",
+      "batch": 1,
+      "fork": 2,
+      "candidate": "akka-virtual",
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "3119d9136194738687ea942da9bdd5753ac613f2779b217c6cb121e9d583d487"
+    },
+    {
+      "id": "batch-1-fork-2-executor-platform",
+      "batch": 1,
+      "fork": 2,
+      "candidate": "executor-platform",
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "d50b6f5d67668c9beb7c685324d0d00b5707e55e3b7f38b01ac3a785a13774b2"
+    },
+    {
+      "id": "batch-1-fork-2-executor-native_async",
+      "batch": 1,
+      "fork": 2,
+      "candidate": "executor-native_async",
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "3cbcc368a4bd33696b58977c2620736e5a47c5e47eb3bc40620267e6c393f27e"
+    },
+    {
+      "id": "batch-1-fork-2-executor-virtual",
+      "batch": 1,
+      "fork": 2,
+      "candidate": "executor-virtual",
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "c2ebe240e49f534d6f51601170dd3929a55d7e244730e0e3c6eb12a244535ab2"
+    },
+    {
+      "id": "batch-1-fork-2-akka-platform",
+      "batch": 1,
+      "fork": 2,
+      "candidate": "akka-platform",
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "a92f035d59e1b76bc5ed33c940045f1c4409d7aa2a58f2a6dc2c7b056d5fec7d"
+    },
+    {
+      "id": "batch-1-fork-3-akka-virtual",
+      "batch": 1,
+      "fork": 3,
+      "candidate": "akka-virtual",
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "854d3d38a5539060f14d99b2e673e83b4674d2b84cd22d24b461de63019ee073"
+    },
+    {
+      "id": "batch-1-fork-3-executor-platform",
+      "batch": 1,
+      "fork": 3,
+      "candidate": "executor-platform",
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "4b1eb82afc06770cb153e4143fad461aa48d204a3749af3a136ec0637a62b362"
+    },
+    {
+      "id": "batch-1-fork-3-executor-native_async",
+      "batch": 1,
+      "fork": 3,
+      "candidate": "executor-native_async",
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "88a6e6b14b77d146f944a028249f35edc7c7b416253509986edc66a144059b28"
+    },
+    {
+      "id": "batch-1-fork-3-executor-virtual",
+      "batch": 1,
+      "fork": 3,
+      "candidate": "executor-virtual",
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "4e55899e4eb298ad0db7e1c9e2cffbcd7bf6ce0b3fb5bed81adaaf844e5aa51f"
+    },
+    {
+      "id": "batch-1-fork-3-akka-platform",
+      "batch": 1,
+      "fork": 3,
+      "candidate": "akka-platform",
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "08f581f8d52975284647e8083a8b1fd833caf71eabfff7f25bdafd2398773786"
+    },
+    {
+      "id": "batch-1-fork-3-akka-native_async",
+      "batch": 1,
+      "fork": 3,
+      "candidate": "akka-native_async",
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "3c502289c4653f98a58909afca60ab516a372f0aa05ade3e532c36826a5a90aa"
+    },
+    {
+      "id": "batch-1-fork-4-executor-platform",
+      "batch": 1,
+      "fork": 4,
+      "candidate": "executor-platform",
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "ab1fc2a2fb989c48d224af3d2a4ddb624cb64c365339a9d59acaf24f33ef95b0"
+    },
+    {
+      "id": "batch-1-fork-4-executor-native_async",
+      "batch": 1,
+      "fork": 4,
+      "candidate": "executor-native_async",
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "15f005b5f7079679d21d9d3f1287f77afe02b4ac7278dc772520bf4e3ae9e13c"
+    },
+    {
+      "id": "batch-1-fork-4-executor-virtual",
+      "batch": 1,
+      "fork": 4,
+      "candidate": "executor-virtual",
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "7e8c9d0de5003d8814c51f2006e0d3599bf64243ac187b226d1aac61c079b415"
+    },
+    {
+      "id": "batch-1-fork-4-akka-platform",
+      "batch": 1,
+      "fork": 4,
+      "candidate": "akka-platform",
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "b259199b3cf36aa266b71a29c32b7051507ddc5e453d2ac99fb6523cf6517d9f"
+    },
+    {
+      "id": "batch-1-fork-4-akka-native_async",
+      "batch": 1,
+      "fork": 4,
+      "candidate": "akka-native_async",
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "f7d46654e50572032b3ab510fcbe7d6d86a818869b9ecd887700730d265b6e15"
+    },
+    {
+      "id": "batch-1-fork-4-akka-virtual",
+      "batch": 1,
+      "fork": 4,
+      "candidate": "akka-virtual",
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "exit_code": 0,
+      "success": true,
+      "report_sha256": "45304d100ab004538acc9e6155dfb03aa7e96f21f32c79a261c898148d354baa"
+    }
+  ],
+  "tool_sources": {
+    "RuntimeQualification.java": "ede190760e47118fda0d0e145da0f4af325582f35b901bf2bce0486f1643605d",
+    "QualificationRuntime.java": "5a4490b8e906596499a5a3b967b0fcc1af7e950f212e8e9290c14a3b8b38e4d6",
+    "capture_qualification.py": "e4664db26130a699d2198486b995882ac91be6e8d390bd376f50dec0d74aa6b9",
+    "qualify_runtime_decisions.py": "60bfae357b1d1c52db7dbc1a19a5f92fda9484cdc6555bdb205e9b92822c73b2",
+    "qualification_evidence.py": "c84ca2ab28e30e6e03a1b382061c53b2e322482839861b58dc2393c3c007b234",
+    "runtime_experiment.py": "404a4f07535d75bc9857e329f2e5a3437402b93cf6cbd44f33828b96cee44a69"
+  },
+  "audit_tool_sources": {
+    "qualify_runtime_decisions.py": "27422b1df8e9db7bd3833dc93220c1ae1335d3b3b5bc596f26a1ba2eb2b8f463",
+    "check_runtime_delivery_readiness.py": "082a9338983a3d3dc29720351b9692d8669b7fd120271e3995f8324f5fa25176"
+  },
+  "driver_sha256": "815ae93f209a8f426df15fb990ade0e49029bc8d37c955977376d6f877ff5858",
+  "decision_report_sha256": "8385a40c8e00e65e2f5e8f514dad7529801de90cf3e2fd9943469806d82f1a41",
+  "reused_jvms": 60,
+  "new_jvms": 0,
+  "finished_at": "2026-12-09T16:05:12.694241+00:00",
+  "raw_report_sha256": "fa1836b344b400c6c450d065c8df6be4d3a3a711df5d87a23bba8b8ffacf821d",
+  "decisions": {
+    "success": true,
+    "decisions": [
+      {
+        "success": true,
+        "cell": "agent",
+        "baseline": "akka-platform",
+        "candidate": "executor-platform",
+        "batch_decisions": [
+          {
+            "batch": 0,
+            "ratios": {
+              "throughput": 1.027967655271993,
+              "p95_nanos": 1.0499772727740173,
+              "live_heap_bytes": 0.7625454955298543,
+              "platform_threads": 0.9655172413793104,
+              "allocation_bytes_per_result": 0.9902539721565646,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          },
+          {
+            "batch": 1,
+            "ratios": {
+              "throughput": 0.9624095465957636,
+              "p95_nanos": 1.0665550640009756,
+              "live_heap_bytes": 0.7646848699576083,
+              "platform_threads": 0.9655172413793104,
+              "allocation_bytes_per_result": 0.9865953894003429,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          }
+        ],
+        "auto_eligible": false,
+        "scope": "仅裁定所列同合同负载格；不代表全局优势或已改变默认后端。"
+      },
+      {
+        "success": true,
+        "cell": "async",
+        "baseline": "akka-platform",
+        "candidate": "executor-platform",
+        "batch_decisions": [
+          {
+            "batch": 0,
+            "ratios": {
+              "throughput": 0.979206164591915,
+              "p95_nanos": 1.0194149996465682,
+              "live_heap_bytes": 0.7597771515112776,
+              "platform_threads": 0.9230769230769231,
+              "allocation_bytes_per_result": 0.895030653503383,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          },
+          {
+            "batch": 1,
+            "ratios": {
+              "throughput": 0.9814411934301017,
+              "p95_nanos": 1.0068396946564886,
+              "live_heap_bytes": 0.7588958363253425,
+              "platform_threads": 0.9230769230769231,
+              "allocation_bytes_per_result": 0.8924227787252662,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          }
+        ],
+        "auto_eligible": false,
+        "scope": "仅裁定所列同合同负载格；不代表全局优势或已改变默认后端。"
+      },
+      {
+        "success": true,
+        "cell": "blocking",
+        "baseline": "akka-platform",
+        "candidate": "executor-platform",
+        "batch_decisions": [
+          {
+            "batch": 0,
+            "ratios": {
+              "throughput": 0.9999978791792216,
+              "p95_nanos": 1.0060542731022506,
+              "live_heap_bytes": 0.7474356274721686,
+              "platform_threads": 0.9166666666666666,
+              "allocation_bytes_per_result": 0.8859683094676939,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          },
+          {
+            "batch": 1,
+            "ratios": {
+              "throughput": 0.9871995095410007,
+              "p95_nanos": 1.0164611001534078,
+              "live_heap_bytes": 0.7478905460530754,
+              "platform_threads": 0.9166666666666666,
+              "allocation_bytes_per_result": 0.885822635885194,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          }
+        ],
+        "auto_eligible": false,
+        "scope": "仅裁定所列同合同负载格；不代表全局优势或已改变默认后端。"
+      },
+      {
+        "success": true,
+        "cell": "deep",
+        "baseline": "akka-platform",
+        "candidate": "executor-platform",
+        "batch_decisions": [
+          {
+            "batch": 0,
+            "ratios": {
+              "throughput": 0.8534920989507925,
+              "p95_nanos": 1.1695015906680806,
+              "live_heap_bytes": 0.7601859366012157,
+              "platform_threads": 0.9230769230769231,
+              "allocation_bytes_per_result": 0.9187958218805745,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          },
+          {
+            "batch": 1,
+            "ratios": {
+              "throughput": 0.8503915869939909,
+              "p95_nanos": 1.0668887071026463,
+              "live_heap_bytes": 0.761682176042577,
+              "platform_threads": 0.9230769230769231,
+              "allocation_bytes_per_result": 0.9094904506057632,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          }
+        ],
+        "auto_eligible": false,
+        "scope": "仅裁定所列同合同负载格；不代表全局优势或已改变默认后端。"
+      },
+      {
+        "success": true,
+        "cell": "noop",
+        "baseline": "akka-platform",
+        "candidate": "executor-platform",
+        "batch_decisions": [
+          {
+            "batch": 0,
+            "ratios": {
+              "throughput": 0.8420396630665499,
+              "p95_nanos": 0.9990473039271616,
+              "live_heap_bytes": 0.8416744010711863,
+              "platform_threads": 0.9166666666666666,
+              "allocation_bytes_per_result": 0.9245116157131414,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          },
+          {
+            "batch": 1,
+            "ratios": {
+              "throughput": 0.8399417731355153,
+              "p95_nanos": 1.0136005726556907,
+              "live_heap_bytes": 0.8436392566806235,
+              "platform_threads": 0.9166666666666666,
+              "allocation_bytes_per_result": 0.9227357256605361,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          }
+        ],
+        "auto_eligible": false,
+        "scope": "仅裁定所列同合同负载格；不代表全局优势或已改变默认后端。"
+      },
+      {
+        "success": true,
+        "cell": "wide",
+        "baseline": "akka-platform",
+        "candidate": "executor-platform",
+        "batch_decisions": [
+          {
+            "batch": 0,
+            "ratios": {
+              "throughput": 0.9272698827251533,
+              "p95_nanos": 1.0587863676309799,
+              "live_heap_bytes": 0.7617704672934582,
+              "platform_threads": 0.9230769230769231,
+              "allocation_bytes_per_result": 0.8478169358897494,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          },
+          {
+            "batch": 1,
+            "ratios": {
+              "throughput": 0.9243808933148799,
+              "p95_nanos": 1.1355757401552171,
+              "live_heap_bytes": 0.7620252863729264,
+              "platform_threads": 0.9230769230769231,
+              "allocation_bytes_per_result": 0.8444980678376093,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          }
+        ],
+        "auto_eligible": false,
+        "scope": "仅裁定所列同合同负载格；不代表全局优势或已改变默认后端。"
+      },
+      {
+        "success": true,
+        "cell": "agent",
+        "baseline": "akka-native_async",
+        "candidate": "executor-native_async",
+        "batch_decisions": [
+          {
+            "batch": 0,
+            "ratios": {
+              "throughput": 0.9733697620553243,
+              "p95_nanos": 1.0291070136739253,
+              "live_heap_bytes": 0.7604851892058674,
+              "platform_threads": 0.9655172413793104,
+              "allocation_bytes_per_result": 0.9914281488996752,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          },
+          {
+            "batch": 1,
+            "ratios": {
+              "throughput": 1.0218609942824044,
+              "p95_nanos": 0.9750110060188949,
+              "live_heap_bytes": 0.7639396889868798,
+              "platform_threads": 0.9333333333333333,
+              "allocation_bytes_per_result": 0.9903841761690146,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": true,
+            "all_samples_successful": true,
+            "eligible": true
+          }
+        ],
+        "auto_eligible": false,
+        "scope": "仅裁定所列同合同负载格；不代表全局优势或已改变默认后端。"
+      },
+      {
+        "success": true,
+        "cell": "async",
+        "baseline": "akka-native_async",
+        "candidate": "executor-native_async",
+        "batch_decisions": [
+          {
+            "batch": 0,
+            "ratios": {
+              "throughput": 0.9891221832660265,
+              "p95_nanos": 1.012022022683296,
+              "live_heap_bytes": 0.7573389156458719,
+              "platform_threads": 0.9230769230769231,
+              "allocation_bytes_per_result": 0.8922883981925964,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          },
+          {
+            "batch": 1,
+            "ratios": {
+              "throughput": 0.9854916622885411,
+              "p95_nanos": 1.0164334867918345,
+              "live_heap_bytes": 0.7581612834062732,
+              "platform_threads": 0.8888888888888888,
+              "allocation_bytes_per_result": 0.89806022991654,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          }
+        ],
+        "auto_eligible": false,
+        "scope": "仅裁定所列同合同负载格；不代表全局优势或已改变默认后端。"
+      },
+      {
+        "success": true,
+        "cell": "blocking",
+        "baseline": "akka-native_async",
+        "candidate": "executor-native_async",
+        "batch_decisions": [
+          {
+            "batch": 0,
+            "ratios": {
+              "throughput": 0.9919048820213943,
+              "p95_nanos": 1.0111878067778446,
+              "live_heap_bytes": 0.7471652936853355,
+              "platform_threads": 0.9166666666666666,
+              "allocation_bytes_per_result": 0.8879173076966563,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          },
+          {
+            "batch": 1,
+            "ratios": {
+              "throughput": 0.9909219738151946,
+              "p95_nanos": 1.0119568343057728,
+              "live_heap_bytes": 0.7573003914386565,
+              "platform_threads": 0.88,
+              "allocation_bytes_per_result": 0.8856857494445624,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          }
+        ],
+        "auto_eligible": false,
+        "scope": "仅裁定所列同合同负载格；不代表全局优势或已改变默认后端。"
+      },
+      {
+        "success": true,
+        "cell": "deep",
+        "baseline": "akka-native_async",
+        "candidate": "executor-native_async",
+        "batch_decisions": [
+          {
+            "batch": 0,
+            "ratios": {
+              "throughput": 0.8890946057042834,
+              "p95_nanos": 1.0962974702351473,
+              "live_heap_bytes": 0.7597445497950194,
+              "platform_threads": 0.9230769230769231,
+              "allocation_bytes_per_result": 0.9119585357716601,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          },
+          {
+            "batch": 1,
+            "ratios": {
+              "throughput": 0.8673803701253977,
+              "p95_nanos": 1.1214394212010308,
+              "live_heap_bytes": 0.7614618950399324,
+              "platform_threads": 0.8888888888888888,
+              "allocation_bytes_per_result": 0.9107378829517958,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          }
+        ],
+        "auto_eligible": false,
+        "scope": "仅裁定所列同合同负载格；不代表全局优势或已改变默认后端。"
+      },
+      {
+        "success": true,
+        "cell": "noop",
+        "baseline": "akka-native_async",
+        "candidate": "executor-native_async",
+        "batch_decisions": [
+          {
+            "batch": 0,
+            "ratios": {
+              "throughput": 0.8304485652516483,
+              "p95_nanos": 1.0507753679928464,
+              "live_heap_bytes": 0.8405347008061426,
+              "platform_threads": 0.9166666666666666,
+              "allocation_bytes_per_result": 0.9267239970010128,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          },
+          {
+            "batch": 1,
+            "ratios": {
+              "throughput": 0.8751796642648328,
+              "p95_nanos": 0.9821249192309154,
+              "live_heap_bytes": 0.845913947967374,
+              "platform_threads": 0.88,
+              "allocation_bytes_per_result": 0.9266662142730749,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          }
+        ],
+        "auto_eligible": false,
+        "scope": "仅裁定所列同合同负载格；不代表全局优势或已改变默认后端。"
+      },
+      {
+        "success": true,
+        "cell": "wide",
+        "baseline": "akka-native_async",
+        "candidate": "executor-native_async",
+        "batch_decisions": [
+          {
+            "batch": 0,
+            "ratios": {
+              "throughput": 0.9290439046645388,
+              "p95_nanos": 1.0704269506980106,
+              "live_heap_bytes": 0.7622047263695525,
+              "platform_threads": 0.9230769230769231,
+              "allocation_bytes_per_result": 0.8429433886891119,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          },
+          {
+            "batch": 1,
+            "ratios": {
+              "throughput": 0.931333108315729,
+              "p95_nanos": 1.0791672373647445,
+              "live_heap_bytes": 0.7629465112667438,
+              "platform_threads": 0.8888888888888888,
+              "allocation_bytes_per_result": 0.8489320255458662,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          }
+        ],
+        "auto_eligible": false,
+        "scope": "仅裁定所列同合同负载格；不代表全局优势或已改变默认后端。"
+      },
+      {
+        "success": true,
+        "cell": "agent",
+        "baseline": "akka-virtual",
+        "candidate": "executor-virtual",
+        "batch_decisions": [
+          {
+            "batch": 0,
+            "ratios": {
+              "throughput": 0.9923413299415348,
+              "p95_nanos": 1.0085734597892058,
+              "live_heap_bytes": 0.7608264439290238,
+              "platform_threads": 0.9705882352941176,
+              "allocation_bytes_per_result": 0.9854180579344429,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          },
+          {
+            "batch": 1,
+            "ratios": {
+              "throughput": 0.9982647065917831,
+              "p95_nanos": 0.9922390988997792,
+              "live_heap_bytes": 0.7610610416629965,
+              "platform_threads": 0.9705882352941176,
+              "allocation_bytes_per_result": 0.9948626892462635,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          }
+        ],
+        "auto_eligible": false,
+        "scope": "仅裁定所列同合同负载格；不代表全局优势或已改变默认后端。"
+      },
+      {
+        "success": true,
+        "cell": "async",
+        "baseline": "akka-virtual",
+        "candidate": "executor-virtual",
+        "batch_decisions": [
+          {
+            "batch": 0,
+            "ratios": {
+              "throughput": 1.0035419929180602,
+              "p95_nanos": 1.005391839947253,
+              "live_heap_bytes": 0.7628067086678324,
+              "platform_threads": 0.9354838709677419,
+              "allocation_bytes_per_result": 0.8998260414483089,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          },
+          {
+            "batch": 1,
+            "ratios": {
+              "throughput": 0.982538770001184,
+              "p95_nanos": 1.0132043939930138,
+              "live_heap_bytes": 0.7533773857845697,
+              "platform_threads": 0.9354838709677419,
+              "allocation_bytes_per_result": 0.8970467127971528,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          }
+        ],
+        "auto_eligible": false,
+        "scope": "仅裁定所列同合同负载格；不代表全局优势或已改变默认后端。"
+      },
+      {
+        "success": true,
+        "cell": "blocking",
+        "baseline": "akka-virtual",
+        "candidate": "executor-virtual",
+        "batch_decisions": [
+          {
+            "batch": 0,
+            "ratios": {
+              "throughput": 0.9862298123023127,
+              "p95_nanos": 1.0146203546181696,
+              "live_heap_bytes": 0.7608679887175716,
+              "platform_threads": 0.9259259259259259,
+              "allocation_bytes_per_result": 0.8930335218191267,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          },
+          {
+            "batch": 1,
+            "ratios": {
+              "throughput": 0.9920423427389518,
+              "p95_nanos": 1.0045733265939778,
+              "live_heap_bytes": 0.7596436751835943,
+              "platform_threads": 0.9259259259259259,
+              "allocation_bytes_per_result": 0.8993835032487305,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          }
+        ],
+        "auto_eligible": false,
+        "scope": "仅裁定所列同合同负载格；不代表全局优势或已改变默认后端。"
+      },
+      {
+        "success": true,
+        "cell": "deep",
+        "baseline": "akka-virtual",
+        "candidate": "executor-virtual",
+        "batch_decisions": [
+          {
+            "batch": 0,
+            "ratios": {
+              "throughput": 0.8455838797146161,
+              "p95_nanos": 1.1715190748311612,
+              "live_heap_bytes": 0.7647450341714447,
+              "platform_threads": 0.9354838709677419,
+              "allocation_bytes_per_result": 0.9131615674827456,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          },
+          {
+            "batch": 1,
+            "ratios": {
+              "throughput": 0.8435106245295946,
+              "p95_nanos": 1.1938846460658579,
+              "live_heap_bytes": 0.7626127553446979,
+              "platform_threads": 0.9354838709677419,
+              "allocation_bytes_per_result": 0.9106775974919931,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          }
+        ],
+        "auto_eligible": false,
+        "scope": "仅裁定所列同合同负载格；不代表全局优势或已改变默认后端。"
+      },
+      {
+        "success": true,
+        "cell": "noop",
+        "baseline": "akka-virtual",
+        "candidate": "executor-virtual",
+        "batch_decisions": [
+          {
+            "batch": 0,
+            "ratios": {
+              "throughput": 0.8452319530931963,
+              "p95_nanos": 1.1381502381900659,
+              "live_heap_bytes": 0.8432580438985763,
+              "platform_threads": 0.9230769230769231,
+              "allocation_bytes_per_result": 0.925416607469858,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          },
+          {
+            "batch": 1,
+            "ratios": {
+              "throughput": 0.8573162901016588,
+              "p95_nanos": 1.0731873922518946,
+              "live_heap_bytes": 0.8425650638743143,
+              "platform_threads": 0.9230769230769231,
+              "allocation_bytes_per_result": 0.9279210127297854,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          }
+        ],
+        "auto_eligible": false,
+        "scope": "仅裁定所列同合同负载格；不代表全局优势或已改变默认后端。"
+      },
+      {
+        "success": true,
+        "cell": "wide",
+        "baseline": "akka-virtual",
+        "candidate": "executor-virtual",
+        "batch_decisions": [
+          {
+            "batch": 0,
+            "ratios": {
+              "throughput": 0.9175502925669627,
+              "p95_nanos": 0.945305380696099,
+              "live_heap_bytes": 0.7623740783504178,
+              "platform_threads": 0.9354838709677419,
+              "allocation_bytes_per_result": 0.852297801156967,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          },
+          {
+            "batch": 1,
+            "ratios": {
+              "throughput": 0.9280460284775188,
+              "p95_nanos": 0.972285700576809,
+              "live_heap_bytes": 0.7644717473210628,
+              "platform_threads": 0.9354838709677419,
+              "allocation_bytes_per_result": 0.8475911149284923,
+              "errors": null,
+              "rejections": null
+            },
+            "enough_forks": true,
+            "target_improved": true,
+            "no_key_slo_regression": false,
+            "all_samples_successful": true,
+            "eligible": false
+          }
+        ],
+        "auto_eligible": false,
+        "scope": "仅裁定所列同合同负载格；不代表全局优势或已改变默认后端。"
+      }
+    ],
+    "samples": 360,
+    "jvms": 60,
+    "auto_promoted": false,
+    "limits": [
+      "Serial decision cells; concurrency/capacity/fairness are separate.",
+      "Eligibility is scoped to each cell and never changes production defaults automatically.",
+      "Original Actor before extraction remains a separate required historical comparison."
+    ]
+  },
+  "shared_time_final_gate_sha256": "0988f8a42956eb8044da8a47572db6f47b0cd6964a66e12d7d93fa3339bae501"
+}

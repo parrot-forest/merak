@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "scope": "中文设计及执行计划消除旧构造器/数据兼容要求与GraphPlan15等陈旧表述；按正式API和格式17对齐，原历史文档完整归档。未改变代码块、退出条件或运行时代码。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "runtime-document-contract-alignment-v1/report.json",
+      "sha256": "f21d21d05108a97ed3b7410fa469b826770bfa23ea2c78a7bde2ff78ddec2682",
+      "success": true
+    }
+  ],
+  "failed_attempts": [],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "执行描述与正式持久外层2限定475项通过",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "execution-descriptor-v2-core-17",
+      "report_sha256": "0e1d39d2bdbe33814048553e5844f0e3ec0350075445450455ef473b6cf7d70f",
+      "success": true,
+      "tests": {
+        "tests": 475,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "source_inputs_sha256": "14e1ff49e4201001866912d1c4433d5c2dde3139d95785ec507820f9a96c9038",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "572b85100580b535e0205eaf46dcd4870274a9cb9c066e5fc3f9a3a1f9af7d7d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "5082f09e620db5689b58da76cbc8442c70984f5688c559b70f0e7585f9abc797",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "de04c2ba4af577cab0d24fcaa699121307d55720e5c5d87a9a41bbf47c04421f",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "9d09fa96c266f25c42a819896b2b189d9d2242bc306867cb2f8d8065311a3829",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      }
+    }
+  ],
+  "findings": [
+    "ExecutionDescriptor由运行句柄及所有子作用域共享，固定语义版本、后端、默认资源、资源模式/版本、控制能力及选择理由。",
+    "持久外层和merak.owner codec一次升为2，旧格式直接拒绝；终态状态对账同步迁移并保持描述不可修改。",
+    "普通/持久提交与恢复统一RunOptions；完成观察者在效果前领取信用，准备失败释放，接管后归属真实终态结果。",
+    "475项包含owner313、持久运行36、真实JDBC强杀、终态对账和元数据；仅Java17限定候选，不作全量/双JDK结论。"
+  ],
+  "limits": [
+    "限定绑定来源和测试范围；不同来源结果不合并为完整任务验收。",
+    "原始成功、失败、XML、源码和制品在对应本地归档中保持，不修改过去报告。"
+  ]
+}

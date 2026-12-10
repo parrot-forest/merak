@@ -53,8 +53,14 @@ public final class GeneratedGraphExample {
                         .withParameters(Values.of("count", 9));
         try (var engine =
                 MerakEngine.createAndStart(
-                        new MerakConfigurator(2, 32, 4)
-                                .toBuilder().maxMaterializedNodes(1).build())) {
+                        MerakConfigurator.builder()
+                                .workerThreads(2)
+                                .queueCapacity(32)
+                                .maxActiveJobs(4)
+                                .build()
+                                .toBuilder()
+                                .maxMaterializedNodes(1)
+                                .build())) {
             var handle = engine.submit(job);
             var result = handle.await();
             if (!result.isSucceed())
@@ -65,12 +71,12 @@ public final class GeneratedGraphExample {
                     || plan.roots().size() != 9
                     || !plan.sinks().equals(List.of("sum")))
                 throw new IllegalStateException("Unexpected compiled plan");
-            if (!plan.toJson().contains("\"formatVersion\":10"))
+            if (!plan.toJson().contains("\"formatVersion\":17"))
                 throw new IllegalStateException("Missing plan format");
             var resources = engine.resourceStatistics();
             if (resources.admittedNodes() != 0
-                    || resources.reservedNodeActors() != 0
-                    || resources.reservedJobActors() != 0)
+                    || resources.reservedNodeCells() != 0
+                    || resources.reservedRunCells() != 0)
                 throw new IllegalStateException(
                         "Resources were not released before result delivery");
             return result.result().require("sum", Integer.class);

@@ -29,14 +29,16 @@ public final class ControlStopExample {
                                         replacement,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 ignored -> context -> context.setResult("answer", 42))
                         .registerVersion(
                                 new TaskDescriptor(
                                         sdk,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.READ_ONLY,
-                                        TaskDescriptor.Recovery.NONE),
+                                        TaskDescriptor.Recovery.NONE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 ignored ->
                                         (AsyncTask)
                                                 context -> {
@@ -53,7 +55,8 @@ public final class ControlStopExample {
                                         original,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 ignored ->
                                         new Task() {
                                             @Override
@@ -93,7 +96,8 @@ public final class ControlStopExample {
                             "children",
                             leaf,
                             FanOutLimits.defaults(),
-                            FanOutDefinition.FailurePolicy.FAIL_FAST),
+                            FanOutDefinition.FailurePolicy.FAIL_FAST,
+                            merak.graph.FanOutDefinition.ResultMode.AGGREGATE),
                     tasks.bind(original, Values.empty()));
         } else if (mode.equals("retry")) {
             var retry =
@@ -108,7 +112,7 @@ public final class ControlStopExample {
             builder.policyNode(
                     "target",
                     List.of(),
-                    new NodeExecutionPolicy(Duration.ZERO, Duration.ZERO, retry),
+                    new NodeExecutionPolicy(Duration.ZERO, Duration.ZERO, retry, null),
                     tasks.bind(original, Values.empty()));
         } else builder.node("target", List.of(), tasks.bind(original, Values.empty()));
         var policy =
@@ -196,7 +200,7 @@ public final class ControlStopExample {
                                     ? AttemptState.FAILED
                                     : AttemptState.CANCELLED))
                 throw new IllegalStateException("Original attempt history was lost");
-            return result.getInteger("answer").get();
+            return result.result().get("answer", Integer.class).get();
         }
     }
 }

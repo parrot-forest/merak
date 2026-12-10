@@ -48,7 +48,8 @@ class RunningBranchRecoveryConsumerTest {
                 ref,
                 ConfigurationSchema.anyObject(),
                 TaskDescriptor.Effect.PURE,
-                TaskDescriptor.Recovery.REPLAY_SAFE);
+                TaskDescriptor.Recovery.REPLAY_SAFE,
+                merak.graph.TaskDescriptor.StopContract.NONE);
     }
 
     private static <T> T await(CompletionStage<T> stage) throws Exception {
@@ -243,7 +244,8 @@ class RunningBranchRecoveryConsumerTest {
                                                                                     Duration
                                                                                             .ofSeconds(
                                                                                                     40),
-                                                                                    1024))));
+                                                                                    1024)),
+                                                                    java.util.Optional.empty()));
                                                 }
                                         : context -> {
                                             branches.incrementAndGet();
@@ -324,7 +326,8 @@ class RunningBranchRecoveryConsumerTest {
                                                 "scope",
                                                 fixture,
                                                 FanOutLimits.defaults(),
-                                                FanOutDefinition.FailurePolicy.FAIL_FAST),
+                                                FanOutDefinition.FailurePolicy.FAIL_FAST,
+                                                merak.graph.FanOutDefinition.ResultMode.AGGREGATE),
                                         tasks.bind(OUTER, Values.empty()))
                                 .build()
                         : fixture;
@@ -361,9 +364,10 @@ class RunningBranchRecoveryConsumerTest {
             Optional<java.time.Instant> deadline;
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle =
                         await(
                                 engine.submitDurable(
@@ -396,9 +400,10 @@ class RunningBranchRecoveryConsumerTest {
             for (int turn = 0; turn < 2; turn++)
                 try (var engine =
                         MerakEngine.createAndStart(
-                                config,
-                                new ExtensionRegistry(),
-                                DurabilityOptions.using(store, graphs))) {
+                                config.toBuilder()
+                                        .extensions(new ExtensionRegistry())
+                                        .durability(DurabilityOptions.using(store, graphs))
+                                        .build())) {
                     var handle = await(engine.resume(id));
                     var wait = waiting(handle);
                     unchanged(handle, topology, usage);
@@ -435,7 +440,7 @@ class RunningBranchRecoveryConsumerTest {
                                                 .get(0)
                                                 .result()
                                                 .require("answer", Integer.class)
-                                        : result.getInteger("answer").get());
+                                        : result.result().get("answer", Integer.class).get());
                         assertEquals(selected ? 1 : 0, fresh.get());
                         assertEquals(0, old.get());
                         assertEquals(selected ? 0 : 1, others.get());

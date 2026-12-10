@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "scope": "共同业务扩大迁移的首轮失败与矩阵编译失败",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "shared-business-v1-executor-virtual-21",
+      "report_sha256": "cb3bd117e89388f933b6ae10fb0bc824ca09ee8966e6a83d230bb07d49f8b0bf",
+      "success": false,
+      "tests": {
+        "tests": 1187,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 1,
+      "timed_out": false,
+      "test_backend": "EXECUTOR",
+      "test_execution": "VIRTUAL",
+      "fork_count": null,
+      "source_changed": false,
+      "source_inputs_sha256": "ef56e617a39d2c908fa0aa11a7d700a43959215947014ecc7aad2804fe5ea95b",
+      "artifacts": {
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-javadoc.jar": "2e663be308a3235fefb3ca440d0c329cf24e1d946d7f4263389b4061c982b2df",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-sources.jar": "461b53860bdf8afaf94b6c57ee8c34149fcd9528ca2c8e0b7f98c6fba1a7c9b8",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "4cb7af3a6f00de5e632373b8046903f840633c4b251fee31b8822c3bdd8d3999",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ffb6f35643eeb678224f3852e118f89b1f8b41979a460a55d50b9ce64e4e136e",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "fe2bf4e9a992dbb079a85059a878c488a92490d7d6e0c33cd89f8bf52ecece5d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "9f7dd3c3ccdcf5dfa91e5f84de4bf2ffb36c6915d07430b927e848bbc07b5649",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "5a56b3ddb767b1c3aa35a88bcfcd2275b46a1da99ad27afb4674cba1e114f90a",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "bb2240101907b516d8559755f0644e76279dede55224562eaab9648f108c4ee6",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "f45a2a4577251c9681909c40627ef87cfcbd4a30569f580eddf4bc9ebc4da9be"
+      }
+    },
+    {
+      "archive": "runtime-matrix-v1/core-17-akka-platform",
+      "report_sha256": "07c62162640e8379be64fd8a31911f117c7ae3abd25f0aba7377a4bd654a76bd",
+      "success": false,
+      "tests": {
+        "tests": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 1,
+      "timed_out": false,
+      "test_backend": "AKKA",
+      "test_execution": "PLATFORM",
+      "fork_count": null,
+      "source_changed": false,
+      "source_inputs_sha256": "f0b24d8ee2cf06dbee44a54b5b8a983a15460546a3c39e126037cf8366a1085c",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "43f96aeaab074fcd27e781060028829f3db89c092ad89cb2cf4bacf7b3b0e44f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "1185ad434af28ec2a7a2f149233f04b468362ff9cacfb2b4659d37120a27246c",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "1d6b0241fb2ef6ce62b8acfc165edb5a5e436bae563f9bfcaf2ed53401dbc70d",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      }
+    }
+  ],
+  "findings": [
+    "1187项中的4失败来自缺任务版本负例仍期待旧错误类别；正式分类已修正为INVALID_DOCUMENT，未删除用例。",
+    "首个矩阵编译失败为测试迁移重复包名前缀，已修正；原失败源码、JAR和日志保持。"
+  ],
+  "limits": [
+    "只裁定列出的限定来源和范围，不授予完整T18验收；原始成功、失败、源码、JAR及XML本地保留。"
+  ]
+}

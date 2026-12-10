@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "scope": "资源单格式初次回归，保留缺失演进账本未拒绝及旧版本断言失败。",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "resources-17",
+      "tests": {
+        "tests": 653,
+        "failures": 5,
+        "errors": 0,
+        "skipped": 0
+      },
+      "success": false,
+      "source_changed": false,
+      "report_sha256": "6aca8b34cc264a6421993e03614612bac91f0de67430b3d4b2e8027a421035d5",
+      "source_inputs_sha256": "73f7321332d1ccdf979065b990670ca3fed892a8ec28d253e0b5733613b623c3"
+    },
+    {
+      "batch": "resources-21",
+      "tests": {
+        "tests": 653,
+        "failures": 5,
+        "errors": 0,
+        "skipped": 0
+      },
+      "success": false,
+      "source_changed": false,
+      "report_sha256": "1057016bfcff5d699ca192bae5b204aede702b74a5187a0e3eae628726a0010a",
+      "source_inputs_sha256": "73f7321332d1ccdf979065b990670ca3fed892a8ec28d253e0b5733613b623c3"
+    }
+  ],
+  "findings": [
+    "四处仍期待资源快照随内容切换为1、2、3版本，需要迁入固定格式5的断言。",
+    "仅把evolution当成可选字段，删除已消费账本后无法与从未使用区分，损坏数据未在资源预检时拒绝。"
+  ],
+  "resolution": "保留一个格式5，增加必填evolutionUsed标记并校验其与账本存在性一致；保留全部花费、回滚和原资源断言，修正版本期待。双JDK另立v2复验。"
+}

@@ -1,0 +1,740 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "stages": [
+    {
+      "id": "akka-platform-ordinary-0",
+      "fork": 0,
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "runner": "ordinary",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "304f7dfc913b7af6c072288fcb0fbfa78a351333305b117d3f2fec185debdc08"
+    },
+    {
+      "id": "akka-platform-evolution-0",
+      "fork": 0,
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "runner": "evolution",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "6487fd4a856131d66a6221ba965ce59f1b151835c13e617e465e44185211dc86"
+    },
+    {
+      "id": "akka-native_async-ordinary-0",
+      "fork": 0,
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "runner": "ordinary",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "a95d06d318f2e754c2e325c9a13abddec74ad3a3b8cba1b191db7862e7687c9b"
+    },
+    {
+      "id": "akka-native_async-evolution-0",
+      "fork": 0,
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "runner": "evolution",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "3f51aaf9b405126d650e35cd5e70bf345fae7eb5e354a1b14f8bc56931f35542"
+    },
+    {
+      "id": "akka-virtual-ordinary-0",
+      "fork": 0,
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "runner": "ordinary",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "ac95806d6af0071b93b1ec1e1f9cc6e18b7512aa069fd1c08f3e1918f61752af"
+    },
+    {
+      "id": "akka-virtual-evolution-0",
+      "fork": 0,
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "runner": "evolution",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "5bf1b785421356211cb56a0833bfc8d7219839fd3d577e1ff5d1a372b07a90af"
+    },
+    {
+      "id": "executor-platform-ordinary-0",
+      "fork": 0,
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "runner": "ordinary",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "97811144efd174876bf37860a92d59734c16a229ba4511a482c9bab84bb0760b"
+    },
+    {
+      "id": "executor-platform-evolution-0",
+      "fork": 0,
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "runner": "evolution",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "7d929b09f71b60728df8969bf1569cae47a0594c8db5f5f49f43d8ebb01b2144"
+    },
+    {
+      "id": "executor-native_async-ordinary-0",
+      "fork": 0,
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "runner": "ordinary",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "2edfc47202d66b28ac727805ff5fd54377536b5a85c34976f6d025313faa067c"
+    },
+    {
+      "id": "executor-native_async-evolution-0",
+      "fork": 0,
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "runner": "evolution",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "98b8a33e42da004b21733dfa161a33821c31faf264e98425230faa5e10249a79"
+    },
+    {
+      "id": "executor-virtual-ordinary-0",
+      "fork": 0,
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "runner": "ordinary",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "96d4fa565b4ca2fd8b8895da3c1129f26037a2852546e0bbe7a280191a56ab16"
+    },
+    {
+      "id": "executor-virtual-evolution-0",
+      "fork": 0,
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "runner": "evolution",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "03f2a5cfc7dd15412c9d40516f9f10bd91e72bd90e5a8af5b154eb9dc07447e7"
+    },
+    {
+      "id": "akka-native_async-evolution-1",
+      "fork": 1,
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "runner": "evolution",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "614a937230e292034ae857b85b5b573c4467a9dbfb607b072328601103726171"
+    },
+    {
+      "id": "akka-native_async-ordinary-1",
+      "fork": 1,
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "runner": "ordinary",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "8060ed58ddaaa04b3938e942fe789887d579bef9cd1a428acf9eca0240cd59d8"
+    },
+    {
+      "id": "akka-virtual-evolution-1",
+      "fork": 1,
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "runner": "evolution",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "cfc861570273a5bd02dac97e9a511ab707f77bbe9a1749417d2e8220e1a0fb3f"
+    },
+    {
+      "id": "akka-virtual-ordinary-1",
+      "fork": 1,
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "runner": "ordinary",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "307e9f9a13ca8a269173df6efe87787b9dc7c84f8f418468cd4710c35cec50a7"
+    },
+    {
+      "id": "executor-platform-evolution-1",
+      "fork": 1,
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "runner": "evolution",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "a8e6c1cd47f641d57e43b034ec00c686d4972f904e99af0c525013913e8e0a84"
+    },
+    {
+      "id": "executor-platform-ordinary-1",
+      "fork": 1,
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "runner": "ordinary",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "8d468d957ff47b11e2dfaa0eba6f7c5f47e3b06008f18dcc0efb17e8477ef084"
+    },
+    {
+      "id": "executor-native_async-evolution-1",
+      "fork": 1,
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "runner": "evolution",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "34ceb7a15321a30f73be612ce560e43b51a0e8c91cf2fefc5749a5b7a31cb94e"
+    },
+    {
+      "id": "executor-native_async-ordinary-1",
+      "fork": 1,
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "runner": "ordinary",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "248fd07329074900ea16ec9571c26b473bc649c0240bd37cc1d2932b3d66b163"
+    },
+    {
+      "id": "executor-virtual-evolution-1",
+      "fork": 1,
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "runner": "evolution",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "8432cf225714c27faaa8819b97fda677d83dce2f5e9247a0b1812681e8357907"
+    },
+    {
+      "id": "executor-virtual-ordinary-1",
+      "fork": 1,
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "runner": "ordinary",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "c3e606cd262da705045fa8efaaddc748588d247dcada43d9340ee6ac52175de3"
+    },
+    {
+      "id": "akka-platform-evolution-1",
+      "fork": 1,
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "runner": "evolution",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "cbf2792220dfc56c669ac326bc6de9f275e390cee192fd303d94320d25a23cb4"
+    },
+    {
+      "id": "akka-platform-ordinary-1",
+      "fork": 1,
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "runner": "ordinary",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "42fe9aa3f7497c090c1df1951e808e7aeecf1999ed2e0b45c01295de6eed15de"
+    },
+    {
+      "id": "akka-virtual-ordinary-2",
+      "fork": 2,
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "runner": "ordinary",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "6a5aec5230cf1fc1fdd780539202be9c326692799399693fac556765d4c6dba6"
+    },
+    {
+      "id": "akka-virtual-evolution-2",
+      "fork": 2,
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "runner": "evolution",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "d026208c35711c71d17b839db5f1c3343f75796e4e43fe186328fbb0868f3e5e"
+    },
+    {
+      "id": "executor-platform-ordinary-2",
+      "fork": 2,
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "runner": "ordinary",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "9c640eee5eee51edd9498b75ab6160f4b8e8adf7e47853fa83bb7dea76a3a9d0"
+    },
+    {
+      "id": "executor-platform-evolution-2",
+      "fork": 2,
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "runner": "evolution",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "ab68e79515fb1beac275bf86641ec71e4b0eb459554265bc456b53797d3b4f34"
+    },
+    {
+      "id": "executor-native_async-ordinary-2",
+      "fork": 2,
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "runner": "ordinary",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "e80b1ad36ce628a0665a9e3100af0bc9489e3d8b9f37dbc5449cbf6cf695f5bc"
+    },
+    {
+      "id": "executor-native_async-evolution-2",
+      "fork": 2,
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "runner": "evolution",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "404c772325634dd6183238f6287254838479d5f3ec702d08735e381a598eafa3"
+    },
+    {
+      "id": "executor-virtual-ordinary-2",
+      "fork": 2,
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "runner": "ordinary",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "0eea45f52d9011406a29f8938add33949dd995650aa5e5c3179e66060d4ce298"
+    },
+    {
+      "id": "executor-virtual-evolution-2",
+      "fork": 2,
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "runner": "evolution",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "1d808de07bb43e33d9403dfdc14961e9c8342c916c901a907d6470d0e92c88cf"
+    },
+    {
+      "id": "akka-platform-ordinary-2",
+      "fork": 2,
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "runner": "ordinary",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "3d013b0b510637637a5231da39db69463feaeb35deccf90a17d0a2a6989f06ed"
+    },
+    {
+      "id": "akka-platform-evolution-2",
+      "fork": 2,
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "runner": "evolution",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "67b13e57b07a7ef75554c1daa425c3d31c05525b54883bd1664205a90bb89ead"
+    },
+    {
+      "id": "akka-native_async-ordinary-2",
+      "fork": 2,
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "runner": "ordinary",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "222578e766c97cb5622953168e0687920a49833f859768eb5d14e495defaf9aa"
+    },
+    {
+      "id": "akka-native_async-evolution-2",
+      "fork": 2,
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "runner": "evolution",
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "b9a04089f7bf8b927e0fc3c0056505667e3cda26729dc6ffc46239a94ad88f5a",
+      "report_sha256": "4a7bc13a40254ac4dcf93371895e6f1b07f4d09f389b496b59acad07246ef272"
+    }
+  ],
+  "audits": [
+    {
+      "path": "audit-akka-native_async-evolution.json",
+      "sha256": "11444d7031954125f8f07e1d2a102be57a7f5bbfd8ac9f48b12a5205b15da471",
+      "success": true
+    },
+    {
+      "path": "audit-akka-native_async-ordinary.json",
+      "sha256": "03b4046c9d43647d1b07049a50b33b48a4b8dd74ab782d4cfb0a405b9e8b2a7f",
+      "success": true
+    },
+    {
+      "path": "audit-akka-platform-evolution.json",
+      "sha256": "6cb827d20c38c2031275601c09e577487b68b579c09f4d3868104f4ecb75d5c9",
+      "success": true
+    },
+    {
+      "path": "audit-akka-platform-ordinary.json",
+      "sha256": "b6765fd1c212fe5d73663696aebadbe60d0cf12571a5b6121e65ffea8daebbef",
+      "success": true
+    },
+    {
+      "path": "audit-akka-virtual-evolution.json",
+      "sha256": "0ff763acc58bb29d02c1bc746711d64fd7353820c0f96f4316ed8f45dd0927ea",
+      "success": true
+    },
+    {
+      "path": "audit-akka-virtual-ordinary.json",
+      "sha256": "6d1b9485327a614e2f66315f737c180063af9a287ed1a3b65469fbe9315671a5",
+      "success": true
+    },
+    {
+      "path": "audit-executor-native_async-evolution.json",
+      "sha256": "031a6692e11ba6a2f29565e3ab2f483e61434ab14b4733dbbdc1b6963d22e8b3",
+      "success": true
+    },
+    {
+      "path": "audit-executor-native_async-ordinary.json",
+      "sha256": "2a1b4db562efa154ab390c356a8fa8f4030622fb556bb56f8463cdc192105a67",
+      "success": true
+    },
+    {
+      "path": "audit-executor-platform-evolution.json",
+      "sha256": "568475d31ddcadeb3e4a6fe65811041201ae454706ed9c76cbbe34c24dfb372d",
+      "success": true
+    },
+    {
+      "path": "audit-executor-platform-ordinary.json",
+      "sha256": "d79f7f64555687d556dba2b6bf6cd648850a9b3adfe6c0c8ade8b10201e0a7ca",
+      "success": true
+    },
+    {
+      "path": "audit-executor-virtual-evolution.json",
+      "sha256": "8cd4574d3872d2f164af955f82df48cea7e3503958dbed177923356efd62b5f0",
+      "success": true
+    },
+    {
+      "path": "audit-executor-virtual-ordinary.json",
+      "sha256": "9a09abfdc32961f1954de6b1adb2d3b92562132232f09700c6909ca5dc01e334",
+      "success": true
+    }
+  ],
+  "plan": [
+    {
+      "id": "akka-platform-ordinary-0",
+      "fork": 0,
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "runner": "ordinary"
+    },
+    {
+      "id": "akka-platform-evolution-0",
+      "fork": 0,
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "runner": "evolution"
+    },
+    {
+      "id": "akka-native_async-ordinary-0",
+      "fork": 0,
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "runner": "ordinary"
+    },
+    {
+      "id": "akka-native_async-evolution-0",
+      "fork": 0,
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "runner": "evolution"
+    },
+    {
+      "id": "akka-virtual-ordinary-0",
+      "fork": 0,
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "runner": "ordinary"
+    },
+    {
+      "id": "akka-virtual-evolution-0",
+      "fork": 0,
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "runner": "evolution"
+    },
+    {
+      "id": "executor-platform-ordinary-0",
+      "fork": 0,
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "runner": "ordinary"
+    },
+    {
+      "id": "executor-platform-evolution-0",
+      "fork": 0,
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "runner": "evolution"
+    },
+    {
+      "id": "executor-native_async-ordinary-0",
+      "fork": 0,
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "runner": "ordinary"
+    },
+    {
+      "id": "executor-native_async-evolution-0",
+      "fork": 0,
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "runner": "evolution"
+    },
+    {
+      "id": "executor-virtual-ordinary-0",
+      "fork": 0,
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "runner": "ordinary"
+    },
+    {
+      "id": "executor-virtual-evolution-0",
+      "fork": 0,
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "runner": "evolution"
+    },
+    {
+      "id": "akka-native_async-evolution-1",
+      "fork": 1,
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "runner": "evolution"
+    },
+    {
+      "id": "akka-native_async-ordinary-1",
+      "fork": 1,
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "runner": "ordinary"
+    },
+    {
+      "id": "akka-virtual-evolution-1",
+      "fork": 1,
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "runner": "evolution"
+    },
+    {
+      "id": "akka-virtual-ordinary-1",
+      "fork": 1,
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "runner": "ordinary"
+    },
+    {
+      "id": "executor-platform-evolution-1",
+      "fork": 1,
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "runner": "evolution"
+    },
+    {
+      "id": "executor-platform-ordinary-1",
+      "fork": 1,
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "runner": "ordinary"
+    },
+    {
+      "id": "executor-native_async-evolution-1",
+      "fork": 1,
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "runner": "evolution"
+    },
+    {
+      "id": "executor-native_async-ordinary-1",
+      "fork": 1,
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "runner": "ordinary"
+    },
+    {
+      "id": "executor-virtual-evolution-1",
+      "fork": 1,
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "runner": "evolution"
+    },
+    {
+      "id": "executor-virtual-ordinary-1",
+      "fork": 1,
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "runner": "ordinary"
+    },
+    {
+      "id": "akka-platform-evolution-1",
+      "fork": 1,
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "runner": "evolution"
+    },
+    {
+      "id": "akka-platform-ordinary-1",
+      "fork": 1,
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "runner": "ordinary"
+    },
+    {
+      "id": "akka-virtual-ordinary-2",
+      "fork": 2,
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "runner": "ordinary"
+    },
+    {
+      "id": "akka-virtual-evolution-2",
+      "fork": 2,
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "runner": "evolution"
+    },
+    {
+      "id": "executor-platform-ordinary-2",
+      "fork": 2,
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "runner": "ordinary"
+    },
+    {
+      "id": "executor-platform-evolution-2",
+      "fork": 2,
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "runner": "evolution"
+    },
+    {
+      "id": "executor-native_async-ordinary-2",
+      "fork": 2,
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "runner": "ordinary"
+    },
+    {
+      "id": "executor-native_async-evolution-2",
+      "fork": 2,
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "runner": "evolution"
+    },
+    {
+      "id": "executor-virtual-ordinary-2",
+      "fork": 2,
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "runner": "ordinary"
+    },
+    {
+      "id": "executor-virtual-evolution-2",
+      "fork": 2,
+      "backend": "EXECUTOR",
+      "execution": "VIRTUAL",
+      "runner": "evolution"
+    },
+    {
+      "id": "akka-platform-ordinary-2",
+      "fork": 2,
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "runner": "ordinary"
+    },
+    {
+      "id": "akka-platform-evolution-2",
+      "fork": 2,
+      "backend": "AKKA",
+      "execution": "PLATFORM",
+      "runner": "evolution"
+    },
+    {
+      "id": "akka-native_async-ordinary-2",
+      "fork": 2,
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "runner": "ordinary"
+    },
+    {
+      "id": "akka-native_async-evolution-2",
+      "fork": 2,
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "runner": "evolution"
+    }
+  ],
+  "verified_task_ids": [],
+  "scope": "Six runtime configurations, ordinary/evolution costs, three fresh JVMs per cell",
+  "limits": [
+    "Not a full load/capacity/fairness or 60-minute soak qualification.",
+    "No AUTO promotion or universal Actor advantage follows from this matrix.",
+    "Serial measurement; original failures and all samples remain.",
+    "新采集器完整36当前成本及12审计；6历史、双小时长稳、独立诊断和交付仍未完成。"
+  ],
+  "tool_sources": {
+    "tools/capture_qualification.py": "e4664db26130a699d2198486b995882ac91be6e8d390bd376f50dec0d74aa6b9",
+    "tools/QualificationRuntime.java": "5a4490b8e906596499a5a3b967b0fcc1af7e950f212e8e9290c14a3b8b38e4d6",
+    "tools/RuntimeQualification.java": "ede190760e47118fda0d0e145da0f4af325582f35b901bf2bce0486f1643605d",
+    "tools/EvolutionQualification.java": "46f74f52bdcbc9729d3a8db138c07b060ebde23a7256d8b323abca1953cd92a7",
+    "tools/qualification_evidence.py": "c84ca2ab28e30e6e03a1b382061c53b2e322482839861b58dc2393c3c007b234",
+    "tools/audit_runtime_measurements.py": "2cbe6db6b24a6787907e38d5ccf63f51edd645be5bb49625277723530e483602",
+    "tools/audit_runtime_qualification.py": "1e0acca22b4b6633a68f816600c9850742aea1d7a242dee850ca84d3763554da",
+    "tools/qualify_runtime_cost_matrix.py": "8101212ae75c3c03e810ddba21c7eeffec2e40486b5846fd5ff77dfae6da1ecf"
+  },
+  "matrix_report_sha256": "0acee1fbc6c61d10e5f90a20b649c1cb9f5a07f6979fcf3d5c02937859e118e9",
+  "raw_report_sha256": "02287eda95b36662e7e154cb3f4a4cfd3c7e75692d3ff450ca012363c4adfcc9",
+  "full_objective_complete": false,
+  "resource_snapshot_contract": 1
+}

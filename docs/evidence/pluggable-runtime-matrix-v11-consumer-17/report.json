@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "冻结矩阵的单个完整阶段：consumer-17",
+  "verified_task_ids": [],
+  "tests": {
+    "tests": 331,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "raw_report_sha256": "15e1e28932b617c22157e19b95ec657c0f8726179cfd77e0872b9c58f7707c15",
+  "source_inputs_sha256": "43ada8f914d92ed3912472e8b2bb766955fece4744b954127f7f66c287431f76",
+  "artifacts": {
+    "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+    "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "9227013eba0282749aac57224a824fa1c0049133bf82eeeedf7ae06cef3f42ae",
+    "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "fb3eba09dc63a10bb413dc1f7643cffbcf238fcfd90e2cb30e207a8299069fe4",
+    "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "9c0870c11f083cdbc29e882ba5bcb94260133d8b7dbcc3f6a9eeca71875e880d",
+    "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "8fceb74042d6a823a415ba18cdd32dba34b7b37ad50113fcf4b16ee0014fef92",
+    "merak-runtime-core-2.0.0-SNAPSHOT.jar": "39d010fa53521196fd37b4ea642e95d38d90d700e21a2501fad4b148bfb6ac5b",
+    "merak-consumer-2.0.0-SNAPSHOT-javadoc.jar": "8fc9c323a8350423d01500a039b26757f11f5c568d7dbb56e2682191fddbfae8",
+    "merak-consumer-2.0.0-SNAPSHOT-sources.jar": "d9ee8e870c6c0375118f52daf2cab66c2fbb82a5fd52955cab2188dcfeb2f76b",
+    "merak-consumer-2.0.0-SNAPSHOT.jar": "a3eee5b99a0e4f31d71e6b6f8e404b7a1ed1df5c91634ee0f10fc43a0fee44bd"
+  },
+  "coverage": {},
+  "limits": [
+    "不累计不同来源，不据单个阶段授予全部配置、性能、长稳或交付资格。"
+  ]
+}

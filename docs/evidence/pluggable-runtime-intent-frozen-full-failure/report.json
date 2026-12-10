@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "verified_task_ids": [],
+  "scope": "自身intent修复冻结候选完整核心，不能据局部JAR通过关闭G1",
+  "validations": [
+    {
+      "batch": "intent-view-fixed-frozen-full-17",
+      "success": false,
+      "tests": {
+        "tests": 4701,
+        "failures": 1,
+        "errors": 1,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "13d3e2e26aab3af183c387087119e0a8fa7317fd9a24748b866ff8f5443053ce",
+      "source_inputs_sha256": "0f00d0409f887dd0dc15d84fb97220b159787cbca3254bc937310df509c1dbea",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "8ed85f181a8023ad6625d295ef1adf8f5fb77d59a9740d1b49ed0536d2f3c62d",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "337426231eb098d4ce575ae1f1b1e0952154253b18d7e3d561a27404ea3bc103",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "9af5fb56b83b590d024619be9ff67b9777bda9c0552fbbc1db983fecf487c887",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "6f7bf9ebe3310a8c26ae5e8e7cdc275843b176030cd82d9508093259cc8c107c",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "52ace4aa64fd01b211a45e516875bc84f4a1f04dc1647ee297bd8b94113e091b",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "0e378f4a998c38f1a205faf1ddca6fd4e5cecb24df66c58483c7ba66ca27c4ce"
+      },
+      "missing_coverage": [
+        "aggregate_xml"
+      ]
+    },
+    {
+      "batch": "intent-view-fixed-frozen-full-21",
+      "success": false,
+      "tests": {
+        "tests": 4701,
+        "failures": 1,
+        "errors": 1,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "45feb754f074e578ba6e60bb04414465292fb8347d485f2f3cf119602dd40c3f",
+      "source_inputs_sha256": "0f00d0409f887dd0dc15d84fb97220b159787cbca3254bc937310df509c1dbea",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1aea3bdf1103abaf45c15b629b9af7befab12d49ce022de271b3ffe67f8af07d",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "337426231eb098d4ce575ae1f1b1e0952154253b18d7e3d561a27404ea3bc103",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "a0961be221e97b447f19a1fe58ebba0cbf839c01e234f090279bda4d476ec05a",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "34bc574e5a1907415fae5f6f3c52c56eb477d2ee89010c59220231ba0f6d2562",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "52ace4aa64fd01b211a45e516875bc84f4a1f04dc1647ee297bd8b94113e091b",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "2b7ebe54eaf93494b83802cefadc62051e1e89e1228c7d7f39c49b44b7a91a71"
+      },
+      "missing_coverage": [
+        "aggregate_xml"
+      ]
+    }
+  ],
+  "source_zip_sha256": "d0322fb4fbf80000d3720560e566f74b566b27f1e3305af122b38b3c30d75d24",
+  "findings": [
+    "两个JDK均在EventWaitIntegrationTest中出现取消/事件竞争的终态单元预留失败及发布额度拒绝未同步抛出的两项合同失败。",
+    "主目录已按终态返回TERMINAL、非终态同步拒绝且回滚的正式合同修正，后续各499项覆盖这29项事件等待测试；该冻结原件不改写。"
+  ],
+  "limits": [
+    "失败批次没有通过整体覆盖率门禁，不能引用缺失的aggregate XML作完成证明。",
+    "该来源不包含后续RunNotifications/恢复初始化准入及单一TaskContext清理。"
+  ]
+}

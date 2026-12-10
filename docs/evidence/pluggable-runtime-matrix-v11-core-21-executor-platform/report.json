@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "冻结矩阵的单个完整阶段：core-21-executor-platform",
+  "verified_task_ids": [],
+  "tests": {
+    "tests": 4875,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "raw_report_sha256": "ff498b9342d29c4bb02efa222176715ac2895a54ccd38d34bde7b78ba00fefa7",
+  "source_inputs_sha256": "9ab1375c5eb2cfb718e8d042b83d76a0f3dff1bb8b1a1a06c870ade097e7e6cc",
+  "artifacts": {
+    "merak-dispatch-virtual-2.0.0-SNAPSHOT-javadoc.jar": "2e663be308a3235fefb3ca440d0c329cf24e1d946d7f4263389b4061c982b2df",
+    "merak-dispatch-virtual-2.0.0-SNAPSHOT-sources.jar": "461b53860bdf8afaf94b6c57ee8c34149fcd9528ca2c8e0b7f98c6fba1a7c9b8",
+    "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+    "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "4cb7af3a6f00de5e632373b8046903f840633c4b251fee31b8822c3bdd8d3999",
+    "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "9227013eba0282749aac57224a824fa1c0049133bf82eeeedf7ae06cef3f42ae",
+    "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "d7137fd8e1905be91f85d2014a94be48342bb640eb3c416546cf2ab4f8ef233c",
+    "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "30cf6ab9898606abf6f2eff5be107224bef22de9d2b73fb74d3b1900346a9a40",
+    "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "914b725caec2bf26f81e98f2b57d633a1003b64a6e89a05c459174d9fefd0cdd",
+    "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "8fceb74042d6a823a415ba18cdd32dba34b7b37ad50113fcf4b16ee0014fef92",
+    "merak-runtime-core-2.0.0-SNAPSHOT.jar": "11d55fd9e51d0c3077ab269aab7cd6e9a713fe97c57bf89ae2100c6aefa29301",
+    "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "bb2240101907b516d8559755f0644e76279dede55224562eaab9648f108c4ee6",
+    "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "b10a631ee22881ab76ad19c8a1762bb7918e61dfc6a96ad5e1d2d2ef206ea136",
+    "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "d5f4205fde5fafad257485cabcd1021790ca59fc5502982d2b402f613f1d8d45"
+  },
+  "coverage": {
+    "execution_data": {
+      "path": "coverage/jacoco.exec",
+      "sha256": "a74a463bfd1a3bdb00ca7effcc2e5827c9c1d128eb6b5e3eba3afb50c8dde9ed"
+    },
+    "aggregate_xml": {
+      "path": "coverage/jacoco.xml",
+      "sha256": "4613745dbada06388f8e70b16d5bd0ca4ecc684e1a9239b8833c42ec21e6a8ba"
+    }
+  },
+  "limits": [
+    "不累计不同来源，不据单个阶段授予全部配置、性能、长稳或交付资格。"
+  ]
+}

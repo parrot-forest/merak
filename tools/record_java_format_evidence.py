@@ -45,7 +45,7 @@ def main(args):
                 raise ValueError("Original source checksum differs")
     expected_stages = {name + "-jdk" + str(version) for version in (17, 21)
                        for name in ("core", "adapters", "adapter-consumer", "existing-consumer", "novelist",
-                                    "tool-classpath", "tools-compile", "scanner-compile", "persistence-spike-compile")}
+                                    "tool-classpath", "novelist-tool-classpath", "tools-compile", "scanner-compile")}
     expected_stages.add("thread-benchmark-compile-jdk21")
     if {stage["name"] for stage in regression["stages"]} != expected_stages:
         raise ValueError("Not all required compilation/regression stages were executed")
@@ -82,7 +82,7 @@ def main(args):
                   limits=["Pure formatting; existing names, imports, declarations, literals and control flow are preserved",
                           "Original uncommitted work is the baseline, not discarded or attributed to formatting",
                           "Core and existing consumer tests are selected short regressions, not full historical suites",
-                          "All source/test modules compile on applicable JDKs; thread benchmark and persistence spike compile without running workloads",
+                          "All source/test modules compile on applicable JDKs; thread benchmark compiles without running workloads",
                           "No paid provider, full browser workflow, full crash matrix or performance measurement was repeated",
                           "Historical qualification reports and frozen release archives remain unchanged"])
     args.output.parent.mkdir(parents=True, exist_ok=True)

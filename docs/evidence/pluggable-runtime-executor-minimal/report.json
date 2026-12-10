@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "无Akka和Scala的最小EXECUTOR宿主",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "success": true,
+      "actual_project_jars": {
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "838fa9a395b63c78270697a0c4e99fc7291e7dec576b3004d0ee43851d0d2147",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      },
+      "tested_modes": [
+        "PLATFORM",
+        "NATIVE_ASYNC"
+      ],
+      "no_akka_scala": true,
+      "archive": "minimal-executor-v1-17",
+      "report_sha256": "4536a8e996c2b5cc4a94ae26a00d65ec995c482fb1f25abfa5c0ef17f708ff17"
+    },
+    {
+      "success": true,
+      "actual_project_jars": {
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "66c8e312b76f830df764a47c9df7d3b5a6ef6913db211945b0054632af3c2cc7",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "f45a2a4577251c9681909c40627ef87cfcbd4a30569f580eddf4bc9ebc4da9be",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5"
+      },
+      "tested_modes": [
+        "PLATFORM",
+        "NATIVE_ASYNC",
+        "VIRTUAL"
+      ],
+      "no_akka_scala": true,
+      "archive": "minimal-executor-v1-21",
+      "report_sha256": "bdeef7d97f9a2313166ff1d4d5362553400cec448fa9adbe10a1736b95fd6fea"
+    }
+  ],
+  "limits": [
+    "仅验收限定范围；完整矩阵、性能、长稳、公开依赖及源码ZIP交付仍分别验收。"
+  ]
+}

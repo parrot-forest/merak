@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "保留原成功/失败证据的物理空间维护；不授予功能或总目标完成。",
+  "raw_report_sha256": "b032da560f6188fe615635e203c6a3a96649f139f9b28447bbaa244e3b04f1f3",
+  "operations_sha256": "c0a218df933b2fb3cfdb8322d8d4e8fd2a1eb4a38840f8623752e5f46567f1b4",
+  "files": 457,
+  "logical_bytes": 27670831104,
+  "reclaimed_blocks": 48652888,
+  "transparent_content_sha256_verified": true,
+  "original_report_or_log_rewritten": false,
+  "limits": [
+    "仅已确认无活动打开文件的v12临时数据库。",
+    "每个原路径保留，透明读取SHA逐件一致；不是新候选业务验证结果。"
+  ]
+}

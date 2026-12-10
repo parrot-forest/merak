@@ -21,7 +21,8 @@ class ComposedEvolutionWorkflowConsumerTest {
                 reference,
                 ConfigurationSchema.anyObject(),
                 TaskDescriptor.Effect.PURE,
-                TaskDescriptor.Recovery.REPLAY_SAFE);
+                TaskDescriptor.Recovery.REPLAY_SAFE,
+                merak.graph.TaskDescriptor.StopContract.NONE);
     }
 
     private static Stream<Arguments> cases() {
@@ -67,26 +68,33 @@ class ComposedEvolutionWorkflowConsumerTest {
                                     assertEquals(
                                             20, context.output().require("base", Integer.class));
                                     return CompletableFuture.completedStage(
-                                            new TaskOutcome(Values.of("base", 30), Values.empty()));
+                                            new TaskOutcome(
+                                                    Values.of("base", 30),
+                                                    Values.empty(),
+                                                    java.util.Optional.empty(),
+                                                    java.util.Optional.empty(),
+                                                    java.util.Optional.empty(),
+                                                    java.util.Optional.empty(),
+                                                    java.util.Optional.empty()));
                                 });
         tasks.registerVersion(
                 pure(strategy),
                 ignored ->
                         new MerakStrategyTask() {
                             @Override
-                            public boolean preMerakStrategyExecute(MerakTaskContext context) {
+                            public boolean preExecute(MerakTaskContext context) {
                                 return true;
                             }
 
                             @Override
-                            public void merakStrategyExecute(MerakTaskContext context) {
+                            public void execute(MerakTaskContext context) {
                                 order.add("strategy");
                                 assertEquals(30, context.output().require("base", Integer.class));
                                 context.setOutput("base", 40);
                             }
 
                             @Override
-                            public void postMerakStrategyExecute(MerakTaskContext context) {}
+                            public void postExecute(MerakTaskContext context) {}
                         });
         tasks.registerVersion(
                 pure(round),
@@ -125,7 +133,8 @@ class ComposedEvolutionWorkflowConsumerTest {
                                                             context.parameters()
                                                                     .require(
                                                                             "base",
-                                                                            Integer.class)))));
+                                                                            Integer.class))),
+                                            java.util.Optional.empty()));
                         });
         tasks.registerVersion(
                 pure(finish),
@@ -155,7 +164,8 @@ class ComposedEvolutionWorkflowConsumerTest {
                         "private.items",
                         privateBody,
                         FanOutLimits.defaults(),
-                        FanOutDefinition.FailurePolicy.FAIL_FAST);
+                        FanOutDefinition.FailurePolicy.FAIL_FAST,
+                        merak.graph.FanOutDefinition.ResultMode.AGGREGATE);
         tasks.registerVersion(
                 pure(scatter),
                 ignored ->
@@ -305,7 +315,11 @@ class ComposedEvolutionWorkflowConsumerTest {
                                                     List.of(
                                                             mixedNode.asMap(),
                                                             collectNode.asMap())))),
-                            Values.of("items", items));
+                            Values.of("items", items),
+                            null,
+                            null,
+                            merak.api.GraphEvolutionRequest.FailurePolicy.FAIL_NODE,
+                            null);
         var policy =
                 GraphEvolutionPolicy.builder(tasks, "consumer.compose.handlers")
                         .allowTask(sync)
@@ -351,7 +365,7 @@ class ComposedEvolutionWorkflowConsumerTest {
                                     .withParameters(Values.of("items", items)));
             var result = handle.await();
             assertTrue(result.isSucceed(), () -> String.valueOf(result.cause()));
-            assertEquals(items * 42, result.getInteger("answer").get());
+            assertEquals(items * 42, result.result().get("answer", Integer.class).get());
             assertEquals(List.of("sync", "async", "strategy", "bundle"), order);
             assertEquals(items * 2, rounds.get());
             assertEquals(items, loops.get());

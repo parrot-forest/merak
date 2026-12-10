@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "后端无关的控制消息容量与唤醒预留基础组件；不是实际CellRef/Actor或完整运行时容量验收。",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "initial-17",
+      "success": true,
+      "tests": {
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "a34eba450aadbfd5a219279e43650f100b26ed22b1a29868a5896fa4608f1763",
+      "source_inputs_sha256": "383baca4435225b91b953e6869cf932367cb5b16f0a8d4b039c7fb7d8516b6be",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "2e335c0a2184f72ec8d54d60cfafec20537d43659df23050741a1d5add548a2d",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "0432c129bbad9bf4e3e26606368cedcaadc331d0028ad7c5fec40e0d56da2f2f",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "02c8b4f224ba7428b2adcf9d9dea4f9ad96be7bfb209e93011a83fe5564158f8",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "0c03ae6135db7afd0417d64c0bc76071521acf2c47dd411225478bafe131933a",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "dd8f126d40577ed11e4f07a82afd6521d8b591cd29bb9a008fd469517c697206",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "ab12f56511f76ec5b36b00a2fcc295455e6b355dcba00268d47c4948689d54ab",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "35f4327bcfa67fa5b94b0fec22dc726b6bcf93073e9e75fa31a00aef786072b3"
+      },
+      "reports": [
+        {
+          "path": "reports/modules/runtime-conformance/target-verification-bd33377d405e46f7/surefire-reports/TEST-merak.runtime.control.ControlMailboxTest.xml",
+          "sha256": "33b1b6e140ae517f7ec790a65d46ab8129dfd082705dc2406f0208ba570ab3b1",
+          "module": "modules/runtime-conformance",
+          "tests": {
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        }
+      ]
+    },
+    {
+      "batch": "initial-21",
+      "success": true,
+      "tests": {
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "c4fa57268f30debd1eaf830c1b23f8d35a80817ef14d896aeb372b5e4fd60749",
+      "source_inputs_sha256": "383baca4435225b91b953e6869cf932367cb5b16f0a8d4b039c7fb7d8516b6be",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "6393d21cc66c09406354c3824ae0947e3bc7a3b3186f4aebf669cc07f855e9cd",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "0432c129bbad9bf4e3e26606368cedcaadc331d0028ad7c5fec40e0d56da2f2f",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "83b40b156858cdec2c5474f3442187502180686ab466a67556b44a0ebd523597",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "34fae2a30a07a3af89e67afaba5226bc96db16f2063ea0d20d897185b045d8ca",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "8b2b79a32c248ca741a8d298995a840379f96f852056d7966be18b347c2bbd61",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "bf4f470b0728f7627bc3bb911882b003f7eaf4266f83d7a352f61404829f8027",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "a1ccc75264aeb586e6267637b1f118d59518b81f8ccfcadb30680adc92f5a647"
+      },
+      "reports": [
+        {
+          "path": "reports/modules/runtime-conformance/target-verification-950958ba2e194695/surefire-reports/TEST-merak.runtime.control.ControlMailboxTest.xml",
+          "sha256": "7ed7f1a8a852134392c55d6a8a45065b3639162ddefa2793c23c857836eb2695",
+          "module": "modules/runtime-conformance",
+          "tests": {
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        }
+      ]
+    },
+    {
+      "batch": "scheduler-v2-17",
+      "success": true,
+      "tests": {
+        "tests": 34,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "0fbf6452d85520e41be6dace6a4b22234ea44222c36178d5819e497798fe91ec",
+      "source_inputs_sha256": "04f742f6070b3eba1ef10f79f969f45fb03fca4d920a88b2a755b37b67831c79",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "bdc905b0544b27fbe4bcacff68f120e5270815d795a35f99a62068300a2189c9",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "19348d286d4b062d6fbc5a7ed25da1023921527963f761b816e26683077d754d",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "b94fc48734cd656f2bc633070d03a9ef7f33242e395c06ddafc915c85e63fe8a",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "c3f2c7d3b662ed5884252f403ac4edc3a61ddbf752761c334e4749b420424d1e",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "5520cec5e3c5fd8d542b79d09313bb4776a7b1218630d44a9cac3e8a4c09f6ac",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "95feb75f27870dbbd01ce836086347b7375ad68c309594d2c71bb19e7911320d",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "8c553472a2ca7300326be55188edad6d54eea991ab4a2e87b7853f6e3d528b86"
+      },
+      "reports": [
+        {
+          "path": "reports/modules/runtime-conformance/target-verification-433a02182b2f4477/surefire-reports/TEST-merak.runtime.control.ControlMailboxTest.xml",
+          "sha256": "e3ec2843b8d0e670712614e6ba1d68986a26073531354a4d253e313eac1e18f4",
+          "module": "modules/runtime-conformance",
+          "tests": {
+            "tests": 15,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "path": "reports/modules/runtime-conformance/target-verification-433a02182b2f4477/surefire-reports/TEST-merak.runtime.control.ControlSchedulerTest.xml",
+          "sha256": "6baba905f227d7204baa9856cdcad266f4a544791dd09b5818df15c9f62cb092",
+          "module": "modules/runtime-conformance",
+          "tests": {
+            "tests": 19,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        }
+      ]
+    },
+    {
+      "batch": "scheduler-v2-21",
+      "success": true,
+      "tests": {
+        "tests": 34,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "358fa4122fd29df71f7de2d8f4e4fd9ed091ab3fb80a6e04d5bb17e90ef76412",
+      "source_inputs_sha256": "31995bd48b1a04616afbc80b08971c02de5c5483f4e29705b3c551f4ff26dcdc",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "d7db13965334b2a1fa03819c55f9ad908335c881bb1c1438b95c91efac2faeda",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "19348d286d4b062d6fbc5a7ed25da1023921527963f761b816e26683077d754d",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7e920c7303af8e72bda84a0145fc1d2e1eebac3a2696ecb23184fb464b401f1c",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "1603b09da5e9d9c31c33e982eafeec10ce71004d8a893ee2a3a7eeab9a9acbe8",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "fd98851e58fa446dccd23d25db3451a4e83bb4d469b67b4e481bcb05b68b6ab3",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "95feb75f27870dbbd01ce836086347b7375ad68c309594d2c71bb19e7911320d",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "d2f54ebf2d441e0a9f069621a57df32e5731df4f782848549df65fd1c64ea5f4"
+      },
+      "reports": [
+        {
+          "path": "reports/modules/runtime-conformance/target-verification-364943f67c8b4a37/surefire-reports/TEST-merak.runtime.control.ControlMailboxTest.xml",
+          "sha256": "aa18222be9e78fda15cf1fd02bfdb9ebccf910c4b799916526b898bda4de5fd8",
+          "module": "modules/runtime-conformance",
+          "tests": {
+            "tests": 15,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "path": "reports/modules/runtime-conformance/target-verification-364943f67c8b4a37/surefire-reports/TEST-merak.runtime.control.ControlSchedulerTest.xml",
+          "sha256": "adecf0874b46eac383db2082dcfb1cbafb00c0ffd2fe055a5d2fdabf90473ac0",
+          "module": "modules/runtime-conformance",
+          "tests": {
+            "tests": 19,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        }
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "batch": "scheduler-initial-17",
+      "success": false,
+      "tests": {
+        "tests": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "5c8815e2ee16d05309428c1e4fbc999cbdc1d0c4aa9286ebef6b0bfb946793ba",
+      "source_inputs_sha256": "b8834935a707163f638ecec0338cebf458a180e70072f341c905120086a09bfb",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "af17382d8abf7df3d93d11bf1d0deaabdf2f858384e70ad095e30e390e62c8df",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "acb731471a80b800770191766f8520b3a3a435369832effa3b33f64864e59dae",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "c8e2fb31f905eb959ee10701e881fe59fee0dae65dff18c57fa6a04cd05e680a",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "c9a798a17dc27d68639edbfaea3c687a33b97106721bb2655a6dd8e5b7d7b9e0",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "67b1b8b51f285b87f859f5d3d0032c9150bb842cdc746c92126059c29d902d99",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "ed1768d88ff7d9386ff1f80fb54f3e088b7023612001ad5a50f1b15dda2774c1"
+      },
+      "reports": [],
+      "reason": "新增调度测试的List.add方法引用未显式给出泛型，测试编译失败；生产模块编译成功。后续限定修改类型声明，在新批次复验。"
+    },
+    {
+      "batch": "scheduler-initial-21",
+      "success": false,
+      "tests": {
+        "tests": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "3da7f821c80c52c4aa3ab07ab821f88aa8fdd72f03d22d528ccad67b491a294d",
+      "source_inputs_sha256": "f2964e1cb342bcfdcbc4e21a79e1bec90fa4b2cc1a43c05bd2eee8c498e8e264",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "c57d857e77f3060561152045c10a85613cacb481e9562c146dd45bda01619502",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "acb731471a80b800770191766f8520b3a3a435369832effa3b33f64864e59dae",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "295cdfbfb43e4e0ecb7f91565f84749497cd984d2cde12cc7ea4b80cc0566b68",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "a3d4a738264a53b805964a2e32aa255ad3431047d211624f076e686e7f3cce3b",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "bfdfbfa20e9dea2a2ffa2cb39fec51f955ca3dabca782b366a0d0d07863cd7d9",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "84ca11cd7c8eca12e5fd253316f60abb7ee67f9dfbc15b544ef938f369871b1d"
+      },
+      "reports": [],
+      "reason": "新增调度测试的List.add方法引用未显式给出泛型，测试编译失败；生产模块编译成功。后续限定修改类型声明，在新批次复验。"
+    }
+  ],
+  "architecture_report_sha256": "8fb31de073b69c5521b55b4a57bbe894bd54feafb04da4e480a94c66b62a9dfa",
+  "format_report_sha256": "884fc155bf76fd3a33a591fc552ea380c8ea9e44b7941a0d5982d2ffcc9fca40",
+  "assertions": [
+    "首次通知预留同时约束消息和全局唤醒，失败前无业务效果；批量失败无部分额度。",
+    "已接受发布及时间片让出不再竞争额度；单邮箱无重复唤醒或并发owner。",
+    "未发布结果、实际排队及已领取时间片分别计量，处理异常仍恰好归还本条消息。",
+    "强制交错和300轮竞争、四worker多邮箱FIFO、饱和公平时间片及10000轮撤回无墓碑通过。",
+    "封闭仅拒绝新准入，不伪造迟到完成和真实owner退出；最后预留归还可唤醒退出等待。"
+  ],
+  "limits": [
+    "当前公开mailboxCapacity/readyQueueCapacity未接入新组件；Akka仍使用原生投递。",
+    "全局唤醒容量包含reserved/queued/running邮箱，长期未发布通知也占额度；实际接线后须评估容量、公平性和吞吐成本。",
+    "定时/watch/实际任务与存储通知尚未迁移，不能据组件测试关闭T18整体任务。",
+    "本批只执行双JDK定向测试；当前候选完整回归另立批次，历史4554结果不沿用。"
+  ]
+}

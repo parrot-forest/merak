@@ -86,7 +86,11 @@ class DurableEvolutionBudgetConsumerTest {
                                         1,
                                         "nodes",
                                         nodes.stream().map(Values::asMap).toList()))),
-                Values.empty());
+                Values.empty(),
+                null,
+                null,
+                merak.api.GraphEvolutionRequest.FailurePolicy.FAIL_NODE,
+                null);
     }
 
     private static Stream<Arguments> cases() {
@@ -113,7 +117,8 @@ class DurableEvolutionBudgetConsumerTest {
                                         UNIT,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 (ResumableTaskFactory)
                                         configuration ->
                                                 context -> {
@@ -206,7 +211,9 @@ class DurableEvolutionBudgetConsumerTest {
                                 Set.of(),
                                 Set.of(),
                                 ConfigurationSchema.anyObject(),
-                                AgentLimits.defaults())
+                                AgentLimits.defaults(),
+                                merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                                java.util.Optional.empty())
                         .withGraphPolicy(AgentGraphPolicy.of(policy));
         var graphs = new GraphRegistry();
         var graph =
@@ -228,9 +235,10 @@ class DurableEvolutionBudgetConsumerTest {
             Optional<java.time.Instant> deadline;
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle =
                         await(
                                 engine.submitDurable(
@@ -253,9 +261,10 @@ class DurableEvolutionBudgetConsumerTest {
             for (int takeover = 0; takeover < 2; takeover++)
                 try (var engine =
                         MerakEngine.createAndStart(
-                                config,
-                                new ExtensionRegistry(),
-                                DurabilityOptions.using(store, graphs))) {
+                                config.toBuilder()
+                                        .extensions(new ExtensionRegistry())
+                                        .durability(DurabilityOptions.using(store, graphs))
+                                        .build())) {
                     var handle = await(engine.resume(id));
                     var wait = waiting(handle);
                     assertEquals(original.waitId(), wait.waitId());

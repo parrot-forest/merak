@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "正式API同后端及双向接管限定40项通过",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "cross-backend-v1-core-17",
+      "report_sha256": "5de5fcdb49a272db19a83a21cd05ae8c09156d5c1f982232d296a2636560d4bd",
+      "success": true,
+      "tests": {
+        "tests": 40,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "source_inputs_sha256": "1aa82b5cf1e567ddb5336173a54c5d970126e61e0d799295d4495e9829661186",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "572b85100580b535e0205eaf46dcd4870274a9cb9c066e5fc3f9a3a1f9af7d7d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "5082f09e620db5689b58da76cbc8442c70984f5688c559b70f0e7585f9abc797",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "7a898c2200e011a15321dc420bd73544219cc317d4f0f8b9a5dfe1a63eb51c8e",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "b29bd830f17c34e22448163fb36eb52b16dc795c1529847e86ff0d8882c6bf1e",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      }
+    }
+  ],
+  "findings": [
+    "五个新恢复用例覆盖AKKA→AKKA、AKKA→EXECUTOR、EXECUTOR→AKKA、EXECUTOR→EXECUTOR和目标资源不兼容，另复验公共选项/描述/终态等相邻合同。",
+    "JDBC真记录保留runId、等待/attempt身份、deadline和原默认native配置；目标引擎默认为platform也不替换原配置。",
+    "新ownerEpoch接管并隔离旧句柄/旧事件，等待前任务只执行一次；持久完成观察者收到真实终态。",
+    "缺失执行配置或版本不一致在claim前拒绝，原StoredRun逐字段不变。尚未覆盖全部Agent、动态图、跨后端强杀与恢复预算矩阵。"
+  ],
+  "limits": [
+    "限定绑定来源和测试范围；不同来源结果不合并为完整任务验收。",
+    "原始成功、失败、XML、源码和制品在对应本地归档中保持，不修改过去报告。"
+  ]
+}

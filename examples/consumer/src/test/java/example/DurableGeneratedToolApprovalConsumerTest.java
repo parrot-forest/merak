@@ -94,7 +94,11 @@ class DurableGeneratedToolApprovalConsumerTest {
                                         1,
                                         "nodes",
                                         nodes.stream().map(Values::asMap).toList()))),
-                Values.empty());
+                Values.empty(),
+                null,
+                null,
+                merak.api.GraphEvolutionRequest.FailurePolicy.FAIL_NODE,
+                null);
     }
 
     private static final class Owners implements AutoCloseable {
@@ -125,7 +129,10 @@ class DurableGeneratedToolApprovalConsumerTest {
 
         MerakEngine create() {
             return MerakEngine.createAndStart(
-                    config, new ExtensionRegistry(), DurabilityOptions.using(store, graphs));
+                    config.toBuilder()
+                            .extensions(new ExtensionRegistry())
+                            .durability(DurabilityOptions.using(store, graphs))
+                            .build());
         }
 
         WaitSnapshot takeOverTwice() throws Exception {
@@ -220,7 +227,8 @@ class DurableGeneratedToolApprovalConsumerTest {
                         1,
                         3,
                         Set.of("write"),
-                        true);
+                        true,
+                        merak.agent.CancellationCapability.REQUEST_ONLY);
         var client =
                 new ReconcilingToolClient() {
                     @Override
@@ -312,7 +320,8 @@ class DurableGeneratedToolApprovalConsumerTest {
                                         request -> {
                                             checks.add(request);
                                             return allowed.get();
-                                        }))
+                                        }),
+                                java.util.Optional.empty())
                         .withGraphPolicy(
                                 AgentGraphPolicy.of(policy, Map.of(PUBLIC, TOOL))
                                         .withAuthorization(

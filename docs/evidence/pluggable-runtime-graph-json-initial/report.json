@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "verified_task_ids": [],
+  "scope": "正式图JSON单一schemaVersion=1",
+  "validations": [
+    {
+      "batch": "canonical-graph-json-initial-17",
+      "success": false,
+      "tests": {
+        "tests": 197,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "0be518faef68f92faa76a108c2e6f52530ed2f92accc7c3f1ea9d407bdc1f1cc",
+      "source_inputs_sha256": "6f2b95baf1ab9a31fb9cf965abfefeaf7b69bd4960083152ea2d630fe32d9a17",
+      "log_sha256": "9a6a0f0fef736b227d948690e9323b23207bef481976da0634404d8606c7823c",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "fd8425506f940d22842e6e093e8f273764836f810415e11fa3ba2494a097981d",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "68fd15ade3096ca736a59a7664079f8e3457311b31e4b1af22d4553389f294a0",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "2bea7edce02677a108a33f1328453bf4d01c695c2405d577de925404fd295081",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "21d156464930b98ff3ab08a55581bbf1a4e08de56b668316bf45c644bb350416",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "de2186c3e46bae535af1ed88d09e2bca1a54b1573fb50ea796ba6974c82435da",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "3f91379e7bd57033290319de371c631bd6cb6f365cbfb72e13454b6567010f29"
+      },
+      "failed_cases": [
+        "merak.graph.GraphBindingValidationTest#jsonSchemaVersionAndBindingErrorsHaveBoundedPreciseLocations"
+      ]
+    },
+    {
+      "batch": "canonical-graph-json-initial-21",
+      "success": false,
+      "tests": {
+        "tests": 197,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "def8681a18c71d5c962dbd7b4a2bd0b8bf85b262ad3f26a1aeaf6e1f2ffc67a3",
+      "source_inputs_sha256": "6f2b95baf1ab9a31fb9cf965abfefeaf7b69bd4960083152ea2d630fe32d9a17",
+      "log_sha256": "5b69b9603c4bf7859ba3b7642b37ca65c5d0d6a4cd0cdcb414e62d0b94e70138",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1bf64997063e7e8ea430f5ffee15a62f93d084eebb1bfd383e5229081a267f5a",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "68fd15ade3096ca736a59a7664079f8e3457311b31e4b1af22d4553389f294a0",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "f8d6548fc4f3d4fad246cbffe6eac2240c5f402aba8d03d5bb1a113edf45ae3f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "eaf329a9a5fc4a79b152a6c6d86fadadd445aba312c2e1cebbef70a4bd1d2c14",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "4c14d8859c936e73e0702b5c16838f0f6eccce75350e9eae751bb64d5633cdeb",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "7557570ba0a1ffa33217a7ca8cd0465a9650c7e6903739c50a4478ce6ffd430b"
+      },
+      "failed_cases": [
+        "merak.graph.GraphBindingValidationTest#jsonSchemaVersionAndBindingErrorsHaveBoundedPreciseLocations"
+      ]
+    }
+  ],
+  "findings": [
+    "批量迁移误将故意缺schemaVersion的NodeControls负例补成有效输入；修复负例，未恢复省略版本入口。"
+  ],
+  "limits": [
+    "不同冻结候选不得相加测试数；本批不关闭G1及T18完整总目标。",
+    "全部原始日志、XML、源码ZIP及制品保留在本地归档，失败修复另批复验。"
+  ]
+}

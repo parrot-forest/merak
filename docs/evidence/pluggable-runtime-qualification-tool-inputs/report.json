@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "多JAR测量工具可运行性与实际期限前诊断；不是性能或正式长稳",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "qualification-runtime-v1-executor-virtual-smoke",
+      "report_sha256": "5aa880a820ebd0697e8235f573f82418423330f104f74606925b23208a8acf2c",
+      "success": true,
+      "candidate_artifacts": {
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "5a56b3ddb767b1c3aa35a88bcfcd2275b46a1da99ad27afb4674cba1e114f90a",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "f45a2a4577251c9681909c40627ef87cfcbd4a30569f580eddf4bc9ebc4da9be"
+      },
+      "summary": {
+        "total_runs": null,
+        "total_cancellations": null,
+        "short_runs_measured": null,
+        "cancellations_measured": null,
+        "soak_elapsed_seconds": null,
+        "closed_merak_threads": 0
+      },
+      "stages": null
+    },
+    {
+      "archive": "qualification-runtime-v1-evolution-executor-virtual-smoke",
+      "report_sha256": "10c9e14c6885a8786399af75e9faddb99c4222c11c7a4367f8a86a4ddfe0b0b8",
+      "success": true,
+      "candidate_artifacts": {
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "5a56b3ddb767b1c3aa35a88bcfcd2275b46a1da99ad27afb4674cba1e114f90a",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "f45a2a4577251c9681909c40627ef87cfcbd4a30569f580eddf4bc9ebc4da9be"
+      },
+      "summary": {
+        "total_runs": 48,
+        "total_cancellations": 0,
+        "short_runs_measured": null,
+        "cancellations_measured": null,
+        "soak_elapsed_seconds": null,
+        "closed_merak_threads": 0
+      },
+      "stages": null
+    },
+    {
+      "archive": "qualification-runtime-v3-ordinary-akka-platform-smoke",
+      "report_sha256": "29bac574619fa77e78e42548ba1fa847279d3fd54627a37a8bd8967d735c6701",
+      "success": true,
+      "candidate_artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ffb6f35643eeb678224f3852e118f89b1f8b41979a460a55d50b9ce64e4e136e",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "5a56b3ddb767b1c3aa35a88bcfcd2275b46a1da99ad27afb4674cba1e114f90a"
+      },
+      "summary": {
+        "total_runs": 388,
+        "total_cancellations": 0,
+        "short_runs_measured": null,
+        "cancellations_measured": null,
+        "soak_elapsed_seconds": null,
+        "closed_merak_threads": 0
+      },
+      "stages": null
+    },
+    {
+      "archive": "qualification-watchdog-controlled-v1",
+      "report_sha256": "cdb7bca1184988bc23496d33e1f847e7fec264f561d0a1afbfac2b205a502f09",
+      "success": true,
+      "candidate_artifacts": null,
+      "summary": null,
+      "stages": [
+        {
+          "exit_code": 0,
+          "elapsed_seconds": 1.002271375
+        },
+        {
+          "exit_code": 0,
+          "elapsed_seconds": 13.087613083
+        }
+      ]
+    }
+  ],
+  "findings": [
+    "普通/动态图EXECUTOR+VIRTUAL与Java17 AKKA+PLATFORM冒烟通过，实际加载的核心/后端/虚拟模块摘要逐项匹配。",
+    "真实13秒待完成操作在第12秒保留堆栈，在原15秒期限内正常返回并关闭诊断线程。",
+    "候选工具来源分别绑定，冒烟及受控诊断不授予正式性能、AUTO或60分钟长稳资格。"
+  ]
+}

@@ -63,7 +63,8 @@ class PatchOperationsConsumerTest {
                                         LEAF,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 config -> {
                                     factories.incrementAndGet();
                                     return context -> {
@@ -166,7 +167,8 @@ class PatchOperationsConsumerTest {
                         "children",
                         body,
                         FanOutLimits.defaults(),
-                        FanOutDefinition.FailurePolicy.COLLECT_ALL);
+                        FanOutDefinition.FailurePolicy.COLLECT_ALL,
+                        merak.graph.FanOutDefinition.ResultMode.AGGREGATE);
         var graph =
                 nested
                         ? ActorAgentGraph.builder()
@@ -214,7 +216,7 @@ class PatchOperationsConsumerTest {
                 assertEquals(0, root.revision());
                 assertTrue(root.retired().isEmpty());
                 assertEquals(Set.of("outer"), root.active().keySet());
-            } else assertEquals(73, result.getInteger("answer").get());
+            } else assertEquals(73, result.result().get("answer", Integer.class).get());
             assertEquals(scopes * 3, factories.get());
             assertEquals(factories.get(), executions.get());
             assertEquals(scopes, delivered.get());

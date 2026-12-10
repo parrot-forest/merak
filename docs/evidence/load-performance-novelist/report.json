@@ -1,0 +1,384 @@
+{
+  "success": true,
+  "scope": "Controlled full browser writing, actual stable runtime startup and Java17/21 component regressions; no paid model quality certification.",
+  "verified_task_ids": [
+    "T17-05"
+  ],
+  "applicationReportSha256": "d4c7d78e64690e51408226040b3c8bb48ba6a5ce271e88946f2c2ba85912a87c",
+  "moduleRegression": {
+    "jdk21": {
+      "stages": {
+        "success": true,
+        "stages": [
+          {
+            "name": "adapters-final-jdk21",
+            "exit_code": 0
+          },
+          {
+            "name": "novelist-final-jdk21",
+            "exit_code": 0
+          }
+        ]
+      },
+      "results": {
+        "adapters": {
+          "totals": {
+            "tests": 36,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "reports": [
+            {
+              "file": "adapters/external-api/target/surefire-reports/TEST-merak.external.CallOptionsTest.xml",
+              "sha256": "940e830b7913fb23a23e68957eb73446127fad180abaad35526a0860e1880241",
+              "tests": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "adapters/external-virtual/target/surefire-reports/TEST-merak.external.virtual.VirtualDispatcherTest.xml",
+              "sha256": "b5d27460950b8072a4f8b4b49ba95529cd487b18e81b5d75ddc2c22be820ff48",
+              "tests": 9,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "adapters/external-executor/target/surefire-reports/TEST-merak.external.executor.DispatcherTest.xml",
+              "sha256": "620f78d00bce2defdb46841c63ff723bb566ae0f19dce83dd20ed9a1fad397f1",
+              "tests": 8,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "adapters/model-api/target/surefire-reports/TEST-merak.model.GatewayBridgeTest.xml",
+              "sha256": "22dcd7a6ca715db0426d66d1cf5d774a944d3148b35b55719fa594a20acd3f77",
+              "tests": 4,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "adapters/model-api/target/surefire-reports/TEST-merak.model.ProtocolTest.xml",
+              "sha256": "63e0e627919c579b5ea2369e464f626da19f4d0eccbb7e7f270b84d91737e4f4",
+              "tests": 2,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "adapters/spring-ai/target/surefire-reports/TEST-merak.adapter.spring.SpringGatewayTest.xml",
+              "sha256": "a0a2295f1c8934d606292ef408ad686e1d545eccdbc7d954cc414720c73b33dc",
+              "tests": 2,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "adapters/langchain4j/target/surefire-reports/TEST-merak.adapter.langchain.LangChainGatewayTest.xml",
+              "sha256": "4361e7e85d25ea6de59cd2809932d6c93d8a23fb759991aee2962c3ee072d4c1",
+              "tests": 2,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "adapters/agentscope/target/surefire-reports/TEST-merak.adapter.agentscope.AgentScopeGatewayTest.xml",
+              "sha256": "bb63fc2baeced898349acf9903bd0d31f720b2c963f85fc0267927f0b2912793",
+              "tests": 8,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            }
+          ]
+        },
+        "examples/novelist": {
+          "totals": {
+            "tests": 24,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "reports": [
+            {
+              "file": "examples/novelist/target/surefire-reports/TEST-merak.examples.novelist.ToolAndStoreTest.xml",
+              "sha256": "e59997e6c634623dd8d1f54fd2060616832519ccdcaaaef6f10af7fcea9942db",
+              "tests": 4,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "examples/novelist/target/surefire-reports/TEST-merak.examples.novelist.ReferenceToolTest.xml",
+              "sha256": "3f24b34ae810c448bf5b7bb150fe3cb2c7ac23eaf7afca08be04fa8705770524",
+              "tests": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "examples/novelist/target/surefire-reports/TEST-merak.examples.novelist.WorkflowPerformanceTest.xml",
+              "sha256": "1edb5257f7455d5bc91068785d5244641c5a9326bab9ec8395c4537f907e0385",
+              "tests": 4,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "examples/novelist/target/surefire-reports/TEST-merak.examples.novelist.TransportTest.xml",
+              "sha256": "d78bcf82518f28d8f0a007cac2c44c50b04a9be6e02af7d07c9a4827a3b8fb85",
+              "tests": 9,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "examples/novelist/target/surefire-reports/TEST-merak.examples.novelist.ServiceContractTest.xml",
+              "sha256": "0983344f26849d918fb7d0bb91ac8f0b5df4f39cb82f29472cf525041396152c",
+              "tests": 5,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "examples/novelist/target/surefire-reports/TEST-merak.examples.novelist.WorkflowTest.xml",
+              "sha256": "a5f1f31f55ef4358eb821838aa4314a5164743dfc03201420c85607e7f64b4b8",
+              "tests": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            }
+          ]
+        }
+      }
+    },
+    "jdk17": {
+      "stages": {
+        "success": true,
+        "stages": [
+          {
+            "name": "adapters-final-jdk17",
+            "exit_code": 0
+          },
+          {
+            "name": "novelist-final-jdk17",
+            "exit_code": 0
+          }
+        ]
+      },
+      "results": {
+        "adapters": {
+          "totals": {
+            "tests": 27,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "reports": [
+            {
+              "file": "adapters/external-api/target/surefire-reports/TEST-merak.external.CallOptionsTest.xml",
+              "sha256": "1d516c4aa83759ae930873fda0daeeee2e504ee876dd3c258ac6bc811e9c6ad2",
+              "tests": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "adapters/external-executor/target/surefire-reports/TEST-merak.external.executor.DispatcherTest.xml",
+              "sha256": "834b3fb1cb9ba6aea34adebdfc1b64412193ef6cea3135270f1cdddcb2011bd9",
+              "tests": 8,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "adapters/model-api/target/surefire-reports/TEST-merak.model.GatewayBridgeTest.xml",
+              "sha256": "6d9f4554f59b2c69e0b071a10616b984ab8a1ceed100332854dfec58184ed3c6",
+              "tests": 4,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "adapters/model-api/target/surefire-reports/TEST-merak.model.ProtocolTest.xml",
+              "sha256": "0bbcb783e641766a72225d5e8c0acaa9e747360179daf515f3055b889c3572a0",
+              "tests": 2,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "adapters/spring-ai/target/surefire-reports/TEST-merak.adapter.spring.SpringGatewayTest.xml",
+              "sha256": "ddbeed889e25a9448ba8eaa1a1fe9dc9509ad11d33f43e1d10073adc02cb99e4",
+              "tests": 2,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "adapters/langchain4j/target/surefire-reports/TEST-merak.adapter.langchain.LangChainGatewayTest.xml",
+              "sha256": "e0dfcac1e992828e9bf97287a1cb530b1b94ef4e08cfc6e298bf65c68f5b4547",
+              "tests": 2,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "adapters/agentscope/target/surefire-reports/TEST-merak.adapter.agentscope.AgentScopeGatewayTest.xml",
+              "sha256": "5bba31cfb00b65c5b10b6dbd7f8cab1db2691e215a79198cef12593618e60abe",
+              "tests": 8,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            }
+          ]
+        },
+        "examples/novelist": {
+          "totals": {
+            "tests": 24,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "reports": [
+            {
+              "file": "examples/novelist/target/surefire-reports/TEST-merak.examples.novelist.ToolAndStoreTest.xml",
+              "sha256": "9525e1e7c91fcfb6557ea80a62fc6e3f041a7850200de8bfb7cff832736ebee2",
+              "tests": 4,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "examples/novelist/target/surefire-reports/TEST-merak.examples.novelist.ReferenceToolTest.xml",
+              "sha256": "ba1fff779d4a4f9a2f561725ca9fd64b074940f85acd78235cc3a909eb864471",
+              "tests": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "examples/novelist/target/surefire-reports/TEST-merak.examples.novelist.WorkflowPerformanceTest.xml",
+              "sha256": "8b732f51e8eef4cfb7c496940877d116b676ae71359497a434f47fd9f0fb3f29",
+              "tests": 4,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "examples/novelist/target/surefire-reports/TEST-merak.examples.novelist.TransportTest.xml",
+              "sha256": "137876bc190c235665803eff907736dbf4d432fe7ff700f38d686424ffcb475f",
+              "tests": 9,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "examples/novelist/target/surefire-reports/TEST-merak.examples.novelist.ServiceContractTest.xml",
+              "sha256": "8121c32cba96ab893be5ec92b26941e37c6602094cb4dbf939775653971981d5",
+              "tests": 5,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            {
+              "file": "examples/novelist/target/surefire-reports/TEST-merak.examples.novelist.WorkflowTest.xml",
+              "sha256": "d24281b4dcc3d3f84e6786bb4153078a8c9811b8332b2778ac5f5dbe111a01d1",
+              "tests": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "browser": {
+    "success": true,
+    "scope": "Controlled local provider with delayed review; no paid models",
+    "browserVersion": "158.0.8127.108",
+    "workingDraft": {
+      "state": "协作进行中",
+      "label": "第 1 章 · 第 1 轮工作稿，正在审校",
+      "manuscript": "林舟收到一封信。他站在书店门口，犹豫了很久。",
+      "editingDisabled": true
+    },
+    "final": {
+      "state": "草稿已保存",
+      "label": "第 1 章",
+      "manuscript": "林舟拆开信，划掉熟悉的署名。他推门走进雨里，决定在天亮之前找到寄信人。",
+      "editingDisabled": false
+    },
+    "project": {
+      "status": "idle",
+      "rounds": 2,
+      "modelCalls": 8,
+      "traceCount": 8
+    },
+    "screenshots": {
+      "working-draft.png": "12f9eef690367438f749d0700fe4b8fed89dab669487210fe278974b89357484",
+      "final-draft.png": "3dce6d494da7824998967f14f37b8ea2bbccf32de878a38ffb93d597b08d6fa7"
+    }
+  },
+  "stableLaunch": {
+    "success": true,
+    "scriptSha256": "54a7f7e1e5d6f6898330f9927c0f678876f3fb48077855027614885fa411a982",
+    "scope": "Actual stable-JAR startup and HTTP static-resource contract, no model calls",
+    "limits": [
+      "Verifies that the launched classpath and resources come from the independent snapshot.",
+      "Does not delete a live user's build directory or restart their existing server.",
+      "Temporary runtime contains no connection file, credentials or user projects."
+    ],
+    "resources": [
+      {
+        "resource": "/",
+        "status": 200,
+        "bytes": 6908,
+        "sha256": "dab776cac2e055208a535c636db49ddcdb08024a23a69be0db5fd432ef17cfa1"
+      },
+      {
+        "resource": "/app.js",
+        "status": 200,
+        "bytes": 17358,
+        "sha256": "df2b45473a90853f07265bbe3b356a46e926bcc4cf164df594a94ed8a9848584"
+      },
+      {
+        "resource": "/style.css",
+        "status": 200,
+        "bytes": 14236,
+        "sha256": "24e3d541bed3b012e46d5821903f52bf963a745a22e4bc45bc79a889c324a22b"
+      }
+    ],
+    "runtimeClasspathContainsBuildOutput": false,
+    "artifacts": {
+      "app.jar": "e8844d19af17a38719327800484f924245bc372b05066a1ce9463e2e823c5f11",
+      "lib/merak-external-executor-1.0.0-SNAPSHOT.jar": "e69d43ea82beba0a660508c02e189cd2762d2e990be5d1e7e097d2bd7c0d88d4",
+      "lib/itu-1.10.2.jar": "0424b2ff0c20265a084a32a4907521b28e7b86af25d131987a6b31ef63b9687c",
+      "lib/merak-model-api-1.0.0-SNAPSHOT.jar": "d23c6472efcb948c5db8f4d7f811d38386d923162ae1f56215fa4d34d649d3fb",
+      "lib/jackson-databind-2.21.7.jar": "1290c2795e93e8a6861a6c4d9ff0d844d32f5ea178362cb2721edf5561e828b1",
+      "lib/scala-library-2.13.16.jar": "1ebb2b6f9e4eb4022497c19b1e1e825019c08514f962aaac197145f88ed730f1",
+      "lib/javassist-3.28.0-GA.jar": "57d0a9e9286f82f4eaa851125186997f811befce0e2060ff0a15a77f5a9dd9a7",
+      "lib/akka-slf4j_2.13-2.6.20.jar": "d350f8f780f9ae4e9bcadc10ac6c7baef8337370bde8c7d444a52d7b81591561",
+      "lib/config-1.4.2.jar": "0076c249b4387d8369146528fd5dacb3efba098dc02ecf9ac81debdfc2e12fd5",
+      "lib/akka-actor-typed_2.13-2.6.20.jar": "b1587c577a8f244aff37bc1418443e01ffbf4291536483de6ecd0054aa460679",
+      "lib/reflections-0.10.2.jar": "938a2d08fe54050d7610b944d8ddc3a09355710d9e6be0aac838dbc04e9a2825",
+      "lib/akka-actor_2.13-2.6.20.jar": "9a8273601fbeb2fd822bcd1df06e0ddb9d76e6e884b0f96a00567f6a2e5d5c0f",
+      "lib/jackson-annotations-2.21.jar": "53ca085f4a150f703f49e1aabd935bd03b43e1ea3d55d135438292af22cef56b",
+      "lib/slf4j-simple-2.0.16.jar": "effc32018658bea09d1e08c7d1060ccad46c086960f583d07dd7ffe9c1172a47",
+      "lib/slf4j-api-2.0.16.jar": "a12578dde1ba00bd9b816d388a0b879928d00bab3c83c240f7013bf4196c579a",
+      "lib/vavr-match-0.10.4.jar": "d46f96bf59ccd5800261eec5869a6877ee0a37ea781312e6735be55539f50354",
+      "lib/vavr-0.10.4.jar": "12622deeea2618b59b284051a9484f1def8ccbebc847c350358f12d325ba9dd5",
+      "lib/scala-java8-compat_2.13-1.0.0.jar": "879b3e718453c8b934ff5e8225107a24701bde392f96daf6135f94f9e161dbc5",
+      "lib/json-schema-validator-1.5.3.jar": "7069fd7a265afa109fe7473e10284594d6e7d47761d6cc36191cfee4b0a6cbd8",
+      "lib/merak-1.0.0-SNAPSHOT.jar": "733665798694bb1e47206be75176312d362443514465df1ec737eee4d8631e50",
+      "lib/merak-external-api-1.0.0-SNAPSHOT.jar": "1b62bad712c947451874c1dabd6344e666a99dac0f2513e5706837e688d85670",
+      "lib/jsr305-3.0.2.jar": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+      "lib/jackson-core-2.21.7.jar": "8c5623b98f32d5f7e1287ff61ed50e08ab7b11381e991fff89327faabba42261"
+    },
+    "runtimeArchiveSha256": "1664b56930bc405ded4cf078c121def2dc467d9580ae8f9b80a70a6338f2a37e"
+  }
+}

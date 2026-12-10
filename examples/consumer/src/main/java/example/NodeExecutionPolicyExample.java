@@ -28,7 +28,8 @@ public final class NodeExecutionPolicyExample {
                         new TaskReference("read", "1"),
                         ConfigurationSchema.anyObject(),
                         TaskDescriptor.Effect.READ_ONLY,
-                        TaskDescriptor.Recovery.REPLAY_SAFE);
+                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                        merak.graph.TaskDescriptor.StopContract.NONE);
         var tasks =
                 new TaskRegistry()
                         .registerVersion(
@@ -54,7 +55,13 @@ public final class NodeExecutionPolicyExample {
                 """);
         var published = PublishedGraph.prepare("read", "1", "handlers-1", definition);
         var graphs = new GraphRegistry().publish(published, "stable");
-        try (var engine = MerakEngine.createAndStart(new MerakConfigurator(2, 16, 4))) {
+        try (var engine =
+                MerakEngine.createAndStart(
+                        MerakConfigurator.builder()
+                                .workerThreads(2)
+                                .queueCapacity(16)
+                                .maxActiveJobs(4)
+                                .build())) {
             var handle =
                     engine.submit(
                             MerakJob.referenced("read_retry", graphs.selectAlias("read", "stable"))
@@ -73,7 +80,7 @@ public final class NodeExecutionPolicyExample {
                             != 3
                     || !handle.graphReference().orElseThrow().equals(published.reference()))
                 throw new IllegalStateException("Node execution policy contract failed");
-            return result.getInteger("answer").get();
+            return result.result().get("answer", Integer.class).get();
         }
     }
 

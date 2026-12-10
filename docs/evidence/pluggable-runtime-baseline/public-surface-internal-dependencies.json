@@ -1,0 +1,540 @@
+{
+  "scope": "公共命名空间的全部字节码引用，包括方法体；不是仅public签名泄漏计数。",
+  "edges": [
+    {
+      "from": "merak.agent.AgentAction$AwaitEvent",
+      "to": "merak.internal.Durations",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentAction$Continue",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentAction$EvolveGraph",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentAction$Finish",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentActionCodec",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentBudget",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentController",
+      "to": "merak.internal.ExpansionValues",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentController",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentData",
+      "to": "merak.internal.ExpansionValues",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentData",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentDefinition",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentDocuments",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentGraphApproval",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentGraphPolicy",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentInput",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentLimits",
+      "to": "merak.internal.Durations",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentMessage",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentResult",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentSessionState",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentSessionState$Operation",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.AgentWindow",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.ModelRequest",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.ToolCall",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.agent.ToolDescriptor",
+      "to": "merak.internal.Durations",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.AsyncStrategyTask",
+      "to": "merak.core.task.TaskContext",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.AsyncStrategyTask",
+      "to": "merak.core.task.strategy.StrategyTask",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.FanOutItem",
+      "to": "merak.internal.ExpansionValues",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.FanOutResult",
+      "to": "merak.core.base.ValueMap",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.FanOutResult",
+      "to": "merak.internal.ExpansionValues",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.GraphEvolutionPage",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.GraphEvolutionRequest",
+      "to": "merak.internal.ExpansionValues",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.GraphEvolutionRequest",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.GraphEvolutionResult",
+      "to": "merak.internal.ExpansionValues",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.GraphEvolutionResult",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.GraphEvolutionSnapshot",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.LoopRequest",
+      "to": "merak.internal.ExpansionValues",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.LoopResult",
+      "to": "merak.internal.ExpansionValues",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.LoopResult$Iteration",
+      "to": "merak.internal.ExpansionValues",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.LoopStep",
+      "to": "merak.internal.ExpansionValues",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakJob",
+      "to": "merak.core.base.ValueMap",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakJob",
+      "to": "merak.core.dag.Dag",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakJob",
+      "to": "merak.core.engine.MerakBaseJob",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakJob",
+      "to": "merak.core.job.JobParameter",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakJob",
+      "to": "merak.core.task.ReadyDetector",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakJob",
+      "to": "merak.core.task.SimpleReadyDetector",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakJob",
+      "to": "merak.core.task.TaskNode",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakJob",
+      "to": "merak.core.task.tasknode.SerialPipelineTaskNode",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakJob",
+      "to": "merak.internal.Durations",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakJobDSL",
+      "to": "merak.core.dag.Dag",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakJobResult",
+      "to": "merak.core.base.ValueMap",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakJobResult$JobSucceed",
+      "to": "merak.core.base.ValueMap",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakJobResult$JobSucceed",
+      "to": "merak.core.job.JobResult",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakStrategyEndTask",
+      "to": "merak.core.task.TaskContext",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakStrategyEndTask",
+      "to": "merak.core.task.strategy.StrategyEndTask",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakStrategyStartTask",
+      "to": "merak.core.task.TaskContext",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakStrategyStartTask",
+      "to": "merak.core.task.strategy.StrategyStartTask",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakStrategyTask",
+      "to": "merak.core.task.TaskContext",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakStrategyTask",
+      "to": "merak.core.task.strategy.StrategyTask",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakTaskContext",
+      "to": "merak.core.base.ValueMap",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakTaskContext",
+      "to": "merak.core.job.JobContext",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakTaskContext",
+      "to": "merak.core.job.JobInfo",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakTaskContext",
+      "to": "merak.core.job.JobInfo$JobInfoBuilder",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakTaskContext",
+      "to": "merak.core.job.JobManager",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakTaskContext",
+      "to": "merak.core.job.JobParameter",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakTaskContext",
+      "to": "merak.core.task.TaskContext",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakTaskContext",
+      "to": "merak.core.task.TaskInputs",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakTaskContext",
+      "to": "merak.core.task.TaskNode",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakTaskContext",
+      "to": "merak.core.task.tasknode.SerialPipelineTaskNode",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakTaskContext",
+      "to": "merak.internal.InputAliases",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.MerakValue",
+      "to": "merak.core.base.ValueMap",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.TaskCheckpointView",
+      "to": "merak.internal.ExpansionValues",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.TaskDiagnostic",
+      "to": "merak.internal.ExpansionValues",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.TaskDiagnostic",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.TaskEvent",
+      "to": "merak.internal.ExpansionValues",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.TaskEvent",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.TaskStateSnapshot",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.Values",
+      "to": "merak.core.base.ValueMap",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.WaitEvent",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.WaitRequest",
+      "to": "merak.internal.Durations",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.WaitRequest",
+      "to": "merak.internal.ExpansionValues",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.WaitRequest",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.api.WaitResult",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.ConfigurationSchema",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.ConfigurationSchema",
+      "to": "merak.internal.SchemaReferenceGuard",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.GraphBindingManifest",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.GraphDocument",
+      "to": "merak.internal.ExpansionValues",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.GraphDocument",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.GraphEvolutionAuthorization",
+      "to": "merak.internal.Durations",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.GraphEvolutionAuthorization",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.GraphEvolutionAuthorization$Approval",
+      "to": "merak.internal.Durations",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.GraphEvolutionPolicy",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.GraphPatch",
+      "to": "merak.internal.ExpansionValues",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.GraphPatch",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.GraphPlan",
+      "to": "merak.internal.GraphTopology",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.GraphPlan",
+      "to": "merak.internal.GraphTopology$Analysis",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.GraphPlan",
+      "to": "merak.internal.InputAliases",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.GraphPlan",
+      "to": "merak.internal.StrategyNodeBinding",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.GraphPlan$StrategyPlan",
+      "to": "merak.core.dag.StrategyControlDeclaration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.JsonGraphParser",
+      "to": "merak.internal.ExpansionValues",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.JsonGraphParser",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.NodeExecutionPolicy",
+      "to": "merak.internal.Durations",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.RetryPolicy",
+      "to": "merak.internal.Durations",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.StrategyGraphs",
+      "to": "merak.core.dag.Dag",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.StrategyGraphs",
+      "to": "merak.internal.TaskGraphCompiler",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.TaskBinding",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.TaskBinding",
+      "to": "merak.internal.NullTaskFactoryResult",
+      "module": "classes"
+    },
+    {
+      "from": "merak.graph.TaskComposition",
+      "to": "merak.internal.JsonConfiguration",
+      "module": "classes"
+    }
+  ]
+}

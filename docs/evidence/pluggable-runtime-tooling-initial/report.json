@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "scope": "当前工具全量回归首次三项失败",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "current-tooling-v1",
+      "report_sha256": "fa70c0dfbf48ba25dacf82c49f83f01e144f1e935bd31b866188d37975d0bf4b",
+      "success": false,
+      "tests": {
+        "tests": 213,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": null,
+      "timed_out": null,
+      "test_backend": null,
+      "test_execution": null,
+      "fork_count": null,
+      "source_changed": null,
+      "source_inputs_sha256": null,
+      "artifacts": null
+    }
+  ],
+  "findings": [
+    "213项中3失败：历史单JAR捕获器测试错误使用当前目录，分发扫描负例仍写旧src目录。原日志保存；历史工具不增加当前布局兼容。"
+  ],
+  "limits": [
+    "只裁定列出的限定来源和范围，不授予完整T18验收；原始成功、失败、源码、JAR及XML本地保留。"
+  ]
+}

@@ -75,7 +75,7 @@ SLF4J 后端不支持 MDC 时不承诺有值，也不强制安装后端。
 
 ## 验收范围
 
-- `runtime-storage-metrics`：51项相关测试通过，覆盖计数、持久确认、存储失败/容量和旧快照构造器。
+- `runtime-storage-metrics`：51项相关测试通过，覆盖计数、持久确认、存储失败/容量和当时的旧快照构造器；该构造入口现已删除，当前快照要求完整字段。
 - `observability-trace-contracts-v2`：28项通过，真实 MDC adapter 验证借入 worker/compiler、SDK 完成、异步 post、抛错回调及调用方上下文；首批夹具配置错误保留。
 - `patched-dependencies-contracts`：230项通过，升级依赖后的指标、JSON/schema、Agent、持久与存储合同。
 - EventObservationTest 验证慢观察者和有限缓冲、独立结果/回调、异常、取消订阅和自动释放；JdbcRunStoreTest 验证排他分页、字节限额、ACK/清理和 owner 围栏。

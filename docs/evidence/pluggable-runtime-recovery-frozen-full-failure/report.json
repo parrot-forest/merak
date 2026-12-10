@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "scope": "可靠恢复通知及初始化准入冻结来源完整核心",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "recovery-mailbox-frozen-full-17",
+      "success": true,
+      "tests": {
+        "tests": 4713,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "96d3831d5b95212c0d1441eecb4dd11ba295aaf0bad9140ad2b0627d8e9e3642",
+      "source_inputs_sha256": "309cbe781b72cc78a5468025dbce4959760af2e53cf2adc1cb6c55ba97999614",
+      "log_sha256": "17fbe16c4e4e2be639d0c9c5737baacae6be32559098dd3dcc4750e7701ba51e",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "aee6d19910bbeee80a5d5d9be4d1ab4dd4955234aa79323640881490ada776f1",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "9f5511f5210078eab332aa56acee26497057f0bee3db466a79844da88f0e02c5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "0226512830f1d5dfc703cdef96ad128d80d7767566853778f12b1fa661160bf8",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "7cc3b045b4a30c47a7fbee812c8dc267806146fc7d7cae345caae4c76b1ee871",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "122da22181dc1621e4505f9acdaf8aef33c9905af06c9333bdb138ff829d9bbe",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "e1d5d0221a05ed2b8df0a2462d67f0ff1ae7e86eabe0b06397c0789ae495a828",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "ed9cf3948b74add318f5111279ccc58be4f93d37f866a5b6a14935f5e0ec55a4"
+      },
+      "coverage": {
+        "execution_data": {
+          "path": "coverage/jacoco.exec",
+          "sha256": "6d77a531e532ba6161bcf404a000afea40bab771cecc8b7b8e3ca6105a8b2976"
+        },
+        "aggregate_xml": {
+          "path": "coverage/jacoco.xml",
+          "sha256": "2a41e3e25ebb5f9aad004ddbd131392a0a86d6eee6603fc1171b2b149bad5d5d"
+        }
+      },
+      "missing_coverage": []
+    },
+    {
+      "batch": "recovery-mailbox-frozen-full-21",
+      "success": false,
+      "tests": {
+        "tests": 4713,
+        "failures": 0,
+        "errors": 1,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "57993601dc219b7cf90a7299d937b5a71ed0a34ca566283e3e94ae63ef739cb2",
+      "source_inputs_sha256": "309cbe781b72cc78a5468025dbce4959760af2e53cf2adc1cb6c55ba97999614",
+      "log_sha256": "4e97abc79ce887550449c55527512e918265901b29b0bb9f305f18117fa0697c",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "7f528cc87f6794a4a5f567e037dc31552e0c8d9a36f3bb4a14f55d9d7d49da44",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "36f43366dce2f88999668d54e070eee30925ab532003b9d77cbe628a0b19e422",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "3fbbb4355e81ef5809669e9acadf415e1ec14ac2371e29ea463dd510f4c02614",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "b67ef57199b687337d397f52569be7f2af3a52640d1a03c1170aff0d6475d7e8",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "418155df37b7b00049455de51b517e0bd2f211326ba2920f299b7c9f9db9d7ba",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "16515c31ea5a6897af3df8cc0e3f5807cba54909b29d19e90d5148284ed1e1a2"
+      },
+      "coverage": {
+        "execution_data": {
+          "path": "coverage/jacoco.exec",
+          "sha256": "39174752f740cea668a14180e63e21c00d6ddf7257f94108825aee4878044e04"
+        }
+      },
+      "missing_coverage": [
+        "aggregate_xml"
+      ]
+    }
+  ],
+  "findings": [
+    "Java21 OrdinaryStopCommitRaceTest的STOPPING,normal,false在persistBoundary捕获INVALID_CHECKPOINT。",
+    "之后纯重复诊断各80项成功，不据此关闭故障；受控诊断与单次快照修正另批。",
+    "此来源不包含后来策略上下文和正式NodeControls清理。"
+  ],
+  "limits": [
+    "不关闭G1或任何尚有必需退出条件的T18任务。",
+    "失败与成功各归原候选，不把重跑通过作为未定位问题的修复。"
+  ]
+}

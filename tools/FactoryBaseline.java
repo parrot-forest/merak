@@ -2,8 +2,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sun.management.ThreadMXBean;
 import merak.api.MerakJob;
 import merak.core.task.Task;
-import merak.core.task.TaskFactory;
-import merak.core.task.strategy.StrategyTask;
+import merak.ExtensionRegistry;
+import merak.api.MerakStrategyTask;
 import java.lang.management.ManagementFactory;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -14,9 +14,9 @@ import java.util.Map;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
-/** 使用同一入口对比旧JAR与当前类的反射/构造成本，避免比较不同业务体。 */
+/** 测量正式实例注册表的元数据与任务构造成本，并固定实际候选。 */
 public final class FactoryBaseline {
-    public static final class Work extends StrategyTask {
+    public static final class Work extends MerakStrategyTask {
         public static final String TASK_TYPE = "factory_benchmark";
 
         public Work() {}
@@ -33,12 +33,12 @@ public final class FactoryBaseline {
 
     private static volatile long blackhole;
 
-    private static long action(String mode) {
+    private static long action(String mode, ExtensionRegistry registry) {
         if (mode.equals("type")) return Task.taskType(Work.class).length();
         Task task =
                 mode.equals("with-job")
-                        ? TaskFactory.newTask(Work.TASK_TYPE, "benchmark", (MerakJob) null).get()
-                        : TaskFactory.newTask(Work.TASK_TYPE, "benchmark").get();
+                        ? registry.newTask(Work.TASK_TYPE, "benchmark", (MerakJob) null).get()
+                        : registry.newTask(Work.TASK_TYPE, "benchmark").get();
         if (!"benchmark".equals(task.getJobName()) || task.getTaskId() == null)
             throw new IllegalStateException("Invalid task initialization");
         return task.getTaskId().toString().length();
@@ -56,10 +56,14 @@ public final class FactoryBaseline {
         report.put("jdk", System.getProperty("java.version"));
         report.put(
                 "code_source",
-                TaskFactory.class.getProtectionDomain().getCodeSource().getLocation().toString());
+                ExtensionRegistry.class
+                        .getProtectionDomain()
+                        .getCodeSource()
+                        .getLocation()
+                        .toString());
         Path code =
                 Path.of(
-                        TaskFactory.class
+                        ExtensionRegistry.class
                                 .getProtectionDomain()
                                 .getCodeSource()
                                 .getLocation()
@@ -79,14 +83,14 @@ public final class FactoryBaseline {
         report.put("warmup", 2_000);
         report.put("measurements", rows);
         try {
-            TaskFactory.registerTask(Work.class, false);
+            var registry = new ExtensionRegistry().registerTask(Work.class);
             for (String mode : List.of("type", "no-job", "with-job")) {
-                for (int warmup = 0; warmup < 2_000; warmup++) blackhole += action(mode);
+                for (int warmup = 0; warmup < 2_000; warmup++) blackhole += action(mode, registry);
                 for (int repeat = 0; repeat < 5; repeat++) {
                     long thread = Thread.currentThread().getId();
                     long bytes = allocation.getThreadAllocatedBytes(thread);
                     long start = System.nanoTime(), sum = 0;
-                    for (int run = 0; run < 20_000; run++) sum += action(mode);
+                    for (int run = 0; run < 20_000; run++) sum += action(mode, registry);
                     long elapsed = System.nanoTime() - start;
                     long allocated = allocation.getThreadAllocatedBytes(thread) - bytes;
                     blackhole = sum;
@@ -104,7 +108,6 @@ public final class FactoryBaseline {
             }
             report.put("success", true);
         } finally {
-            TaskFactory.unregisterTask(Work.class);
             new ObjectMapper()
                     .writerWithDefaultPrettyPrinter()
                     .writeValue(destination.toFile(), report);

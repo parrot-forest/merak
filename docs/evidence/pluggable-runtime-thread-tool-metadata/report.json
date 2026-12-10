@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "独立线程模块显式后端依赖与实际协调配置，52组本地可运行性通过",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "thread-benchmark-runtime-metadata-v2-21",
+      "path": "<local-workspace>/merak-archives/control-mailbox-20261208/thread-benchmark-runtime-metadata-v2-21/report.json",
+      "report_sha256": "680b57ba1047d80e3e62a8f65fe29073d9c52702483ba242c4ae9c88cc58deae",
+      "success": true,
+      "tests": null,
+      "source_changed": false,
+      "artifacts": null,
+      "details": {
+        "stages": [
+          {
+            "scope": "one-fork-runnability",
+            "exit_code": 0,
+            "success": true,
+            "measurements": 52,
+            "coordination": {
+              "mailbox_capacity": 4096,
+              "control_cell_capacity": 4096,
+              "backend": "AKKA",
+              "threads": 4,
+              "events_per_turn": 64
+            },
+            "report_sha256": "311daba271e1bf7f7e753325adac25c9429528a18847eda91c748742268abcad"
+          }
+        ],
+        "scope": "独立线程工具运行时依赖和真实配置元数据验证；不作为性能基线",
+        "source_files": {
+          "adapters/thread-benchmark/pom.xml": "4ccb2dcbd704169bc28d9bf2702df0bd40121dac73129f77ea329edfc0ae7a34",
+          "adapters/thread-benchmark/src/main/java/merak/benchmark/ThreadComparison.java": "996555be6ce5782fb6fc793231c8954320cf01b246575939861d0ae150f59739"
+        }
+      }
+    }
+  ],
+  "findings": [
+    "runtime scope显式依赖Actor后端，不靠JUnit/test scope启动；唯一配置用于实际启动及报告，删除旧fork-join硬编码。",
+    "首轮probe错用mdep.includeScope导致混入JUnit，被门禁拒绝、未测量；首轮capture-failure.json原样保留。正确属性includeScope=runtime已按实际Maven插件声明核验。",
+    "本机仍有全量回归，本批仅验证实际JAR、配置元数据与可运行性，不比较性能。"
+  ],
+  "limits": [
+    "限定来源和范围，不授予完整总目标、G1或性能资格。",
+    "全部原始成功和失败原件保留，测试数不跨候选相加。"
+  ]
+}

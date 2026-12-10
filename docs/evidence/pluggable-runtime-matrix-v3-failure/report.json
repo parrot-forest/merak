@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "scope": "完整4800及4824项回归的失败原件",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "runtime-contract-v1-full-17",
+      "report_sha256": "c9cf9f005ec215a24ba3b0ab863c0ab36953d9563b5bb81850ee1e04c677d410",
+      "success": false,
+      "tests": {
+        "tests": 4800,
+        "failures": 5,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "source_inputs_sha256": "06411304215aea7384a8fab1ffc6394729eea68fd09aa04064ab70419f60ac44",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "43f96aeaab074fcd27e781060028829f3db89c092ad89cb2cf4bacf7b3b0e44f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "1185ad434af28ec2a7a2f149233f04b468362ff9cacfb2b4659d37120a27246c",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "1d6b0241fb2ef6ce62b8acfc165edb5a5e436bae563f9bfcaf2ed53401dbc70d",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      },
+      "error": null
+    },
+    {
+      "archive": "runtime-matrix-v3/core-17-akka-platform",
+      "report_sha256": "2433473b17b602592c0b0e98e073745683a1a94d178fae92bbcbc09689579bd1",
+      "success": false,
+      "tests": {
+        "tests": 4824,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "source_inputs_sha256": "06126f4f13da3b7b79c9680b8a0d5fb2fd90236e48ca26058c5d0546575ba63c",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "43f96aeaab074fcd27e781060028829f3db89c092ad89cb2cf4bacf7b3b0e44f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "1185ad434af28ec2a7a2f149233f04b468362ff9cacfb2b4659d37120a27246c",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "1d6b0241fb2ef6ce62b8acfc165edb5a5e436bae563f9bfcaf2ed53401dbc70d",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      },
+      "error": null
+    }
+  ],
+  "findings": [
+    "4800项中5失败：4项缺版本分类断言和1项README编译失败；4824项中仍有1项README编译失败。",
+    "相关修正已经限定回归；完整矩阵必须新候选重跑，不能沿用失败报告授予资格。"
+  ],
+  "limits": [
+    "仅验收列出的候选和限定范围，不授予完整T18资格；原始成功、失败、源码与制品本地保留。"
+  ]
+}

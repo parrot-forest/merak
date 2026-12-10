@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "full-adapter-consumer",
+  "requested_tests": [
+    "*"
+  ],
+  "missing_tests": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "tests": {
+    "tests": 25,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reports": [
+    {
+      "path": "reports/adapters/consumer/target-verification-9f3653e5ecfc4bac/surefire-reports/TEST-example.AdapterConsumerTest.xml",
+      "sha256": "1b4b1d03372eeb65a6f8a6fbe27d68bf07181268dac9b5afaed38beac67fa6af",
+      "module": "adapters/consumer",
+      "tests": {
+        "tests": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    }
+  ],
+  "report_integrity_problems": [],
+  "source_changed": false,
+  "actual_consumer_jar": true,
+  "artifacts": {
+    "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7be150e98ced595861a0577ab8306105677b895235af6ec20e966edfd0a00156",
+    "merak-runtime-core-2.0.0-SNAPSHOT.jar": "7dad0b473318b9dda96e6fe12ea544df9b8424c79132b987913aa1067ac6ac1b",
+    "merak-spring-ai-2.0.0-SNAPSHOT.jar": "65e9eb1677375b636f76b2ac9587062874c6276bba8b902b5d0147aee0b4b550",
+    "merak-model-api-2.0.0-SNAPSHOT.jar": "19af62b5c54fcd7973502f34a54d7db27ef4e73ba18868e18bc0d81e01a0b8a7",
+    "merak-langchain4j-2.0.0-SNAPSHOT.jar": "ea717874eb081a628e074c2c2881e21e4113c873bcd4c49b2843869a4dd6964d",
+    "merak-agentscope-2.0.0-SNAPSHOT.jar": "84bb3f3b28581140edf0a0ce76cb392ecf298cff98fe7a5cf1734c0ff72518dc",
+    "merak-external-executor-2.0.0-SNAPSHOT.jar": "927fc71477028c89e6e417c171edca433cbccd970ec850a6cc2849bb501b8daf",
+    "merak-external-api-2.0.0-SNAPSHOT.jar": "ec01ab909a4dcd981eb6513900e046a17e89dbd926df1983f04f3ad475e5f3ec"
+  },
+  "build_output": "target-verification-9f3653e5ecfc4bac",
+  "source_inputs_sha256": "84ff8e0f4cbc220293346dfc5d6a19e92d276093810fe45f2b71e0601cc14d85",
+  "log_sha256": "3d7a16bb6d2bc0582426c096139503f47c79ed5788fb79ce8d4e41cb395f812d",
+  "binding": "Consumer classpaths contain the exact binary JAR files saved by the matching complete core batch",
+  "command": [
+    "mvn",
+    "-B",
+    "-ntp",
+    "-s",
+    "<local-workspace>/merak-archives/control-mailbox-20261208/actor-kernel-reviewed-frozen-source/.mvn/settings.xml",
+    "-f",
+    "<local-workspace>/merak-archives/control-mailbox-20261208/actor-kernel-reviewed-frozen-source/adapters/consumer/pom.xml",
+    "-Dmaven.repo.local=<local-workspace>/merak-archives/control-mailbox-20261208/canonical-isolated-maven-17",
+    "-Dmerak.build.output=target-verification-9f3653e5ecfc4bac",
+    "verify"
+  ]
+}

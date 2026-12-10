@@ -1,0 +1,31 @@
+{
+  "success": true,
+  "scope": "Candidate/source freeze and protocol only; formal load baseline remains in progress.",
+  "sourceCommit": "36b3f64f1d053bd29598749dfbe9956fa665149c",
+  "candidateSha256": "f2f57f045ee804606e735bd3304450b546f8977c759c7b50011a098fff56c2ad",
+  "originalManifestSha256": "77fe28dd61dbd114e362492de6180a5d9dbe7be1665edce88b5f4445a2b9c426",
+  "sourceFiles": 368,
+  "machine": {
+    "platform": "macOS-14.6.1-arm64-arm-64bit",
+    "cpuCount": 8,
+    "physicalMemoryBytes": 25769803776,
+    "java": "openjdk version \"21\" 2023-09-19\nOpenJDK Runtime Environment Homebrew (build 21)\nOpenJDK 64-Bit Server VM Homebrew (build 21, mixed mode, sharing)\n"
+  },
+  "configuration": {
+    "heapMiB": 768,
+    "workers": 4,
+    "ioConcurrency": 128,
+    "activeJobs": 256,
+    "queueCapacity": 256,
+    "maxMaterializedNodes": 512
+  },
+  "quickCheck": {
+    "measurements": 24,
+    "failed": 0,
+    "rejected": 9780,
+    "note": "Tool smoke used earlier admission setting; formal run fixes all implementations to 256 admitted workflows."
+  },
+  "verified_task_ids": [
+    "T17-01"
+  ]
+}

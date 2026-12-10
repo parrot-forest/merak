@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "scope": "正式策略生命周期收敛限定候选",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "canonical-context-v5-consumer-17",
+      "success": false,
+      "tests": {
+        "tests": 331,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": true,
+      "report_sha256": "ff1e70e8d83343704313e68191ef62f3dd6010b2e3f7ec0a15ce82d3daf32eca",
+      "source_inputs_sha256": "bf063a02306e3605f074f6e2c90dcee63f86243172b26c73012f367f14a2ecb5",
+      "log_sha256": "f85906f01a6dcacbb78f0a3e27a1f5c523ada936c1002d1aae1d6fd96398f926",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "016639bbde49249593c73aee9e972966b0ba520c73457c876d75d79ca5261b73",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "1c525b76d2a860eec1c6e1ec9c09db3f74d3b96925ec672cb37579ee7fc55199",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "d63d3bca1ddf594b2340c6d76d40f6a7f2db56c259020a5719b57dc0e4a1e6de",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "43857d8b7ae6078e3d86960b457a444a1c7989aafc165d11efaa77030db04eea",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "5f84ac57599884319cdf1670b03e0f212244188af99d618a6bf0b2200ff616f8",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "683109aadf0f5cb652fefe57d9b4fdf76a80f4e6b2102ad83501e6511f415255"
+      }
+    },
+    {
+      "batch": "canonical-context-v5-consumer-21",
+      "success": false,
+      "tests": {
+        "tests": 331,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": true,
+      "report_sha256": "5abf6ac50ca2a0f830e4c646f49f197f9b44ba5155f9f2f06832ea3e192f7ec3",
+      "source_inputs_sha256": "bf063a02306e3605f074f6e2c90dcee63f86243172b26c73012f367f14a2ecb5",
+      "log_sha256": "537bb5f17f111941a3c97948954299858a3bb3a9206599e93724afb6c3a66a3e",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "9758f5a7072816c51bda3ae923450759e2b441f5e0fbe1a265f74fa2d4ecdda7",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "1c525b76d2a860eec1c6e1ec9c09db3f74d3b96925ec672cb37579ee7fc55199",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "bdee47e0678a1c2a9d6fc1c2fe1cec9f8d4ec41356b60cea466d3b5bccc485fd",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "b96ee744d0c9be4659a52563810b82746b580dbace1e7faa2537e1e127069226",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "5f84ac57599884319cdf1670b03e0f212244188af99d618a6bf0b2200ff616f8",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "6263c923914f125395d30d406d68facb58d17736247fa5dfee6c367f79325ea3"
+      }
+    }
+  ],
+  "findings": [
+    "所有其它消费者通过不代表该批成功；此批整体失败。"
+  ],
+  "limits": [
+    "不是C08/G1验收，正式节点分支/Join清理及最终同候选全部回归另批。",
+    "不同候选测试数不累加；全部失败原件保留。"
+  ]
+}

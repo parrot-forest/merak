@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "同来源双JDK各385项通过，含预创建地址及300轮prepare/停止竞争和既有相邻。",
+  "changes": [
+    "用唯一CellPlacement.prepare/start直接替换spawn，删除旧入口，不保留转发。",
+    "父停止回执和子生命周期信用在预创建时取得，未启动地址消息停放，载体登记及初始化后才恢复领取。",
+    "未启动close及父关闭回滚容量，启动后的close不伪造取消；重复启动和外部owner误用拒绝。",
+    "节点在子初始化前登记Execute通知和attempt定时，之后才启动factory。"
+  ],
+  "validations": [
+    {
+      "batch": "cell-placement-17",
+      "success": true,
+      "tests": {
+        "tests": 385,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "a442b10168d4ae888d37078deae84a8a89ae11852de56bd4b21d17a3473f051b",
+      "source_inputs_sha256": "010b641fce9938999f26569af5c720ba306ce07596f9ec9897601574a39008b2",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "cf3993cc54cefa1742d3297927275c7ea561eed7d25ba3c970ebbbe3cd552694",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "40ff95706f6d436276896fbc1075ca15782c9000ecce9a34bdced91c1ff0b6e2",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "de5a02ed98e02da594a9104782f775ac2d2113f826823eb5933051a58a93547e",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "ab74443b9fe96f57f01f24c9a3db36e40eea9800cbc100c0825d5c4344b3ec6a",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "dc319f969789792b0d9eca05bd6f41968a847c151fa81c731a7f6060af88b4ad",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "78a6ac539f8f8d9771e172ca7e59543d1840b2c02acdacfd086455c53e365e26",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "ca477fea619224c57b703fc7ebb93077915aab93905f77e8b787adced00fdf23"
+      }
+    },
+    {
+      "batch": "cell-placement-21",
+      "success": true,
+      "tests": {
+        "tests": 385,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "93bdb81235fa13d05cd44b1fb42ab1c747fd24b91eea241d86db93e178fa51e0",
+      "source_inputs_sha256": "010b641fce9938999f26569af5c720ba306ce07596f9ec9897601574a39008b2",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "0eae1024335e8abf81529ea85189f70a29f4dc896a4496c2fcc47feaa9cbccb2",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "218868090fb961c867a5d537a6941605c9317c40a68ad1c1af1fba988b6d6357",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "2ecf59a91141c35971aea8c149b6e4fad12d415635a7ce5bb0a2d2e9f6220f36",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "74dd4d338ad8f3af44d884decc73acad4318114bf8f581b0e6af4bc8e5d1f087",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "012f746999830b8d140558bb7b216cd440d1989fc5849e21216bbe7b791f6ad6",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "78a6ac539f8f8d9771e172ca7e59543d1840b2c02acdacfd086455c53e365e26",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "e535bca4bc0181aa1d7f39b351409bbb08dae8f0482b1206bae5085765735132"
+      }
+    }
+  ],
+  "limits": [
+    "本批未包含随后RunAdmission宿主提交/控制协议迁移；不关闭完整准入或Actor验收。",
+    "385项已包含此前380项，不累加。"
+  ]
+}

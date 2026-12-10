@@ -87,6 +87,7 @@ final class ProjectStore {
                                 "team.partial");
                         data.set("outline", draft.path("outline").deepCopy());
                         data.set("cast", draft.path("cast").deepCopy());
+                        StoryDesign.remember(data, (ObjectNode) draft);
                         data.remove("workingDraft");
                     }
                     project.event("editor", "interrupted", "保留已有稿件；上次活动调用未自动恢复");

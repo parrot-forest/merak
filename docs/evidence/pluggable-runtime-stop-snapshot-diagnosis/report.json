@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "scope": "首次STOP快照与本地/SDK结算竞争",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "ordinary-stop-normal-diagnostic-17",
+      "success": true,
+      "tests": {
+        "tests": 80,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "70734e93b8dc1c2778ad0a285d4715a32d17e59c89638cb8a117a61c8ecac39d",
+      "source_inputs_sha256": "98640ddad4b0c3c24e72449b4ea33deb5da861ba4cd397d96b6e8c51637ed106",
+      "log_sha256": "70eb3d2889f7f350302a94130ce12010e6946e0de0759467cd70dfb52e601dae",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1b1a35b3a4d7db2edd670cdb77d0405f3f1fb48f0661104a8663ef34961d9741",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "027f914e4464142ee899d6fa65333f5ff26baa3ad782b748694e5e1e974cea4e",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "13d377cc1d764dbd0da72baa5ef45396efc1cc47617d0816303c839f7aca648a",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "75f060f2ca655baec9779df3615898fc8217c73334ddab373cdd89f025498b93",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "cfd4f511a9c9cb0eaa074d44a98fac992c2410e9fc949ae1f912460710a4944c",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "c2740feba98dbdbcf08533ce669e3d21d1f470201a7e9c8a8fc353c5b4f2b750",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "8583e04759992b7e82d1efad211d615e0d37c4226df42d5bb0ee87a450e98aad"
+      }
+    },
+    {
+      "batch": "ordinary-stop-normal-diagnostic-21",
+      "success": true,
+      "tests": {
+        "tests": 80,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "d993fddd31a50bdaefa0b59b7083c0f0238542efd524af2f4e9c7fe63484cc08",
+      "source_inputs_sha256": "98640ddad4b0c3c24e72449b4ea33deb5da861ba4cd397d96b6e8c51637ed106",
+      "log_sha256": "8b64272337469466e61c4eca001f2e0693703ca49042109cd657d358bf178aee",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "d01a5b48a5fb6c769e802a7bf61c01ea369c2022724192cc2740b25e7616afc3",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "07d0fe34047482e065624bb79b318fc552cf3be63081fcbd4b3ab74620344098",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "0b8e3af737fa8401d7f007ec1066abeca713ee396d76cbe7184de6d68e41d3dd",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "085015fc99ca645c0846dacd73c900a86fe552183db8d4904c84a3dd46f5110a",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "b284295ae4056618bb6f2cedfb3102179d6f91e9ff494a4d4a6c1f73371f35d3",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "c2740feba98dbdbcf08533ce669e3d21d1f470201a7e9c8a8fc353c5b4f2b750",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "a5932cdd5786c4b4523d891004cb0619ba724d5e0ae7919c30c1c885801b834f"
+      }
+    },
+    {
+      "batch": "ordinary-stop-controlled-red-17",
+      "success": false,
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 1,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "989fe1689d47d17157d84bdaa8092402ee83d1907caacbca89df48700594da96",
+      "source_inputs_sha256": "4547cc5756b4bbba8e661616050827382fb80c1c7e5a73ac0384340bfa0005bd",
+      "log_sha256": "eb819574a6e4bbd29dd4e4e6b383e123f5cba2ec615675726ea8d0bc345a7132",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "7cdf195a1718bd5b20c7ec1286dbc40dbc5f01b77da6fefce51b5c5053ac8ad2",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "50f0efdab1535a0a3ef2aa6e0be935b6e56ce7ace3a7c20fb86a0fbb4acc5867",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "603617781cb73590c135dc2c37cdad12fe64c48795bc34a2cc2a2a6a36536852",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "3d2149d056e65d767cc8a57ca4ecca8463ee8b54feacbd9288d1f7748e86c75d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "49cba4c32a44c1851c3393b4216433a3d88cc024f99a8045eed16896d0ac9e90",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "6bd8236be54df026f3947338fd54c44b0d69997766c432b1fc3539a1622faf98"
+      }
+    },
+    {
+      "batch": "ordinary-stop-controlled-red-21",
+      "success": true,
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "15514dfa9b3c32cae9d533afed6c7851b089e7ee0372a3f8903dfd67f6988b6b",
+      "source_inputs_sha256": "4547cc5756b4bbba8e661616050827382fb80c1c7e5a73ac0384340bfa0005bd",
+      "log_sha256": "f3c3a5df38135bb0e2fd8143522a1477df04f479d89ab7ca14c543c558a7a98c",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "fc39ada04ca9c2daac6bf1d1f3277bf9583c925694eb966643b492b752ba098a",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "50f0efdab1535a0a3ef2aa6e0be935b6e56ce7ace3a7c20fb86a0fbb4acc5867",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "e58c9c04b4aae4294c0169a392f3ed17df5b17e0a9207c3f41cea97e9f5d7152",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "3e231ff836f377cc6212fa81cd3ff8f2fb3df6fbd38512f7add4351f04f67563",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "54d6d85c4a8558dcefa73ab691a4909d1bba093e107122fea54182c2f09e476e",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "49cba4c32a44c1851c3393b4216433a3d88cc024f99a8045eed16896d0ac9e90",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "6df8f68590eafcbea263fdc265c3722b5b890d1cbb3c312b3eadf62c89861276"
+      }
+    }
+  ],
+  "findings": [
+    "确认检查和恢复目标capture分两次读取活跃Lease。SDK在中间结算且本地退出时，第二次快照无待恢复项，却仍编码pending目标，StopRecoveryCheckpoint.Target的非空检查报STATE。",
+    "受控诊断在owner作出未确认分支后允许已接受的SDK清理执行，不注入非法持久数据；完整失败和诊断失败均保留。"
+  ],
+  "limits": [
+    "诊断源码中的调度闸门与异常栈仅存在独立本地诊断目录，未进入生产源码。",
+    "不关闭G1；后续停止准入一致收敛及最终完整同候选回归仍待。",
+    "原Java21完整失败没有底层STATE栈；已证明同一路径的一条真实竞争缺陷，不能据诊断排除其它失败路径。"
+  ]
+}

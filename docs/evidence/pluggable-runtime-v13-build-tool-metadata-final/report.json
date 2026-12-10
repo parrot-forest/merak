@@ -1,0 +1,1433 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "独立构建下载缓存的附加构建工具许可元数据审阅；宿主运行时/SDK全部许可另行严格绑定。这些构建工具不进入Merak分发，不把缺失声明伪装成许可证或自动缩小宿主审计闭包。",
+  "items": [
+    {
+      "coordinate": "classworlds:classworlds:1.1",
+      "jar_sha256": "4e3e0ad158ec60917e0de544c550f31cd65d5a97c3af1c1968bf427e4a9df2e4",
+      "pom_declaration_complete": false,
+      "origin": "actual-jar-license-entry",
+      "entry": "META-INF/LICENSE.txt",
+      "path": "classworlds-1.1-LICENSE.txt",
+      "sha256": "03a2b366e5616aeb5f0825c9e8943680eeacad54222b4066490d47507a3dff2a",
+      "reviewed_license_families": [
+        "Classworlds upstream license (exact legal text retained)"
+      ],
+      "reviewed_sources": [
+        {
+          "origin": "actual-jar-license-entry",
+          "entry": "META-INF/LICENSE.txt",
+          "sha256": "03a2b366e5616aeb5f0825c9e8943680eeacad54222b4066490d47507a3dff2a"
+        }
+      ],
+      "distributed_in_merak_artifacts": false,
+      "used_by_host_runtime": false,
+      "metadata_status": "supplemented-with-original-legal-source"
+    },
+    {
+      "coordinate": "classworlds:classworlds:1.1-alpha-2",
+      "jar_sha256": "2bf4e59f3acd106fea6145a9a88fe8956509f8b9c0fdd11eb96fee757269e3f3",
+      "pom_declaration_complete": false,
+      "origin": "actual-jar-license-entry",
+      "entry": "META-INF/LICENSE.txt",
+      "path": "classworlds-1.1-alpha-2-LICENSE.txt",
+      "sha256": "03a2b366e5616aeb5f0825c9e8943680eeacad54222b4066490d47507a3dff2a",
+      "reviewed_license_families": [
+        "Classworlds upstream license (exact legal text retained)"
+      ],
+      "reviewed_sources": [
+        {
+          "origin": "actual-jar-license-entry",
+          "entry": "META-INF/LICENSE.txt",
+          "sha256": "03a2b366e5616aeb5f0825c9e8943680eeacad54222b4066490d47507a3dff2a"
+        }
+      ],
+      "distributed_in_merak_artifacts": false,
+      "used_by_host_runtime": false,
+      "metadata_status": "supplemented-with-original-legal-source"
+    },
+    {
+      "coordinate": "commons-beanutils:commons-beanutils:1.7.0",
+      "jar_sha256": "24bcaa20ccbdc7c856ce0c0aea144566943403e2e9f27bd9779cda1d76823ef4",
+      "pom_declaration_complete": false,
+      "origin": "actual-jar-license-entry",
+      "entry": "META-INF/LICENSE.txt",
+      "path": "commons-beanutils-1.7.0-LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "reviewed_license_families": [
+        "Apache-2.0"
+      ],
+      "reviewed_sources": [
+        {
+          "origin": "actual-jar-license-entry",
+          "entry": "META-INF/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "distributed_in_merak_artifacts": false,
+      "used_by_host_runtime": false,
+      "metadata_status": "supplemented-with-original-legal-source"
+    },
+    {
+      "coordinate": "commons-cli:commons-cli:1.0",
+      "jar_sha256": "43f24850b7b7b7d79c5fa652418518fbdf427e602b1edabe6f11b85fb93eb013",
+      "pom_declaration_complete": false,
+      "origin": "actual-jar-license-entry",
+      "entry": "META-INF/LICENSE.txt",
+      "path": "commons-cli-1.0-LICENSE.txt",
+      "sha256": "af0d2318c5ebc55deb16282cef718518fd699c73d62ba4bc4755fe563c6ad84f",
+      "reviewed_license_families": [
+        "Apache-1.1"
+      ],
+      "reviewed_sources": [
+        {
+          "origin": "actual-jar-license-entry",
+          "entry": "META-INF/LICENSE.txt",
+          "sha256": "af0d2318c5ebc55deb16282cef718518fd699c73d62ba4bc4755fe563c6ad84f"
+        }
+      ],
+      "distributed_in_merak_artifacts": false,
+      "used_by_host_runtime": false,
+      "metadata_status": "supplemented-with-original-legal-source"
+    },
+    {
+      "coordinate": "commons-digester:commons-digester:1.6",
+      "jar_sha256": "4040c63d0dba10ce048ec02bcaf67092f58ac5662ae1ba7b050f77cf86265249",
+      "pom_declaration_complete": false,
+      "origin": "actual-jar-license-entry",
+      "entry": "META-INF/LICENSE.txt",
+      "path": "commons-digester-1.6-LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "reviewed_license_families": [
+        "Apache-2.0"
+      ],
+      "reviewed_sources": [
+        {
+          "origin": "actual-jar-license-entry",
+          "entry": "META-INF/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "distributed_in_merak_artifacts": false,
+      "used_by_host_runtime": false,
+      "metadata_status": "supplemented-with-original-legal-source"
+    },
+    {
+      "coordinate": "dom4j:dom4j:1.1",
+      "jar_sha256": "50bd5c21b5fbd27b8bbb5f8050544b53f49a4480fd347ce9c46d55c706015156",
+      "pom_declaration_complete": false,
+      "source_url": "https://repo.maven.apache.org/maven2/dom4j/dom4j/1.1/dom4j-1.1-sources.jar",
+      "source_status": 404,
+      "reviewed_license_families": [],
+      "reviewed_sources": [],
+      "distributed_in_merak_artifacts": false,
+      "used_by_host_runtime": false,
+      "metadata_status": "declaration-absent-in-pom-jar-and-available-source"
+    },
+    {
+      "coordinate": "org.apache.maven.doxia:doxia-sink-api:1.0-alpha-7",
+      "jar_sha256": "37e66f15f348df957538f81f7e10a3fdcf84e5fbd687b2001ee3d6ab4a25aafe",
+      "pom_declaration_complete": false,
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/maven/doxia/doxia-sink-api/1.0-alpha-7/doxia-sink-api-1.0-alpha-7-sources.jar",
+      "source_status": 200,
+      "source_archive_path": "doxia-sink-api-1.0-alpha-7-sources.jar",
+      "source_archive_sha256": "7b889266e2957e69f1cc8576a3d333c79d8b45518f1adaed20cd785b14a1d1be",
+      "source_entries": 2,
+      "license_header_entries": [
+        {
+          "entry": "org/apache/maven/doxia/sink/Sink.java",
+          "sha256": "01ee98dce8468bedcfd96800f4a40f776200a44ff42bcd2be4790ab4f0bd1c5b"
+        }
+      ],
+      "reviewed_license_families": [
+        "Apache-2.0"
+      ],
+      "reviewed_sources": [
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "7b889266e2957e69f1cc8576a3d333c79d8b45518f1adaed20cd785b14a1d1be",
+          "entry": "org/apache/maven/doxia/sink/Sink.java",
+          "sha256": "01ee98dce8468bedcfd96800f4a40f776200a44ff42bcd2be4790ab4f0bd1c5b"
+        }
+      ],
+      "distributed_in_merak_artifacts": false,
+      "used_by_host_runtime": false,
+      "metadata_status": "supplemented-with-original-legal-source"
+    },
+    {
+      "coordinate": "org.codehaus.plexus:plexus-classworlds:1.2-alpha-9",
+      "jar_sha256": "9861b88bbbc571f4f9019cb9075202174aeb04150b5dd1a7edbca01e30edc90c",
+      "pom_declaration_complete": false,
+      "source_url": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-classworlds/1.2-alpha-9/plexus-classworlds-1.2-alpha-9-sources.jar",
+      "source_status": 200,
+      "source_archive_path": "plexus-classworlds-1.2-alpha-9-sources.jar",
+      "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+      "source_entries": 35,
+      "license_header_entries": [
+        {
+          "entry": "org/codehaus/classworlds/ClassRealm.java",
+          "sha256": "436f735c4ccf436e1b1eeeff82bfa5b57b21d73a936943d9fbef3084ed808332"
+        },
+        {
+          "entry": "org/codehaus/classworlds/ClassWorldException.java",
+          "sha256": "fe6c370f657fe8f538e7d6ab6f9f56e52d8b8e94d77d96e90ce368774eb37599"
+        },
+        {
+          "entry": "org/codehaus/classworlds/ConfigurationException.java",
+          "sha256": "3db0b1ba15f5eb1532870d6841c0e5102f56b91287d44524b04120ccabff5c5f"
+        },
+        {
+          "entry": "org/codehaus/classworlds/DuplicateRealmException.java",
+          "sha256": "3a1e2bb56a3f52466e5cd3dcf8b4c33907fa901dbaa49996294bd768a2a89a8f"
+        },
+        {
+          "entry": "org/codehaus/classworlds/NoSuchRealmException.java",
+          "sha256": "9fa46670a598c99af1935f08b4f21fe2cf2776ed0c425b006d0dfca172f038bb"
+        },
+        {
+          "entry": "org/codehaus/plexus/classworlds/ClassWorld.java",
+          "sha256": "eac81406b81c9f08723bcdaf900efa021946dd0bf4325d604a580f4cb0284248"
+        },
+        {
+          "entry": "org/codehaus/plexus/classworlds/ClassWorldException.java",
+          "sha256": "24b1fd280ced8d447e1b558db0d0dd1346ebdb09760d6807a9f2db99fce46f12"
+        },
+        {
+          "entry": "org/codehaus/plexus/classworlds/launcher/ConfigurationException.java",
+          "sha256": "1977cffcc2ee073cf70120b81833ca974259bb7b2e0feff6bda77dcb1d8f841b"
+        },
+        {
+          "entry": "org/codehaus/plexus/classworlds/launcher/Configurator.java",
+          "sha256": "7ac2477fe6ca61b5b62ee720148f6d1a14f58540d4983245a98ef6e8b2065fdf"
+        },
+        {
+          "entry": "org/codehaus/plexus/classworlds/launcher/Launcher.java",
+          "sha256": "b44152d4772b89cc724c52cbe0529d52a490ab5367868784ea798f98a3b6a40a"
+        },
+        {
+          "entry": "org/codehaus/plexus/classworlds/realm/ClassRealm.java",
+          "sha256": "6c16f63d817461bd1d75a27ac7d511eb2d726a8dd9fa81f517b86ad2ee438987"
+        },
+        {
+          "entry": "org/codehaus/plexus/classworlds/realm/DuplicateRealmException.java",
+          "sha256": "30b6178f8d47c528e923fec07b3f8c9a568faa6b040419743fb3b2ee5cd071b8"
+        },
+        {
+          "entry": "org/codehaus/plexus/classworlds/realm/Entry.java",
+          "sha256": "785a4f2c8896de29e5e763f3dba91057b5fb6e2b27426fe661c07b4856de6a2d"
+        },
+        {
+          "entry": "org/codehaus/plexus/classworlds/realm/NoSuchRealmException.java",
+          "sha256": "d1f814ba3ab9eb186764763c827b9580fb27b56931235f32dc10a695a9f5c982"
+        },
+        {
+          "entry": "org/codehaus/plexus/classworlds/strategy/AbstractStrategy.java",
+          "sha256": "fa986d54c7a8ea88cbbf6a24a71c13783c94f59024ab217d02e55775e3383895"
+        },
+        {
+          "entry": "org/codehaus/plexus/classworlds/strategy/DefaultStrategy.java",
+          "sha256": "f1660142029a90924d960ec4e31713222d8d4b9b1f44151a889f7b6fd14a7ceb"
+        },
+        {
+          "entry": "org/codehaus/plexus/classworlds/strategy/Strategy.java",
+          "sha256": "2a92fb422ff284073dc0c4708dc1c499858d140c192490bc15c56d37992e7ddd"
+        },
+        {
+          "entry": "org/codehaus/plexus/classworlds/strategy/StrategyFactory.java",
+          "sha256": "61f86e9f39942c3b0b9953cb948658c99a11b6fe5cfa657c41ba8a02712b3295"
+        },
+        {
+          "entry": "org/codehaus/plexus/classworlds/UrlUtils.java",
+          "sha256": "b789b23985be99468c475e9f2568e6e3ff5edfa2a3ec7e674c8bb3d40c76be3d"
+        }
+      ],
+      "reviewed_license_families": [
+        "Apache-2.0",
+        "Classworlds/Werken upstream notice (exact source retained)"
+      ],
+      "reviewed_sources": [
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/classworlds/ClassRealm.java",
+          "sha256": "436f735c4ccf436e1b1eeeff82bfa5b57b21d73a936943d9fbef3084ed808332"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/classworlds/ClassWorldException.java",
+          "sha256": "fe6c370f657fe8f538e7d6ab6f9f56e52d8b8e94d77d96e90ce368774eb37599"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/classworlds/ConfigurationException.java",
+          "sha256": "3db0b1ba15f5eb1532870d6841c0e5102f56b91287d44524b04120ccabff5c5f"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/classworlds/DuplicateRealmException.java",
+          "sha256": "3a1e2bb56a3f52466e5cd3dcf8b4c33907fa901dbaa49996294bd768a2a89a8f"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/classworlds/NoSuchRealmException.java",
+          "sha256": "9fa46670a598c99af1935f08b4f21fe2cf2776ed0c425b006d0dfca172f038bb"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/plexus/classworlds/ClassWorld.java",
+          "sha256": "eac81406b81c9f08723bcdaf900efa021946dd0bf4325d604a580f4cb0284248"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/plexus/classworlds/ClassWorldException.java",
+          "sha256": "24b1fd280ced8d447e1b558db0d0dd1346ebdb09760d6807a9f2db99fce46f12"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/plexus/classworlds/launcher/ConfigurationException.java",
+          "sha256": "1977cffcc2ee073cf70120b81833ca974259bb7b2e0feff6bda77dcb1d8f841b"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/plexus/classworlds/launcher/Configurator.java",
+          "sha256": "7ac2477fe6ca61b5b62ee720148f6d1a14f58540d4983245a98ef6e8b2065fdf"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/plexus/classworlds/launcher/Launcher.java",
+          "sha256": "b44152d4772b89cc724c52cbe0529d52a490ab5367868784ea798f98a3b6a40a"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/plexus/classworlds/realm/ClassRealm.java",
+          "sha256": "6c16f63d817461bd1d75a27ac7d511eb2d726a8dd9fa81f517b86ad2ee438987"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/plexus/classworlds/realm/DuplicateRealmException.java",
+          "sha256": "30b6178f8d47c528e923fec07b3f8c9a568faa6b040419743fb3b2ee5cd071b8"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/plexus/classworlds/realm/Entry.java",
+          "sha256": "785a4f2c8896de29e5e763f3dba91057b5fb6e2b27426fe661c07b4856de6a2d"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/plexus/classworlds/realm/NoSuchRealmException.java",
+          "sha256": "d1f814ba3ab9eb186764763c827b9580fb27b56931235f32dc10a695a9f5c982"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/plexus/classworlds/strategy/AbstractStrategy.java",
+          "sha256": "fa986d54c7a8ea88cbbf6a24a71c13783c94f59024ab217d02e55775e3383895"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/plexus/classworlds/strategy/DefaultStrategy.java",
+          "sha256": "f1660142029a90924d960ec4e31713222d8d4b9b1f44151a889f7b6fd14a7ceb"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/plexus/classworlds/strategy/Strategy.java",
+          "sha256": "2a92fb422ff284073dc0c4708dc1c499858d140c192490bc15c56d37992e7ddd"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/plexus/classworlds/strategy/StrategyFactory.java",
+          "sha256": "61f86e9f39942c3b0b9953cb948658c99a11b6fe5cfa657c41ba8a02712b3295"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "e8dc7b10aeb8f5211121619c28a29c135a625c58110022921cceafe94ed6685b",
+          "entry": "org/codehaus/plexus/classworlds/UrlUtils.java",
+          "sha256": "b789b23985be99468c475e9f2568e6e3ff5edfa2a3ec7e674c8bb3d40c76be3d"
+        }
+      ],
+      "distributed_in_merak_artifacts": false,
+      "used_by_host_runtime": false,
+      "metadata_status": "supplemented-with-original-legal-source"
+    },
+    {
+      "coordinate": "org.codehaus.plexus:plexus-container-default:1.0-alpha-9-stable-1",
+      "jar_sha256": "7c758612888782ccfe376823aee7cdcc7e0cdafb097f7ef50295a0b0c3a16edf",
+      "pom_declaration_complete": false,
+      "source_url": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-container-default/1.0-alpha-9-stable-1/plexus-container-default-1.0-alpha-9-stable-1-sources.jar",
+      "source_status": 200,
+      "source_archive_path": "plexus-container-default-1.0-alpha-9-stable-1-sources.jar",
+      "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+      "source_entries": 162,
+      "license_header_entries": [
+        {
+          "entry": "org/codehaus/plexus/component/composition/DefaultComponentComposerManager.java",
+          "sha256": "0774887b8411a5634773b5a1d5c3ce4a7d8f73e3c35a0c8abd006a0be111c802"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/composition/DefaultCompositionResolver.java",
+          "sha256": "3b13e1cea1f09f0f99559ff14bba3fe6cc47faaaf8140cbe1cf8214a47b85f6c"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/composition/FieldComponentComposer.java",
+          "sha256": "89c1d82221b4c3bbacda620ada9909f2384b922e462c4f99ef3d579de84f5893"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/composition/MapOrientedComponentComposer.java",
+          "sha256": "65b08d04fb8ddc2e7bf453d4532bd9fac55511d87201ad115df92c89c10e55c6"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/composition/NoOpComponentComposer.java",
+          "sha256": "0365db4f3d9b452b33d40df03c8f334ea983b66cc9a077d7a5a14528633e1198"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/composition/SetterComponentComposer.java",
+          "sha256": "a2f3eb9684e17389ab872769a82a212226f41d070656c0c29df242c9083cf27a"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/AbstractComponentConfigurator.java",
+          "sha256": "00f55d9d880dd514e178c780b492b2eed30077a38525ed395012ffd325fd45f2"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/BasicComponentConfigurator.java",
+          "sha256": "82cc140f2e847817f954c79fae9ebd75dbf80bb0ed9efbd06377018a37b9e5e7"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/ComponentConfigurator.java",
+          "sha256": "ee6b52564fdea37540dcc1eede0472c7bae1f21ebe8d069724c4140f30fbbb67"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/ConfigurationListener.java",
+          "sha256": "63ed52d93a9e7bd009889e608b8216193f9009ebed454ce096eedf66d5fce698"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/AbstractConfigurationConverter.java",
+          "sha256": "2713b2065a70bd543272960229576389f0f88e817b3222a09370205dfbcf5b7c"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/AbstractBasicConverter.java",
+          "sha256": "ed287a7eb05b7744b49c8078cdbd57c746e442939a2397f9dd8016b5f614e8ed"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/BooleanConverter.java",
+          "sha256": "b09d76f0c1673a3323aa77412f3a01e32789b7dc4d36555ee653e61d8810d619"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/ByteConverter.java",
+          "sha256": "9039b8bee65051dad1fee5fddc838e1730b3818e472fcd785b536dd779ff11d9"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/CharConverter.java",
+          "sha256": "7d09427ad47d7dbaeb36db84e0b506352d78e6a7cda3013291de161e5f3d5cfd"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/Converter.java",
+          "sha256": "3531c09b76bda0491a7334e64fb189502dcac262e087c2fcbe0cc9ffdbb607a1"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/DateConverter.java",
+          "sha256": "3940386b26e96b60e2ba1de3e90587fe8c2c9e03644583803f0d838df0b659af"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/DoubleConverter.java",
+          "sha256": "a399497ec4999fd3686bcdd34966d5c8488699caf6197ddceb27d13818dd0241"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/FileConverter.java",
+          "sha256": "a6d7af5bcac13b7f50313acf788a2ca35d85ab472dc87d5b375d8ed5f78e257a"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/FloatConverter.java",
+          "sha256": "2584411d1a1feae105b637bc5303a4f1bea77c832cf8a243b858d7a82a056121"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/IntConverter.java",
+          "sha256": "e10e7aecfc2ec44eb3180d7aa103dfac44baead25429d7395492d906d7bbdf29"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/LongConverter.java",
+          "sha256": "bea147bea79dc29732788ecb8416a3c5209580cc535d7f86f65407dc8df7b877"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/ShortConverter.java",
+          "sha256": "3d3d749a99fc7b80d9fc7ea2cdc89587876fafff0d0fb68d3f1544a4d5a3bf5e"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/StringBufferConverter.java",
+          "sha256": "6900da0a43b6e37077b81d8ea040f9fe7a8f12741af43641329c3bedd7cce5c7"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/StringConverter.java",
+          "sha256": "d9f4f8940d42d136ad6ac9e9b97af143f4fec378c97bb4f5e1b5690994e4b270"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/UrlConverter.java",
+          "sha256": "534e7c9ab63c2cdece17ef5dcf6df573a891dd9fc76367053dcb137fc48cbf71"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/composite/ArrayConverter.java",
+          "sha256": "8d73299f82edd348795fc9430e467cc5205937251dbb72d99d05ccdf9b7bec92"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/composite/CollectionConverter.java",
+          "sha256": "0ffb7c783dba6a002c3c5c7c36ffddf981b5bd486dda9a250f68a59a6fe1e939"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/composite/MapConverter.java",
+          "sha256": "86535e2609783d517c19e055b249f939b88b64ef643d2d1d5fc0f11a7c8af917"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/composite/ObjectWithFieldsConverter.java",
+          "sha256": "dde0c4b5b816f9ea12d76d65dbf1227c2a55d39d4e37620878bac4a2a5a93916"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/composite/PlexusConfigurationConverter.java",
+          "sha256": "f829042579f66dc6c125b6e4714de6eee2d7d0940053e049fe7cbb8aacfa84b3"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/composite/PropertiesConverter.java",
+          "sha256": "805478989317ae4302f70d85cd4dccc89126fbe1055c8c01fed0a23edea1ad73"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/ConfigurationConverter.java",
+          "sha256": "f86fe56517dc25499832934c9e871529b53bb6fd93f874d37f0277ac151d1449"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/lookup/ConverterLookup.java",
+          "sha256": "a1a28bbe2869bb2922f54fb4353caf26e70801f9c72ddc20483b2375089ad452"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/converters/lookup/DefaultConverterLookup.java",
+          "sha256": "c61a7c1e6ae20ae0b1df2db262a07b4a7c443492364d493e9c2e509576bb895a"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/expression/DefaultExpressionEvaluator.java",
+          "sha256": "5246ee8bb68b4134decc85506e4d10fdd386af9260d933ff60d8cd0ee878694a"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/expression/ExpressionEvaluationException.java",
+          "sha256": "7ff52b1936f73892b32df2ced1a5dcfdc63a0201a368b7f2c8db004b89ecb47e"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/expression/ExpressionEvaluator.java",
+          "sha256": "441398e3d67a8f81ad189751690538ac0cf4f583197de6e46a9292b9cb8763d9"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/configurator/MapOrientedComponentConfigurator.java",
+          "sha256": "9f309674e609133576a69bb935d02046e520ec186097b0f7e8d64ee20b6939f1"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/discovery/DefaultComponentDiscoverer.java",
+          "sha256": "c496e37e3fd935cb407b2872a54cd756b12c586d7a59b2597e2f26170ce77a38"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/discovery/DefaultComponentDiscovererManager.java",
+          "sha256": "652bb876c601f5823b727f57c5affbe079c20352ee72d3cb9200b01a9cdd6cc7"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/discovery/PlexusXmlComponentDiscoverer.java",
+          "sha256": "7cdebc8c2a9b2ce5d66282c4974c9f447392d1bd8fd48f3aed756dd836df7f8a"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/factory/DefaultComponentFactoryManager.java",
+          "sha256": "f72ce31e8c10de6477ab7cca36cb15d5382c5b3f11ee24f3495cd51d900fd256"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/manager/ClassicSingletonComponentManager.java",
+          "sha256": "77f05d07956e03ffbd0a0a6eb551b10702efff3712e3d4cf6707ffa04e6cedf0"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/manager/DefaultComponentManagerManager.java",
+          "sha256": "4c18175837a08cabd9e27f6b72bea0d06583169832cf7d21b2a3d2901f847f92"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/manager/KeepAliveSingletonComponentManager.java",
+          "sha256": "1083504f503f0af43f3a66fc4d9f4d4ea9a20261adecd0e89870ce87839ded8e"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/manager/PerLookupComponentManager.java",
+          "sha256": "80c2c800eac2a9aafeb0438fddd610ec66c07fb9701cc1d60b68096d51214659"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/MapOrientedComponent.java",
+          "sha256": "6a7ee61e746440bf515c84f3c3a1630ae91d50514945e8aa2f00494072444f3f"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/repository/DefaultComponentRepository.java",
+          "sha256": "5a3532b8308dcb3d0678369ebd23044494c459fc15134a4ec27c81876e3cb81e"
+        },
+        {
+          "entry": "org/codehaus/plexus/component/repository/io/PlexusTools.java",
+          "sha256": "f564c024a866f1c7817ac1211da050ae60c868263141d2562cf483fce275a770"
+        },
+        {
+          "entry": "org/codehaus/plexus/configuration/PlexusConfiguration.java",
+          "sha256": "58ab4300bd421b4da6449e470ae57e419e50407e91fc5525a54902e6f69deb73"
+        },
+        {
+          "entry": "org/codehaus/plexus/configuration/PlexusConfigurationException.java",
+          "sha256": "4ae430ebc2c3a28db84f6bac9ab839b5ff6e01e4a4db36ba7c91b90e0b30932f"
+        },
+        {
+          "entry": "org/codehaus/plexus/configuration/PlexusConfigurationMerger.java",
+          "sha256": "b8920010d5474b9286327d11909dd4246fe0ca20f01da9eb95234e0e95a48f90"
+        },
+        {
+          "entry": "org/codehaus/plexus/configuration/processor/AbstractConfigurationResourceHandler.java",
+          "sha256": "c6715a1e0dab2a6ed710ae5a2bc176ebf7195ade5ea530f328ce87ecb27e1e96"
+        },
+        {
+          "entry": "org/codehaus/plexus/configuration/processor/ConfigurationProcessingException.java",
+          "sha256": "5c9d6d86b12d502ea6fd51ad44d3ec9d2f5c66622063be7feae56f8d8d0e0e73"
+        },
+        {
+          "entry": "org/codehaus/plexus/configuration/processor/ConfigurationProcessor.java",
+          "sha256": "210358a90ff44ba3081d332d23ef3afad39888a3b0a7bcbdcca69ff8253a66ab"
+        },
+        {
+          "entry": "org/codehaus/plexus/configuration/processor/ConfigurationResourceHandler.java",
+          "sha256": "5bc24720e5dafb4ee8b6c4b47bb713ffaba228c42b26845b086d41bf639d4514"
+        },
+        {
+          "entry": "org/codehaus/plexus/configuration/processor/ConfigurationResourceNotFoundException.java",
+          "sha256": "93e918e0e852cd144adbcbc4fb90c849af1d01ec35ddd6e323205448f281a638"
+        },
+        {
+          "entry": "org/codehaus/plexus/configuration/processor/DirectoryConfigurationResourceHandler.java",
+          "sha256": "0394ac59e9fa4cf23642ef552d9952abaed30b2d3d0e99417365025ecf7a63c3"
+        },
+        {
+          "entry": "org/codehaus/plexus/configuration/processor/FileConfigurationResourceHandler.java",
+          "sha256": "2c43f502b6378d0d2e0953db1fe2635e72b89a53fd04c0c759244207cb95f670"
+        },
+        {
+          "entry": "org/codehaus/plexus/configuration/xml/XmlPlexusConfiguration.java",
+          "sha256": "2dadb7e459b48ae6d09d09a06219686674ed93d712946d8435cbdca73293f150"
+        },
+        {
+          "entry": "org/codehaus/plexus/context/Context.java",
+          "sha256": "c743a7fe9126a2e7feea132e8b03884033b96036befd1d602ca338fe76b9e70d"
+        },
+        {
+          "entry": "org/codehaus/plexus/context/ContextException.java",
+          "sha256": "29dcaa2b97165bc4290dab9dee1c2dad450b1d127ffeb7f2a3d91694cba5d7b0"
+        },
+        {
+          "entry": "org/codehaus/plexus/context/DefaultContext.java",
+          "sha256": "deec012d392fff9202656b5fdcc6987cf9fb434a8287d7606807fa38dc7262ef"
+        },
+        {
+          "entry": "org/codehaus/plexus/DefaultPlexusContainer.java",
+          "sha256": "f66de277a0e7238164607972eba885131d61dc1f40296d0188d3458b45631bef"
+        },
+        {
+          "entry": "org/codehaus/plexus/DuplicateChildContainerException.java",
+          "sha256": "2d9b18bdb85bc8a75b79de4ec90baa78e3c6471e6c3f13f46658e80fd8018a20"
+        },
+        {
+          "entry": "org/codehaus/plexus/embed/Embedder.java",
+          "sha256": "34468a3233aa3bfeb60a50b1e1c63f5780b549ac67a383db98879ff730de6a66"
+        },
+        {
+          "entry": "org/codehaus/plexus/lifecycle/BasicLifecycleHandler.java",
+          "sha256": "072c8c03760d7f2f979d41d40ad57905a4f3b841662da7c4d6f90f285c4ab5f1"
+        },
+        {
+          "entry": "org/codehaus/plexus/lifecycle/DefaultLifecycleHandlerManager.java",
+          "sha256": "a10dbb2f783fe86ebab815911ed67685c8b6e8f018c11f973e8bf5e17c7d3a5e"
+        },
+        {
+          "entry": "org/codehaus/plexus/lifecycle/PassiveLifecycleHandler.java",
+          "sha256": "0b6ed0666945f9e74de66425d60b70fd3b10ab1a158a66b3c93336383b44c55f"
+        },
+        {
+          "entry": "org/codehaus/plexus/logging/LogEnabled.java",
+          "sha256": "ac65a0ff159f3c7aea0cd6f28aeca24c2a1f8579c279fa8917a53aaaefb7abe5"
+        },
+        {
+          "entry": "org/codehaus/plexus/logging/Logger.java",
+          "sha256": "bb62e29a74b1e42cdf9e22c4f2dcda8399c9a53a79715fb6de818fb386abaf02"
+        },
+        {
+          "entry": "org/codehaus/plexus/PlexusContainerHost.java",
+          "sha256": "c3873afe555e26a8bb3ab3aea526ed95e2a82ffbae03033079192cac08221232"
+        },
+        {
+          "entry": "org/codehaus/plexus/PlexusTestCase.java",
+          "sha256": "77e97f17f0835ab5b1a969310a1da9cd8b2e6698980a0ebeaebeee63059a0680"
+        },
+        {
+          "entry": "org/codehaus/plexus/SimplePlexusContainerManager.java",
+          "sha256": "9dd8b6315a6918c2ee22b634b0570a90a1b0f765686df21d8c79493c0b2b7fda"
+        }
+      ],
+      "reviewed_license_families": [
+        "Apache-2.0",
+        "Classworlds/Werken upstream notice (exact source retained)",
+        "MIT"
+      ],
+      "reviewed_sources": [
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/composition/DefaultComponentComposerManager.java",
+          "sha256": "0774887b8411a5634773b5a1d5c3ce4a7d8f73e3c35a0c8abd006a0be111c802"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/composition/DefaultCompositionResolver.java",
+          "sha256": "3b13e1cea1f09f0f99559ff14bba3fe6cc47faaaf8140cbe1cf8214a47b85f6c"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/composition/FieldComponentComposer.java",
+          "sha256": "89c1d82221b4c3bbacda620ada9909f2384b922e462c4f99ef3d579de84f5893"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/composition/MapOrientedComponentComposer.java",
+          "sha256": "65b08d04fb8ddc2e7bf453d4532bd9fac55511d87201ad115df92c89c10e55c6"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/composition/NoOpComponentComposer.java",
+          "sha256": "0365db4f3d9b452b33d40df03c8f334ea983b66cc9a077d7a5a14528633e1198"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/composition/SetterComponentComposer.java",
+          "sha256": "a2f3eb9684e17389ab872769a82a212226f41d070656c0c29df242c9083cf27a"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/AbstractComponentConfigurator.java",
+          "sha256": "00f55d9d880dd514e178c780b492b2eed30077a38525ed395012ffd325fd45f2"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/BasicComponentConfigurator.java",
+          "sha256": "82cc140f2e847817f954c79fae9ebd75dbf80bb0ed9efbd06377018a37b9e5e7"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/ComponentConfigurator.java",
+          "sha256": "ee6b52564fdea37540dcc1eede0472c7bae1f21ebe8d069724c4140f30fbbb67"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/ConfigurationListener.java",
+          "sha256": "63ed52d93a9e7bd009889e608b8216193f9009ebed454ce096eedf66d5fce698"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/AbstractConfigurationConverter.java",
+          "sha256": "2713b2065a70bd543272960229576389f0f88e817b3222a09370205dfbcf5b7c"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/AbstractBasicConverter.java",
+          "sha256": "ed287a7eb05b7744b49c8078cdbd57c746e442939a2397f9dd8016b5f614e8ed"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/BooleanConverter.java",
+          "sha256": "b09d76f0c1673a3323aa77412f3a01e32789b7dc4d36555ee653e61d8810d619"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/ByteConverter.java",
+          "sha256": "9039b8bee65051dad1fee5fddc838e1730b3818e472fcd785b536dd779ff11d9"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/CharConverter.java",
+          "sha256": "7d09427ad47d7dbaeb36db84e0b506352d78e6a7cda3013291de161e5f3d5cfd"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/Converter.java",
+          "sha256": "3531c09b76bda0491a7334e64fb189502dcac262e087c2fcbe0cc9ffdbb607a1"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/DateConverter.java",
+          "sha256": "3940386b26e96b60e2ba1de3e90587fe8c2c9e03644583803f0d838df0b659af"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/DoubleConverter.java",
+          "sha256": "a399497ec4999fd3686bcdd34966d5c8488699caf6197ddceb27d13818dd0241"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/FileConverter.java",
+          "sha256": "a6d7af5bcac13b7f50313acf788a2ca35d85ab472dc87d5b375d8ed5f78e257a"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/FloatConverter.java",
+          "sha256": "2584411d1a1feae105b637bc5303a4f1bea77c832cf8a243b858d7a82a056121"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/IntConverter.java",
+          "sha256": "e10e7aecfc2ec44eb3180d7aa103dfac44baead25429d7395492d906d7bbdf29"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/LongConverter.java",
+          "sha256": "bea147bea79dc29732788ecb8416a3c5209580cc535d7f86f65407dc8df7b877"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/ShortConverter.java",
+          "sha256": "3d3d749a99fc7b80d9fc7ea2cdc89587876fafff0d0fb68d3f1544a4d5a3bf5e"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/StringBufferConverter.java",
+          "sha256": "6900da0a43b6e37077b81d8ea040f9fe7a8f12741af43641329c3bedd7cce5c7"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/StringConverter.java",
+          "sha256": "d9f4f8940d42d136ad6ac9e9b97af143f4fec378c97bb4f5e1b5690994e4b270"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/basic/UrlConverter.java",
+          "sha256": "534e7c9ab63c2cdece17ef5dcf6df573a891dd9fc76367053dcb137fc48cbf71"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/composite/ArrayConverter.java",
+          "sha256": "8d73299f82edd348795fc9430e467cc5205937251dbb72d99d05ccdf9b7bec92"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/composite/CollectionConverter.java",
+          "sha256": "0ffb7c783dba6a002c3c5c7c36ffddf981b5bd486dda9a250f68a59a6fe1e939"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/composite/MapConverter.java",
+          "sha256": "86535e2609783d517c19e055b249f939b88b64ef643d2d1d5fc0f11a7c8af917"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/composite/ObjectWithFieldsConverter.java",
+          "sha256": "dde0c4b5b816f9ea12d76d65dbf1227c2a55d39d4e37620878bac4a2a5a93916"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/composite/PlexusConfigurationConverter.java",
+          "sha256": "f829042579f66dc6c125b6e4714de6eee2d7d0940053e049fe7cbb8aacfa84b3"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/composite/PropertiesConverter.java",
+          "sha256": "805478989317ae4302f70d85cd4dccc89126fbe1055c8c01fed0a23edea1ad73"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/ConfigurationConverter.java",
+          "sha256": "f86fe56517dc25499832934c9e871529b53bb6fd93f874d37f0277ac151d1449"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/lookup/ConverterLookup.java",
+          "sha256": "a1a28bbe2869bb2922f54fb4353caf26e70801f9c72ddc20483b2375089ad452"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/converters/lookup/DefaultConverterLookup.java",
+          "sha256": "c61a7c1e6ae20ae0b1df2db262a07b4a7c443492364d493e9c2e509576bb895a"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/expression/DefaultExpressionEvaluator.java",
+          "sha256": "5246ee8bb68b4134decc85506e4d10fdd386af9260d933ff60d8cd0ee878694a"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/expression/ExpressionEvaluationException.java",
+          "sha256": "7ff52b1936f73892b32df2ced1a5dcfdc63a0201a368b7f2c8db004b89ecb47e"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/expression/ExpressionEvaluator.java",
+          "sha256": "441398e3d67a8f81ad189751690538ac0cf4f583197de6e46a9292b9cb8763d9"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/configurator/MapOrientedComponentConfigurator.java",
+          "sha256": "9f309674e609133576a69bb935d02046e520ec186097b0f7e8d64ee20b6939f1"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/discovery/DefaultComponentDiscoverer.java",
+          "sha256": "c496e37e3fd935cb407b2872a54cd756b12c586d7a59b2597e2f26170ce77a38"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/discovery/DefaultComponentDiscovererManager.java",
+          "sha256": "652bb876c601f5823b727f57c5affbe079c20352ee72d3cb9200b01a9cdd6cc7"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/discovery/PlexusXmlComponentDiscoverer.java",
+          "sha256": "7cdebc8c2a9b2ce5d66282c4974c9f447392d1bd8fd48f3aed756dd836df7f8a"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/factory/DefaultComponentFactoryManager.java",
+          "sha256": "f72ce31e8c10de6477ab7cca36cb15d5382c5b3f11ee24f3495cd51d900fd256"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/manager/ClassicSingletonComponentManager.java",
+          "sha256": "77f05d07956e03ffbd0a0a6eb551b10702efff3712e3d4cf6707ffa04e6cedf0"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/manager/DefaultComponentManagerManager.java",
+          "sha256": "4c18175837a08cabd9e27f6b72bea0d06583169832cf7d21b2a3d2901f847f92"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/manager/KeepAliveSingletonComponentManager.java",
+          "sha256": "1083504f503f0af43f3a66fc4d9f4d4ea9a20261adecd0e89870ce87839ded8e"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/manager/PerLookupComponentManager.java",
+          "sha256": "80c2c800eac2a9aafeb0438fddd610ec66c07fb9701cc1d60b68096d51214659"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/MapOrientedComponent.java",
+          "sha256": "6a7ee61e746440bf515c84f3c3a1630ae91d50514945e8aa2f00494072444f3f"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/repository/DefaultComponentRepository.java",
+          "sha256": "5a3532b8308dcb3d0678369ebd23044494c459fc15134a4ec27c81876e3cb81e"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/component/repository/io/PlexusTools.java",
+          "sha256": "f564c024a866f1c7817ac1211da050ae60c868263141d2562cf483fce275a770"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/configuration/PlexusConfiguration.java",
+          "sha256": "58ab4300bd421b4da6449e470ae57e419e50407e91fc5525a54902e6f69deb73"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/configuration/PlexusConfigurationException.java",
+          "sha256": "4ae430ebc2c3a28db84f6bac9ab839b5ff6e01e4a4db36ba7c91b90e0b30932f"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/configuration/PlexusConfigurationMerger.java",
+          "sha256": "b8920010d5474b9286327d11909dd4246fe0ca20f01da9eb95234e0e95a48f90"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/configuration/processor/AbstractConfigurationResourceHandler.java",
+          "sha256": "c6715a1e0dab2a6ed710ae5a2bc176ebf7195ade5ea530f328ce87ecb27e1e96"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/configuration/processor/ConfigurationProcessingException.java",
+          "sha256": "5c9d6d86b12d502ea6fd51ad44d3ec9d2f5c66622063be7feae56f8d8d0e0e73"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/configuration/processor/ConfigurationProcessor.java",
+          "sha256": "210358a90ff44ba3081d332d23ef3afad39888a3b0a7bcbdcca69ff8253a66ab"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/configuration/processor/ConfigurationResourceHandler.java",
+          "sha256": "5bc24720e5dafb4ee8b6c4b47bb713ffaba228c42b26845b086d41bf639d4514"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/configuration/processor/ConfigurationResourceNotFoundException.java",
+          "sha256": "93e918e0e852cd144adbcbc4fb90c849af1d01ec35ddd6e323205448f281a638"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/configuration/processor/DirectoryConfigurationResourceHandler.java",
+          "sha256": "0394ac59e9fa4cf23642ef552d9952abaed30b2d3d0e99417365025ecf7a63c3"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/configuration/processor/FileConfigurationResourceHandler.java",
+          "sha256": "2c43f502b6378d0d2e0953db1fe2635e72b89a53fd04c0c759244207cb95f670"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/configuration/xml/XmlPlexusConfiguration.java",
+          "sha256": "2dadb7e459b48ae6d09d09a06219686674ed93d712946d8435cbdca73293f150"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/context/Context.java",
+          "sha256": "c743a7fe9126a2e7feea132e8b03884033b96036befd1d602ca338fe76b9e70d"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/context/ContextException.java",
+          "sha256": "29dcaa2b97165bc4290dab9dee1c2dad450b1d127ffeb7f2a3d91694cba5d7b0"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/context/DefaultContext.java",
+          "sha256": "deec012d392fff9202656b5fdcc6987cf9fb434a8287d7606807fa38dc7262ef"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/DefaultPlexusContainer.java",
+          "sha256": "f66de277a0e7238164607972eba885131d61dc1f40296d0188d3458b45631bef"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/DuplicateChildContainerException.java",
+          "sha256": "2d9b18bdb85bc8a75b79de4ec90baa78e3c6471e6c3f13f46658e80fd8018a20"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/embed/Embedder.java",
+          "sha256": "34468a3233aa3bfeb60a50b1e1c63f5780b549ac67a383db98879ff730de6a66"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/lifecycle/BasicLifecycleHandler.java",
+          "sha256": "072c8c03760d7f2f979d41d40ad57905a4f3b841662da7c4d6f90f285c4ab5f1"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/lifecycle/DefaultLifecycleHandlerManager.java",
+          "sha256": "a10dbb2f783fe86ebab815911ed67685c8b6e8f018c11f973e8bf5e17c7d3a5e"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/lifecycle/PassiveLifecycleHandler.java",
+          "sha256": "0b6ed0666945f9e74de66425d60b70fd3b10ab1a158a66b3c93336383b44c55f"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/logging/LogEnabled.java",
+          "sha256": "ac65a0ff159f3c7aea0cd6f28aeca24c2a1f8579c279fa8917a53aaaefb7abe5"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/logging/Logger.java",
+          "sha256": "bb62e29a74b1e42cdf9e22c4f2dcda8399c9a53a79715fb6de818fb386abaf02"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/PlexusContainerHost.java",
+          "sha256": "c3873afe555e26a8bb3ab3aea526ed95e2a82ffbae03033079192cac08221232"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/PlexusTestCase.java",
+          "sha256": "77e97f17f0835ab5b1a969310a1da9cd8b2e6698980a0ebeaebeee63059a0680"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "330e1bf490259c64fd6b27097adb8d41159500f849743b8680f3515044483d62",
+          "entry": "org/codehaus/plexus/SimplePlexusContainerManager.java",
+          "sha256": "9dd8b6315a6918c2ee22b634b0570a90a1b0f765686df21d8c79493c0b2b7fda"
+        }
+      ],
+      "distributed_in_merak_artifacts": false,
+      "used_by_host_runtime": false,
+      "metadata_status": "supplemented-with-original-legal-source"
+    },
+    {
+      "coordinate": "org.codehaus.plexus:plexus-i18n:1.0-beta-10",
+      "jar_sha256": "b87f25b512ffafcafbf4a05ab943812e9c6915291370c6b46016eb3836886c41",
+      "pom_declaration_complete": false,
+      "source_url": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-i18n/1.0-beta-10/plexus-i18n-1.0-beta-10-sources.jar",
+      "source_status": 404,
+      "reviewed_license_families": [
+        "Apache-2.0"
+      ],
+      "reviewed_sources": [
+        {
+          "origin": "official-exact-release-tag-source-header",
+          "url": "https://raw.githubusercontent.com/codehaus-plexus/plexus-i18n/plexus-i18n-1.0-beta-10/src/main/java/org/codehaus/plexus/i18n/DefaultI18N.java",
+          "sha256": "aa8b428860ac80384dba628c2494943e28bbfa12ac1c985ce6605fbbec994bf0"
+        }
+      ],
+      "distributed_in_merak_artifacts": false,
+      "used_by_host_runtime": false,
+      "metadata_status": "supplemented-with-original-legal-source"
+    },
+    {
+      "coordinate": "org.codehaus.plexus:plexus-i18n:1.0-beta-7",
+      "jar_sha256": "fff07392dc6b29ef90c435ab004671a715f0aa36653e53b44c358eb842ce67d9",
+      "pom_declaration_complete": false,
+      "source_url": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-i18n/1.0-beta-7/plexus-i18n-1.0-beta-7-sources.jar",
+      "source_status": 200,
+      "source_archive_path": "plexus-i18n-1.0-beta-7-sources.jar",
+      "source_archive_sha256": "079c36dfe2fe4f81087ba8639c4ea6a6a0733c96191760d4fa5d5d891c0f6518",
+      "source_entries": 3,
+      "license_header_entries": [],
+      "reviewed_license_families": [],
+      "reviewed_sources": [],
+      "distributed_in_merak_artifacts": false,
+      "used_by_host_runtime": false,
+      "metadata_status": "declaration-absent-in-pom-jar-and-available-source"
+    },
+    {
+      "coordinate": "org.codehaus.plexus:plexus-interactivity-api:1.0-alpha-4",
+      "jar_sha256": "4f60eb379f93d8b616bc3b4d299f466bc54fcced959f7ad082dae78b89d6a3f0",
+      "pom_declaration_complete": false,
+      "source_url": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-interactivity-api/1.0-alpha-4/plexus-interactivity-api-1.0-alpha-4-sources.jar",
+      "source_status": 200,
+      "source_archive_path": "plexus-interactivity-api-1.0-alpha-4-sources.jar",
+      "source_archive_sha256": "2eae2dc145b8dca70671f4607255b5419b6609741c753b925debcef598d56206",
+      "source_entries": 8,
+      "license_header_entries": [
+        {
+          "entry": "org/codehaus/plexus/components/interactivity/AbstractInputHandler.java",
+          "sha256": "f7f5122375eadaa445c9642ddbe7af1addc73cd3f346c7b8a55d4ba6864901ae"
+        },
+        {
+          "entry": "org/codehaus/plexus/components/interactivity/DefaultInputHandler.java",
+          "sha256": "0b8f98fcf80768e888aebfab58e74a22d5762fb453c2e61cd18e0ec1ac4fa8e9"
+        },
+        {
+          "entry": "org/codehaus/plexus/components/interactivity/DefaultOutputHandler.java",
+          "sha256": "2ffe4ded27e763e7f07e7431fc9f3dba970c36dc5bf7a5721724646eec924687"
+        },
+        {
+          "entry": "org/codehaus/plexus/components/interactivity/DefaultPrompter.java",
+          "sha256": "1402c89f8c43783a88828f526798feebec6951f573102a2ac42d50bd4edfae19"
+        },
+        {
+          "entry": "org/codehaus/plexus/components/interactivity/InputHandler.java",
+          "sha256": "aaa4bcb070e46fd534749c7957e96d1848e1f948b0795bc8edcb232bd18ea3af"
+        },
+        {
+          "entry": "org/codehaus/plexus/components/interactivity/OutputHandler.java",
+          "sha256": "a4c182203addf9b3a0b4c8f8c701676473de3def3d6beea0823c066241fda81b"
+        },
+        {
+          "entry": "org/codehaus/plexus/components/interactivity/Prompter.java",
+          "sha256": "93ad4dab4b9cbf0e66495077f97fda65f8fa666c293db9a7d01315c192675a97"
+        },
+        {
+          "entry": "org/codehaus/plexus/components/interactivity/PrompterException.java",
+          "sha256": "5bdb6d93f1ee1acc719166b306c52535f6bad6631c9dae0e9135125c61939549"
+        }
+      ],
+      "reviewed_license_families": [
+        "MIT"
+      ],
+      "reviewed_sources": [
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "2eae2dc145b8dca70671f4607255b5419b6609741c753b925debcef598d56206",
+          "entry": "org/codehaus/plexus/components/interactivity/AbstractInputHandler.java",
+          "sha256": "f7f5122375eadaa445c9642ddbe7af1addc73cd3f346c7b8a55d4ba6864901ae"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "2eae2dc145b8dca70671f4607255b5419b6609741c753b925debcef598d56206",
+          "entry": "org/codehaus/plexus/components/interactivity/DefaultInputHandler.java",
+          "sha256": "0b8f98fcf80768e888aebfab58e74a22d5762fb453c2e61cd18e0ec1ac4fa8e9"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "2eae2dc145b8dca70671f4607255b5419b6609741c753b925debcef598d56206",
+          "entry": "org/codehaus/plexus/components/interactivity/DefaultOutputHandler.java",
+          "sha256": "2ffe4ded27e763e7f07e7431fc9f3dba970c36dc5bf7a5721724646eec924687"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "2eae2dc145b8dca70671f4607255b5419b6609741c753b925debcef598d56206",
+          "entry": "org/codehaus/plexus/components/interactivity/DefaultPrompter.java",
+          "sha256": "1402c89f8c43783a88828f526798feebec6951f573102a2ac42d50bd4edfae19"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "2eae2dc145b8dca70671f4607255b5419b6609741c753b925debcef598d56206",
+          "entry": "org/codehaus/plexus/components/interactivity/InputHandler.java",
+          "sha256": "aaa4bcb070e46fd534749c7957e96d1848e1f948b0795bc8edcb232bd18ea3af"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "2eae2dc145b8dca70671f4607255b5419b6609741c753b925debcef598d56206",
+          "entry": "org/codehaus/plexus/components/interactivity/OutputHandler.java",
+          "sha256": "a4c182203addf9b3a0b4c8f8c701676473de3def3d6beea0823c066241fda81b"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "2eae2dc145b8dca70671f4607255b5419b6609741c753b925debcef598d56206",
+          "entry": "org/codehaus/plexus/components/interactivity/Prompter.java",
+          "sha256": "93ad4dab4b9cbf0e66495077f97fda65f8fa666c293db9a7d01315c192675a97"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "2eae2dc145b8dca70671f4607255b5419b6609741c753b925debcef598d56206",
+          "entry": "org/codehaus/plexus/components/interactivity/PrompterException.java",
+          "sha256": "5bdb6d93f1ee1acc719166b306c52535f6bad6631c9dae0e9135125c61939549"
+        }
+      ],
+      "distributed_in_merak_artifacts": false,
+      "used_by_host_runtime": false,
+      "metadata_status": "supplemented-with-original-legal-source"
+    },
+    {
+      "coordinate": "org.codehaus.plexus:plexus-velocity:1.1.7",
+      "jar_sha256": "1c9c994fbcd31526d451797072d7afb19f9b1962e710f3088f54fd1267b45fae",
+      "pom_declaration_complete": false,
+      "source_url": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-velocity/1.1.7/plexus-velocity-1.1.7-sources.jar",
+      "source_status": 200,
+      "source_archive_path": "plexus-velocity-1.1.7-sources.jar",
+      "source_archive_sha256": "8e3228febd9d6cfc0a88566a41f979910b2ef3ff9bb6623f1d1f5cb187234df9",
+      "source_entries": 4,
+      "license_header_entries": [
+        {
+          "entry": "org/codehaus/plexus/velocity/ContextClassLoaderResourceLoader.java",
+          "sha256": "38c4d0397b647ed75be6c443616f1985efc4bec757bbea2447633fcb77a21124"
+        },
+        {
+          "entry": "org/codehaus/plexus/velocity/DefaultVelocityComponent.java",
+          "sha256": "95c57f18864611fef9013e3b848a16866e87c6dc30343810bc0a56fecb76e742"
+        },
+        {
+          "entry": "org/codehaus/plexus/velocity/SiteResourceLoader.java",
+          "sha256": "365ac8efa37fa1668460a72b4733a5d796bf01fda8974f9c8e07a4ff92212254"
+        },
+        {
+          "entry": "org/codehaus/plexus/velocity/VelocityComponent.java",
+          "sha256": "e88d100dcbc050716aede66c0e1bf32088250222ec0737385cd40e626c9e2d3a"
+        }
+      ],
+      "reviewed_license_families": [
+        "Apache-2.0"
+      ],
+      "reviewed_sources": [
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "8e3228febd9d6cfc0a88566a41f979910b2ef3ff9bb6623f1d1f5cb187234df9",
+          "entry": "org/codehaus/plexus/velocity/ContextClassLoaderResourceLoader.java",
+          "sha256": "38c4d0397b647ed75be6c443616f1985efc4bec757bbea2447633fcb77a21124"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "8e3228febd9d6cfc0a88566a41f979910b2ef3ff9bb6623f1d1f5cb187234df9",
+          "entry": "org/codehaus/plexus/velocity/DefaultVelocityComponent.java",
+          "sha256": "95c57f18864611fef9013e3b848a16866e87c6dc30343810bc0a56fecb76e742"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "8e3228febd9d6cfc0a88566a41f979910b2ef3ff9bb6623f1d1f5cb187234df9",
+          "entry": "org/codehaus/plexus/velocity/SiteResourceLoader.java",
+          "sha256": "365ac8efa37fa1668460a72b4733a5d796bf01fda8974f9c8e07a4ff92212254"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "8e3228febd9d6cfc0a88566a41f979910b2ef3ff9bb6623f1d1f5cb187234df9",
+          "entry": "org/codehaus/plexus/velocity/VelocityComponent.java",
+          "sha256": "e88d100dcbc050716aede66c0e1bf32088250222ec0737385cd40e626c9e2d3a"
+        }
+      ],
+      "distributed_in_merak_artifacts": false,
+      "used_by_host_runtime": false,
+      "metadata_status": "supplemented-with-original-legal-source"
+    },
+    {
+      "coordinate": "org.sonatype.plexus:plexus-build-api:0.0.4",
+      "jar_sha256": "d2d415ba26078a84e97816fd444361def86dec65a23b4278d95cfb1c285f2649",
+      "pom_declaration_complete": false,
+      "source_url": "https://repo.maven.apache.org/maven2/org/sonatype/plexus/plexus-build-api/0.0.4/plexus-build-api-0.0.4-sources.jar",
+      "source_status": 200,
+      "source_archive_path": "plexus-build-api-0.0.4-sources.jar",
+      "source_archive_sha256": "44e4b6a08eedd38142fe55e08594fb3771005084f28dd055784453cc560e5991",
+      "source_entries": 4,
+      "license_header_entries": [
+        {
+          "entry": "org/sonatype/plexus/build/incremental/BuildContext.java",
+          "sha256": "1451efb0ccb28e1dfd71a2004e5c00be61d34ba2df913704af719078c4f1a9ae"
+        },
+        {
+          "entry": "org/sonatype/plexus/build/incremental/DefaultBuildContext.java",
+          "sha256": "19b95754380f4ca09e371a20c38df5ab2a729a6b003aece6d9e21ddf5d2e14a9"
+        },
+        {
+          "entry": "org/sonatype/plexus/build/incremental/EmptyScanner.java",
+          "sha256": "0edb5d10254e839136aac4ee5ae676bf7da22bc2fd71586850fc34ad2b7ae9fb"
+        },
+        {
+          "entry": "org/sonatype/plexus/build/incremental/ThreadBuildContext.java",
+          "sha256": "71ab83558bd0f890142c3b4d470c86db9d2af937fd110bcf7bd750a084e4ad60"
+        }
+      ],
+      "reviewed_license_families": [
+        "Apache-2.0"
+      ],
+      "reviewed_sources": [
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "44e4b6a08eedd38142fe55e08594fb3771005084f28dd055784453cc560e5991",
+          "entry": "org/sonatype/plexus/build/incremental/BuildContext.java",
+          "sha256": "1451efb0ccb28e1dfd71a2004e5c00be61d34ba2df913704af719078c4f1a9ae"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "44e4b6a08eedd38142fe55e08594fb3771005084f28dd055784453cc560e5991",
+          "entry": "org/sonatype/plexus/build/incremental/DefaultBuildContext.java",
+          "sha256": "19b95754380f4ca09e371a20c38df5ab2a729a6b003aece6d9e21ddf5d2e14a9"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "44e4b6a08eedd38142fe55e08594fb3771005084f28dd055784453cc560e5991",
+          "entry": "org/sonatype/plexus/build/incremental/EmptyScanner.java",
+          "sha256": "0edb5d10254e839136aac4ee5ae676bf7da22bc2fd71586850fc34ad2b7ae9fb"
+        },
+        {
+          "origin": "maven-central-exact-version-source-header",
+          "source_archive_sha256": "44e4b6a08eedd38142fe55e08594fb3771005084f28dd055784453cc560e5991",
+          "entry": "org/sonatype/plexus/build/incremental/ThreadBuildContext.java",
+          "sha256": "71ab83558bd0f890142c3b4d470c86db9d2af937fd110bcf7bd750a084e4ad60"
+        }
+      ],
+      "distributed_in_merak_artifacts": false,
+      "used_by_host_runtime": false,
+      "metadata_status": "supplemented-with-original-legal-source"
+    },
+    {
+      "coordinate": "oro:oro:2.0.8",
+      "jar_sha256": "e00ccdad5df7eb43fdee44232ef64602bf63807c2d133a7be83ba09fd49af26e",
+      "pom_declaration_complete": false,
+      "origin": "actual-jar-license-entry",
+      "entry": "META-INF/LICENSE",
+      "path": "oro-2.0.8-LICENSE.txt",
+      "sha256": "632072c545bc4a542196d2baac36842a108f39c991c4b6b2d0fb01fd645b9365",
+      "reviewed_license_families": [
+        "Apache-1.1"
+      ],
+      "reviewed_sources": [
+        {
+          "origin": "actual-jar-license-entry",
+          "entry": "META-INF/LICENSE",
+          "sha256": "632072c545bc4a542196d2baac36842a108f39c991c4b6b2d0fb01fd645b9365"
+        }
+      ],
+      "distributed_in_merak_artifacts": false,
+      "used_by_host_runtime": false,
+      "metadata_status": "supplemented-with-original-legal-source"
+    }
+  ],
+  "declaration_gaps": [
+    "dom4j:dom4j:1.1",
+    "org.codehaus.plexus:plexus-i18n:1.0-beta-7"
+  ],
+  "supersedes_partial_source_header_interpretation_sha256": "81504d009a15e71b9543fdac44eeb0b2f7784400875d028e89cc855a1c14918e",
+  "correction": "classworlds 1.2-alpha-9精确sources JAR同时保留迁移包的Apache声明及旧Werken/Classworlds许可；先前单个新包文件头只能证明该文件，不能代表整个依赖。 原采集器对JAR内法律文本分支提前continue，末项oro已实际提取但未写进requests清单；原14项报告保留，新批次补齐第15项并绑定原已提取字节，未删除任何缓存。",
+  "limits": [
+    "完整下载缓存来源、摘要及每个许可声明/缺失事实均记录；两个构建工具的缺失声明是元数据限制，不是宿主依赖许可缺项。",
+    "POM/父POM声明缺失或XML解析失败时保留原件，不改缓存，也不推断不存在的POM字段。"
+  ],
+  "previous_metadata_report_sha256": "575b30b23edbdc16dbf9e5598de92be8a1642f64b7e3811a861da9da2833cd57",
+  "raw_report_sha256": "d989d8298dc03b4d6e5cc1818c7c3b70324e94447f4d9c014757e826e689d02d"
+}

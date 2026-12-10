@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "策略控制/Join/唯一上下文/GraphPlan格式15限定候选",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "node-controls-initial-17",
+      "success": true,
+      "tests": {
+        "tests": 142,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "12e16d8ceba102be455e89253c4dc87ee061d350f0d405e940aa18ef3e0b5854",
+      "source_inputs_sha256": "28ce1e9fffca8cd50fb95eca4a42b762a40488936da94fc8d6043f88f784509a",
+      "log_sha256": "d9cb2f8a3655840fc9ad23905a1786d15883cb50d65aff2855fdbcd3442df80f",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "66fcdf8d2aa55af4b34d27703c75b3236fb1ec890cda77f42de7e9fe0157cbb6",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "1d5ecf15bbdc27e63958558ea9173196244af48112ac01269444c2fe410ff8e6",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "cc33504cf94baf800661f2e2861f18680724c7918627cf939c6f86ca827e9dc4",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "25afa74bd03a97aabb5944eb65abbfe6e3ff31c35f11dc123caf00181a4517ab",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "e1fe06171e37ceb5075360072585e96ae8555999fc8e009f41b6887dfaa7526b",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "cf41893746b1205b9d9e7b733d63a0b8fab83e052a484283ae4da650396a9496",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "e29decf452e5e03dddbe0f4ac84090b4bb97df9771aed9242ca04c2af0bb1c2c"
+      }
+    },
+    {
+      "batch": "node-controls-initial-21",
+      "success": true,
+      "tests": {
+        "tests": 142,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "0aba9f8c19c050d246c8c182b0b7eb8a927ba375bb9e22bdb86af645a84b4db2",
+      "source_inputs_sha256": "28ce1e9fffca8cd50fb95eca4a42b762a40488936da94fc8d6043f88f784509a",
+      "log_sha256": "09b541d03697a8a218a724b7845beac95c60ac1598d2edb6e54025e0cb6e832f",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "b028b880065eeff2b4872aa11b8203cd898d7ca39dfd07dd8367b7071cabc05e",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "f935541d8f83c451acc9370b64bcb64e41964a7bbd13f94f4590a0ee124131e3",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "d7985080833a73e5702b6df32e5b8b4ce85685896509accf55162d9d46f885f7",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "420c4bdb76c988f5ea2ae9ea830ef187b387738d85e53e03758b7dfe52b2ec02",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "9e0b62d4b37d0c230628ff6367a8a92a41594c7923a51b7b356079a70542e40b",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "1f02851e0b63f7ec428e8a7c23abe239d2a5d06379d418a11f6e0a59d110cc1a",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "b6cfcc6dc7af02c937e90018147468611d4f2e7f80caf0bb3f0ba5813ab2eb9b"
+      }
+    },
+    {
+      "batch": "canonical-controls-expanded-17",
+      "success": true,
+      "tests": {
+        "tests": 204,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "2ebd6e0a1833e24615c231cce70c2b0b312c259a14072c38542ce44485faefb1",
+      "source_inputs_sha256": "7b12595b14fe61dde376ced96d3f1be318cf263869254c5191f66703a16e605b",
+      "log_sha256": "69d00cc8db8b7862e7c006be1367398abd96d4d388f3a9b86764c1ebc9b431d1",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "476d75a1d2a1af2fdf3e3e3831ae85588043aed6e32ad6a50e2afd9578c456a6",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "52b321ab60b93dcd6c250acb15d8ef75fe1092f12e84fe33977ec456e002ab97",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "28552b185f5514a3978e661cd7434bd07cf155feac26b3fa44ef82e2418fa333",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "8ba2f66b5740e4a2e90472dcbc52fef5de0b77c612e4f7f883e27f4aa4338f54",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "38fbf69e08efd13c881cac59be41b41940252d6315f82ea38a7471dcfc0c7591",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "ed8ec6a541e1c1e2cdd8a94aba414642c12ed22d803383b8fcc393fd4827a865",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "6d135aca7a4d1669d9fbd627d1f2cadf9f797ade61971621175ab3915c5bb870"
+      }
+    },
+    {
+      "batch": "canonical-controls-expanded-21",
+      "success": true,
+      "tests": {
+        "tests": 204,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "0bae9e45274c3e2de1446d403fef60b97601809da0b2cd44280407a20975e655",
+      "source_inputs_sha256": "7b12595b14fe61dde376ced96d3f1be318cf263869254c5191f66703a16e605b",
+      "log_sha256": "383981e61417c3d754048b0dd79c78e0297cf1f1af0ec68dc572c7c22c460843",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "442d423d0849b1cb3c339138126be366de7326c34283b24f137a930a7aa68cbe",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "80abc65942115f12d9bf941c8cbd8504dfe79c16fa3641665648d515966a683a",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "6856f57f48e221d56d080cda5fae08da0cef898e9b8738a609abe62dd4d706de",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "ce4c3a95ade900355c1c8dc55c355617d5239a3ff83a5823722186520e151d0b",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "59643aa70e582aaf32e98b64f76b3def93eb52b239e1b55b51bb5972e65c8cec",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "d7bcab17b2a62bf206d1f2b36c59639aa6c3ae23106bb689b4b2965b8eba4d35",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "2b94e459adf5ff989401aa8e384a48c0882d2c548710f041f51dc850bfcd1c1a"
+      }
+    }
+  ],
+  "findings": [
+    "StrategyControlDeclaration、ReadyDetector、SimpleReadyDetector、onReady、onToOutNode、monitor开关和空回调已删除，无过滤或legacy替换模式。",
+    "StrategyNodeDeclaration直接承载NodeControls，StrategyPlan删除重复控制，GraphPlan统一写格式15；合法非版本化内存绑定命名UNVERSIONED、工厂实例模式命名TASK_INSTANCES。",
+    "半初始化受保护上下文构造及protected数据注入口删除，唯一类型最终化；输入快照、局部别名、默认槽及元数据在完整上下文测试。",
+    "原策略控制18项和不良图14项等能力迁移，不靠删除旧语义用例通过。"
+  ],
+  "limits": [
+    "不是完整Actor/G1验收，后续真实JAR/全部适配器/小说与完整核心必须绑定最终同候选。",
+    "成功/失败原件均保留，不累计跨候选测试数或降低覆盖率门槛。"
+  ]
+}

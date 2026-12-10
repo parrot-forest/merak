@@ -1,0 +1,63 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "SDK结算与本地排队清理的跨执行域尾段准入定向回归",
+  "batches": [
+    {
+      "batch": "cleanup-domains-v1-21",
+      "sha256": "43455e52422776c7268f725e3871b6508240774491521e8c79ae79fc54f16ee7",
+      "tests": {
+        "tests": 47,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "backend": "EXECUTOR",
+      "execution": "NATIVE_ASYNC",
+      "source_inputs_sha256": "aab49ea74208cee827ff3dc7e61b27c46939a2a623066078a0155f76ab3adc22"
+    },
+    {
+      "batch": "cleanup-domains-v1-17-akka",
+      "sha256": "a7b9347d80ab34603f2604131e458d70f220882dadc3872e28595af12de08485",
+      "tests": {
+        "tests": 45,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "backend": "AKKA",
+      "execution": "NATIVE_ASYNC",
+      "source_inputs_sha256": "ac1793c839c300d3349a2a04507d9b62d6f97c0ddee18b35a51d19dd65922d2c"
+    },
+    {
+      "batch": "cleanup-domains-v1-21-akka",
+      "sha256": "4ffb0d0eb606ba55d335131f48a120ff7f42626911fa8fd43016dac086d1fa04",
+      "tests": {
+        "tests": 47,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "backend": "AKKA",
+      "execution": "VIRTUAL",
+      "source_inputs_sha256": "85450c0561b7e17e50e404270f8e60434e376fce8447fd824d077b85e6a76398"
+    },
+    {
+      "batch": "cleanup-domains-v1-17-executor",
+      "sha256": "2a6885e51e80b2c70ac3e655b0f840efffb5dc9e20f6960966b3e26918c5f5b1",
+      "tests": {
+        "tests": 45,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "backend": "EXECUTOR",
+      "execution": "PLATFORM",
+      "source_inputs_sha256": "509d0e6c7c47546f064c6f5003a14a88b7ace0acc453fda4dbf55df05ba4411f"
+    }
+  ],
+  "limits": [
+    "仅定向回归，不代替完整19阶段、成本、长稳及独立交付。",
+    "旧平台池门闩用例保留原断言并显式平台；新增用例覆盖所有当前JDK可用执行域。"
+  ]
+}

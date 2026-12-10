@@ -1,0 +1,20 @@
+{
+  "success": false,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "容量阶梯首轮默认控制额度触顶失败原件",
+  "raw_report_sha256": "3f1508713e3d8a7e8ebbff097ef23292ad4fd1115ea52db7f9e4676c70de291b",
+  "candidate_source_sha256": "becb43e41139c7c0ec2ce3a5a1243407bc90e48caaa4526efd8b7acd5d1ab713",
+  "matrix_report_sha256": "0acee1fbc6c61d10e5f90a20b649c1cb9f5a07f6979fcf3d5c02937859e118e9",
+  "error": "ValueError: 负载阶段失败，保留原件: capacity-merak_runtime-0",
+  "details": {
+    "candidate_artifacts": {
+      "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "d7137fd8e1905be91f85d2014a94be48342bb640eb3c416546cf2ab4f8ef233c",
+      "merak-runtime-core-2.0.0-SNAPSHOT.jar": "53401a21abd67843187cda84cb694cb4b70b0fe2e96978da8ffe4413112cc9d1"
+    },
+    "stages": 1,
+    "smoke": false,
+    "diagnostics": false,
+    "reason": "默认每邮箱4096与已按目标规模配置的作业/节点/async额度不匹配，原失败不改写。"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "应用采集11项输入/拒绝反例、7项目JAR/26公共依赖及双JDK小说本地夹具通过",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "application-performance-real-inputs-v2",
+      "path": "<local-workspace>/merak-archives/control-mailbox-20261208/application-performance-real-inputs-v2/report.json",
+      "report_sha256": "2e3e3a4c99eb46c224d8e4b3b9cbf0f10b157fcae2265c57a07fc98f67b53031",
+      "success": true,
+      "tests": null,
+      "source_changed": null,
+      "artifacts": {
+        "schema_version": 1,
+        "artifacts": [
+          {
+            "name": "merak-external-api-2.0.0-SNAPSHOT.jar",
+            "sha256": "40100a8faba8e84e085f92917777bee7254871f7e7f3c420ceefc00ac4e272f1",
+            "bytes": 5793
+          },
+          {
+            "name": "merak-external-executor-2.0.0-SNAPSHOT.jar",
+            "sha256": "f3939cd910358fb3473f689f2841517c64d75e4b62b266def51023735ea10519",
+            "bytes": 10300
+          },
+          {
+            "name": "merak-external-virtual-2.0.0-SNAPSHOT.jar",
+            "sha256": "1b52463de1f89e1aa9a83652703d94dd17b9869bf4b8fd5eb9740b099dc52c8a",
+            "bytes": 2922
+          },
+          {
+            "name": "merak-model-api-2.0.0-SNAPSHOT.jar",
+            "sha256": "8a7c12c1af23fc8c50fa981a5f30979a90be1810cd3d1405b0fab146d802965e",
+            "bytes": 13927
+          },
+          {
+            "name": "merak-runtime-akka-2.0.0-SNAPSHOT.jar",
+            "sha256": "7be150e98ced595861a0577ab8306105677b895235af6ec20e966edfd0a00156",
+            "bytes": 13664
+          },
+          {
+            "name": "merak-runtime-core-2.0.0-SNAPSHOT.jar",
+            "sha256": "7dad0b473318b9dda96e6fe12ea544df9b8424c79132b987913aa1067ac6ac1b",
+            "bytes": 1605195
+          },
+          {
+            "name": "novelist-2.0.0-SNAPSHOT.jar",
+            "sha256": "452c88bb5cc62b3818f2860a8fe1f660197f575f593282f5ce8c1d446023c01a",
+            "bytes": 234472
+          }
+        ]
+      },
+      "details": {
+        "project_count": 7,
+        "dependency_count": 26,
+        "scope": "新应用采集输入对真实项目JAR/公共依赖/小说夹具预检；不执行测量或模型调用"
+      }
+    },
+    {
+      "batch": "novelist-http-body-tool-v1-17",
+      "path": "<local-workspace>/merak-archives/control-mailbox-20261208/novelist-http-body-tool-v1-17/report.json",
+      "report_sha256": "6e2cf21cbe7bef12aef50a066d757c26c730a059a8fc1e398cfc0078dc5d2c71",
+      "success": true,
+      "tests": null,
+      "source_changed": false,
+      "artifacts": null,
+      "details": {
+        "measurement_count": 13,
+        "scope": "小说工具双JDK编译与本地HTTP夹具可运行性；不作性能比较",
+        "source_files": {
+          "tools/NovelistPerformanceBaseline.java": "107f8de6a1e2d05c30019c401040d7957c8b56fe81c3a5e5686810ac61efb548",
+          "tools/NovelistWebQualification.java": "98dd87b159a5004d108a362fe0c9f58f289f3938e023c558547e11e03df973c3"
+        }
+      }
+    },
+    {
+      "batch": "novelist-http-body-tool-v1-21",
+      "path": "<local-workspace>/merak-archives/control-mailbox-20261208/novelist-http-body-tool-v1-21/report.json",
+      "report_sha256": "9d89ed968646def5fbf73f1ebdcb21c69ad339f823338b64b031b684f118be22",
+      "success": true,
+      "tests": null,
+      "source_changed": false,
+      "artifacts": null,
+      "details": {
+        "measurement_count": 13,
+        "scope": "小说工具双JDK编译与本地HTTP夹具可运行性；不作性能比较",
+        "source_files": {
+          "tools/NovelistPerformanceBaseline.java": "107f8de6a1e2d05c30019c401040d7957c8b56fe81c3a5e5686810ac61efb548",
+          "tools/NovelistWebQualification.java": "98dd87b159a5004d108a362fe0c9f58f289f3938e023c558547e11e03df973c3"
+        }
+      }
+    },
+    {
+      "batch": "application-performance-inputs-v4",
+      "success": true,
+      "tests": 11,
+      "log_sha256": "073e1f15ad9e4e489ac723447dc1d410f38f4960747e0c4f5dbf6a87f0d2835a"
+    }
+  ],
+  "findings": [
+    "正式候选清单替代旧1.0单JAR参数，冻结实际项目/公共依赖/工具/小说fixture；重复版本、重复Merak类、缺失后端、影子classpath、复制失败和覆盖证据均拒绝。",
+    "首轮真实输入遗漏examples Maven group，预检失败原件保留；已识别正式examples group，小说继续使用thin JAR。",
+    "小说工具删除按phase切换的prompt反射及人工payload估算，统一从实际HttpClient入口记录请求体contentLength；未知长度拒绝。指标为firstHttpBodyBytes/revisionHttpBodyBytes，不含header和传输开销，不读取正文或密钥。",
+    "双JDK各13轮保留原创作/修订/两轮审核及正文断言，本地HTTP、不调用付费模型；只验可运行性，不作为性能收益。"
+  ],
+  "limits": [
+    "限定来源和范围，不授予完整总目标、G1或性能资格。",
+    "全部原始成功和失败原件保留，测试数不跨候选相加。"
+  ]
+}

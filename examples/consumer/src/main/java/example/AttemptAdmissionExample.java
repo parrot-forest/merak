@@ -59,7 +59,8 @@ public final class AttemptAdmissionExample {
                     || stats.retainedAttemptRecords() != 0
                     || stats.attemptAdmissionRejections() != 1)
                 throw new IllegalStateException("Attempt budget or partial-result contract failed");
-            return result.getInteger("one").get() + result.getInteger("two").get();
+            return result.result().get("one", Integer.class).get()
+                    + result.result().get("two", Integer.class).get();
         }
     }
 

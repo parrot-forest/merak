@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "持久屏障原消息额度移交与强杀恢复相邻验证",
+  "changes": [
+    "CellDeferred由owner移交真实Delivery，HELD仍占容量；close或重排恰好结算一次，原生产者不能撤回移交后的信用。",
+    "storedMessages只保存延迟处理权；运行准入保留独立drain信用并重排复用，关闭在回复/ticket结算后归还。",
+    "新增300轮关闭/重排竞争、封闭/退休、错误owner与定时代际一次消费反例。"
+  ],
+  "validations": [
+    {
+      "batch": "deferred-messages-17",
+      "success": true,
+      "tests": {
+        "tests": 502,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "f36976042e029606ffc1757aa737129e3061078b2544689467677b8314da8377",
+      "source_inputs_sha256": "2eca08096a89ca97f0b86bca9c6ed990169a758e5007534183c821ec1ef37726",
+      "log_sha256": "c3bd25642e8de00e0eda2eb148b188c61a0393ea383b9a82d6163f4487980d34",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "c22688c83a0d555fd7bf7666133656efa3f1b3af66258591f9c19eb7625a8f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "cc0fe0d5dc908bcfcecfb3dbe8b91bc08a5c37270f4701235ddae7fd6ecde613",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "23153bafd30a8ec6006ba7e62049b25981f12ee925f2c6c805ca7aa16f9c6245",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "4d81804bfe7e1343dd0ffb9bf591b59b5476fbfa652f6d7be0ea25c4060a8481",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "57a2a30f0bc2b1aa4ea3f1243057f01bd3d581c367e9a7abf49c09b2cfbe368a",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "e04a67b7a030f0cbb9536a515e1da621d827092debdff094c2a174a37b2d83d7",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "0c559e5f7e74fff5ca035ae02fb32d9d07019174ca8e83d084e10bc221cc2cc6"
+      }
+    },
+    {
+      "batch": "deferred-messages-21",
+      "success": true,
+      "tests": {
+        "tests": 502,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "391bb7d06148cc524d7d591aace184f58b7931359a41c643f76407efe0ffcf4a",
+      "source_inputs_sha256": "c7482ba3555925ceccb76b10dcb7f66ae3f55c86724170221b39b1a93e22cee2",
+      "log_sha256": "b0a30978159466a73dc3382b99fbf59c0ce1d5f3828456ab6f30bc40bf4ae31e",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "50d6a4090c9f66995e641e007c377f4220f907eef70ecf80b4ff464f35b50159",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "cc0fe0d5dc908bcfcecfb3dbe8b91bc08a5c37270f4701235ddae7fd6ecde613",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "12ee7df603a6cc4f72faebddf27fb295b38a85a0878dc7cab702f8079e1d1489",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "3707c1451be39dd4f42c39d56bb97fe090a8b81d6efd402103ce126d1eab287c",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "d6fec55d7be28a5b08322f6d9d7f3adae5d72eb112d9407c5febd0ce10e7be08",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "e04a67b7a030f0cbb9536a515e1da621d827092debdff094c2a174a37b2d83d7",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "bd5ce5f5d04e556916f546d1226311109ac84c92e826f7f0ceecb1c77c954f1b"
+      }
+    }
+  ],
+  "limits": [
+    "完整控制生产者迁移、真实持久屏障满载和恢复重投尚未验收；不是T18整体完成。"
+  ]
+}

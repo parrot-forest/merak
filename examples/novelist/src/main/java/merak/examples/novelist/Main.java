@@ -19,7 +19,12 @@ public final class Main {
                                                         "novelist",
                                                         "projects")
                                                 .toString()));
-        var server = new NovelServer(port, data, ModelSettings.environment());
+        var server =
+                new NovelServer(
+                        port,
+                        data,
+                        ModelSettings.environment(),
+                        NovelRuntime.configuration(System.getenv()));
         Runtime.getRuntime().addShutdownHook(new Thread(server::close, "novelist-shutdown"));
         server.start();
         System.out.println("小说协作工作台：http://127.0.0.1:" + server.port() + "/");

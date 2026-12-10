@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "同来源双JDK各380项通过，含共享控制组件、资源等待、诊断/状态/演进通道及Agent/持久运行相邻。",
+  "changes": [
+    "类型映射共享同一CellRef与通知信用，不增队列和容量。",
+    "诊断元数据在清理登记前、状态请求及演进通道在回复/持久请求登记前预留owner通知；满载拒绝无悬挂回复。",
+    "新增真实容量反例验证零清理登记/零发布登记和失败后容量可再次使用；原组件测试使用单次通知断言夹具。"
+  ],
+  "validations": [
+    {
+      "batch": "channel-notifications-17",
+      "success": true,
+      "tests": {
+        "tests": 380,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "39296f3f567b363dbf37aebdda1d2942a10f29bbfbaab39ab73d46115543fc99",
+      "source_inputs_sha256": "c36a9b5127027d4edbefe666dceecbe47082b75f13b0f28eeadef39c46c7aa5b",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "6eebc588453c5cade077f0c05263d16fa0478f3556760f0b0eef7f8d57df2015",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "819dd074556ae746243160852c3b1ecfcfe31fd7d6a622f90ffa81c1bc7e233f",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "436b9b39c95b1c960e721615317a97e79632ed63a5bf0cefb910b394b9c9f383",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "57d4b4a4a9dc74e2395d38a3b6e07f90a8c1cb0bd5a3b2e0e4118e573e9ba888",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "09311ace91e15d58cfc264fc5882243b8729510c6defebf02160132149d99fbf",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "00757eac1089cc022c4c1cdf7ea24d8b9a3c6098257b6b89dbb78ec3f1a348b6",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "e8fe1f353ac1732af90eab7bdecf5803827872591bdd313461fc9869e10de09c"
+      },
+      "failures": []
+    },
+    {
+      "batch": "channel-notifications-21",
+      "success": true,
+      "tests": {
+        "tests": 380,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "733497714c0a72af9d5d07cb81767fef1e10b7e25cdb1a0deb96a7d4b089990d",
+      "source_inputs_sha256": "c36a9b5127027d4edbefe666dceecbe47082b75f13b0f28eeadef39c46c7aa5b",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "3a80a48fdfff65b5c663945e6c506ec74725d178d46ccc21e2c3b7d6d76be977",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "819dd074556ae746243160852c3b1ecfcfe31fd7d6a622f90ffa81c1bc7e233f",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "6ecc289de5d9ed05a4724231217e3491fb31b1d468d656911b3d23adfd09827f",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "8ea540d73b7e28e04786bfc6b55c58369ab32c03889582cd8bf827e8eb7b95cb",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "1b5c886b9d5d5959358a2efc5f4562fb1817e12a85f43ab60ed99e40258011ce",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "00757eac1089cc022c4c1cdf7ea24d8b9a3c6098257b6b89dbb78ec3f1a348b6",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "63300021c2327c2bcf91f4dd24addbf15e285e64ea42283739e50fb0ac6bc6c4"
+      },
+      "failures": []
+    }
+  ],
+  "limits": [
+    "本批包含之前部分相邻用例，不累加为完整回归。",
+    "宿主两级准入、结束转发、停止恢复查询及恢复重投仍待完整迁移。"
+  ]
+}

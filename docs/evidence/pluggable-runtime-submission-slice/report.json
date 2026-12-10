@@ -1,0 +1,105 @@
+{
+  "success": true,
+  "scope": "多个独立候选的限定切片回归，不相加、不等同最新候选全量验收。",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "handle-contract-17-v2",
+      "success": true,
+      "tests": {
+        "tests": 102,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "report_sha256": "d933c5f08b9ddd8c22484e7ddb210591b6fed54ab0a0af13ae00e2d473d3fd47",
+      "source_snapshot_sha256": "00fd455deb4a9121b61c1825d98061b5ade1268c011862272edfbf0fdfc77275",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "10c3fcd20950c1022606515713ea56af5c69cf7f88d0210f2a363495e13c7b53",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "33444680bcea07cab9b1487e483cbec2a39c932f90db2988d454a601521a82b3"
+      },
+      "source_changed": false
+    },
+    {
+      "batch": "job-definition-cleanup-17",
+      "success": true,
+      "tests": {
+        "tests": 39,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "report_sha256": "f76845d984da65403b4b17b94b8f9936e8d1ec7f527ede2ba633caa3138193e1",
+      "source_snapshot_sha256": "0677a4e2764ac678d37e7220067061b5383efe564bb130dbae5e2438a257f83b",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "6c49c65e3432fc0a6c2138477b45b153ab3ec4b95c124e63f7d6a0b88c13397d",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "8563036017d4ba1f205db0c48a7eefb69ab915f236137116278dd899fcef0525"
+      },
+      "source_changed": false
+    },
+    {
+      "batch": "runtime-entry-cleanup-17",
+      "success": true,
+      "tests": {
+        "tests": 68,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "report_sha256": "c13377f1d3eafbaffb1915320c19b4b79d094c812b614438bc039e0786648a03",
+      "source_snapshot_sha256": "0ce58ae6af944daeff96c9a5a34b0a13591a20ddbe0e09e9d97bc23d560cf227",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "cae13e2548f34e9c4e5274ffac322074b53c65f14d5a77e9b036f1a2bdce361e",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "fd02cf1df817cab0e2bef400ed2e4eb3748aae73d43b6e875e6dc4886e6e7be0"
+      },
+      "source_changed": false
+    },
+    {
+      "batch": "submission-gate-17",
+      "success": true,
+      "tests": {
+        "tests": 61,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "report_sha256": "f75acacfedd23b74be88247cd98cd7652680ee6ef5424b5e12e86f2d18881158",
+      "source_snapshot_sha256": "d07578fd31e09c17df12ced5db6b1d0ca857c0f59ec3f4a8735cdd8bd31dbfb3",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "0a16d510d7d58daf83bdcc15cecdf80a48980f1d45ef2b2e4ccf7b3618603b64",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "a8d67d77747f18a1d3b624b5353406a8deab6f4316af3aeed6010f864dc51ae7"
+      },
+      "source_changed": false
+    },
+    {
+      "batch": "submission-gate-21",
+      "success": true,
+      "tests": {
+        "tests": 61,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "report_sha256": "1044e1560e1b9ebbfbd2bfacbf13bc087ad7da77681b1c8460d5d1f8c28467b0",
+      "source_snapshot_sha256": "d07578fd31e09c17df12ced5db6b1d0ca857c0f59ec3f4a8735cdd8bd31dbfb3",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7547261b942779993608f8212fdd0338c1963b8b156e9694e9ceef40d0bfc292",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "1c340b735d714473771fdd250839874c7408e92e7d913b29037154dd5251b76b"
+      },
+      "source_changed": false
+    }
+  ],
+  "formatting": {
+    "files": 802,
+    "changed": 41,
+    "token_sequences_identical": true,
+    "idempotence_changes": 0,
+    "apply_report_sha256": "4b791a5d725e1aa921b7f8387d54105f2fb14f55ebc0cdb0e4d4933e1a04d0ff",
+    "check_report_sha256": "7d03ba31941e7e20931b4d823c10f070582dce5cbbcdb7f29214b948ad005597"
+  },
+  "coverage_gate": "新增聚合85%行/75%分支门禁和反例；最新完整覆盖率尚未完成。",
+  "limits": [
+    "仅AKKA默认后端，完整运行路由及EXECUTOR尚未实现。",
+    "全局注册、策略桥接和历史格式仍在删除清单，不宣称干净实现已经验收。"
+  ]
+}

@@ -31,45 +31,56 @@ final class TeamWorkflow {
     }
 
     JobHandle write(ProjectStore.Project project, ObjectNode input) {
-        var planner = new Invocation(project, Role.PLANNER);
-        var characters = new Invocation(project, Role.CHARACTERS);
-        var plan = planner.declaration("planning");
-        var cast = characters.declaration("characters");
-        var graph =
-                ActorAgentGraph.builder()
-                        .fanOutNode(
-                                "planning",
-                                List.of(),
-                                plan,
-                                () -> context -> planner.start(context, plan, input.deepCopy()))
-                        .fanOutNode(
-                                "characters",
-                                List.of(),
-                                cast,
-                                () -> context -> characters.start(context, cast, input.deepCopy()))
-                        .node(
-                                "brief",
-                                List.of("planning", "characters"),
-                                () ->
-                                        context -> {
-                                            var planned = output(context.input("planning"));
-                                            var designed = output(context.input("characters"));
-                                            var outline = planned.path("outline");
-                                            int expected =
-                                                    input.path("brief").path("chapters").asInt(3);
-                                            if (!outline.isArray() || outline.size() != expected)
-                                                throw new IllegalArgumentException(
-                                                        "策划返回的章节数与已确认设定不一致");
-                                            for (int i = 0; i < outline.size(); i++)
-                                                if (outline.get(i).path("number").asInt() != i + 1)
-                                                    throw new IllegalArgumentException(
-                                                            "策划返回的章节编号不连续");
-                                            var state = input.deepCopy();
-                                            state.set("outline", outline);
-                                            state.set("cast", designed.path("cast"));
-                                            state.put("round", 1);
-                                            context.setOutput("story", Json.values(state).asMap());
-                                        });
+        var graph = ActorAgentGraph.builder();
+        boolean reuseDesign = StoryDesign.reusable(input);
+        if (reuseDesign) {
+            graph.node(
+                    "brief",
+                    List.of(),
+                    () ->
+                            context -> {
+                                var state = input.deepCopy();
+                                state.put("round", 1);
+                                context.setOutput("story", Json.values(state).asMap());
+                            });
+        } else {
+            var planner = new Invocation(project, Role.PLANNER);
+            var characters = new Invocation(project, Role.CHARACTERS);
+            var plan = planner.declaration("planning");
+            var cast = characters.declaration("characters");
+            graph.fanOutNode(
+                            "planning",
+                            List.of(),
+                            plan,
+                            () -> context -> planner.start(context, plan, input.deepCopy()))
+                    .fanOutNode(
+                            "characters",
+                            List.of(),
+                            cast,
+                            () -> context -> characters.start(context, cast, input.deepCopy()))
+                    .node(
+                            "brief",
+                            List.of("planning", "characters"),
+                            () ->
+                                    context -> {
+                                        var planned = output(context.input("planning"));
+                                        var designed = output(context.input("characters"));
+                                        var outline = planned.path("outline");
+                                        int expected =
+                                                input.path("brief").path("chapters").asInt(3);
+                                        if (!outline.isArray() || outline.size() != expected)
+                                            throw new IllegalArgumentException("策划返回的章节数与已确认设定不一致");
+                                        for (int i = 0; i < outline.size(); i++)
+                                            if (outline.get(i).path("number").asInt() != i + 1)
+                                                throw new IllegalArgumentException("策划返回的章节编号不连续");
+                                        var state = input.deepCopy();
+                                        state.set("outline", outline);
+                                        state.set("cast", designed.path("cast"));
+                                        state.set("designBasis", input.path("brief").deepCopy());
+                                        state.put("round", 1);
+                                        context.setOutput("story", Json.values(state).asMap());
+                                    });
+        }
         var finishes = new ArrayList<String>();
         for (int round = 1; round <= 3; round++) {
             int number = round;
@@ -176,7 +187,12 @@ final class TeamWorkflow {
                                 context.input(context.joinWinner().orElseThrow())
                                         .asMap()
                                         .forEach(context::setResult));
-        project.event("editor", "plan", "结构策划与人物设计并行，再由作者写作、审校检查；最多进行两次修订");
+        project.event(
+                "editor",
+                "plan",
+                reuseDesign
+                        ? "复用已确认的大纲与人物，由作者写作、审校检查；最多进行两次修订"
+                        : "结构策划与人物设计并行，再由作者写作、审校检查；最多进行两次修订");
         return engine.submit(
                 MerakJob.of("novel.team", graph.build()).withTimeout(Duration.ofMinutes(15)));
     }
@@ -186,12 +202,17 @@ final class TeamWorkflow {
     }
 
     private static AgentInput input(Invocation role, ObjectNode story) {
+        var context = story.deepCopy();
+        context.remove(List.of("designBasis", "refreshDesign"));
+        if (role.role == Role.EDITOR) {
+            context.remove(List.of("manuscript", "previousChapters", "review", "feedback"));
+        }
         return new AgentInput(
-                role.role.instructions,
+                "根据系统规定完成本角色任务，遵守story中的已确认设定和本次用户要求。",
                 List.of(
                         new AgentMessage(
                                 AgentMessage.Source.ARTIFACT,
-                                Values.of("story", Json.values(story).asMap()))));
+                                Values.of("story", Json.values(context).asMap()))));
     }
 
     private final class Invocation {
@@ -240,7 +261,9 @@ final class TeamWorkflow {
                             allowed,
                             Set.of("novel.tools"),
                             role.schema(),
-                            limits);
+                            limits,
+                            merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                            java.util.Optional.empty());
         }
 
         FanOutDefinition declaration(String name) {
@@ -290,10 +313,12 @@ final class TeamWorkflow {
                 usage.put("reservedTokens", usage.path("reservedTokens").asLong() + reserved);
                 usage.put("modelCalls", usage.path("modelCalls").asInt() + 1);
             }
+            var trace = new ModelCallTrace(project, role, request, options.operationKey());
             ExternalCall<ModelResponse> call;
             try {
                 call = gateway.execute(request, options);
             } catch (RuntimeException error) {
+                trace.finish(null, error, false);
                 synchronized (project) {
                     var usage = (ObjectNode) project.data.get("usage");
                     usage.put("reservedTokens", usage.path("reservedTokens").asLong() - reserved);
@@ -302,8 +327,10 @@ final class TeamWorkflow {
             }
             var actual =
                     call.completion()
+                            .thenApply(response -> enforceProgress(request, response))
                             .whenComplete(
                                     (response, error) -> {
+                                        trace.finish(response, error, true);
                                         synchronized (project) {
                                             var usage = (ObjectNode) project.data.get("usage");
                                             if (error == null) {
@@ -355,7 +382,7 @@ final class TeamWorkflow {
                                     });
             return new ExternalCall<>() {
                 public CompletionStage<ModelResponse> result() {
-                    return call.result();
+                    return call.result().thenApply(response -> enforceProgress(request, response));
                 }
 
                 public CompletionStage<ModelResponse> completion() {
@@ -371,5 +398,19 @@ final class TeamWorkflow {
                 }
             };
         };
+    }
+
+    private static ModelResponse enforceProgress(ModelRequest request, ModelResponse response) {
+        if (!(response.action() instanceof AgentAction.Continue current)
+                || current.context().get("plan").isEmpty()
+                || request.context().isEmpty()) {
+            return response;
+        }
+        var previous = request.context().get(request.context().size() - 1);
+        if (previous.source() == AgentMessage.Source.ASSISTANT
+                && previous.content().get("plan").isPresent()) {
+            return new ModelResponse(new AgentAction.Fail("MODEL_REPEATED_PLAN"), response.usage());
+        }
+        return response;
     }
 }

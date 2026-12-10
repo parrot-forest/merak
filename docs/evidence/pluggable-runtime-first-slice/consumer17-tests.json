@@ -1,0 +1,155 @@
+{
+  "success": true,
+  "counts": {
+    "tests": 330,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reports": [
+    {
+      "name": "example.AgentContractConsumerTest",
+      "sha256": "00d1dc520dc9c16772634393166269e536b1fd2e4e53258849109a9f0a5c83a8"
+    },
+    {
+      "name": "example.AgentGraphToolConsumerTest",
+      "sha256": "fa087f5e23fcc6bf835ce092cb770555475aa59659000128c3afc99445d0f18e"
+    },
+    {
+      "name": "example.BatchStopConflictConsumerTest",
+      "sha256": "7106f160288c4dee69df9598f62e1f0d330e034cdd1c934fb63bbdc830faceba"
+    },
+    {
+      "name": "example.ComposedEvolutionWorkflowConsumerTest",
+      "sha256": "4233bb9aafa4a7d5ac98473c5f54fac60bcc1413bddfe9a71dc5f6f9363323a6"
+    },
+    {
+      "name": "example.ConsumerTest",
+      "sha256": "8bf3fbbd3510b6cf23c4ed5804b645f2a067dc9fa84da8d238a4ce13a5676944"
+    },
+    {
+      "name": "example.DurableAgentConsumerTest",
+      "sha256": "87904824c520681ebf927de576a28f6fa0226198a8713147c1c1fe7b085c063a"
+    },
+    {
+      "name": "example.DurableAgentGraphToolRecoveryConsumerTest",
+      "sha256": "6ae2f57c23d333491673e763992c51cef72e2f17834bd11b06cb4d6154347ebe"
+    },
+    {
+      "name": "example.DurableAgentPlanFeedbackConsumerTest",
+      "sha256": "58eb823ca95445d20357cf6c609199c39e12859000a762815b6dd5559ba46187"
+    },
+    {
+      "name": "example.DurableEvolutionBudgetConsumerTest",
+      "sha256": "99e88f5ada714c24fa36db54a62b3e46aa42531715b39ebd2cbe8f1dfce705bd"
+    },
+    {
+      "name": "example.DurableEvolutionObservationConsumerTest",
+      "sha256": "54dda8f80a27efa2a79959fc5f78c2d788ca4def9e5d9f4e8dc5343421de9031"
+    },
+    {
+      "name": "example.DurableEvolutionPreflightConsumerTest",
+      "sha256": "9b93eb411f8de2bb1b682c64541363ac5f036f15e60a3cd225989add1731a514"
+    },
+    {
+      "name": "example.DurableEvolutionTransactionConsumerTest",
+      "sha256": "b3c10c40b9a70e7a069df453fc6bd75f463c2619cb5738b8e61f640f2e4d510a"
+    },
+    {
+      "name": "example.DurableGeneratedToolApprovalConsumerTest",
+      "sha256": "0385ef80923d40f82f990975f4e11e27b57db44479e301698237418acbb316c7"
+    },
+    {
+      "name": "example.DurableRuntimeConsumerTest",
+      "sha256": "0f01227613a4c3f6ce2c413f2d6222b5f37ba45e737400788fffd3f486f3b259"
+    },
+    {
+      "name": "example.DynamicCancellationConsumerTest",
+      "sha256": "181f7e8e038040b4fa7e3481e63b9d5d913faf5ce90cb2245966d0a648ef3249"
+    },
+    {
+      "name": "example.EvolutionCoordinationConsumerTest",
+      "sha256": "8ed4890f01c6a0c6740e6d44f0bc2b7b02928dd4524d15750292a3f6ecbda5c4"
+    },
+    {
+      "name": "example.EvolutionEntryConsumerTest",
+      "sha256": "dff09be6df5a8666408db5ad934a375d8e64e377485543c7074bf7e4ca8a0522"
+    },
+    {
+      "name": "example.EvolutionFailureConsumerTest",
+      "sha256": "7301d3d45b85ebc6777dae1cbb79ae42343edfbd83b05b0c0c565eb074768dc8"
+    },
+    {
+      "name": "example.EvolutionObservationConsumerTest",
+      "sha256": "00cfc2004af051596f3ea3ff3c56f86701b59d2b99ca175fe3b79c1baddd277e"
+    },
+    {
+      "name": "example.EvolutionSegmentConsumerTest",
+      "sha256": "c912b2866bf29af15fd6a76f6e970d98738428c3dafc102bb8a20405c3a18438"
+    },
+    {
+      "name": "example.EvolutionSegmentExportConsumerTest",
+      "sha256": "af2ea9df18f24ab35206867744f9e10ed7bfe4464b2b0b855590c83cc3a74c3a"
+    },
+    {
+      "name": "example.EvolutionUsageConsumerTest",
+      "sha256": "7bd0d94c22ccea763bc383b6c4354978f8faa8632c558e0ce4809218144c709d"
+    },
+    {
+      "name": "example.EvolvingAgentWorkflowConsumerTest",
+      "sha256": "892d0e4ddf0e2d0d2b2bf598f7fbc1fd0ab35839d5af95190456d848b5557216"
+    },
+    {
+      "name": "example.ExecutionStopContractConsumerTest",
+      "sha256": "b3f32e25d065d776a4ee462460cc6426b0addb53c4acc297c68fdbae1011e7b3"
+    },
+    {
+      "name": "example.GeneratedToolCrashConsumerTest",
+      "sha256": "f458ab8c6f49a31567ff1ce2cabd2caed5158f9cd278950ad66dcdc8a70a9491"
+    },
+    {
+      "name": "example.HttpModelConsumerTest",
+      "sha256": "b45f45ec03f45feadecbacc672ff5373e8ac1730303a395fd132d357a6b9a203"
+    },
+    {
+      "name": "example.JdbcStoreConsumerTest",
+      "sha256": "e43214135e6173214ec10f3ba4a2fd2c34b7f2e71671e4b4cb2f8dc98b7276a3"
+    },
+    {
+      "name": "example.PatchAdmissionConsumerTest",
+      "sha256": "f5ab467023b32c2ef3eb081ae9f7d8fc0fcc00420a96d27df3180fde5cc9545e"
+    },
+    {
+      "name": "example.PatchOperationsConsumerTest",
+      "sha256": "c5dd21af80d56a535a64dc6003679cf753c4a4af7a7b32f488f418cdd08a8ba2"
+    },
+    {
+      "name": "example.PreparedAsyncConsumerTest",
+      "sha256": "8ee65793b83ad13582cba8a6e2c573b7396cd57d80cd8cb97cfdd2821bf05119"
+    },
+    {
+      "name": "example.QueuedDispatchConsumerTest",
+      "sha256": "6d0c98af00d0d1d7018b8b015e4a3e583519a521bade6942aef968562c2750ab"
+    },
+    {
+      "name": "example.RecoveryRecordConsumerTest",
+      "sha256": "0727551dfc18f73f7697c8145797fbce9975b863de5e47c38c190a853b3dd60e"
+    },
+    {
+      "name": "example.RunningBranchRecoveryConsumerTest",
+      "sha256": "31eddf082446486d9f93d1d0374e07160c459fb28e3d0a1dbf461ce193527999"
+    },
+    {
+      "name": "example.StopRecoveryContractConsumerTest",
+      "sha256": "51c889242165dc38baecf55c424a0efd2c43f79949e9bc3d8548b582fb035a14"
+    },
+    {
+      "name": "example.TaskCompositionConsumerTest",
+      "sha256": "067de07bade767966dfd87254919b302fe05af4611aa016408c1fb4639a9abfe"
+    },
+    {
+      "name": "example.TopologyIdentityConsumerTest",
+      "sha256": "6e9633291301474328fb82b8c8d8bd764b9cec4b8b36cb305eab68d137ededae"
+    }
+  ]
+}

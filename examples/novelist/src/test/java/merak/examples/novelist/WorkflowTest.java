@@ -29,6 +29,10 @@ class WorkflowTest {
         }
 
         Fixture(boolean codeApproval) throws Exception {
+            this(codeApproval, true);
+        }
+
+        Fixture(boolean codeApproval, boolean mandatoryPlanning) throws Exception {
             server.createContext(
                     "/v1/chat/completions",
                     exchange -> {
@@ -46,14 +50,20 @@ class WorkflowTest {
                                                                     .UTF_8));
                             String role = request.path("configuration").path("role").asText();
                             roles.add(role);
-                            var story =
-                                    request.path("messages").get(1).path("content").path("story");
+                            var story = Json.MAPPER.createObjectNode();
+                            for (var message : request.path("messages")) {
+                                if (message.path("source").asText().equals("ARTIFACT")) {
+                                    story =
+                                            (com.fasterxml.jackson.databind.node.ObjectNode)
+                                                    message.path("content").path("story");
+                                }
+                            }
                             boolean planned = false;
                             for (var message : request.path("messages"))
                                 if (message.path("source").asText().equals("ASSISTANT")
                                         && message.path("content").has("plan")) planned = true;
                             AgentAction action;
-                            if (!planned)
+                            if (mandatoryPlanning && !planned)
                                 action =
                                         new AgentAction.Continue(
                                                 Values.of("plan", "先核对实际设定，再完成本角色工作"));
@@ -229,16 +239,42 @@ class WorkflowTest {
     @Test
     void independentJarMultiRoleGraphUsesRealUpstreamResultsAndRepairsInsideOneRun()
             throws Exception {
+        runMultiRoleStory(
+                MerakConfigurator.builder().workerThreads(1).maxMaterializedNodes(1).build());
+    }
+
+    static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments>
+            runtimeCombinations() {
+        return java.util.Arrays.stream(merak.runtime.BackendId.values())
+                .flatMap(
+                        backend ->
+                                java.util.Arrays.stream(merak.runtime.ExecutionMode.values())
+                                        .filter(
+                                                mode ->
+                                                        mode != merak.runtime.ExecutionMode.VIRTUAL
+                                                                || Runtime.version().feature()
+                                                                        >= 21)
+                                        .map(
+                                                mode ->
+                                                        org.junit.jupiter.params.provider.Arguments
+                                                                .of(backend, mode)));
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.MethodSource("runtimeCombinations")
+    void sameMultiRoleStoryUsesTheHostRuntimeConfiguration(
+            merak.runtime.BackendId backend, merak.runtime.ExecutionMode mode) throws Exception {
+        runMultiRoleStory(
+                NovelRuntime.configuration(
+                        Map.of("NOVEL_BACKEND", backend.name(), "NOVEL_EXECUTION", mode.name())));
+    }
+
+    private void runMultiRoleStory(MerakConfigurator configuration) throws Exception {
         assertTrue(
                 MerakEngine.class.getResource("MerakEngine.class").toString().startsWith("jar:"));
         try (var fixture = new Fixture();
                 var dispatcher = BoundedBlockingDispatcher.platform(2, 8);
-                var engine =
-                        MerakEngine.createAndStart(
-                                MerakConfigurator.builder()
-                                        .workerThreads(1)
-                                        .maxMaterializedNodes(1)
-                                        .build())) {
+                var engine = MerakEngine.createAndStart(configuration)) {
             var store = new ProjectStore(temporary);
             var project = store.create("来信");
             var http = HttpClient.newHttpClient();
@@ -267,6 +303,12 @@ class WorkflowTest {
                                     "request",
                                     "写第一章"));
             var handle = workflow.write(project, story);
+            assertEquals(
+                    configuration.runtime().defaultBackend(),
+                    handle.executionDescriptor().backend());
+            assertEquals(
+                    configuration.defaultExecutionProfile(),
+                    handle.executionDescriptor().defaultExecutionProfile());
             var result = handle.completion().toCompletableFuture().get(20, TimeUnit.SECONDS);
             assertTrue(result.isSucceed(), () -> String.valueOf(result.cause()));
             assertEquals(2, result.result().require("rounds", Integer.class));

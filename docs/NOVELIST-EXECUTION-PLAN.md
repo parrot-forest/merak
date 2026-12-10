@@ -1,5 +1,7 @@
 # 小说协作示例执行计划
 
+> 历史说明：本页只记录相应旧候选、日期和批次；旧类型、构造器、命令及当时未完成状态均不属于2.0现行用法。当前接入见[运行时指南](PLUGGABLE-RUNTIME-GUIDE.md)，当前资格见[最终验收](RUNTIME-FINAL-ACCEPTANCE.md)。
+
 独立目录：`examples/novelist`，Java17应用，只消费已安装公共Merak模块。
 开发中发现原Agent使用run全局单会话键，无法并行嵌入多个Agent；按用户授权修正
 框架，新增显式命名内存Agent图及用量查询，保持原入口和历史持久格式不变。

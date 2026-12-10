@@ -1,0 +1,143 @@
+{
+  "success": true,
+  "scope": "采用内部计数内联，移除多余Footprint对象；已绑定双JDK限定回归、真实核心API与四路径36JVM，不授予v13完整资格。",
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "created_at": "2026-12-09T09:07:15.102393+00:00",
+  "changes": [
+    {
+      "path": "modules/runtime-core/src/main/java/merak/internal/JsonConfiguration.java",
+      "before_sha256": "4131af064e8696a554b4bdff83f64a9e193dc6601cba1fa9b01807f8f72ee074",
+      "after_sha256": "985a9c29a03414e443d5879b4bb82561e15cde9bbea55b206ddf004a29314edc"
+    }
+  ],
+  "api_report_sha256": "70e2a968fc05d6645d57ab2d156ca088eab0ea33327cef785563a68bdeaff862",
+  "allocation_report_sha256": "d5c78ff9b5fc101f0b3cb86e56c97b4b0ecce05c1bac810306e7ad9a14b07cc1",
+  "remaining_tradeoff": "同一四路径探针首次冻结分配仍高于v11约8.6%，不是零退化或应用整体性能结论。",
+  "limits": [
+    "v12首配置完整31失败/5错误、磁盘耗尽和不完整限定复查原件保持。",
+    "新候选须重新完整19阶段，并继续全部正式成本/容量/公平/决策/长稳/交付验收。",
+    "测试执行采用明确堆预算，保留四fork、全部用例、参数与原期限；不改变生产运行时配置。"
+  ],
+  "raw_report_sha256": "188a8940eb0f5a4b12f374047cae6102892612b95a8a1362459164ffd5bc2c9e",
+  "allocation_summaries": {
+    "initial": {
+      "allocated_bytes": {
+        "baseline_v11": [
+          114370376,
+          114370400,
+          114370376
+        ],
+        "candidate_v12": [
+          129449824,
+          129325120,
+          128965200
+        ],
+        "inline": [
+          124257064,
+          124274920,
+          124202920
+        ]
+      },
+      "allocation_ratio_inline_baseline": 1.086444482791593,
+      "allocation_ratio_inline_current": 0.9608115113289669
+    },
+    "repeat": {
+      "allocated_bytes": {
+        "baseline_v11": [
+          125755408,
+          125488720,
+          125510944
+        ],
+        "candidate_v12": [
+          76000,
+          76000,
+          76000
+        ],
+        "inline": [
+          74400,
+          74400,
+          74400
+        ]
+      },
+      "allocation_ratio_inline_baseline": 0.0005927769932158267,
+      "allocation_ratio_inline_current": 0.9789473684210527
+    },
+    "encode": {
+      "allocated_bytes": {
+        "baseline_v11": [
+          223814296,
+          217574504,
+          234092696
+        ],
+        "candidate_v12": [
+          92786904,
+          95804024,
+          101400696
+        ],
+        "inline": [
+          93034888,
+          100054592,
+          95868544
+        ]
+      },
+      "allocation_ratio_inline_baseline": 0.42833968032140357,
+      "allocation_ratio_inline_current": 1.0006734581420087
+    },
+    "decode": {
+      "allocated_bytes": {
+        "baseline_v11": [
+          470282296,
+          470282296,
+          470282296
+        ],
+        "candidate_v12": [
+          486303896,
+          476712304,
+          476721520
+        ],
+        "inline": [
+          481500696,
+          471966368,
+          471894296
+        ]
+      },
+      "allocation_ratio_inline_baseline": 1.0035809810709948,
+      "allocation_ratio_inline_current": 0.9900253045006233
+    }
+  },
+  "core_api_results": [
+    {
+      "jdk_compilation": 17,
+      "tests": {
+        "tests": 362,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "report_sha256": "d6eb97003590d31447e82e69682d3d61122375413165ce905093709014be1555",
+      "core_jar_sha256": "64224c5d4f6e8739f1ec90207674cc0f1e6be583a9ab1417629d2205e8b8fd0d",
+      "source_inputs_sha256": "28b581a5f317482aea5c107eaf76dabae275ab0e118f4b7aa3fea7aa7dedfd01",
+      "api_sha256": "24139f5b34f4c757e8310e596db597a01fa2b56ea9428cca21ab3d619493d04c",
+      "baseline_api_sha256": "24139f5b34f4c757e8310e596db597a01fa2b56ea9428cca21ab3d619493d04c",
+      "public_types": 405,
+      "api_equal": true
+    },
+    {
+      "jdk_compilation": 21,
+      "tests": {
+        "tests": 362,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "report_sha256": "ee38de946ae1de3172da84e3237486d27d6e6f7991f9c121d166349654a22f4f",
+      "core_jar_sha256": "53401a21abd67843187cda84cb694cb4b70b0fe2e96978da8ffe4413112cc9d1",
+      "source_inputs_sha256": "9eb65ae29f8e50ff1bcf90335c19cada706dbbe6febf0d8fef1ea139bc082b22",
+      "api_sha256": "24139f5b34f4c757e8310e596db597a01fa2b56ea9428cca21ab3d619493d04c",
+      "baseline_api_sha256": "24139f5b34f4c757e8310e596db597a01fa2b56ea9428cca21ab3d619493d04c",
+      "public_types": 405,
+      "api_equal": true
+    }
+  ]
+}

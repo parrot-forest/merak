@@ -55,7 +55,9 @@ public final class LoopExample {
                                                                         Values.of("answer", 42))
                                                                 : new LoopRequest(
                                                                         "rounds",
-                                                                        Values.of("n", 0))))
+                                                                        Values.of("n", 0),
+                                                                        java.util.Optional
+                                                                                .empty())))
                         .registerVersion(
                                 TaskDescriptor.inMemory("answer", "1"),
                                 config ->
@@ -79,7 +81,12 @@ public final class LoopExample {
                         "1",
                         "handlers",
                         ActorAgentGraph.builder()
-                                .node("step", List.of(), tasks.resolve("step", "1", Values.empty()))
+                                .node(
+                                        "step",
+                                        List.of(),
+                                        tasks.bind(
+                                                new merak.graph.TaskReference("step", "1"),
+                                                Values.empty()))
                                 .build(),
                         null);
         ActorAgentGraph graph;
@@ -104,11 +111,15 @@ public final class LoopExample {
                                             body.graph(),
                                             new LoopLimits(
                                                     9, 100, 4, 1048576, 2, 1048576, 1048576)),
-                                    tasks.resolve("start", "1", Values.empty()))
+                                    tasks.bind(
+                                            new merak.graph.TaskReference("start", "1"),
+                                            Values.empty()))
                             .node(
                                     "answer",
                                     List.of("loop"),
-                                    tasks.resolve("answer", "1", Values.empty()))
+                                    tasks.bind(
+                                            new merak.graph.TaskReference("answer", "1"),
+                                            Values.empty()))
                             .build();
         try (var engine =
                 MerakEngine.createAndStart(
@@ -123,7 +134,7 @@ public final class LoopExample {
                     || handle.loopSnapshots().values().iterator().next().phase()
                             != LoopSnapshot.Phase.COMPLETED)
                 throw new IllegalStateException("Wrong loop snapshots");
-            return result.getInteger("answer").get();
+            return result.result().get("answer", Integer.class).get();
         }
     }
 }

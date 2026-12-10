@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "verified_task_ids": [],
+  "scope": "停止恢复视图单格式首轮真实集成回归",
+  "validations": [
+    {
+      "batch": "view-format-17",
+      "tests": {
+        "tests": 334,
+        "failures": 0,
+        "errors": 7,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "486a9703c17390fdb9d91a26cda51c6bc1453060f60622d1e665ebaa8e724749",
+      "source_inputs_sha256": "3433f8378122f0ea61f8314bda2ad6d1fc7c80824084ba1bcef45152ac36b66b"
+    },
+    {
+      "batch": "view-format-21",
+      "tests": {
+        "tests": 334,
+        "failures": 0,
+        "errors": 7,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "f04ee79e6770af6507803c95a2001cb2d96433dbcdc2a7c398717558b6e06869",
+      "source_inputs_sha256": "3433f8378122f0ea61f8314bda2ad6d1fc7c80824084ba1bcef45152ac36b66b"
+    }
+  ],
+  "diagnosis": "实时stopRecoveryView生成端未保存父作用域关系；严格核验使嵌套子图原视图恢复失败。保留原件，修正生成端后另批复验。"
+}

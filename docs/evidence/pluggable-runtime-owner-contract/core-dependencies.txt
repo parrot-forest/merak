@@ -1,0 +1,13 @@
+io.github.actoragentgraph:merak-runtime-core:jar:2.0.0-SNAPSHOT
++- io.vavr:vavr:jar:0.10.4:compile
+|  \- io.vavr:vavr-match:jar:0.10.4:compile
++- org.reflections:reflections:jar:0.10.2:compile
+|  +- org.javassist:javassist:jar:3.28.0-GA:compile
+|  \- com.google.code.findbugs:jsr305:jar:3.0.2:compile
++- org.slf4j:slf4j-api:jar:1.7.36:compile
++- org.projectlombok:lombok:jar:1.18.36:provided
++- com.fasterxml.jackson.core:jackson-databind:jar:2.18.11:compile
+|  +- com.fasterxml.jackson.core:jackson-annotations:jar:2.18.11:compile
+|  \- com.fasterxml.jackson.core:jackson-core:jar:2.18.11:compile
+\- com.networknt:json-schema-validator:jar:1.5.3:compile
+   \- com.ethlo.time:itu:jar:1.10.2:compile

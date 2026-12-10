@@ -1,0 +1,1269 @@
+{
+  "success": true,
+  "scope": "冻结原工作树的Java17完整回归；不代表拆分后的当前工作树通过。",
+  "verified_task_ids": [],
+  "tests": {
+    "tests": 4504,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reports": [
+    {
+      "name": "TEST-merak.AsyncContinuationQueueTest.xml",
+      "sha256": "0b18472aa8e4d78e5b2a8d0a9e78fcf7ca8cfbd2486091624afd10a186852bc2"
+    },
+    {
+      "name": "TEST-merak.AsyncOperationAdmissionTest.xml",
+      "sha256": "483b122d45da7da0c84dd0dbe0614c5054be85f4bba3a734e4b2d2dcf69f57d1"
+    },
+    {
+      "name": "TEST-merak.AsyncRaceMatrixTest.xml",
+      "sha256": "8608b3de1038a107536e333d3b05e1d88906a29a68b12d7809ed9b3b5494a4ba"
+    },
+    {
+      "name": "TEST-merak.AsyncRetentionTest.xml",
+      "sha256": "3b1639b8d83c57b7c7ab7464f522e5cc63023b137976fcf547a3dfb59eaadc0d"
+    },
+    {
+      "name": "TEST-merak.AsyncStrategyLifecycleTest.xml",
+      "sha256": "4ad21e132e4239cb58a7144ebb91bbb846b1c53ae1a8e5ed4ed70bbb4200218f"
+    },
+    {
+      "name": "TEST-merak.AsyncTaskIntegrationTest.xml",
+      "sha256": "a11ade0f729637c3458bb506bf11a972bd8c0489589c65b4a108efc59ca3f946"
+    },
+    {
+      "name": "TEST-merak.AttemptAdmissionTest.xml",
+      "sha256": "b9f3548563be1515bdb17402947269098d3f651810f1692a5a182a1a6b022b76"
+    },
+    {
+      "name": "TEST-merak.BaselineDefectAcceptanceTest.xml",
+      "sha256": "212cd33d10234da4c2904aa44ff779e2c87f1e75b63e761947e3a12d9b1d5210"
+    },
+    {
+      "name": "TEST-merak.BranchExecutionTest.xml",
+      "sha256": "4d031e5b043c63c12d6520bf80e9614b404753642ed129ffaf834b7139422595"
+    },
+    {
+      "name": "TEST-merak.BranchRaceMatrixTest.xml",
+      "sha256": "4ae6a6010f6ab27a6f6ee0e95725404eb0c0290a375c2d3219faa6b697d1c234"
+    },
+    {
+      "name": "TEST-merak.BranchRetryBudgetTest.xml",
+      "sha256": "24c98ac42af41f43b540c862ba75b1699e7b20ef8ef4480c559f7f19652fde7e"
+    },
+    {
+      "name": "TEST-merak.CallbackIsolationTest.xml",
+      "sha256": "046b88d8fb3ca036fa0489647618352c9996cbc281e36a4b0f15ebb50dd3bb73"
+    },
+    {
+      "name": "TEST-merak.CancellationActionIntegrationTest.xml",
+      "sha256": "6431b93f0bc4174ef084db8554b5bf70bb6a3aba7721b0774832b56465018554"
+    },
+    {
+      "name": "TEST-merak.CheckpointTaskFactoryTest.xml",
+      "sha256": "e3792a7616ec9be16c6a6ea9e54b1314d1755e6161e5d18674ebb4d715153388"
+    },
+    {
+      "name": "TEST-merak.CleanupDiagnosticsTest.xml",
+      "sha256": "92125b458ff0a6f9e8eb7841954af1f6d25943b7a282a09caf93fbd138d609a7"
+    },
+    {
+      "name": "TEST-merak.CompilationLifecycleTest.xml",
+      "sha256": "2bd20d13d980643eb1519c97c0d22c873901de217dfa2cab4a153e63142eac88"
+    },
+    {
+      "name": "TEST-merak.ContextReuseTest.xml",
+      "sha256": "2240e24f465ad53f9d23ddadaf063300c23aff00939b1c294bcae3539215bca4"
+    },
+    {
+      "name": "TEST-merak.DataOwnershipTest.xml",
+      "sha256": "10472a56cce111228da4704198ce2185bd17f269f5adc30354d229b883ac10e9"
+    },
+    {
+      "name": "TEST-merak.DocumentationExamplesTest.xml",
+      "sha256": "a22863d7c33038394e77c55fe2add4b89dcb78282fa6e6c30a72820d0e580628"
+    },
+    {
+      "name": "TEST-merak.DurableAsyncRecoveryCrashTest.xml",
+      "sha256": "d251ebeecd1441e5b63301393d97539344cfafb42175b26b7701bea23afd4ca6"
+    },
+    {
+      "name": "TEST-merak.DurableDiagnosticRebuildTest.xml",
+      "sha256": "f934cf258ca012a49fb27858cd3252eb4bf1c161900f214cae262f24e70f3fd7"
+    },
+    {
+      "name": "TEST-merak.DurableEvolutionFailurePolicyTest.xml",
+      "sha256": "76852cc8814a4b3cfee165c6c79bdb213697e968de461e74dcdb9f3eee750081"
+    },
+    {
+      "name": "TEST-merak.DurableEvolutionIdempotencyTest.xml",
+      "sha256": "cab423277f9abf6f970f717260ae64f1aff97d7e78acae97b50141c3c8a4b95b"
+    },
+    {
+      "name": "TEST-merak.DurableGraphContinuationBudgetTest.xml",
+      "sha256": "99178a0a22918da569c1213eae80790d24ae1a38a426f59683215dfd9c3758cf"
+    },
+    {
+      "name": "TEST-merak.DurableGraphEvolutionTest.xml",
+      "sha256": "af71da3f1ca0d32d2715c822a7b6767f69d604142994cacacb61439f00b349b9"
+    },
+    {
+      "name": "TEST-merak.DurableGraphSegmentBoundaryTest.xml",
+      "sha256": "0700233dbdbe4878214abc8ce2ff114190f2bb396a9c2b90de468fe17b0e04e3"
+    },
+    {
+      "name": "TEST-merak.DurableGraphSegmentExportTest.xml",
+      "sha256": "63b42dceaabef97906d92b6a5d1a314fc8cf9cead8a98cc36246cde3b00d5c21"
+    },
+    {
+      "name": "TEST-merak.DurableInitialTopologyIdentityTest.xml",
+      "sha256": "3b3e9697e7b76585c851cb9dac446c5bf942e707df1512a38bb16df9ec491fb9"
+    },
+    {
+      "name": "TEST-merak.DurableLegacyStaticTopologyTest.xml",
+      "sha256": "f0dbda36688de4277be34c4bb9fb80c27c6778293b8fd301481c0f14af512b3a"
+    },
+    {
+      "name": "TEST-merak.DurableMetricsIntegrationTest.xml",
+      "sha256": "b28b90b58ad3510c0342da20c4f82cd70d315ee82e2daa0b9e1a2904b5e16ca4"
+    },
+    {
+      "name": "TEST-merak.DurableOutboxCrashTest.xml",
+      "sha256": "8f87948b4d632fb003f711a46a3cefd01d3c1e0b201fbb15faff704254d72f0c"
+    },
+    {
+      "name": "TEST-merak.DurablePatchRejectionTest.xml",
+      "sha256": "68298e92bd3b9a1fa546e9f6b9f2d3a198f194527d2f95ccb36de77b13349e57"
+    },
+    {
+      "name": "TEST-merak.DurableResourceOwnershipTest.xml",
+      "sha256": "ae7b801b6f08acf5d7a1fce88ddcd0364c880caf3353002b9d21d7cb28a798dd"
+    },
+    {
+      "name": "TEST-merak.DurableResumePreflightTest.xml",
+      "sha256": "b67b6c5336371b16ecf5580427165705dfe514f688dfd34e9ede86603c8fd67c"
+    },
+    {
+      "name": "TEST-merak.DurableRuntimeCrashTest.xml",
+      "sha256": "7a0092eb7bd2bf619633bcbb01af5338cec0af56c4bdf238dee3c7bca8c6fd02"
+    },
+    {
+      "name": "TEST-merak.DurableRuntimeIntegrationTest.xml",
+      "sha256": "56f20902141f7cdfc12c6f3d1c699796a3ee2ca19221d9bb7aa9120ecf2e9343"
+    },
+    {
+      "name": "TEST-merak.DurableStaticScopeTopologyTest.xml",
+      "sha256": "52b979b6e0ccc4a0063432d7ff16b401f578b8eeda4fbd3f4101ae22b4765a9c"
+    },
+    {
+      "name": "TEST-merak.DurableStopAdmissionTest.xml",
+      "sha256": "9510d1ea1636acd6d344a7b349f876d01fc2acad4e047f7d3785ea18fefdaaf1"
+    },
+    {
+      "name": "TEST-merak.DurableTopologyRevisionChainTest.xml",
+      "sha256": "d604691378c4670b51b9d087c0053e0a5c31a9206546734daa60cdb8472cf2ad"
+    },
+    {
+      "name": "TEST-merak.DynamicRuntimeBoundaryTest.xml",
+      "sha256": "ee55c502d4819138699611e68aa712d9040b1f9dad6cf7950c8be27b4a3385c0"
+    },
+    {
+      "name": "TEST-merak.EntryValidationTest.xml",
+      "sha256": "10db6fdcd3a31b395dc26bd0c167c8630424594ea60070933a2c0c664e36dc83"
+    },
+    {
+      "name": "TEST-merak.EventObservationTest.xml",
+      "sha256": "0606520693b66a02608e96dcd6d13995520c89f1681bdb9ba9efe387ccd52fbb"
+    },
+    {
+      "name": "TEST-merak.EventWaitContractTest.xml",
+      "sha256": "723dcfcea265c8c1c24415eda8e33b8b4ffc3419ee2afa6d1c1424cf2682380c"
+    },
+    {
+      "name": "TEST-merak.EventWaitIntegrationTest.xml",
+      "sha256": "e0cebfa01b55f5cb23b2937fcd5f826e4c8170f5c91ee74c05d79e94d7669272"
+    },
+    {
+      "name": "TEST-merak.ExecutionIdentityIntegrationTest.xml",
+      "sha256": "a6105b139a1bc9179f15d562df282ae6274f99f186f1a34578036d058fed27ba"
+    },
+    {
+      "name": "TEST-merak.ExtensionIsolationTest.xml",
+      "sha256": "6d20167cadfae359fa9c7a5cd0e61f1e02cd9e0de98ce9a465bd91177bf932cc"
+    },
+    {
+      "name": "TEST-merak.ExtensionRetentionTest.xml",
+      "sha256": "ccb541a3e8db7561ddf7d4593ca1410983d728f234cdbac6ca351da8b8436d0b"
+    },
+    {
+      "name": "TEST-merak.FanOutCompositionTest.xml",
+      "sha256": "5d61bdf7bd16b90b5e01c8616969a8b780628232a45840cf6d20620663eb4593"
+    },
+    {
+      "name": "TEST-merak.FanOutIntegrationTest.xml",
+      "sha256": "08b2559ccb1c270bb2bf51197ccfcdf2a91d06f87f79d137e28cbd73c9efe292"
+    },
+    {
+      "name": "TEST-merak.FinalizingTaskFactoryTest.xml",
+      "sha256": "f57c7d459456b25dfd23ef53ab713f5f12fde8416e432f8e8a3ec419da96a624"
+    },
+    {
+      "name": "TEST-merak.FrozenStrategyGraphTest.xml",
+      "sha256": "b0be9b7e7ebf5fd0a3fa6e0cee7e16a5ad8f70faab73b9eee63a06dfbea6cade"
+    },
+    {
+      "name": "TEST-merak.GeneratedGraphTest.xml",
+      "sha256": "3998736ddf5948d6d580b815d9fb510b14df5254b7a9133f7ebd254dbddcd780"
+    },
+    {
+      "name": "TEST-merak.GraphEvolutionControlContractTest.xml",
+      "sha256": "66674f64b578d059d8dd84f44a30cd2c8cdc0c83188095fa68e5d05f4970113f"
+    },
+    {
+      "name": "TEST-merak.GraphEvolutionEntryContractTest.xml",
+      "sha256": "5d78188e7eb6b00197c9b82b019a70bb2fafafcecd8a991f1610bd1a52afd49d"
+    },
+    {
+      "name": "TEST-merak.GraphMaterializationTest.xml",
+      "sha256": "2a746b77ed4bc4358abdc2e9f3d8c6841e05f2f235f08beea1ada9beb8f368fe"
+    },
+    {
+      "name": "TEST-merak.GraphPublicationRecoveryTest.xml",
+      "sha256": "74408b29ee5292b7ebb7b12d8c1ee723029cbdd7f16f3d2bf5dc3afaf888caec"
+    },
+    {
+      "name": "TEST-merak.GraphValidationContractTest.xml",
+      "sha256": "1a16656f9fb65cff595cf41b76fc0345e74df43d46ac338296f3363812b9260d"
+    },
+    {
+      "name": "TEST-merak.HandleOwnershipTest.xml",
+      "sha256": "1ae6c5ed49908621b6a244a4cae14bcabfb1269bdde8df951303cdb88959c88e"
+    },
+    {
+      "name": "TEST-merak.HistoricalCheckpointCompatibilityTest.xml",
+      "sha256": "8bec866de91623b51051f6f88a9e37606a6fb3f28c2c091d3952678721c695d5"
+    },
+    {
+      "name": "TEST-merak.InitialDispatchBackpressureTest.xml",
+      "sha256": "54ec7118f556f7902bcd05d39cb78a7d5c16956350e07f303544b37d5bbe4fce"
+    },
+    {
+      "name": "TEST-merak.InputAliasContractTest.xml",
+      "sha256": "4ed1600d89e3cd0adfb3587446ad8efc529edaabf5fb4048d861338156319a3a"
+    },
+    {
+      "name": "TEST-merak.LoopIntegrationTest.xml",
+      "sha256": "569ba63584134ee11222809900ea28c9c2ee530517639ce8b01ffcb9fcc3996c"
+    },
+    {
+      "name": "TEST-merak.MerakEngineTest.xml",
+      "sha256": "9f0d8a78106d62b6d671a3fe8cb78a0fe24f6c9a583778e29bb5e8cad2fe05e9"
+    },
+    {
+      "name": "TEST-merak.MerakJobResultTest.xml",
+      "sha256": "a69eb64ae4b3e9c469b8d4f9422bf8e11f88a2f0625dabe18e0e4601642dfd05"
+    },
+    {
+      "name": "TEST-merak.MetricsIntegrationTest.xml",
+      "sha256": "a39005a47fac14f28434d98275dd4208464f93ed606b280c53ca9c52653244c5"
+    },
+    {
+      "name": "TEST-merak.MigrationCompletenessTest.xml",
+      "sha256": "342fbe7539b91e81b815c87232d4ffc2f0cde724a8207440e7c7d9018c398bc2"
+    },
+    {
+      "name": "TEST-merak.NodeExecutionPolicyIntegrationTest.xml",
+      "sha256": "e7e764c5e908f7b3c50f7f3bd377e5ab3203ab549ba24de040dc0958c195cda9"
+    },
+    {
+      "name": "TEST-merak.NodeStateIntegrationTest.xml",
+      "sha256": "3936223faec3be0b6091411ffb2c5818e97617f6e24ddba235de7f6842aeecc2"
+    },
+    {
+      "name": "TEST-merak.OriginalRegressionTest.xml",
+      "sha256": "a47928fd555ee0bc3d2832938e8e72fec7266c6c3ab3e4d740591af51f100339"
+    },
+    {
+      "name": "TEST-merak.PreparedAsyncTaskTest.xml",
+      "sha256": "7b6cbec90f9610d4a492339a46b11043dd7d05dc3a1d5c7d970569dd629f65c1"
+    },
+    {
+      "name": "TEST-merak.PublicApiCompatibilityTest.xml",
+      "sha256": "ce5442b79773c563e472e38c1658c0673ad9fe0e5356ce9ae84d2b78c8fda57d"
+    },
+    {
+      "name": "TEST-merak.PublicationRetentionTest.xml",
+      "sha256": "3973189c41429b8b9e3de132ad0f6a4f934bcd8430e3b9458778b2c6bd689325"
+    },
+    {
+      "name": "TEST-merak.PublishedGraphExecutionTest.xml",
+      "sha256": "3f59cb530f3993aca3bbfeb466b27d59fbc89a797986d1b9ac75e684b236c94c"
+    },
+    {
+      "name": "TEST-merak.QueuedDispatchLifecycleTest.xml",
+      "sha256": "435dac1936a5a84ec6250dfe5cd8b9badf45d466f17dd4f7b18d298c43eebbc6"
+    },
+    {
+      "name": "TEST-merak.ResourceAdmissionTest.xml",
+      "sha256": "cc632ad38eed62e8adecff95c211454b23733d45311ff1be3aa549e3f5466878"
+    },
+    {
+      "name": "TEST-merak.ResourceOwnershipTest.xml",
+      "sha256": "c67b235923faa52f21a67b693db7932a8df6c021256943bae6593889c46beb6f"
+    },
+    {
+      "name": "TEST-merak.ResultContractTest.xml",
+      "sha256": "ac1f67e9d08ee69f68ee23dc196b6dd89b85ab9732cd054ff03bebff96343e84"
+    },
+    {
+      "name": "TEST-merak.ResultDiagnosticsTest.xml",
+      "sha256": "f9d63331a8288eaad0da6ec2cfba1add64f77fac86bbd617347f24cc2c4a13f7"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionAdmissionDeadlineTest.xml",
+      "sha256": "7ad045e3e347f6d33e6a91d73d98d0ae54c8c261e40ce84203c554ba258bb334"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionAuthorizationTest.xml",
+      "sha256": "af12ee085e21eb2628742bb978a69c30c9e44f895927eedff41cc734f4217866"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionBatchStopRaceTest.xml",
+      "sha256": "c5b908a079a1eb5dc3db152a219d53e21771292cf48473d131973aa00631051a"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionConcurrencyTest.xml",
+      "sha256": "7cc4ede85d96b9ca3cdb10ad6869c364494cf6c271a4c44aed2ba0b5c69d6fdf"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionControlStopTest.xml",
+      "sha256": "346547e9c48d829b702d52d66c55ca4c93a8115937e9a7611fb00b0f35b7bb64"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionCrossScopeAuthorityTest.xml",
+      "sha256": "6de9d55efdf593a02e38f123fdba114b547175c48104f9fd34c9ae7e172d18d7"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionEntryLifecycleTest.xml",
+      "sha256": "017f2f45bfe43e76fea9cd19ff60749e71db142bed6e6be83afb09175df3c0a1"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionFailureContractTest.xml",
+      "sha256": "c52e22f3047283ccf88ac916d43927c3cc3650e63403c0f34b22c4a76fc62aaa"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionHeldControllerStopTest.xml",
+      "sha256": "f6371a3123bc246f45cad7e34ac3a2c06955ff31ed00a4d37ec85707af5797f7"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionHoldTest.xml",
+      "sha256": "339abce1ccc23efd2ad51ce8b9f3b3bd0428645472c1f71d88a38f7bbf82e023"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionIdempotencyTest.xml",
+      "sha256": "c4a6efea2033559a30e51f5e98ea43752a36efc11bc02eb50c1e717734286aab"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionNestedAdmissionTest.xml",
+      "sha256": "98b96bdfca961038c42364269c2dbf1cf28c6c7499baa010d9cbe929aecd44c8"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionObservationTest.xml",
+      "sha256": "1950354b954bbadb16f7916072d864078d0309155e5c423967eeec824ae288de"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionOutputSchemaTest.xml",
+      "sha256": "074d827f5b6722a37c3d8938ba5bdd4c972545b7287a2270e4580e4cbff8bbc8"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionPreAdmissionOutcomeTest.xml",
+      "sha256": "ec2d7d117a7a9c2160b94e5366d59b18b4c3d490226577475c099234b00bbce4"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionRegionTest.xml",
+      "sha256": "5660466d9437a7f3666cfd150aa05edc9878cdf3b007e117af5fc6f6d3965f3f"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionStopTest.xml",
+      "sha256": "40dc7b9041d6ca86bcea2487d3983873d32f5f27af65eeb8b609a0bd568770cb"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionUsageTest.xml",
+      "sha256": "c030c6d54db0c8208dc9014fb49a791900a5f30c57ba67843b5219de43b20c73"
+    },
+    {
+      "name": "TEST-merak.RuntimeEvolutionWriteStopTest.xml",
+      "sha256": "549e693cf85cc4668d1b249314df20458afa37b9a3dce5109e70a6353e0d75ab"
+    },
+    {
+      "name": "TEST-merak.RuntimeGeneratedGraphTest.xml",
+      "sha256": "92cb3a35ff5644a370d64a82b968b9e09afd7b552c76ff004b7a837ec7bd5161"
+    },
+    {
+      "name": "TEST-merak.RuntimeGraphContinuationContractTest.xml",
+      "sha256": "390e183b972b2b3fad4af3afa67e03a4001f86afcf39d144935afa3a7ae1b6ca"
+    },
+    {
+      "name": "TEST-merak.RuntimeGraphPatchTest.xml",
+      "sha256": "de8b4fd83767f4c57c2559b05e22a5ab0994bda020ea3e669a898d6527fc23d1"
+    },
+    {
+      "name": "TEST-merak.RuntimeGraphSegmentBoundaryTest.xml",
+      "sha256": "be909a4613aa79e9ccf6165637735a1e4346d42f884d8a15637ea24873483604"
+    },
+    {
+      "name": "TEST-merak.RuntimeGraphSegmentExportTest.xml",
+      "sha256": "2aef6c1a472869918226ca64a96b9b1348930c3023c1c051447dc678b95aa6c9"
+    },
+    {
+      "name": "TEST-merak.RuntimeGraphSegmentNamespaceTest.xml",
+      "sha256": "a2d4190b5abdec0d09dea3dedb2bedb063d6cdd628fbfc65d8f5ee5f43af001f"
+    },
+    {
+      "name": "TEST-merak.RuntimeInFlightSuccessorPatchTest.xml",
+      "sha256": "de17c4d162d242a95820efd6a1bdad96aad2ab469aaa2703cc4b4482c7537ee3"
+    },
+    {
+      "name": "TEST-merak.RuntimeInitialPlanTest.xml",
+      "sha256": "f2c2b711d6f90962563c77edfd608b7b225993112ed790f05121bd86d77c64ca"
+    },
+    {
+      "name": "TEST-merak.RuntimeMdcIsolationTest.xml",
+      "sha256": "62cdfb43082a57bc339e0aa5bff7444fc08a1b19c6755cd101c05b97a8390906"
+    },
+    {
+      "name": "TEST-merak.RuntimePatchAdmissionRaceTest.xml",
+      "sha256": "ea715c2d76d494ac96532117d8a9382da7ea8a53da24925042fe4f67fe50b36e"
+    },
+    {
+      "name": "TEST-merak.RuntimePatchBudgetBoundaryTest.xml",
+      "sha256": "710e269b07166cfde8d37dc12f45dfd4076279e056825cdb92b392995b0932fe"
+    },
+    {
+      "name": "TEST-merak.RuntimePatchInputContractTest.xml",
+      "sha256": "c344b5ef04aa0dbb1cee5f6138faba0858b36dd374d6168b7e9c8f27bc0e9a2d"
+    },
+    {
+      "name": "TEST-merak.RuntimePatchJoinContractTest.xml",
+      "sha256": "eae91e27f422eb059e0d69dab8593fbd14d74fba92f62e685afe25d6af526544"
+    },
+    {
+      "name": "TEST-merak.RuntimePatchOperationsTest.xml",
+      "sha256": "29bb7d9fa3caabd4fff50dd7a172e05ba31ae0c9acca594374100df8afce18e7"
+    },
+    {
+      "name": "TEST-merak.RuntimePatchStartedTargetTest.xml",
+      "sha256": "09529e098f71035df205b6904de1ec6bf02b127cc747b94397e1a45ff5780efc"
+    },
+    {
+      "name": "TEST-merak.RuntimeRunningBranchPatchTest.xml",
+      "sha256": "1ab8ea76c2437f8d796a0386126144e225bbdf514e686e71368c3352f9ec8e5e"
+    },
+    {
+      "name": "TEST-merak.RuntimeTopologyLiveMessageTest.xml",
+      "sha256": "ab00bc2de0befcedc356b88f5d40b8a0a9298fdbf960511fdaf4f8593d690897"
+    },
+    {
+      "name": "TEST-merak.SchedulingFairnessTest.xml",
+      "sha256": "b74ae6de97579bbf589d22dae13a1e50a11eb38445dbc873540e75a908f40ee2"
+    },
+    {
+      "name": "TEST-merak.StrategyContextAlignmentTest.xml",
+      "sha256": "f1f0b24d0029600782e32706b27c7197b6bfd2719299842cdb0787302a97cc09"
+    },
+    {
+      "name": "TEST-merak.StrategyContributionTest.xml",
+      "sha256": "9d3df4be3dd02edf0a7586ebb1b633aaf6ee951ba56e7f5552236edac2fcc0f2"
+    },
+    {
+      "name": "TEST-merak.StrategyControlAdaptationTest.xml",
+      "sha256": "678844c0c71e6327e5b76e4c9e01a4b4fad72b53b5f0d68d437f86a05aa72438"
+    },
+    {
+      "name": "TEST-merak.StrategyMetadataTest.xml",
+      "sha256": "9c479c32142720757a2a42042f0a843f4e6b4f0915afad3bdc77983fe79d1446"
+    },
+    {
+      "name": "TEST-merak.StrategyProjectionPolicyTest.xml",
+      "sha256": "b84e4fa6d739446781d5c270d44713b4658dbf8199d81b4714ac6fa87c32570e"
+    },
+    {
+      "name": "TEST-merak.SubmissionLifecycleTest.xml",
+      "sha256": "99d3cb033f3e1d5a2d19a6ec6ca193ce78555ec7a7fd38a2e7e148246a75c6ef"
+    },
+    {
+      "name": "TEST-merak.TaskCompositionIntegrationTest.xml",
+      "sha256": "a21688a19941a6914bcf742a4045e3e2e6a58a0d41cf1c8238b627d7d76252c0"
+    },
+    {
+      "name": "TEST-merak.TaskDiagnosticAcquisitionTest.xml",
+      "sha256": "939a67e2a4d99e2d99d73b77d2492e3989148464eceb250f697bdffa94f65778"
+    },
+    {
+      "name": "TEST-merak.TaskHookContractTest.xml",
+      "sha256": "0964e3c9efccc7d5c1751a0ae96e95e35d89cb35d79f0f89fb372372ea9bb47a"
+    },
+    {
+      "name": "TEST-merak.TaskProcessEventsTest.xml",
+      "sha256": "9d207e5d93245d6f09c71ff76b9008ec91d3a40368633efd5c7ad2ea38082591"
+    },
+    {
+      "name": "TEST-merak.TaskSettlementRuntimeTest.xml",
+      "sha256": "734525c3e7acebb40a78fd53e83249ec7f8168ed9693fc51487db7b878f90fb9"
+    },
+    {
+      "name": "TEST-merak.TaskStateRuntimeTest.xml",
+      "sha256": "320a07cd9384009000b9c3db775836e7384fa86bb2bc3c6919774a1eeb2a6ab7"
+    },
+    {
+      "name": "TEST-merak.TerminalStateCrashTest.xml",
+      "sha256": "6443824673ef716ad381a3037bffe813dedb010534005cddbc7c57f746bbf8d5"
+    },
+    {
+      "name": "TEST-merak.TerminalStateIntegrityTest.xml",
+      "sha256": "1e2af43b2978726209673bca0a0d5184383532537ee67185ad92d442cfcbb127"
+    },
+    {
+      "name": "TEST-merak.TerminalTaskStateTest.xml",
+      "sha256": "a51cafd6ddd176f68cc630b8123157e85381a4e4588718e82169c56858e6656a"
+    },
+    {
+      "name": "TEST-merak.TimerCleanupTest.xml",
+      "sha256": "50e4338dc2e14044f7e57cf64b98583b61ec00f440818dbcef1518e6134bfaff"
+    },
+    {
+      "name": "TEST-merak.UncertainAsyncOperationTest.xml",
+      "sha256": "163b82cf8f9d649a046f973037a38e40e53b58bf726590159318e8b685f407b9"
+    },
+    {
+      "name": "TEST-merak.UnifiedExecutionTest.xml",
+      "sha256": "bb9840478edd0f9816ce43f94ab95e31469929626f52189941f89cfeacf52188"
+    },
+    {
+      "name": "TEST-merak.UnifiedStrategyContractTest.xml",
+      "sha256": "f5cf6b1bd14974534d449628bcbac029512e54337cf353166708e7e74a5dda0b"
+    },
+    {
+      "name": "TEST-merak.agent.AgentActionCodecTest.xml",
+      "sha256": "22a3c615f280f1923ebaff1a4ff63db55634cde743d69af6c051e1628aa017c4"
+    },
+    {
+      "name": "TEST-merak.agent.AgentAuthorizationTest.xml",
+      "sha256": "a52dad92553ea35cd06f5f112137af3e6420b3249e79f76f6100c9fdca797433"
+    },
+    {
+      "name": "TEST-merak.agent.AgentBoundaryRuntimeTest.xml",
+      "sha256": "91fa4f011fc184f18e18992a7b8a616a7258e9fe6abad4c248c7cea9dade1d03"
+    },
+    {
+      "name": "TEST-merak.agent.AgentBudgetCheckpointTest.xml",
+      "sha256": "c816fd2dc8f05977167a38396d24a1ca14f3f25fc9e0ba8da0448cf22a1ef6e3"
+    },
+    {
+      "name": "TEST-merak.agent.AgentBudgetTest.xml",
+      "sha256": "d807db2fa0a76867bddafd496d145257dbc0bd36369fd304a8c48edc7c4f0edc"
+    },
+    {
+      "name": "TEST-merak.agent.AgentCheckpointValidationTest.xml",
+      "sha256": "67be9c286bf8b8db417822a4a38a6476e04a50768a90c13ff08f03a3ddd7019e"
+    },
+    {
+      "name": "TEST-merak.agent.AgentContractDeterminismTest.xml",
+      "sha256": "c8a1123ad01ec0c303048c93f12a831045e2098d15f2ddb62633b03798a21620"
+    },
+    {
+      "name": "TEST-merak.agent.AgentContractTest.xml",
+      "sha256": "f0e0fb3d89d8c88f54aec7ff9840048bd31a71e776d669599825332d4b9616ee"
+    },
+    {
+      "name": "TEST-merak.agent.AgentControllerSessionTest.xml",
+      "sha256": "889be7d04be8b76374ba1f65dbc10a3246a98bf8e63611a2ddce19c6806aa3f6"
+    },
+    {
+      "name": "TEST-merak.agent.AgentGraphActionContractTest.xml",
+      "sha256": "e1ebf0af29ed75d3fa01e7277e4942b9b27ac5c7762e930a28f7a0489c4d9f59"
+    },
+    {
+      "name": "TEST-merak.agent.AgentGraphApprovalContractTest.xml",
+      "sha256": "8ee1896424d55a087714a3b83b2c549b5c5d4f58345370652801e7743cb6ebe5"
+    },
+    {
+      "name": "TEST-merak.agent.AgentGraphAuthorizationCompositionTest.xml",
+      "sha256": "af138bc58cbbc9d560c61c343b35875cd567158997e91ce4b99478f4221d3d28"
+    },
+    {
+      "name": "TEST-merak.agent.AgentGraphAuthorizationTest.xml",
+      "sha256": "86e945510ceeeddf5a71fbd7b62c7bad29e77ae51b076f170e36627fb8e8083f"
+    },
+    {
+      "name": "TEST-merak.agent.AgentGraphEvolutionCostTest.xml",
+      "sha256": "7cc79bbec92e9567b19f92b4cb2ba526b959ac874b69f9a6a1d82a034bed26ae"
+    },
+    {
+      "name": "TEST-merak.agent.AgentGraphResponseContractTest.xml",
+      "sha256": "4c6a9e06078aa3cacc41b86da50877ea13c1e19b3acb9ed91d5e06ba5814de4e"
+    },
+    {
+      "name": "TEST-merak.agent.AgentGraphToolCheckpointValidationTest.xml",
+      "sha256": "49a43862b5a55f7f7ec2521c520eeb985eaa1a74aee1602ca27ba133093d2127"
+    },
+    {
+      "name": "TEST-merak.agent.AgentGraphToolContractTest.xml",
+      "sha256": "7e8dfadb14750a9c524d60d1c801356e75911a5f838997f3dc97852f849581dd"
+    },
+    {
+      "name": "TEST-merak.agent.AgentGraphToolRuntimeTest.xml",
+      "sha256": "40c135c0bbe873128f87e7aaf37b2f05e95395a147561773fd23b9f73ead5755"
+    },
+    {
+      "name": "TEST-merak.agent.AgentGraphToolSessionTest.xml",
+      "sha256": "39284ef1aafd172219000c46bee02a802c2067fb9bba78bfeba31b8a3e6dc4af"
+    },
+    {
+      "name": "TEST-merak.agent.AgentInputDataTest.xml",
+      "sha256": "594ec3ad6194735d5cd33ef102159ca6cbe3c12e7d8769c8246742ac4827e049"
+    },
+    {
+      "name": "TEST-merak.agent.AgentInvalidResponseCrashTest.xml",
+      "sha256": "ee850f72c43c8874b5db7847a1cb33d5839065ee447e643b15a1bb23c8787fa2"
+    },
+    {
+      "name": "TEST-merak.agent.AgentPlanFeedbackStateTest.xml",
+      "sha256": "c221f080d8082efac63bbc03e69bd8c98873565ca116aba3286ab8c7c44836d4"
+    },
+    {
+      "name": "TEST-merak.agent.AgentProcessEventsTest.xml",
+      "sha256": "f52d379ca6151a2a130992d510330b65c83a7621192bce8f7fc978bcc7d787ba"
+    },
+    {
+      "name": "TEST-merak.agent.AgentReconciliationFailureTest.xml",
+      "sha256": "6e3fdcbad4ecefcfa14b38f7b9d8ecb6235fa033ba43848dd952ce2b2cd3cc22"
+    },
+    {
+      "name": "TEST-merak.agent.AgentRuntimeGraphTest.xml",
+      "sha256": "c5a62658be35918686be3cc9fc01a7df82f67504a282d0d416be227718897d5e"
+    },
+    {
+      "name": "TEST-merak.agent.AgentRuntimeTest.xml",
+      "sha256": "fc8f9683575c93bfdb33223144e774a24ce0331d461c8fefabe6d909af14f9b7"
+    },
+    {
+      "name": "TEST-merak.agent.AgentSdkSettlementTest.xml",
+      "sha256": "20575ebcb2397f793aeca997add8aceb05eb961ed7f4d1f04bed8cd1245b8e31"
+    },
+    {
+      "name": "TEST-merak.agent.AgentSessionAccessTest.xml",
+      "sha256": "a02636ba0b67e62b514b617a0729e5724674390d027b7194469c1b3e621eff8d"
+    },
+    {
+      "name": "TEST-merak.agent.AgentSessionRuntimeTest.xml",
+      "sha256": "c17e1740f777f8ba4222a22c931ae4fcf53ef854df6cc515b300418404b4b315"
+    },
+    {
+      "name": "TEST-merak.agent.AgentSessionStateTest.xml",
+      "sha256": "922ba2fb6d1b943bc9918dee49810f93b05ac186faabf274711d9af450d1a612"
+    },
+    {
+      "name": "TEST-merak.agent.AgentStateContractTest.xml",
+      "sha256": "8edcf912f4fdd799c187e838af413162071df6b00e173997cd3f95e0f65c2a34"
+    },
+    {
+      "name": "TEST-merak.agent.AgentWindowTest.xml",
+      "sha256": "d506d1f72b962ef36a701d70d24bd71fe1dcb455ed7be9b7847ad5dd43ac2039"
+    },
+    {
+      "name": "TEST-merak.agent.DurableAgentCrashTest.xml",
+      "sha256": "2667b33125c51c0dbff1e679603a082662fa47f1b4f98eff655cae9e29f46dbf"
+    },
+    {
+      "name": "TEST-merak.agent.DurableAgentRecoveryTest.xml",
+      "sha256": "0ae69a75b7c279b686a8789c6fc9d43bf67c92c526479180fdbf1abcb6838496"
+    },
+    {
+      "name": "TEST-merak.agent.LateAgentGraphPlanTest.xml",
+      "sha256": "208d61bcd576fa91c7c6d92643e9378075d29d0d79ceb52935d60142838a36ec"
+    },
+    {
+      "name": "TEST-merak.agent.NamedAgentGraphTest.xml",
+      "sha256": "30e939fd9dcc735e064848a183838062b42639dc66c35a567e18800054671a0c"
+    },
+    {
+      "name": "TEST-merak.agent.ToolCancellationCapabilityTest.xml",
+      "sha256": "cf9f253425c916fe792774a27f45628199ec85ba1cf4a9b9e2f61a5369433378"
+    },
+    {
+      "name": "TEST-merak.algorithm.graph.JobTaskTricolorMarkingTest.xml",
+      "sha256": "676d49f93fc0b3b59221e3a7e2abe61bbedbe6ae18c3555b409b11e0e60d5d53"
+    },
+    {
+      "name": "TEST-merak.annotation.AnnotationProcesserTest.xml",
+      "sha256": "166aa82c3f181ad232fc4ac0dd7fcf6dcc44829f9a80ff6df8a718b958a7446c"
+    },
+    {
+      "name": "TEST-merak.annotation.AnnotationRegistrationContractTest.xml",
+      "sha256": "f78691d0b829090de0319762c4b40bad4e296ac9175a29eb4c543602f21370ae"
+    },
+    {
+      "name": "TEST-merak.api.AsyncTaskControlTest.xml",
+      "sha256": "781fe19d890e00d006755aaebf15e56f8f1be4854fe2727c644f73d0b6dc1c72"
+    },
+    {
+      "name": "TEST-merak.api.IdentityContractTest.xml",
+      "sha256": "ccb87994dd1bdfeb6e338a70ffe9ee557e330441e689c79d9eaac784b9e855cc"
+    },
+    {
+      "name": "TEST-merak.api.MerakTaskContextContractTest.xml",
+      "sha256": "bcbf7ab80c5106a0e07ba5b56af3fd8916ebba74233669397dcd4569628281c2"
+    },
+    {
+      "name": "TEST-merak.core.job.ValueMapTest.xml",
+      "sha256": "a3a4cbb97d0f8e029a8608ebe12ee822eaf5b6117fa00290dcce2413ca30cb31"
+    },
+    {
+      "name": "TEST-merak.graph.ConcurrencyRegressionTest.xml",
+      "sha256": "6e6d0c819013f1b5ca62cae82056d19e15e4f177b748f4f57fe703ae052179b1"
+    },
+    {
+      "name": "TEST-merak.graph.ConfigurationRecursionTest.xml",
+      "sha256": "1fb0211efbc96e1e986000fabed2c527142654dd0133e34c79a565a03f45404c"
+    },
+    {
+      "name": "TEST-merak.graph.ConfigurationSchemaTest.xml",
+      "sha256": "2e5b3d404b9ced119398d2ac47de5c1accb032e75601bd6c833365038f3a774b"
+    },
+    {
+      "name": "TEST-merak.graph.EvolutionRegionContractTest.xml",
+      "sha256": "6535f910d29960c7af3617ae72306bb039d1e355f13b8cc7be5cd799b6a8f780"
+    },
+    {
+      "name": "TEST-merak.graph.FailureAndLifecycleTest.xml",
+      "sha256": "d2d6f0e9ea8f155bb78257a8f485aaddfdfe5ad31221d31a02e661ef9c95053a"
+    },
+    {
+      "name": "TEST-merak.graph.FanOutContractTest.xml",
+      "sha256": "fd5fc0afdcb5fda2ef813f37179ea8fe8e8e21c8a3799367a6a1f6d5e805e4ea"
+    },
+    {
+      "name": "TEST-merak.graph.FanOutDefinitionTest.xml",
+      "sha256": "f008a0ceda3dd3731dc2d5c7f3203c4d2b6f2bbabcbb13f5723409cb519f6aab"
+    },
+    {
+      "name": "TEST-merak.graph.GraphBindingValidationTest.xml",
+      "sha256": "cc23b9c3eb22caf38b685009756255ec11b13d0f3de201fd293dc612df84b436"
+    },
+    {
+      "name": "TEST-merak.graph.GraphBindingsTest.xml",
+      "sha256": "01c9bba3f5e895b53cf4be5a8bde74f044fa146a593970275975a9495015cae1"
+    },
+    {
+      "name": "TEST-merak.graph.GraphCapabilityDocumentTest.xml",
+      "sha256": "c1cec2870d79c4489d23236b08739b497ceb977dcae816ef95e94cb97707ffec"
+    },
+    {
+      "name": "TEST-merak.graph.GraphDefinitionIdentityTest.xml",
+      "sha256": "f23d350c916426659b4a814fe457925fcba93f5de08806d4288247b32f1ebf33"
+    },
+    {
+      "name": "TEST-merak.graph.GraphDocumentContractTest.xml",
+      "sha256": "4c679768d18c38f99a6e63b0f75c3a1e8ee0a5151a3a96dec1871cf691dca6c2"
+    },
+    {
+      "name": "TEST-merak.graph.GraphDocumentValidationTest.xml",
+      "sha256": "b4c6ac43810dd0ed8a5652cf931e53d615389f4bd09437e051a613a1c69c41ec"
+    },
+    {
+      "name": "TEST-merak.graph.GraphEvolutionAuthorizationContractTest.xml",
+      "sha256": "b1a3ebc7a02c1f0db07b27762d50039a1530ea3a271eda02dfc71d3a1c0b265e"
+    },
+    {
+      "name": "TEST-merak.graph.GraphEvolutionPolicyTest.xml",
+      "sha256": "3791866f4ea8ce51018ccb1cabfc9569b074644a7f2971bbdb77b7057af5b8a9"
+    },
+    {
+      "name": "TEST-merak.graph.GraphHashCacheContractTest.xml",
+      "sha256": "63bcd21b55f3a443aa6340e2f98a011c9eed6f28420e6b8746a991cf25ab101b"
+    },
+    {
+      "name": "TEST-merak.graph.GraphPatchTest.xml",
+      "sha256": "efe79f9f3a776b6e7437715c6c6060a823d126ee1ce36e9241120e3effd17fff"
+    },
+    {
+      "name": "TEST-merak.graph.GraphPlanTest.xml",
+      "sha256": "74ad0e88617f18020f0dab16cb7ffe861cda590eee7b82c57aae225c44d12fe6"
+    },
+    {
+      "name": "TEST-merak.graph.GraphRegistryTest.xml",
+      "sha256": "3de60c5e20e6835227d4f722bcbb45a9e0533adde48e7ca6849af231a8845a1d"
+    },
+    {
+      "name": "TEST-merak.graph.GraphStructureCostTest.xml",
+      "sha256": "c56aaaf399011f096734bd051a626cb42f59916e3fdf4cab6e640561edfcf921"
+    },
+    {
+      "name": "TEST-merak.graph.GraphTest.xml",
+      "sha256": "7201b8d87f5465992b3d43086748bb5672c53e9061c661a4d3c58323f24074ee"
+    },
+    {
+      "name": "TEST-merak.graph.GraphTraversalContractTest.xml",
+      "sha256": "602674c44a8510023b185044790152d97eab4850fa59c64d3e09de52972c2a1b"
+    },
+    {
+      "name": "TEST-merak.graph.ImmediateCancellationRegressionTest.xml",
+      "sha256": "779d03961e4b69b68ca7135de3e91a85fc3b3145a06b5340376aa85ed0ed7809"
+    },
+    {
+      "name": "TEST-merak.graph.JoinPolicyTest.xml",
+      "sha256": "a3d884f571e649a0332624aa9e7f9a61e239d1a3b73538b64acf524128e81c07"
+    },
+    {
+      "name": "TEST-merak.graph.JsonGraphParserTest.xml",
+      "sha256": "be955ac4c548acab8b77df720666868fbdff7f63ec0cd75c7025da90f12f3047"
+    },
+    {
+      "name": "TEST-merak.graph.JsonParserLimitsTest.xml",
+      "sha256": "6a450dd3f348c5237623d8cdbad66d960e7aa9741d4c44177311edfdae1c790c"
+    },
+    {
+      "name": "TEST-merak.graph.JsonResourceContractTest.xml",
+      "sha256": "bd94580c3a253a57b6200d715ace7bc28e88f92d0fd6844dc0bd522c7cf4deb9"
+    },
+    {
+      "name": "TEST-merak.graph.LoopContractTest.xml",
+      "sha256": "affc6bd61b5a648eb81a736bc49b5f66bc3964fe2e2743886a6e4a923d27c1c7"
+    },
+    {
+      "name": "TEST-merak.graph.NodeControlsTest.xml",
+      "sha256": "dafae84f7907037fd76ae3d6b2ce2c956c93dafb181b7e2b1dbb5cb5f7a8f01d"
+    },
+    {
+      "name": "TEST-merak.graph.NodeExecutionPolicyTest.xml",
+      "sha256": "371fe7a095719b177032f726b05267accd9bf86d8e1e3f692cb4e4276a0dd962"
+    },
+    {
+      "name": "TEST-merak.graph.PipelineExecutionTest.xml",
+      "sha256": "072fd7f597683ac1441499870677d80687f371de0a4f16825b93eb964f400b4c"
+    },
+    {
+      "name": "TEST-merak.graph.TaskCompositionContractTest.xml",
+      "sha256": "748cfed1302f0d8e14b9e6f5512fdffc1d36db72d742d94df8e6a8ad99cfd20f"
+    },
+    {
+      "name": "TEST-merak.graph.TaskContextTest.xml",
+      "sha256": "866fa18ae1efa783b5948fc2d0a8bcd09708e52a5ee32f83a88c635afebd6ccd"
+    },
+    {
+      "name": "TEST-merak.graph.ValuesTest.xml",
+      "sha256": "99d08b5abe58773471ae13ac132d7e85663c190e46c7a1530d977a1ea6a2e1a3"
+    },
+    {
+      "name": "TEST-merak.graph.VersionedTaskRegistryTest.xml",
+      "sha256": "8ede30e6694f3e3d7fefa778b435b17af3ac9185171496b643b1c9da682e5bda"
+    },
+    {
+      "name": "TEST-merak.graph.WriteStopContractTest.xml",
+      "sha256": "8d7fe7b9a629ddc2e504dbc16ba413bfb61af1189afc7a547b6319e84b13b67d"
+    },
+    {
+      "name": "TEST-merak.internal.AgentGraphCrashTest.xml",
+      "sha256": "5f31c9aeabae7ad9c41f5ab1cbcd855e3808b8bf74c2b5823b51bc82a6807492"
+    },
+    {
+      "name": "TEST-merak.internal.AsyncOperationsTest.xml",
+      "sha256": "65c9f6f135a9230d16d7743c1ddd3f5761a4fa5c4a62835cd845a3e00dd70994"
+    },
+    {
+      "name": "TEST-merak.internal.AttemptDeadlineTest.xml",
+      "sha256": "a4dcc4a34395a473cd7230453cf17b37332c2b579b7e2e1d8f14f5beedbf26c9"
+    },
+    {
+      "name": "TEST-merak.internal.AttemptEffectCheckpointTest.xml",
+      "sha256": "3ac337dcfe6338482d4841532d2ce75048f6d5e3bec92d4aaa068eaddb002cd0"
+    },
+    {
+      "name": "TEST-merak.internal.AttemptResourceBudgetTest.xml",
+      "sha256": "0d5a2c37264795c15416485256006d883c1ba12077a6e2c1328e548b8fb0f841"
+    },
+    {
+      "name": "TEST-merak.internal.AttemptStopProofTest.xml",
+      "sha256": "5c60611dc74170522112ab8f21f3721f86b55d3786b58e8ac5261b0f06a90a77"
+    },
+    {
+      "name": "TEST-merak.internal.BranchCoordinatorTest.xml",
+      "sha256": "84dead59fbfa54f9bec0a3e8d3640a20cc9bc1c1b52a6d067d203ad9c0d14a9c"
+    },
+    {
+      "name": "TEST-merak.internal.CallbackFutureTest.xml",
+      "sha256": "d20dc2d88caad8d51d141ce83c1beab1d7150c27c64340b46378b42210c427c9"
+    },
+    {
+      "name": "TEST-merak.internal.CancellationScopeTest.xml",
+      "sha256": "7241886ad0d75aac4dada44c2265e9ae9649b767a189074f5574acaff137253a"
+    },
+    {
+      "name": "TEST-merak.internal.CleanupJournalTest.xml",
+      "sha256": "66cc9c2d002ec45d868110d41d77d25789687e9620fda6f1e1b560d730b2baa4"
+    },
+    {
+      "name": "TEST-merak.internal.CommittedEvolutionViewTest.xml",
+      "sha256": "fd6914c7989f6e8b687cf7b150b0b75331d4a4fb296f9ef80b9664161fc24b66"
+    },
+    {
+      "name": "TEST-merak.internal.CommittedMetricsTest.xml",
+      "sha256": "ec0248e39e779bfbd3b1ca5eaa57f90af465cf6f8f454bb9fbe76a6f5e951c68"
+    },
+    {
+      "name": "TEST-merak.internal.CompletionCheckpointTest.xml",
+      "sha256": "85c50265ae63207634e15e489e20badcc3f091c7d6fdcfb4c4eb42272a69135a"
+    },
+    {
+      "name": "TEST-merak.internal.ContinuationDeadlineTest.xml",
+      "sha256": "e980914f6cbdc284c44f6944c9308b664b896cb01c0614ced789d76016d9c160"
+    },
+    {
+      "name": "TEST-merak.internal.CoordinatorCheckpointTest.xml",
+      "sha256": "a3fe7dba895b47b20c8ca296dadccf8698d099e7d2a755e5d0d4ae21c7e7a8f1"
+    },
+    {
+      "name": "TEST-merak.internal.CoordinatorNodeStateTest.xml",
+      "sha256": "e93ab8d9baecca9f6ff506bc385df5d5f45f4c18bd3eafc026fd0b788152cf16"
+    },
+    {
+      "name": "TEST-merak.internal.CoordinatorScopeTest.xml",
+      "sha256": "501addb92b16a55ef0cc0b6ad87ac568b17556e28c3e1c4e8d9a693727d609cb"
+    },
+    {
+      "name": "TEST-merak.internal.DeadlineBudgetTest.xml",
+      "sha256": "06531a6c4832fccdb3746dedface2785582ba6ae9893db49fece15928b77bd37"
+    },
+    {
+      "name": "TEST-merak.internal.DeferredResourceRestoreTest.xml",
+      "sha256": "06e5d485359b888fb779e97085bc886c24ab35f6f21dff462f78f6ccf2d7575d"
+    },
+    {
+      "name": "TEST-merak.internal.DiagnosticContractTest.xml",
+      "sha256": "594b322f0269591d2d476dda18636b57c44f6f6a88a764c3a632d134ae69e110"
+    },
+    {
+      "name": "TEST-merak.internal.DispatchGateTest.xml",
+      "sha256": "29b55967a197c9740874e720234dcac34b38cbae6ee460bad1ead4f9abf66152"
+    },
+    {
+      "name": "TEST-merak.internal.DurableDispatchCrashTest.xml",
+      "sha256": "da0d3074e7cac7b352d1530d8add1c48fe59f9ce3317b36d38aba538669b405e"
+    },
+    {
+      "name": "TEST-merak.internal.DynamicCheckpointTest.xml",
+      "sha256": "ee591e6ee3413f6eb2d06d379038e0d2531f3586c6426328c731596e6c6801e1"
+    },
+    {
+      "name": "TEST-merak.internal.EventJournalTest.xml",
+      "sha256": "91d15750c54f1e140c4b00dec37222d87186f28e990b424272dca32673f9501d"
+    },
+    {
+      "name": "TEST-merak.internal.EventWaitResourcesTest.xml",
+      "sha256": "2a6529d11d1be9f51ad53fe5da42bca5423c8e6ea86f581f6993a2bf16cadb37"
+    },
+    {
+      "name": "TEST-merak.internal.EvolutionAdmissionCheckpointTest.xml",
+      "sha256": "f5579018c346d703ca3e338b13a8d454e3db07e3e848173e2befdab5b8d43299"
+    },
+    {
+      "name": "TEST-merak.internal.EvolutionBudgetCheckpointTest.xml",
+      "sha256": "6f35e6afcf7c8635e24e10aaf34a96bde2b77fea5e8b9b815f4894ff961a00d6"
+    },
+    {
+      "name": "TEST-merak.internal.EvolutionBudgetTest.xml",
+      "sha256": "587aa6d5f5efc6e429e9fbdaf2d50a31207621341e4d430da8b7043a2db09089"
+    },
+    {
+      "name": "TEST-merak.internal.EvolutionChannelTest.xml",
+      "sha256": "f82691aa36ec4ebfb6af57917268e8daad79cded8534907b045b5f5c2e5d9464"
+    },
+    {
+      "name": "TEST-merak.internal.EvolutionHoldsTest.xml",
+      "sha256": "0be63ba97163079b8abcdc64d64fc347fae551564e8af49352cc5aecf75f914f"
+    },
+    {
+      "name": "TEST-merak.internal.EvolutionJournalCheckpointTest.xml",
+      "sha256": "a25c8f253cd37707ec5a6de2bb73f65a20d6cfb89578dc6e0811a29e65bc1343"
+    },
+    {
+      "name": "TEST-merak.internal.EvolutionJournalTest.xml",
+      "sha256": "2a9969395d9228951c866dc2738366caf5c21366ea92ddf52147bd7fe690355f"
+    },
+    {
+      "name": "TEST-merak.internal.EvolutionOperationsCheckpointTest.xml",
+      "sha256": "f94dafffe3937cf3c4000a0e2910056a04c8c2738a1acf5c7966d702555abc59"
+    },
+    {
+      "name": "TEST-merak.internal.EvolutionOperationsTest.xml",
+      "sha256": "61f75b969d0ea9260466518533caae52329a018239576a6cf2b14e04538c864d"
+    },
+    {
+      "name": "TEST-merak.internal.EvolvedCoordinatorCheckpointTest.xml",
+      "sha256": "27ede35297723879724aee7fefcb253297a35b85cdd9e1cb031cdc80d67fcf00"
+    },
+    {
+      "name": "TEST-merak.internal.ExecutionCoordinatorTest.xml",
+      "sha256": "708e98d38c525e3863e34928136d10c2ba4d9de1dba9d8c4f8480f48a588a85b"
+    },
+    {
+      "name": "TEST-merak.internal.ExecutionIdentityTest.xml",
+      "sha256": "537fb2bad9fc0cc2c03411195f8fac1fb0246e213e15c0178bfd303ce3bf3e1b"
+    },
+    {
+      "name": "TEST-merak.internal.ExecutionStopImageCheckpointTest.xml",
+      "sha256": "83323fce1a5fadd6ecce0b5bdd44719264079717794a1b7c5ce50988a4e5dd6c"
+    },
+    {
+      "name": "TEST-merak.internal.ExpansionReservationRestoreTest.xml",
+      "sha256": "dc5c5ca73e767ad2450105d7aed5438cbe51dd0933ea3b105fa058ce40d62dc8"
+    },
+    {
+      "name": "TEST-merak.internal.ExpansionResourceTest.xml",
+      "sha256": "c480e766563fe4d2a008bceef4077fc79f0f34d6147112489677107f5bc28104"
+    },
+    {
+      "name": "TEST-merak.internal.ExpansionValuesTest.xml",
+      "sha256": "138a1c236128561dde42f71f552007c9bdb40e49a2298c11ad1bbd1881b40ba7"
+    },
+    {
+      "name": "TEST-merak.internal.FanOutStateTest.xml",
+      "sha256": "d774665d5e151af6ba6c8e67bda26b62f3016b68e4bfc8c96d58a444dcafc0c5"
+    },
+    {
+      "name": "TEST-merak.internal.GeneratedToolCrashTest.xml",
+      "sha256": "daf7aa14660abf59d0d4d270a8c8c7c61f99bcf7d77c24733b1c93bbdf4af058"
+    },
+    {
+      "name": "TEST-merak.internal.GeneratedToolReconciliationCrashTest.xml",
+      "sha256": "faaffdda7fd618cb2bc14b442f7c7774acbbe14477b1b2c2b8cd13fc1f15afaa"
+    },
+    {
+      "name": "TEST-merak.internal.GraphEvolutionCrashTest.xml",
+      "sha256": "d4b7ba0a49965188f688c96dfbbb800ae04824255ff4fac0f00d69b214d349ab"
+    },
+    {
+      "name": "TEST-merak.internal.GraphEvolutionMixedRetentionTest.xml",
+      "sha256": "b604ea6ddaa81fe208f8224d96d987d006a232ea997b74ac926e847f4a518425"
+    },
+    {
+      "name": "TEST-merak.internal.GraphEvolutionRetentionTest.xml",
+      "sha256": "16ad1341d17ade2b0ede06b6bc26694808942b9fd34f7faf20a843c18a3ca8f3"
+    },
+    {
+      "name": "TEST-merak.internal.GraphTopologyTest.xml",
+      "sha256": "11e87c0dfa53a341997e236a714d84adb820400d3166f0a97ed82a99e9d89733"
+    },
+    {
+      "name": "TEST-merak.internal.HistoricalCheckpointDiagnosticsTest.xml",
+      "sha256": "12d64c6ca39bff10177159050fba22ae6b65ea050a9df0a47ce66c3d35b02e30"
+    },
+    {
+      "name": "TEST-merak.internal.HoldCheckpointTest.xml",
+      "sha256": "c593d7418fc99ad8e6538624f54a3bdecc3f3e2920a48b56a6bd19f2ea58734c"
+    },
+    {
+      "name": "TEST-merak.internal.IndexCheckpointTest.xml",
+      "sha256": "39ac716bc668cd6f09b2084f6da74871af94355397adfcc3e31aa0724cf3f16a"
+    },
+    {
+      "name": "TEST-merak.internal.LoopStateTest.xml",
+      "sha256": "cc5b8aa2163b32094c8121fbc9674e1e27d96c22bb992bf64c5917c0c08df86f"
+    },
+    {
+      "name": "TEST-merak.internal.MixedStopCheckpointTest.xml",
+      "sha256": "0fd183bacd55cd5f36b7d08df8aed075f5ca5dc83ebbc50889d126a98be48716"
+    },
+    {
+      "name": "TEST-merak.internal.NodeLifecycleTest.xml",
+      "sha256": "4cd0ac782221f5055905e9b867fb4cdc5d483c8608f21f96310c9b8255f7a3de"
+    },
+    {
+      "name": "TEST-merak.internal.OrdinaryStopCommitRaceTest.xml",
+      "sha256": "ca10eb7d92284230be8b082466ea8ac1c1b32bf79003c3dde165a3d9eabb7dd3"
+    },
+    {
+      "name": "TEST-merak.internal.OrdinaryStopCrashTest.xml",
+      "sha256": "4fb85c6e211486053a456f94a124c2ec5882407d951bec9994bc8683001efa12"
+    },
+    {
+      "name": "TEST-merak.internal.OwnerCheckpointIntegrationTest.xml",
+      "sha256": "7a7407ba97023a5046cc8821577a4ec681d2b7318d134b099e1dfaf1bd8a362b"
+    },
+    {
+      "name": "TEST-merak.internal.QueuedEvolutionStopTest.xml",
+      "sha256": "bd9e09420c54dca8346d095cf5103a616dfb3ae390b60b6c9f25bfce092bf037"
+    },
+    {
+      "name": "TEST-merak.internal.QueuedGraphPatchIntegrationTest.xml",
+      "sha256": "ac6fcbc5ef42d17d148142ceb340ca73f13da0ff9af715ca8a6878cf1cf84223"
+    },
+    {
+      "name": "TEST-merak.internal.QueuedPatchOwnerRaceTest.xml",
+      "sha256": "c20e83513dda39ac34b18cef484f3b7f2572f833d60fb395c0866a44a3181606"
+    },
+    {
+      "name": "TEST-merak.internal.RevokedDispatchCheckpointTest.xml",
+      "sha256": "96b0077e946789fa4fd055dd615ce403e1bb3fa6b0ceb3a49580d73e95f8c369"
+    },
+    {
+      "name": "TEST-merak.internal.RevokedDispatchCrashTest.xml",
+      "sha256": "49c2c379ee2bf67ddb7b59c39e98407d0753531104793826a74e756d8d753cab"
+    },
+    {
+      "name": "TEST-merak.internal.RunLifecycleTest.xml",
+      "sha256": "bdc2da77f3e915fa1154e479961a7b1f77ebf74f3f13f88b653d8e2f8a7251e5"
+    },
+    {
+      "name": "TEST-merak.internal.RuntimeCheckpointMetadataTest.xml",
+      "sha256": "9fec8583e00696ebc218f247c963308aab4164e7eaf55c212e578449f4659923"
+    },
+    {
+      "name": "TEST-merak.internal.RuntimeResourceBudgetTest.xml",
+      "sha256": "6ab43e1232e800a9c9c79e047ff2693c231d0246bb6c4baca43ce91cf1068593"
+    },
+    {
+      "name": "TEST-merak.internal.RuntimeTopologyCoordinatorTest.xml",
+      "sha256": "9680cc454dcb0e7abfea6bcb5354b1d5eacc55e78ee69a30cc228dce1c3f2602"
+    },
+    {
+      "name": "TEST-merak.internal.RuntimeTopologyTest.xml",
+      "sha256": "8922cf7d298847d1121fe25f2bed97b402dba122a4c3e082f2d795b6dd69562f"
+    },
+    {
+      "name": "TEST-merak.internal.ScopeDefinitionsTest.xml",
+      "sha256": "4f1fd621ed709f09958db6cb3168dfee9982f1fe23b0bba39e7a5d7b71518cb9"
+    },
+    {
+      "name": "TEST-merak.internal.ScopeResourceCheckpointTest.xml",
+      "sha256": "425d9fa0589333a4955295caa04e9f8f8ca293894c15e1f576063a64b7d60e52"
+    },
+    {
+      "name": "TEST-merak.internal.StartupCleanupTest.xml",
+      "sha256": "d3be2d7837d4683b03bd4eb22c33308862a45f0570f9e08d7cbac5d8fcb9c6b3"
+    },
+    {
+      "name": "TEST-merak.internal.StopRecoveryCallTest.xml",
+      "sha256": "a029f25988062c7cbe639477c94c6f948f7853c0b40c60ca40f3fb0a6ae428ff"
+    },
+    {
+      "name": "TEST-merak.internal.StopRecoveryCheckpointTest.xml",
+      "sha256": "e899ca8c28cdd0f4adf71568ed5fda53770946c8e732c23007e409314a13e0ac"
+    },
+    {
+      "name": "TEST-merak.internal.StopRecoveryViewCheckpointTest.xml",
+      "sha256": "29e48660f1354a284fbe3f436116be80ecf53e1db3673b6a0c5e56ec39601702"
+    },
+    {
+      "name": "TEST-merak.internal.StorageMetricsTest.xml",
+      "sha256": "2a61612fe287bd2abb74d28aa645254c0bd5fbb34bb8bec9340638d6049b866a"
+    },
+    {
+      "name": "TEST-merak.internal.TaskEventChannelTest.xml",
+      "sha256": "d8276a5961a6e77e5b8ef0aac91ac2de7c23ad7c22b53510454404f12ebc0bf5"
+    },
+    {
+      "name": "TEST-merak.internal.TaskStatesTest.xml",
+      "sha256": "02fd0a7ef3dbd3d0c3d2352b1d4309d77495a7ba88b2b580be875535364aba26"
+    },
+    {
+      "name": "TEST-merak.internal.TopologyMessageIdentityTest.xml",
+      "sha256": "0b809b9a1315d5087c50a7bcae983819a081cdf2397bd3f310d70573179b4d1d"
+    },
+    {
+      "name": "TEST-merak.internal.TopologyPublicationAtomicityTest.xml",
+      "sha256": "e0be85947f9e95cc4c06ae0d147bb73eb1f658f0c365e7561b3dd451bbf02356"
+    },
+    {
+      "name": "TEST-merak.internal.WorkCountersTest.xml",
+      "sha256": "af5220c9c2e7af5b7b8187b327922d4ddd048319d5ea208bb96c93bf35be6b02"
+    },
+    {
+      "name": "TEST-merak.internal.WorkScopeFailureTest.xml",
+      "sha256": "4009a2201221697bfff0d15623efca504099ab9a60f5b32807505cc0e60d8dfe"
+    },
+    {
+      "name": "TEST-merak.internal.WorkScopeTest.xml",
+      "sha256": "f5b93633d43b5714a94ccb50d7c8b599906a1035ef001115d82934db2dbf88e3"
+    },
+    {
+      "name": "TEST-merak.store.JdbcRunRetentionCrashTest.xml",
+      "sha256": "23588e480fdacf8937e4d66291d8756a25439dadaefca9d28905a3ef91e754de"
+    },
+    {
+      "name": "TEST-merak.store.JdbcRunRetentionTest.xml",
+      "sha256": "9a99b754e0ccdd3bdf37adc99346fb65e0d25515f622f3b51b21e8a8235595f6"
+    },
+    {
+      "name": "TEST-merak.store.JdbcRunStoreCrashTest.xml",
+      "sha256": "dd075815d40a56997e595d0c9eb71179e1a0a2e636b8acac52c0cd10a844a947"
+    },
+    {
+      "name": "TEST-merak.store.JdbcRunStoreTest.xml",
+      "sha256": "e5dd4cd64964bcd349a6be78ab37919b8373ee5b0b2271ae0a544f7dc042d968"
+    },
+    {
+      "name": "TEST-merak.store.RunArchiveTest.xml",
+      "sha256": "e73ce066bd22d1e0ac24b2d63c60b7ae2f6e86f04dd83966e380965e871e049a"
+    },
+    {
+      "name": "TEST-merak.store.StoreEncodingTest.xml",
+      "sha256": "604463f753bc88c7a7d05f460639e4268ae08f4d8120d8f667da6d846f923948"
+    },
+    {
+      "name": "TEST-merak.support.ControlledExecutionTest.xml",
+      "sha256": "25638165ebd60e38f719014aa451b08c795140470d83c085569651fa1f7ac261"
+    },
+    {
+      "name": "TEST-merak.task.SerialTaskPipelineTest.xml",
+      "sha256": "1097eda08dd37c880c1dfe46d8795ec00c7bec8069b64dc09d5fa7360b833ace"
+    },
+    {
+      "name": "TEST-merak.task.TaskFactoryClassLoaderTest.xml",
+      "sha256": "d3f86c45ef4b030cd547f7bf113248e94a6e4a86520ec758109874c028d0e870"
+    },
+    {
+      "name": "TEST-merak.task.TaskFactoryContractTest.xml",
+      "sha256": "165a4c456b273b8c85172d83c9ef13efd88b4653edfb6aec53cdda2ec1e34a8d"
+    },
+    {
+      "name": "TEST-merak.task.TaskFactoryTest.xml",
+      "sha256": "10645c73c845c690d571f6e73633bdb89258d458b13eeb1bba35d7488dbdcc50"
+    },
+    {
+      "name": "TEST-merak.task.strategy.StrategyTaskTest.xml",
+      "sha256": "9d0d9f6bbb900887b5d54d31d2e0c1fce59e356b6d26f59faa8559bd92b50e50"
+    }
+  ],
+  "coverage": {
+    "INSTRUCTION": {
+      "missed": 7787,
+      "covered": 133360
+    },
+    "BRANCH": {
+      "missed": 3159,
+      "covered": 12763
+    },
+    "LINE": {
+      "missed": 1754,
+      "covered": 28064
+    },
+    "COMPLEXITY": {
+      "missed": 3256,
+      "covered": 9168
+    },
+    "METHOD": {
+      "missed": 241,
+      "covered": 4195
+    },
+    "CLASS": {
+      "missed": 11,
+      "covered": 620
+    }
+  },
+  "log_sha256": "dbc35f8b80e46992f75e06d9c7290225f2958f0523a8cb8bf3fe0fcb1fe7b6e8",
+  "coverage_sha256": "65a4417fa2da8808e07febc4988933719842ddc0d7d8e9b400b459f50592e802"
+}

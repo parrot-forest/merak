@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "工具全部213项及新版架构门禁",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "current-tooling-v2",
+      "report_sha256": "1e13c8c8ce5a041944d444ba145cc200c9cd4689e85b72f2aea648f3fd717524",
+      "success": true,
+      "tests": {
+        "tests": 213,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": null,
+      "timed_out": null,
+      "test_backend": null,
+      "test_execution": null,
+      "fork_count": null,
+      "source_changed": null,
+      "source_inputs_sha256": null,
+      "artifacts": null
+    }
+  ],
+  "findings": [
+    "213项无失败/错误/跳过。历史预检用自己的历史布局夹具，正式分发负例使用当前生产模块路径。",
+    "独立多模块重建和最终封装驱动已替换硬编码单JAR/旧版本；尚未据单测授予真实交付资格。"
+  ],
+  "limits": [
+    "只裁定列出的限定来源和范围，不授予完整T18验收；原始成功、失败、源码、JAR及XML本地保留。"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "verified_task_ids": [],
+  "scope": "SPI2/共享容量首轮双JDK各146项，均1失败、0错误；不通过",
+  "validations": [
+    {
+      "original_report": "<local-workspace>/merak-archives/control-mailbox-20261208/shared-control-capacity-adjacent-17/report.json",
+      "report_sha256": "1d15c0462f2fea4a78f2384fdc1862777ee00b95dc7d6d1d084cf4443ce31327",
+      "success": false,
+      "tests": {
+        "tests": 146,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "5a53b8eb3eb2d7e7ac12f3740d2fa78e509dadefa28e04191d394821b11d03e2",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "11ddf391219f3db9bdf5e5eea03238f102bf47937ce0690da44635d0ee7d352d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "20de6fbc183a7319b97c3a1bfd7328d3321c11a2e8298cd2069760690c733a9e",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "6330426b088a4f1635ab934c0774f033402337a6529ce3afa40c5983478e81b9",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "4a6403e83eb871557249227250fd5a4ac35945921b4aaf6714600878b74ab6d9"
+      }
+    },
+    {
+      "original_report": "<local-workspace>/merak-archives/control-mailbox-20261208/shared-control-capacity-adjacent-21/report.json",
+      "report_sha256": "432635a15523635069c1ef9c54a423af1f3fbc8531b335dc22c1f0e9aa640095",
+      "success": false,
+      "tests": {
+        "tests": 146,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "4cb7af3a6f00de5e632373b8046903f840633c4b251fee31b8822c3bdd8d3999",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "5a53b8eb3eb2d7e7ac12f3740d2fa78e509dadefa28e04191d394821b11d03e2",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "dd3c9667fa9f82e0b73b8ea5bf615abaa87f70ac781c5dfd838abafd5f28beb1",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "36a208e37373b1634d00f73d551795f89845890ee10574aef77d1462a4217d0d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "6330426b088a4f1635ab934c0774f033402337a6529ce3afa40c5983478e81b9",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "70598ba741aa67ab380b7118ddb3d82f46af261221516eab49d277d7df462035"
+      }
+    }
+  ],
+  "findings": [
+    "唯一失败为CellBackendContractTest仍构造SPI1预期描述，实际Provider正式SPI2；旧描述断言已迁移为2，原版本/冻结/非法描述限制保持。",
+    "五个新增共享额度用例通过，但本批整体失败，不能作为完整容量切片验收。",
+    "随后加入EXECUTOR并共用同一承载合同；不同JDK/后端的扩大验证另立候选。"
+  ],
+  "limits": [
+    "限定切片不代表完整新候选、六组合、性能或交付已经通过；原件成功和失败均保留。"
+  ]
+}

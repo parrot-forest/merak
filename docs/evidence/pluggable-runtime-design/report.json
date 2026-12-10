@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-07T10:25:37.464143+00:00",
+  "success": true,
+  "scope": "仅验收中文技术方案、收益分析、执行计划及新增24项任务跟踪；不验收任何新运行时实现或性能收益。",
+  "verified_task_ids": [
+    "T18-01"
+  ],
+  "total_tasks": 203,
+  "implementation_tasks_not_started": 23,
+  "implementation_remaining_person_days": [
+    45,
+    75
+  ],
+  "checks": [
+    {
+      "name": "task_titles_and_status",
+      "passed": true
+    },
+    {
+      "name": "implementation_task_details",
+      "passed": true
+    },
+    {
+      "name": "requirements_mapping_11",
+      "passed": true
+    },
+    {
+      "name": "acyclic_dependencies",
+      "passed": true
+    },
+    {
+      "name": "document_links",
+      "passed": true
+    },
+    {
+      "name": "source_bindings",
+      "passed": true
+    },
+    {
+      "name": "delivery_text_scan",
+      "passed": true
+    },
+    {
+      "name": "追踪工具自测21项",
+      "passed": true,
+      "report": "tracker-selftest.json",
+      "sha256": "3a49f86fe989e947f97f1d59b4f631c70f8ed1f31fb5aa65be83cf5dc7a49bd2"
+    }
+  ],
+  "documents": {
+    "docs/PLUGGABLE-RUNTIME-DESIGN.md": "384c194a49abc840e5bca9de84b1197f981a9d4617780a828772338bececefb4",
+    "docs/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md": "cae7c7273fd9f2cd15671ea293b62eaf821ed7f746d1bbc47707354e8e87a820"
+  },
+  "source_facts": {
+    "akka_files": [
+      "src/main/java/merak/internal/ActorRuntime.java",
+      "src/main/java/merak/internal/ExecutionActors.java"
+    ],
+    "line_counts": {
+      "src/main/java/merak/internal/ActorRuntime.java": 1367,
+      "src/main/java/merak/internal/ExecutionActors.java": 9170
+    }
+  },
+  "source_inputs": {
+    "src/main/java/merak/MerakEngine.java": "954f32b6ab6d8291955f19fe8a157f1a704912c3648e91f5986423705e18956e",
+    "src/main/java/merak/MerakConfigurator.java": "e5dfd3c8dc2b5d02a11dcd6de9b916dbe680c764698f776ced47159880733a42",
+    "src/main/java/merak/api/MerakJob.java": "b20c830152859f15ac6a2508c4d79711a07e5b0d05bdff1b3a2f6ee57c684477",
+    "src/main/java/merak/internal/ExecutionCoordinator.java": "d698600f3de722f9763abee1b5de3f88e15cb633f4022581b5ecc7df7fcb2130",
+    "src/main/java/merak/internal/ActorRuntime.java": "d8a0b61a01a2a8ec8e68349a2d6465d5aaa3a8417ec0cb3c1557323ccc553ba5",
+    "src/main/java/merak/internal/ExecutionActors.java": "a756837240e89c6b1e860ee428d3ef33eb6e37ed76c6a99a87a830d334aa6319"
+  },
+  "limitations": [
+    "没有修改生产Java代码或实现新后端。",
+    "没有在本轮重跑核心回归或压力测试，历史压力与失败结论保留。",
+    "性能门槛是后续验收目标，不是本轮结果。",
+    "独立执行器、虚拟执行配置统一装配及双向跨后端恢复均待实施。"
+  ]
+}

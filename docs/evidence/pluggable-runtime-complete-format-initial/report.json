@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "verified_task_ids": [],
+  "scope": "新格式首次完整尝试，已因确定性测试字段假设失败结束，未完成整个套件。",
+  "validations": [
+    {
+      "batch": "complete-format-17",
+      "success": false,
+      "tests": {
+        "tests": 165,
+        "failures": 1,
+        "errors": 4,
+        "skipped": 0
+      },
+      "exit_code": 143,
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "9867cb64149a5d7a7489bb7e3d4a8bfa9f1c49003de71547d915b602cd6f4b22",
+      "source_inputs_sha256": "b5593aa515fbc8678bf674e3ef72a2c4eaf98771642985ade7ed4eb256f9e2f5",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "ec2c46a25d94a7a6e0f8ebe85e9c00e9e9ab5602521046cb6aebd0100d0f49cf",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "1d6675cfa55b23db4860c7e8c020894b8dffeec2d2d4f728a621447e0543a26a",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7ec44b0bc169fc1c2a4d8c31a3ae9190466c0628af46ef41e5328be9f2b0e5bb",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "1d1609f9beffc71c79c56123969a8884a6c7a40bca99d1add099df5a390c27b9",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "251669db6ff8f7a01ba397eaf22cf96edb99a255ab45f691a80e0f32364d4e81",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "77429b1c11070752d034765c4aeaebc69833302b473b9f93144584a81f5c465a"
+      }
+    },
+    {
+      "batch": "complete-format-21",
+      "success": false,
+      "tests": {
+        "tests": 165,
+        "failures": 1,
+        "errors": 4,
+        "skipped": 0
+      },
+      "exit_code": 143,
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "5a865de286c0a21407085c9101bcba00f014345ff9d51b2734d16a65b0eec7b0",
+      "source_inputs_sha256": "2b473855b88c11b89e9e5cd2b790caf9b99e339f56817679a9d3d438d83e3305",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "02fc9d22971b1ab4aa37b748b50fbdae7a211eac5d6a4e521a84aae5f1fc51ef",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "1d6675cfa55b23db4860c7e8c020894b8dffeec2d2d4f728a621447e0543a26a",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "f3f30b5c7b04a16d3eab17052b2e5ecdedfdeb1c151c2ab1cebe2d0e68a9f9d8",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "64a362222933dbfd6c72a5c9ff87e075479093c4c555780787acea5b152a54f1",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "251669db6ff8f7a01ba397eaf22cf96edb99a255ab45f691a80e0f32364d4e81",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "ed8817be4dce81f92de39731ca1c7c3ac3f13a1ab9480fe16889514dac07e613"
+      }
+    }
+  ],
+  "incomplete": true,
+  "diagnosis": "TaskStateRuntimeTest仍把字段存在当作有状态提交；新格式显式空字段导致初始存储即被测试闸门阻塞。修正为状态条目非空，不改生产提交屏障，另批复验。"
+}

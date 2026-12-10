@@ -1,0 +1,47 @@
+{
+  "success": true,
+  "counts": {
+    "tests": 61,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reports": [
+    {
+      "name": "merak.external.CallOptionsTest",
+      "sha256": "40383c5e18c68836c0f2cf3116b419d7b440e6d2da75e88139d259ea896838f3"
+    },
+    {
+      "name": "merak.external.virtual.VirtualDispatcherTest",
+      "sha256": "b5d27460950b8072a4f8b4b49ba95529cd487b18e81b5d75ddc2c22be820ff48"
+    },
+    {
+      "name": "merak.external.executor.DispatcherTest",
+      "sha256": "d4f0846012d6d41eb30c6390dd12205b3a8f2800679a792833a09dba313e602d"
+    },
+    {
+      "name": "merak.model.GatewayBridgeTest",
+      "sha256": "55b0232e57838b508c06a5ef160a02f047966b15f23d6e297ebf03993e141cac"
+    },
+    {
+      "name": "merak.model.ProtocolTest",
+      "sha256": "5c91d2b15dc7ffd2db2e34f1fc8d017c1d355371413279ee3b840edb2f364e35"
+    },
+    {
+      "name": "merak.adapter.spring.SpringGatewayTest",
+      "sha256": "02833a967ba18de078ca57df0c23b44ca5651552b234597c2754d6fd0b270453"
+    },
+    {
+      "name": "example.AdapterConsumerTest",
+      "sha256": "a7038ede483f8f91b03e143aac933bed2b13452cc3456d9c7ffe5fab85c7237f"
+    },
+    {
+      "name": "merak.adapter.langchain.LangChainGatewayTest",
+      "sha256": "a8d481b7d9270888ccfc5d53f8d406ba7393fa37ec0de7acd3980ab7ec7ef29b"
+    },
+    {
+      "name": "merak.adapter.agentscope.AgentScopeGatewayTest",
+      "sha256": "f8ba28af0764f78f73219fda13e2a4f697457e1eddcd7ab01ef3ac34363d0522"
+    }
+  ]
+}

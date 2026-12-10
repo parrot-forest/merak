@@ -44,7 +44,8 @@ class DurableEvolutionTransactionConsumerTest {
                 reference,
                 ConfigurationSchema.anyObject(),
                 TaskDescriptor.Effect.PURE,
-                TaskDescriptor.Recovery.REPLAY_SAFE);
+                TaskDescriptor.Recovery.REPLAY_SAFE,
+                merak.graph.TaskDescriptor.StopContract.NONE);
     }
 
     private static WaitSnapshot waiting(JobHandle handle) {
@@ -366,7 +367,11 @@ class DurableEvolutionTransactionConsumerTest {
                                                                 List.of(
                                                                         first.asMap(),
                                                                         second.asMap())))),
-                                        Values.empty()))
+                                        Values.empty(),
+                                        null,
+                                        null,
+                                        merak.api.GraphEvolutionRequest.FailurePolicy.FAIL_NODE,
+                                        null))
                         .withAdmissionDeadline(java.time.Instant.now().plusSeconds(30));
         var policy =
                 GraphEvolutionPolicy.builder(tasks, "consumer.transaction.handlers")
@@ -430,7 +435,11 @@ class DurableEvolutionTransactionConsumerTest {
                             128,
                             Duration.ofSeconds(boundary == Boundary.LATE_WRITE ? 2 : 10));
             try (var engine =
-                    MerakEngine.createAndStart(config, new ExtensionRegistry(), options)) {
+                    MerakEngine.createAndStart(
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(options)
+                                    .build())) {
                 var handle =
                         await(
                                 engine.submitDurable(
@@ -516,9 +525,10 @@ class DurableEvolutionTransactionConsumerTest {
             for (int takeover = 0; takeover < 2; takeover++)
                 try (var engine =
                         MerakEngine.createAndStart(
-                                config,
-                                new ExtensionRegistry(),
-                                DurabilityOptions.using(store, graphs))) {
+                                config.toBuilder()
+                                        .extensions(new ExtensionRegistry())
+                                        .durability(DurabilityOptions.using(store, graphs))
+                                        .build())) {
                     var handle = await(engine.resume(id));
                     var wait = waiting(handle);
                     var row = handle.graphEvolutions(1, 10000).operations().get(0);
@@ -572,7 +582,7 @@ class DurableEvolutionTransactionConsumerTest {
                                         .status());
                         var result = await(handle.completion());
                         assertTrue(result.isSucceed(), () -> String.valueOf(result.cause()));
-                        assertEquals(42, result.getInteger("answer").get());
+                        assertEquals(42, result.result().get("answer", Integer.class).get());
                         assertEquals(2, factories.get());
                         assertEquals(1, tails.get());
                         assertEquals(

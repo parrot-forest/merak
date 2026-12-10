@@ -1,0 +1,2362 @@
+{
+  "success": false,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "created_at": "2026-12-09T23:57:32.488902+00:00",
+  "scope": "全部实际分发Markdown（含ADR与分析索引）的逐文件当前/历史职责、退役API引用、可执行工具链接、随包文档链接和冻结代码块审计；不自动关闭T18-24。",
+  "documents": [
+    {
+      "path": "DEPENDENCIES.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "3b7f87cbd0ef96c07039bb1c6e8571b2a06df921c6b1d054f016c50fcd4c1245"
+    },
+    {
+      "path": "EXECUTION-PLAN.md",
+      "role": "tracking_or_execution_plan",
+      "sha256": "eba1ecc59c1db972a4bbfdf98951542b6ff584512f3d85561d1c3ba8adfdbb3c"
+    },
+    {
+      "path": "MIGRATION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "6ab455901c1e5173941f270f9c43d8b3b913957774b50f98935c9153d6946b84"
+    },
+    {
+      "path": "README.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "8a9a19a651aaba7e99e2c7c32d145bfcff652111edc2d14d06b78c1d29ccb6bc"
+    },
+    {
+      "path": "RELEASE-NOTES.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "a238e1abc645b04f1dda2ce9afd1e034420a80ebb2f1ab28d361aed26b6ac144"
+    },
+    {
+      "path": "TESTING.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "a30d6833da85613fc7e9fa0cb0a75f3c35f6f0475e279679dcabbfc2a2ddb071"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "role": "historical_evidence",
+      "sha256": "05019ce91206ba9558efac2a67e4b11e1e4eeb7389df6d8de7418bb8099bd0a9"
+    },
+    {
+      "path": "adapters/README.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "045ce90debdf947988c8387b3459923a200ad73194ab88a2aa627cbc73ce89db"
+    },
+    {
+      "path": "docs/AGENT-GRAPH-TOOLS.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "f3f93fb886d0968aeeb3355fc447954179c87bcec7b0a068af99bca141e45b8c"
+    },
+    {
+      "path": "docs/AGENT-RUNTIME-DESIGN.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "54b7fd1d6d28c7c73e60de30178be5ddfe9678738269eaeb65bf30a3ef63cfcc"
+    },
+    {
+      "path": "docs/API-CONTRACT.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "1f5f09d3f94740e07e3f4d8462ff6c654c323900b38ad837a3e68964ad1ff5ca"
+    },
+    {
+      "path": "docs/ASYNC-TASKS.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "59334a622f468a7586eb0c511d83d1c52b58fb1c4ec2f2ee093383fec629b9f9"
+    },
+    {
+      "path": "docs/BRANCHES-AND-JOINS.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "b70585ad382ed8a8c8e70653cc0a2845e95bd9cfb116b174077435e5cee88105"
+    },
+    {
+      "path": "docs/CHECKPOINTS.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "256510e5e93bc209043b760578fe753cd4b5e5f375017b2f1480a7c10a560381"
+    },
+    {
+      "path": "docs/COMPILATION-COSTS.md",
+      "role": "historical_evidence",
+      "sha256": "166eddd5634f089b9a9e5184fa1d1727830d5d85f0c32444e8ceef531eb7f10b"
+    },
+    {
+      "path": "docs/CONTROL-MESSAGE-RESERVATIONS.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "8c394705c01c6f5703952aa8ab6adfcc8201ef0a8dab6befa4ec52f07387ae03"
+    },
+    {
+      "path": "docs/CURRENT-ARCHITECTURE.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "cab614e9a51bc3f31000e10ad8338b5026b6e53763601152a84205482b9fe101"
+    },
+    {
+      "path": "docs/CURRENT-CAPABILITIES.md",
+      "role": "historical_evidence",
+      "sha256": "17b64cedfef280ef54d3e113f66567c148377789dd0e26c226d765dc61b72e0f"
+    },
+    {
+      "path": "docs/CURRENT-OPTIMIZATION-REPORT.md",
+      "role": "historical_evidence",
+      "sha256": "8d8df3d9316c8b75e44f7f7e8955a31b8480787d86de37ba6b30518df263f752"
+    },
+    {
+      "path": "docs/DELIVERY.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "73589dcd29c2d5ba7f69747e998d9fc04fbb334f528935680185bc947f41aad0"
+    },
+    {
+      "path": "docs/DURABLE-CRASH-TESTS.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "1f19e060c17559fb3bfdf3ae8be6ebada5ce4c6d3fd1c545908aece170cedb8c"
+    },
+    {
+      "path": "docs/DURABLE-RUNTIME.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "4fa42e3694e3ae4d03ced8509fca4dd0ff11c9dde6891560d1c2e5032648d49f"
+    },
+    {
+      "path": "docs/EXECUTION-PLAN.md",
+      "role": "tracking_or_execution_plan",
+      "sha256": "c602ec4376b4f8a2e81a93f412b015ae1576a8b5fb659b21b3d4ac071dc48571"
+    },
+    {
+      "path": "docs/EXECUTION-PROFILES.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "525ecf594f3f47228711ac47e752d4e350036db0cdb4eeaaeb7e927ebe095296"
+    },
+    {
+      "path": "docs/EXECUTION-STOP-FENCING-DESIGN.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "0b8cf8673223765f9a3ab7c690d95dcfef54d3e3a511f777ae485b6b5306e0a7"
+    },
+    {
+      "path": "docs/EXTENSION-REGISTRY.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "7f25f3df2f836f027b4d82625e6c9ea99302edef9f542d955deb2b91da804805"
+    },
+    {
+      "path": "docs/EXTERNAL-ADAPTERS-DESIGN.md",
+      "role": "historical_evidence",
+      "sha256": "668369337e59b48833b08a9a26a03aea43da3256ea8c1b62f15e71eac21427db"
+    },
+    {
+      "path": "docs/EXTERNAL-ADAPTERS-EXECUTION-PLAN.md",
+      "role": "historical_evidence",
+      "sha256": "d8cd0382358efe470c38004a3e0699e754bbbf76ed0fdaf48940ba8c9a1a856c"
+    },
+    {
+      "path": "docs/EXTERNAL-ADAPTERS-VERIFICATION.md",
+      "role": "historical_evidence",
+      "sha256": "1f7572636b2ffd75d4ed49b94199d758348ecd615010b1647728a26c846c6d12"
+    },
+    {
+      "path": "docs/EXTERNAL-THREAD-COMPARISON.md",
+      "role": "historical_evidence",
+      "sha256": "17fdcc2e0ff2f5a7d6f41b6a8a08a5e117899f5a40117ec2fea559e5e604b319"
+    },
+    {
+      "path": "docs/FAN-OUT.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "b9fcf62b8cbc58f5a16ee432cef647c56fe2895a66b5583f1c6bcfb8582dcb0b"
+    },
+    {
+      "path": "docs/GRAPH-BINDINGS.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "c946eb4ab017ce3717e041c446b7e128c45f9c1a922345a978516aefba5ad14b"
+    },
+    {
+      "path": "docs/GRAPH-EVOLUTION-BUDGET.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "a6fea9a5267df1a588f9a83a23a93489ecb7e74d4eab01969ab98b39329d502b"
+    },
+    {
+      "path": "docs/GRAPH-EVOLUTION-CONTINUATION.md",
+      "role": "historical_evidence",
+      "sha256": "8e8e5b74c8bf0fda1f9077853a72c56b8d5c6e3e4dc2e001199697d505f8b13a"
+    },
+    {
+      "path": "docs/GRAPH-EVOLUTION-OBSERVABILITY.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "3679b1640c1a122bdb609e42dc890ce055e6db452095c4bfb7b3711874a3ef4c"
+    },
+    {
+      "path": "docs/GRAPH-PLAN.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "b3b24ada05c4ef55002af92b4ca23fd77f0fa054044226aa26ee00c9a332e9ae"
+    },
+    {
+      "path": "docs/GRAPH-PUBLICATION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "28035594c2ec77c4318253c1fd71e50b2a03139e9ee30eec6db1c1988437e064"
+    },
+    {
+      "path": "docs/JAVA-FORMATTING-PLAN.md",
+      "role": "historical_evidence",
+      "sha256": "a884875b1a51b950638c862057572545c23b915c24ea32d47197cf9012b67c32"
+    },
+    {
+      "path": "docs/JAVA-FORMATTING-VERIFICATION.md",
+      "role": "historical_evidence",
+      "sha256": "411785f08f1b6038f2b1ac78f53bc4b426c5c390a4a412622b7fa805e6442048"
+    },
+    {
+      "path": "docs/LOAD-PERFORMANCE-EXECUTION-PLAN.md",
+      "role": "historical_evidence",
+      "sha256": "db5afe67dd1cc264f1c8ef9c04bcb90ee11496fa1184fdb10c241b5d8e6b61f0"
+    },
+    {
+      "path": "docs/LOAD-PERFORMANCE-RESULTS.md",
+      "role": "historical_evidence",
+      "sha256": "9f1bf049abfc797bdaa1383b9780abadd6c31dcf65e8470813f69993962912d9"
+    },
+    {
+      "path": "docs/LOOPS.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "1dd3d29256f18e7539f591cddc13476fbf69b95882cee6e7b449d98f034c84c9"
+    },
+    {
+      "path": "docs/LOW-LEVEL-MIGRATION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "e419f45f0284dd6e991d0e58a2d9a2b2b7c5bc7443bf2a6f227cb3cfe73ed194"
+    },
+    {
+      "path": "docs/MODULE-PATH.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "2e581df1eef438ad835e141649a926ace1b13180c751fa36ede14fce2d358811"
+    },
+    {
+      "path": "docs/NODE-EXECUTION-POLICY.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "724cda06a76b8b11d7a4590987789c8cb8eb1da19a9b73909095e107de3313ef"
+    },
+    {
+      "path": "docs/NOVELIST-EXECUTION-PLAN.md",
+      "role": "historical_evidence",
+      "sha256": "5092123ad4f2fd9f3eebecd799ca4b42e4b4464668c48bddccdff295c06456f1"
+    },
+    {
+      "path": "docs/NOVELIST-PERFORMANCE-ANALYSIS.md",
+      "role": "historical_evidence",
+      "sha256": "b8c8fdc376119e2ab793977796d9c5e020441a78ccf91593ab4e947ae348aaa3"
+    },
+    {
+      "path": "docs/NOVELIST-VERIFICATION.md",
+      "role": "historical_evidence",
+      "sha256": "359d6d92ac45831acb3df985bd13e54e5bcb4e2afcfd8fe6b32794f9084c4862"
+    },
+    {
+      "path": "docs/OBSERVABILITY.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "67380f9369637d6b0c621da4500ad1e6e62597f2717accfce514afba06a37a6b"
+    },
+    {
+      "path": "docs/OBSERVATION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "c82546eb19b250c188e90df83679e3c716491e6ce27effabdb504ded4d460364"
+    },
+    {
+      "path": "docs/PERFORMANCE-BASELINE.md",
+      "role": "historical_evidence",
+      "sha256": "8f9d97fa14e8b6b9f63dd76a9e59e03dea1146a5041fec5c89ff0e407928d0e4"
+    },
+    {
+      "path": "docs/PHASE-EXIT-AUDIT.md",
+      "role": "historical_evidence",
+      "sha256": "42d9f41cc6c7726e08676ffe65a7c05e8fe5c8a0eb67a420e7682ad05c99fe98"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-DESIGN.md",
+      "role": "frozen_design_reference",
+      "sha256": "6a395334a606928d222e5aeb40f9ed3448d051e051b782a672233ae60d1f2d04"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md",
+      "role": "tracking_or_execution_plan",
+      "sha256": "8155290a3a302ec2c4b0308ebcebc6dbc42bd813293b32e5a857f950ad25c15e"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "e3de89912e61bd67616a3f78549fc2b15fe35ccfa56b56992d6176069ff5d75e"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-PERFORMANCE-REPORT.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "0c7b1ef31ec1095980fbd0c5f84b3dcb740110f7952601445bc95ee75585237d"
+    },
+    {
+      "path": "docs/RUN-RETENTION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "e91891ba7da3573e5365b0a063e4ea186f7ad0b6d13e9c116932002d73557ce4"
+    },
+    {
+      "path": "docs/RUN-STORE.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "8943323f92b805ef5f2065657fa9f17ff8955b66e91764a839fb0a68d758998f"
+    },
+    {
+      "path": "docs/RUNTIME-COORDINATION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "e925efd231ddec6850ecaa6a995dcb88b118dfcb26481b9926df8063699226dc"
+    },
+    {
+      "path": "docs/RUNTIME-EXPERIMENT-PROTOCOL.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "06d9e39181588ba87212380e0d6bfa8bd65c0b53084b701e51efbb58f6f328b1"
+    },
+    {
+      "path": "docs/RUNTIME-FINAL-ACCEPTANCE.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "d679df93ba0b3c878d7f96aa26b5080e5c4045db452181a9e3e2c1eeac7db2b8"
+    },
+    {
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-ACCEPTANCE.md",
+      "role": "historical_evidence",
+      "sha256": "daef58fffc0c6331c7e8e6e79d777abac41a81f600459e4476f714affc31ebc7"
+    },
+    {
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-DESIGN.md",
+      "role": "frozen_design_reference",
+      "sha256": "1b4d63a9a021275df878a2bb3e2aec70f7993643f8d9f674a1258c63ab1d5ce3"
+    },
+    {
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-IMPLEMENTATION.md",
+      "role": "historical_evidence",
+      "sha256": "2bc40b42ea052d70bc365f7106ee0e253004431ee435e099f556a37a7de54013"
+    },
+    {
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "978d986c2e2db67705b6143f6d0955821213c90a62ffcaff76ff10b75ea92123"
+    },
+    {
+      "path": "docs/RUNTIME-KERNEL-REVIEW.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "c04f0222846e443f71efeeca8ba7a06ea29da506c3d4c29e21fd6ea3fac425ec"
+    },
+    {
+      "path": "docs/RUNTIME-QUALIFICATION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "90eec734f4155afbbed23ca134d5c39cb7abb5ce075009ec97d220f1491cb03f"
+    },
+    {
+      "path": "docs/RUNTIME-TIMEOUT-INVESTIGATION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "c969ffc23d2715be21faeebb9803265bbb434b0a9e72d91d3e344ab52c8c3163"
+    },
+    {
+      "path": "docs/SDK-STOP-RECOVERY.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "4446af1c469aa1fb317d0b90471c4dff99c02d0cd3d57806baf42455a9c2b4fc"
+    },
+    {
+      "path": "docs/SOURCE-EXIT-AUDIT.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "6d04215432896d3e78d252ced3ffc861af10fc4adc3f1b77c5ad884cab6cc0bc"
+    },
+    {
+      "path": "docs/STRATEGY-METADATA.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "7d9e6a0aa2bb89c639cb2cf54285961ac30b6ba63cd651c04530d819ac4103b3"
+    },
+    {
+      "path": "docs/STRATEGY-TASK-MIGRATION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "1b1bb8ca8c2bf53571578c314bdb021bcfb60ef0fcfce851cf51e429a7c3810c"
+    },
+    {
+      "path": "docs/TASK-COMPOSITION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "00b751218c04a34883d44d56a28889c73071d750554a0975b0968183fc91464a"
+    },
+    {
+      "path": "docs/TASK-REGISTRY.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "7142f8d8b27a9822f0d1a7155a60c83d92edbcf370dc1525f778428519f9148b"
+    },
+    {
+      "path": "docs/TASK-STATE.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "79aa8ebd6c9620881be3fe8c4519a078718ea6d38772866bf7258a3c11cdd5b4"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "role": "tracking_or_execution_plan",
+      "sha256": "f849b8fa42e6b2573d11971c26c2d301838275f67173d27d6f79ad0a13d2946f"
+    },
+    {
+      "path": "docs/TERMINAL-TASK-STATE.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "2af10637ae0a9643d61b335ae12e65b36a344c2f9a07b34e27b220e111df0d4d"
+    },
+    {
+      "path": "docs/TODO-MASTER.md",
+      "role": "tracking_or_execution_plan",
+      "sha256": "40e7ca1715fd4fd05ac5f77373d392f5004126ffb75dd77d98981bf1f88863cb"
+    },
+    {
+      "path": "docs/TOPOLOGY-CPU-INVESTIGATION.md",
+      "role": "historical_evidence",
+      "sha256": "92ee6d8a18fb0f46588187d3cd8911985f849db777e4b2b700ad5687f6790cda"
+    },
+    {
+      "path": "docs/TRACKING-VERIFICATION.md",
+      "role": "historical_evidence",
+      "sha256": "8c241a4d71028935722d461f76b1c367d65f1fe63a76c6f48fd011bcb6e9642f"
+    },
+    {
+      "path": "docs/UNIFIED-RUNTIME-API.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "10fecbd1e78a3290bc449cd5660c2ce0b7434af7860d2e2527b3f014ae8609a5"
+    },
+    {
+      "path": "docs/VERIFICATION-CORRECTIONS.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "dc57d1b66b124ab695369061656ff6d151689d95a90a20303164558a5e8a98c4"
+    },
+    {
+      "path": "docs/adr/001-unified-runtime-contracts.md",
+      "role": "current_architecture_decision",
+      "sha256": "1c05f12c47e6493b4595c1e07718b9e06f26f7dd19f42aea38880b3da5e4a3b5"
+    },
+    {
+      "path": "docs/adr/002-terminal-result.md",
+      "role": "current_architecture_decision",
+      "sha256": "9b78e1d0d7efa8d40d8e759b7c5eb3494ebe37f974550bfeac99319a61380aa7"
+    },
+    {
+      "path": "docs/adr/003-graph-plan-and-generation.md",
+      "role": "current_architecture_decision",
+      "sha256": "a05eb8a93a8f691361a35d95d269db45ac5694b3d67ecd500c49545f43304baa"
+    },
+    {
+      "path": "docs/adr/004-versioned-task-contracts.md",
+      "role": "current_architecture_decision",
+      "sha256": "a820676c4867085ba84c278118051b229ce44508fff212ca7d8c042d3fab8045"
+    },
+    {
+      "path": "docs/adr/005-graph-value-bindings.md",
+      "role": "current_architecture_decision",
+      "sha256": "2062e33b16349694ddf1c3bf4c1a50e647ab40396a5e76e9c87cf4ec12773553"
+    },
+    {
+      "path": "docs/adr/006-instance-compilation-extensions.md",
+      "role": "current_architecture_decision",
+      "sha256": "5536c829462930a37105dc9fd2cf8e479fbe7d3e998dd8682dbc94daada1aa98"
+    },
+    {
+      "path": "docs/adr/007-published-graph-identity.md",
+      "role": "current_architecture_decision",
+      "sha256": "54c8ee050fde2b58038f05ed496cb39c4be6b74b76417626b8fd15b423bef312"
+    },
+    {
+      "path": "docs/adr/008-strategy-pipeline-declarations.md",
+      "role": "current_architecture_decision",
+      "sha256": "2ef97b40f4ab3a07ecd0d4135598354102a40bd148c9c99f44a4175cead5d251"
+    },
+    {
+      "path": "docs/adr/009-optional-jdbc-run-store.md",
+      "role": "current_architecture_decision",
+      "sha256": "413034d63d8a6a1b62f43b88c8a084c6dbb1102e386122c7b088179b663ac9ca"
+    },
+    {
+      "path": "docs/analysis/RUNTIME-GRAPH-EVOLUTION-INDEX.md",
+      "role": "historical_evidence",
+      "sha256": "b9dcd28df7cb1d9563585464f8446a515a003d42547aa55525c414f9ddc08729"
+    },
+    {
+      "path": "examples/novelist/README.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "7974aaef3d4675a847491b5cff772144f171ab96f961ff6561e9e37603e593a7"
+    }
+  ],
+  "retired_references": [
+    {
+      "path": "MIGRATION.md",
+      "line": 74,
+      "line_sha256": "8c0ca11c9ee1568f97ab5caa869c8e5775de8de36bf8bc1523c31c3f89efea99",
+      "disposition": "unresolved-current-reference"
+    },
+    {
+      "path": "docs/BRANCHES-AND-JOINS.md",
+      "line": 146,
+      "line_sha256": "18a8da87e758463102f70ccab9d262f7075af647dd42b0f36ade1ca32b15d264",
+      "disposition": "explicit-retired-contract-mapping"
+    },
+    {
+      "path": "docs/COMPILATION-COSTS.md",
+      "line": 8,
+      "line_sha256": "cf3b927561f688d17983b639b68e119b1868db1edbe3019bfc9c254d1d04cfbe",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/CURRENT-CAPABILITIES.md",
+      "line": 27,
+      "line_sha256": "cf7a5644b0a2ab91450c85ca8d36e80594f873546b517650221a6b9bdd920809",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/CURRENT-CAPABILITIES.md",
+      "line": 29,
+      "line_sha256": "d221affd2b88ef0ab7c8adb869a7dedfe38ab3762fa678650ff477eafcb3fed8",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/CURRENT-CAPABILITIES.md",
+      "line": 39,
+      "line_sha256": "ae5b06f4f503b74007f747e7d4e0c5217e269063ca9267c9caa92accc0e2feef",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/EXECUTION-PLAN.md",
+      "line": 344,
+      "line_sha256": "4aca822dd76aaa89f9e8f88db42b7c5e65c8fe0c733200a5c06c5575ae1c52b9",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/EXECUTION-PLAN.md",
+      "line": 554,
+      "line_sha256": "c4a2e98fe1eda19536f8b633fa5fb958cd4622487128d3b343f786a1e11e91ab",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/EXECUTION-PLAN.md",
+      "line": 603,
+      "line_sha256": "3118457246fdc3dfa34bea728f889fedf10334feb2c25a10ac44afacd02489dc",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/EXECUTION-PLAN.md",
+      "line": 620,
+      "line_sha256": "57ca2b63fcc8e297df44015e090969af38405bd94f80aeeb3a9db3b4ce5ca4df",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/EXECUTION-PLAN.md",
+      "line": 675,
+      "line_sha256": "37b1e73cecce7921ff9c3e16f60f2dcc584db21aa9ac701a8f011647630bfae7",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/EXECUTION-PLAN.md",
+      "line": 813,
+      "line_sha256": "5a957424ed45a17bac23fa683184155e8864c8cdf5af5bc95b392639fad09eae",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/EXECUTION-PLAN.md",
+      "line": 874,
+      "line_sha256": "25a7cdb923dba39306920edb0729e8df497aa368409ea7d4396bc38aba06ef6e",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/EXECUTION-PLAN.md",
+      "line": 1006,
+      "line_sha256": "85e7d3d50ddb1cfdda6b1ba0c1799a1de6e48e9e25081800486b17780d967787",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/EXECUTION-PLAN.md",
+      "line": 1074,
+      "line_sha256": "e3fba1d3e56c3d705f7b3dac8f80b82c8a31d5c6f3906fab3aa267319e2270eb",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/EXECUTION-PLAN.md",
+      "line": 2596,
+      "line_sha256": "5ea55ce9a88b6409e8c43e539bcfcb406d54c7587652e804b67072e6a881446b",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/EXECUTION-PLAN.md",
+      "line": 2980,
+      "line_sha256": "e1bf9c456b6e7eb463098201a13d03f99088ee0ab41c581496da3824c4cfdf74",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/EXECUTION-PLAN.md",
+      "line": 3015,
+      "line_sha256": "08c4c73b6d2c9861ba8cf3adddb56ada6b9be10902afb85e0411ab6722c110ac",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/GRAPH-EVOLUTION-CONTINUATION.md",
+      "line": 64,
+      "line_sha256": "5151e6f92bc7153235b04d76121c1ece951f2287ebc73ca25237b26af6305b6e",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/GRAPH-EVOLUTION-CONTINUATION.md",
+      "line": 121,
+      "line_sha256": "1ca1c04cbaf372aae0b02577e2b7523431b397c0a9c1272a96affcc4797c3f6a",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/GRAPH-EVOLUTION-CONTINUATION.md",
+      "line": 219,
+      "line_sha256": "77f205a2a83b4ccc89c153510962bfc240689a3d3d55ec5b0c87552c8b1f8379",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/GRAPH-EVOLUTION-CONTINUATION.md",
+      "line": 287,
+      "line_sha256": "a2bbb4d4521b621bcfabd72e99cff742f73a54784672fd2ece1b842ea3fedbfb",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/LOAD-PERFORMANCE-RESULTS.md",
+      "line": 84,
+      "line_sha256": "7bef98a3a8a001faed28c52d9d93fb3bde45b1260bceb60c5639bb870c174624",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/LOW-LEVEL-MIGRATION.md",
+      "line": 15,
+      "line_sha256": "08e3f502ec272a493478c92ca17de8b5ff4a811c93dc9531aff2ba25774619b3",
+      "disposition": "explicit-retired-contract-mapping"
+    },
+    {
+      "path": "docs/LOW-LEVEL-MIGRATION.md",
+      "line": 18,
+      "line_sha256": "6a331ae5a852e01374c189de16fc8b3923af99f6db0f1e5066993de458b20fad",
+      "disposition": "explicit-retired-contract-mapping"
+    },
+    {
+      "path": "docs/PHASE-EXIT-AUDIT.md",
+      "line": 57,
+      "line_sha256": "3962c861429046640ce2b9a2c07c146d4faebd176128b2fdea7343c590b14c44",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/PHASE-EXIT-AUDIT.md",
+      "line": 58,
+      "line_sha256": "46765727a67aea1a0ecfe9c7d1f6b7d595703fa041beb7a705c47b4b500d4acd",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/PHASE-EXIT-AUDIT.md",
+      "line": 88,
+      "line_sha256": "bae7ec666ae8082e1665a6842a0f6f4dc3d23a588d859a94981a39d042e66337",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/PHASE-EXIT-AUDIT.md",
+      "line": 166,
+      "line_sha256": "5ca675245195d85b967667c23295f8884f86dcd6e83c76a168da1424a876d9ef",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/PHASE-EXIT-AUDIT.md",
+      "line": 190,
+      "line_sha256": "390052fc4a452ace35a40dfe9db393d1fd6e5482db5282f3bd073388cc56f442",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/PHASE-EXIT-AUDIT.md",
+      "line": 210,
+      "line_sha256": "725cd097ef4951f93bc1dce18de52b52ba35ad0a574ffc80aca81047319d07a6",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-DESIGN.md",
+      "line": 62,
+      "line_sha256": "d108af2c2b809f73896e0150febfc2177c2de856d186bcefb6c0cf5c0ee9eba3",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-DESIGN.md",
+      "line": 65,
+      "line_sha256": "7bc3d2e28953c32b242031011a100aa61e97d54613280bcb688b319bab03a06c",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-DESIGN.md",
+      "line": 66,
+      "line_sha256": "f07296ff62332356a1d7224e2cca7b14f245a33ae60ebad70c42a06c9bb36618",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md",
+      "line": 142,
+      "line_sha256": "e1bf9c456b6e7eb463098201a13d03f99088ee0ab41c581496da3824c4cfdf74",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md",
+      "line": 177,
+      "line_sha256": "08c4c73b6d2c9861ba8cf3adddb56ada6b9be10902afb85e0411ab6722c110ac",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md",
+      "line": 340,
+      "line_sha256": "48ea6cf48d685631d69b2531a75827208ab55639d65b440cb7ef2b5cb789a636",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md",
+      "line": 344,
+      "line_sha256": "882e3fe34bb284f3c85b166f8a85daa0e9ebd732d342286e529b2352916d3c89",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md",
+      "line": 352,
+      "line_sha256": "b86c634691dc594a48cdc353007944df55bfa2028333f35b248b51c3d52cac0d",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md",
+      "line": 482,
+      "line_sha256": "c14c9d990788130e3be524f63433c045db0617cbcb59d23a2ce44262cb962ffb",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-IMPLEMENTATION.md",
+      "line": 474,
+      "line_sha256": "f7c31a41ba5ef18bcc92376212300c9cb65ed793b30187b32f6ab9967d815254",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-IMPLEMENTATION.md",
+      "line": 519,
+      "line_sha256": "18e5551813191da557a48cf1fb9e8d276fd89259577e44d802b9d479c78d831f",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-IMPLEMENTATION.md",
+      "line": 670,
+      "line_sha256": "154ce185810d0bb545f89a2fb18f77a3b989cdf8925777ec872b0985343a3216",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-IMPLEMENTATION.md",
+      "line": 691,
+      "line_sha256": "ce1467bfe71d2df1b66d6e1b5483038380da2a86b04ba54157ad387e95889eca",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-IMPLEMENTATION.md",
+      "line": 1260,
+      "line_sha256": "f5ab196b1705fedb33c6a42a632101bf686206d6e08680f5cd1078a8d9131669",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-IMPLEMENTATION.md",
+      "line": 1427,
+      "line_sha256": "0a5fa6b4a504df0b2da8d6cfb60ddadba1fc581afd5cc090d8c2a2964b09636f",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-IMPLEMENTATION.md",
+      "line": 1905,
+      "line_sha256": "b89140b171640c0316cecf44cdf85bd6b9f4e989891aa6bb22b9cd742ca618b3",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-IMPLEMENTATION.md",
+      "line": 2014,
+      "line_sha256": "cfdd1e10f73251180415577990e4fa69a4c52509fda0bb685bfaee9292471f58",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/RUNTIME-KERNEL-REVIEW.md",
+      "line": 57,
+      "line_sha256": "49cca21ce0fd4978c30bee8591d3c6a8b92ad3f23d5d835c889fdf5c9fe3b399",
+      "disposition": "explicit-retired-contract-mapping"
+    },
+    {
+      "path": "docs/STRATEGY-TASK-MIGRATION.md",
+      "line": 55,
+      "line_sha256": "057bdff40123d666e8f2f622cf1861f796cd2e94475967bf598df0684c9c7659",
+      "disposition": "explicit-retired-contract-mapping"
+    },
+    {
+      "path": "docs/STRATEGY-TASK-MIGRATION.md",
+      "line": 58,
+      "line_sha256": "1aafb92a6c9ebd376361c0f4753e4a6d1010dad58b45f13c09ccb468c22d9641",
+      "disposition": "explicit-retired-contract-mapping"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "line": 189,
+      "line_sha256": "b542ff3296a8d92b026eb0e898d3177b931aaeafdcdea58824701949fff32733",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "line": 310,
+      "line_sha256": "43193544871df415d1a0988fd9ad0bf34b41f49182b3cb0d4dbe1db9f38d4248",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "line": 422,
+      "line_sha256": "9c9ad5d5a29363c3c9c58edda1473d55215d8dce8a7455dbbe46841c0b64eaa9",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "line": 440,
+      "line_sha256": "09a815e06b98e157546f82310b006f0292aa2d7a17c1e518508b8a201e7d9056",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "line": 449,
+      "line_sha256": "52d714651662e0c676bbc4f36f2b73d58b1fc6dbef484ba5b281ef53b805ed3e",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "line": 476,
+      "line_sha256": "15cb8d1eec35a358e7ddeabd582f5968f67a26b72135fad3019072230c9d08f8",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "line": 707,
+      "line_sha256": "f98d81ecb92fbf93189b038d9da514fceaf5d6ec1f0be7623391587d89ccc745",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "line": 783,
+      "line_sha256": "941d253210c05cc631fee4b903a9054b31d4f4e404a98963e32bd317f77f818a",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "line": 784,
+      "line_sha256": "a44fe9fd869a7082a0656b7b58baaaada1821f12b59b18f37e25c6b44e8351d2",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "line": 828,
+      "line_sha256": "f4488abeaae8922a92efd351dafa8e80b8baa73bad55ff1a293218aff8eb7d79",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "line": 837,
+      "line_sha256": "102b9f0d401bc27eb6a34e345b28d74b79c6fbbb4e254ec8f00e10af99361b32",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "line": 855,
+      "line_sha256": "3f1a3b00ccf2765095c56d9b0d956973f163aad3046d9cf9f745c388f6d26d7b",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "line": 878,
+      "line_sha256": "3f5866b1b5f561a84ea0c85a93445bf0f80cebcbba9d75883439b0fc22c5551d",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "line": 1002,
+      "line_sha256": "a9595397811c48da11b94c7322926409cbcd8b39c524ec57a0f8bafae04cd2ea",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "line": 1023,
+      "line_sha256": "84a59f04c0299a7a6c894732377e26513834462d4bc92f079b0d31f29e7eeabf",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "line": 1050,
+      "line_sha256": "de053386590f6ec9fe990dd563f46fcac4afbf1aaf0f935ed9fadcc8134f7c7a",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "line": 1071,
+      "line_sha256": "c57cce19319152965f7e19103d73012e910a4c393ead5268894c6eac9b782ea7",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "line": 1294,
+      "line_sha256": "9e3183f43b5f15b4c60efed85e371d51607979b3004fd29eee3311cdf12cf323",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TOPOLOGY-CPU-INVESTIGATION.md",
+      "line": 43,
+      "line_sha256": "590748e33c88f629d2369f997c0d09807673fe6e8caafd1e6247b21dc16d9159",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/TOPOLOGY-CPU-INVESTIGATION.md",
+      "line": 75,
+      "line_sha256": "3de2c863d27b48edbf884bfc5a73718bb7ce482ac83ded5cf9466d6e1096ee54",
+      "disposition": "historical-or-baseline-reference"
+    },
+    {
+      "path": "docs/adr/002-terminal-result.md",
+      "line": 4,
+      "line_sha256": "c9b736543d64c754eaa3dc078393a4aeebc8f4eff0f04212e9fb1a8347f03aee",
+      "disposition": "explicit-retired-contract-mapping"
+    },
+    {
+      "path": "docs/adr/002-terminal-result.md",
+      "line": 5,
+      "line_sha256": "de633230fe82b3152c819952a86bbf8036decd8c6464b36db0e4e4980ad83f1a",
+      "disposition": "explicit-retired-contract-mapping"
+    },
+    {
+      "path": "docs/analysis/RUNTIME-GRAPH-EVOLUTION-INDEX.md",
+      "line": 42,
+      "line_sha256": "2c7f4cd90cb553650090c39fea11beaf9b1aaa41c2b967f27970bffee4afb974",
+      "disposition": "historical-or-baseline-reference"
+    }
+  ],
+  "code_tool_references": [
+    {
+      "document": "README.md",
+      "tool": "tools/verify.sh",
+      "exists": true
+    },
+    {
+      "document": "TESTING.md",
+      "tool": "tools/verify.sh",
+      "exists": true
+    },
+    {
+      "document": "TESTING.md",
+      "tool": "tools/capture_tests.py",
+      "exists": true
+    },
+    {
+      "document": "TESTING.md",
+      "tool": "tools/qualify_runtime_matrix.py",
+      "exists": true
+    },
+    {
+      "document": "TESTING.md",
+      "tool": "tools/audit_runtime_qualification.py",
+      "exists": true
+    },
+    {
+      "document": "TESTING.md",
+      "tool": "tools/capture_qualification.py",
+      "exists": true
+    },
+    {
+      "document": "TESTING.md",
+      "tool": "tools/audit_load_samples.py",
+      "exists": true
+    },
+    {
+      "document": "TESTING.md",
+      "tool": "tools/capture_runtime_load.py",
+      "exists": true
+    },
+    {
+      "document": "TESTING.md",
+      "tool": "tools/export_runtime_dependencies.py",
+      "exists": true
+    },
+    {
+      "document": "TESTING.md",
+      "tool": "tools/qualify_runtime_cost_matrix.py",
+      "exists": true
+    },
+    {
+      "document": "TESTING.md",
+      "tool": "tools/audit_runtime_load_boundaries.py",
+      "exists": true
+    },
+    {
+      "document": "TESTING.md",
+      "tool": "tools/capture_runtime_load.py",
+      "exists": true
+    },
+    {
+      "document": "TESTING.md",
+      "tool": "tools/qualify_runtime_decisions.py",
+      "exists": true
+    },
+    {
+      "document": "TESTING.md",
+      "tool": "tools/finalize_delivery.py",
+      "exists": true
+    },
+    {
+      "document": "TESTING.md",
+      "tool": "tools/package_release.py",
+      "exists": true
+    },
+    {
+      "document": "TESTING.md",
+      "tool": "tools/check_runtime_architecture.py",
+      "exists": true
+    },
+    {
+      "document": "TESTING.md",
+      "tool": "tools/progress_tracker.py",
+      "exists": true
+    },
+    {
+      "document": "adapters/README.md",
+      "tool": "tools/verify_adapters.py",
+      "exists": true
+    },
+    {
+      "document": "docs/DELIVERY.md",
+      "tool": "tools/verify.sh",
+      "exists": true
+    },
+    {
+      "document": "docs/DELIVERY.md",
+      "tool": "tools/finalize_delivery.py",
+      "exists": true
+    },
+    {
+      "document": "docs/DELIVERY.md",
+      "tool": "tools/package_release.py",
+      "exists": true
+    }
+  ],
+  "distributed_links": [
+    {
+      "document": "DEPENDENCIES.md",
+      "target": "docs/TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "DEPENDENCIES.md",
+      "target": "docs/MODULE-PATH.md",
+      "distributed": true
+    },
+    {
+      "document": "DEPENDENCIES.md",
+      "target": "adapters/README.md",
+      "distributed": true
+    },
+    {
+      "document": "DEPENDENCIES.md",
+      "target": "docs/DURABLE-CRASH-TESTS.md",
+      "distributed": true
+    },
+    {
+      "document": "DEPENDENCIES.md",
+      "target": "TESTING.md",
+      "distributed": true
+    },
+    {
+      "document": "MIGRATION.md",
+      "target": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "distributed": true
+    },
+    {
+      "document": "MIGRATION.md",
+      "target": "docs/LOW-LEVEL-MIGRATION.md",
+      "distributed": true
+    },
+    {
+      "document": "MIGRATION.md",
+      "target": "docs/RUNTIME-CLEANUP-CONTRACT.json",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/LOAD-PERFORMANCE-EXECUTION-PLAN.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/LOAD-PERFORMANCE-RESULTS.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/PLUGGABLE-RUNTIME-DESIGN.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "adapters/README.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/EXTERNAL-ADAPTERS-VERIFICATION.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/RuntimeGraphExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/RuntimePatchExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/AgentRuntimeGraphExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/GRAPH-EVOLUTION-OBSERVABILITY.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/EXECUTION-PLAN.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/TODO-MASTER.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/novelist/README.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/NOVELIST-EXECUTION-PLAN.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/BRANCHES-AND-JOINS.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/LOW-LEVEL-MIGRATION.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/EXTENSION-REGISTRY.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/InstanceExtensionsExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "MIGRATION.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/GeneratedGraphExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/GRAPH-PLAN.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/TASK-REGISTRY.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/VersionedTaskExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/GRAPH-BINDINGS.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/GraphBindingsExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/GRAPH-PUBLICATION.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/GraphPublicationExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/STRATEGY-METADATA.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/StrategyPublicationExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/NodeExecutionPolicyExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/NODE-EXECUTION-POLICY.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/AsyncTaskExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/AsyncContinuationQueueExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/ASYNC-TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/AsyncWindowExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/FAN-OUT.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/LOOPS.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/AGENT-GRAPH-TOOLS.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/AgentGraphToolExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/GRAPH-EVOLUTION-BUDGET.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/AgentExamples.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/JsonHttpModelClient.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/AGENT-RUNTIME-DESIGN.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/AgentGraphApprovalExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/AGENT-GRAPH-TOOLS.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/RUNTIME-GRAPH-EVOLUTION-ACCEPTANCE.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/DURABLE-RUNTIME.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/RUN-STORE.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/DURABLE-CRASH-TESTS.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/TASK-STATE.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/TERMINAL-TASK-STATE.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/RUN-RETENTION.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/TASK-STATE.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/EventWaitExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/DURABLE-RUNTIME.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/AsyncOperationAdmissionExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/ASYNC-TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/CleanupDiagnosticsExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/AsyncStrategyExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/ASYNC-TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/BRANCHES-AND-JOINS.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/BranchJoinExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/StrategyControlsExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/OBSERVATION.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/RUNTIME-COORDINATION.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/AttemptAdmissionExample.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/OBSERVABILITY.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "examples/consumer/src/main/java/example/Main.java",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "TESTING.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/CURRENT-OPTIMIZATION-REPORT.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "DEPENDENCIES.md",
+      "distributed": true
+    },
+    {
+      "document": "README.md",
+      "target": "VERIFICATION.md",
+      "distributed": true
+    },
+    {
+      "document": "RELEASE-NOTES.md",
+      "target": "MIGRATION.md",
+      "distributed": true
+    },
+    {
+      "document": "RELEASE-NOTES.md",
+      "target": "docs/DELIVERY.md",
+      "distributed": true
+    },
+    {
+      "document": "RELEASE-NOTES.md",
+      "target": "docs/TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "RELEASE-NOTES.md",
+      "target": "docs/PLUGGABLE-RUNTIME-PERFORMANCE-REPORT.md",
+      "distributed": true
+    },
+    {
+      "document": "adapters/README.md",
+      "target": "docs/EXTERNAL-ADAPTERS-DESIGN.md",
+      "distributed": true
+    },
+    {
+      "document": "adapters/README.md",
+      "target": "docs/EXTERNAL-ADAPTERS-EXECUTION-PLAN.md",
+      "distributed": true
+    },
+    {
+      "document": "adapters/README.md",
+      "target": "docs/EXTERNAL-ADAPTERS-VERIFICATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/AGENT-RUNTIME-DESIGN.md",
+      "target": "docs/TASK-STATE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/AGENT-RUNTIME-DESIGN.md",
+      "target": "docs/TASK-STATE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/API-CONTRACT.md",
+      "target": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/ASYNC-TASKS.md",
+      "target": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/ASYNC-TASKS.md",
+      "target": "examples/consumer/src/main/java/example/AsyncTaskExample.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/ASYNC-TASKS.md",
+      "target": "docs/DURABLE-RUNTIME.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/ASYNC-TASKS.md",
+      "target": "docs/SDK-STOP-RECOVERY.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/ASYNC-TASKS.md",
+      "target": "docs/STRATEGY-TASK-MIGRATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/ASYNC-TASKS.md",
+      "target": "docs/PLUGGABLE-RUNTIME-PERFORMANCE-REPORT.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/ASYNC-TASKS.md",
+      "target": "docs/TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/BRANCHES-AND-JOINS.md",
+      "target": "docs/ASYNC-TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/CHECKPOINTS.md",
+      "target": "docs/DURABLE-RUNTIME.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/CHECKPOINTS.md",
+      "target": "docs/DURABLE-RUNTIME.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/CHECKPOINTS.md",
+      "target": "docs/EXECUTION-STOP-FENCING-DESIGN.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/CHECKPOINTS.md",
+      "target": "docs/AGENT-RUNTIME-DESIGN.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/CHECKPOINTS.md",
+      "target": "MIGRATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/CHECKPOINTS.md",
+      "target": "docs/RUNTIME-FINAL-ACCEPTANCE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/CURRENT-ARCHITECTURE.md",
+      "target": "docs/TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/CURRENT-ARCHITECTURE.md",
+      "target": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/DELIVERY.md",
+      "target": "docs/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/DELIVERY.md",
+      "target": "docs/RUNTIME-DELIVERY-RESULTS.json",
+      "distributed": true
+    },
+    {
+      "document": "docs/DELIVERY.md",
+      "target": "DEPENDENCIES.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/DELIVERY.md",
+      "target": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/DELIVERY.md",
+      "target": "docs/MODULE-PATH.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/DELIVERY.md",
+      "target": "docs/TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/DURABLE-CRASH-TESTS.md",
+      "target": "docs/evidence/pluggable-runtime-h2-lob-review/report.json",
+      "distributed": false
+    },
+    {
+      "document": "docs/DURABLE-CRASH-TESTS.md",
+      "target": "docs/evidence/h2-232-restart-corruption/README.md",
+      "distributed": false
+    },
+    {
+      "document": "docs/DURABLE-RUNTIME.md",
+      "target": "examples/consumer/src/test/java/example/DurableRuntimeConsumerTest.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/DURABLE-RUNTIME.md",
+      "target": "MIGRATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/DURABLE-RUNTIME.md",
+      "target": "docs/RUN-RETENTION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/DURABLE-RUNTIME.md",
+      "target": "docs/RUN-STORE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/DURABLE-RUNTIME.md",
+      "target": "docs/RUNTIME-FINAL-ACCEPTANCE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/DURABLE-RUNTIME.md",
+      "target": "docs/PLUGGABLE-RUNTIME-PERFORMANCE-REPORT.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/EXTENSION-REGISTRY.md",
+      "target": "examples/consumer/src/main/java/example/InstanceExtensionsExample.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-BINDINGS.md",
+      "target": "docs/TASK-REGISTRY.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-BINDINGS.md",
+      "target": "docs/GRAPH-PUBLICATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-BINDINGS.md",
+      "target": "examples/consumer/src/main/java/example/GraphBindingsExample.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-PLAN.md",
+      "target": "docs/GRAPH-PUBLICATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-PLAN.md",
+      "target": "docs/TASK-REGISTRY.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-PLAN.md",
+      "target": "docs/GRAPH-BINDINGS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-PLAN.md",
+      "target": "docs/COMPILATION-COSTS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-PLAN.md",
+      "target": "docs/NODE-EXECUTION-POLICY.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-PLAN.md",
+      "target": "docs/BRANCHES-AND-JOINS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-PLAN.md",
+      "target": "docs/STRATEGY-METADATA.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-PLAN.md",
+      "target": "docs/EXTENSION-REGISTRY.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-PLAN.md",
+      "target": "docs/BRANCHES-AND-JOINS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-PLAN.md",
+      "target": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-PLAN.md",
+      "target": "docs/RUNTIME-FINAL-ACCEPTANCE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-PUBLICATION.md",
+      "target": "docs/STRATEGY-METADATA.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-PUBLICATION.md",
+      "target": "docs/NODE-EXECUTION-POLICY.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-PUBLICATION.md",
+      "target": "docs/DURABLE-RUNTIME.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-PUBLICATION.md",
+      "target": "docs/RUN-RETENTION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/GRAPH-PUBLICATION.md",
+      "target": "examples/consumer/src/main/java/example/GraphPublicationExample.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/LOOPS.md",
+      "target": "examples/consumer/src/main/java/example/LoopExample.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/LOW-LEVEL-MIGRATION.md",
+      "target": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/LOW-LEVEL-MIGRATION.md",
+      "target": "docs/STRATEGY-METADATA.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/LOW-LEVEL-MIGRATION.md",
+      "target": "docs/EXTENSION-REGISTRY.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/LOW-LEVEL-MIGRATION.md",
+      "target": "docs/API-CONTRACT.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/MODULE-PATH.md",
+      "target": "docs/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/NODE-EXECUTION-POLICY.md",
+      "target": "docs/ASYNC-TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/NODE-EXECUTION-POLICY.md",
+      "target": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/NODE-EXECUTION-POLICY.md",
+      "target": "docs/ASYNC-TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/OBSERVABILITY.md",
+      "target": "docs/RUN-STORE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/OBSERVABILITY.md",
+      "target": "docs/RUN-RETENTION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/OBSERVATION.md",
+      "target": "docs/GRAPH-PUBLICATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "target": "docs/TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "target": "TESTING.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "target": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "target": "MIGRATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/PLUGGABLE-RUNTIME-PERFORMANCE-REPORT.md",
+      "target": "docs/PLUGGABLE-RUNTIME-MEASUREMENTS.json",
+      "distributed": true
+    },
+    {
+      "document": "docs/PLUGGABLE-RUNTIME-PERFORMANCE-REPORT.md",
+      "target": "docs/TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/PLUGGABLE-RUNTIME-PERFORMANCE-REPORT.md",
+      "target": "docs/RUNTIME-EXPERIMENT-PROTOCOL.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/PLUGGABLE-RUNTIME-PERFORMANCE-REPORT.md",
+      "target": "docs/PLUGGABLE-RUNTIME-REGRESSION-REVIEW.json",
+      "distributed": true
+    },
+    {
+      "document": "docs/PLUGGABLE-RUNTIME-PERFORMANCE-REPORT.md",
+      "target": "docs/RUNTIME-TIMEOUT-INVESTIGATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUN-RETENTION.md",
+      "target": "docs/RUNTIME-GRAPH-EVOLUTION-IMPLEMENTATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUN-STORE.md",
+      "target": "docs/DURABLE-RUNTIME.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUN-STORE.md",
+      "target": "docs/CHECKPOINTS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUN-STORE.md",
+      "target": "docs/TERMINAL-TASK-STATE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUN-STORE.md",
+      "target": "docs/RUN-RETENTION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUN-STORE.md",
+      "target": "docs/evidence/h2-232-restart-corruption/README.md",
+      "distributed": false
+    },
+    {
+      "document": "docs/RUN-STORE.md",
+      "target": "docs/DURABLE-CRASH-TESTS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUN-STORE.md",
+      "target": "docs/RUN-RETENTION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-COORDINATION.md",
+      "target": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-COORDINATION.md",
+      "target": "docs/TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-FINAL-ACCEPTANCE.md",
+      "target": "docs/TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-FINAL-ACCEPTANCE.md",
+      "target": "docs/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-FINAL-ACCEPTANCE.md",
+      "target": "docs/RUNTIME-DELIVERY-RESULTS.json",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "target": "docs/TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "target": "docs/RUNTIME-GRAPH-EVOLUTION-ACCEPTANCE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "target": "examples/consumer/src/main/java/example/RuntimeGraphExample.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "target": "examples/consumer/src/main/java/example/RuntimePatchExample.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "target": "examples/consumer/src/main/java/example/RuntimeRegionExample.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "target": "examples/consumer/src/main/java/example/QueuedPatchExample.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "target": "examples/consumer/src/main/java/example/RuntimeStopExample.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "target": "examples/consumer/src/main/java/example/AgentRuntimeGraphExample.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "target": "examples/consumer/src/main/java/example/AgentGraphToolExample.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "target": "examples/consumer/src/test/java/example/EvolvingAgentWorkflowConsumerTest.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "target": "examples/consumer/src/test/java/example/ComposedEvolutionWorkflowConsumerTest.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "target": "docs/GRAPH-EVOLUTION-BUDGET.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "target": "docs/GRAPH-EVOLUTION-CONTINUATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "target": "docs/GRAPH-EVOLUTION-OBSERVABILITY.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "target": "docs/RUNTIME-GRAPH-EVOLUTION-DESIGN.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-KERNEL-REVIEW.md",
+      "target": "docs/TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-KERNEL-REVIEW.md",
+      "target": "docs/UNIFIED-RUNTIME-API.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-KERNEL-REVIEW.md",
+      "target": "docs/RUNTIME-FINAL-ACCEPTANCE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-KERNEL-REVIEW.md",
+      "target": "docs/RUNTIME-TIMEOUT-INVESTIGATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-QUALIFICATION.md",
+      "target": "TESTING.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-QUALIFICATION.md",
+      "target": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-QUALIFICATION.md",
+      "target": "docs/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-QUALIFICATION.md",
+      "target": "docs/PLUGGABLE-RUNTIME-PERFORMANCE-REPORT.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-QUALIFICATION.md",
+      "target": "docs/PLUGGABLE-RUNTIME-REGRESSION-REVIEW.json",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-QUALIFICATION.md",
+      "target": "docs/RUNTIME-TIMEOUT-INVESTIGATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-TIMEOUT-INVESTIGATION.md",
+      "target": "docs/PLUGGABLE-RUNTIME-REGRESSION-REVIEW.json",
+      "distributed": true
+    },
+    {
+      "document": "docs/RUNTIME-TIMEOUT-INVESTIGATION.md",
+      "target": "docs/PLUGGABLE-RUNTIME-PERFORMANCE-REPORT.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/SDK-STOP-RECOVERY.md",
+      "target": "docs/EXECUTION-STOP-FENCING-DESIGN.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/SOURCE-EXIT-AUDIT.md",
+      "target": "docs/TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/SOURCE-EXIT-AUDIT.md",
+      "target": "docs/RUNTIME-FINAL-ACCEPTANCE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/SOURCE-EXIT-AUDIT.md",
+      "target": "docs/RUNTIME-DELIVERY-RESULTS.json",
+      "distributed": true
+    },
+    {
+      "document": "docs/STRATEGY-METADATA.md",
+      "target": "docs/STRATEGY-TASK-MIGRATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/STRATEGY-METADATA.md",
+      "target": "examples/consumer/src/main/java/example/StrategyPublicationExample.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/STRATEGY-METADATA.md",
+      "target": "examples/consumer/src/main/java/example/StrategyControlsExample.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/STRATEGY-METADATA.md",
+      "target": "docs/RUNTIME-FINAL-ACCEPTANCE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/TASK-REGISTRY.md",
+      "target": "docs/GRAPH-PUBLICATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/TASK-REGISTRY.md",
+      "target": "docs/STRATEGY-METADATA.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/TASK-REGISTRY.md",
+      "target": "docs/NODE-EXECUTION-POLICY.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/TASK-REGISTRY.md",
+      "target": "docs/GRAPH-BINDINGS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/TASK-STATE.md",
+      "target": "examples/consumer/src/test/java/example/DurableRuntimeConsumerTest.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/TASK-STATE.md",
+      "target": "docs/DURABLE-RUNTIME.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/TASK-STATE.md",
+      "target": "docs/SDK-STOP-RECOVERY.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/TASK-STATE.md",
+      "target": "docs/RUNTIME-FINAL-ACCEPTANCE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/TERMINAL-TASK-STATE.md",
+      "target": "examples/consumer/src/test/java/example/DurableRuntimeConsumerTest.java",
+      "distributed": true
+    },
+    {
+      "document": "docs/TERMINAL-TASK-STATE.md",
+      "target": "docs/TASK-STATE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/UNIFIED-RUNTIME-API.md",
+      "target": "docs/TASKS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/UNIFIED-RUNTIME-API.md",
+      "target": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/UNIFIED-RUNTIME-API.md",
+      "target": "docs/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/UNIFIED-RUNTIME-API.md",
+      "target": "docs/RUNTIME-CLEANUP-CONTRACT.json",
+      "distributed": true
+    },
+    {
+      "document": "docs/UNIFIED-RUNTIME-API.md",
+      "target": "docs/adr/002-terminal-result.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/001-unified-runtime-contracts.md",
+      "target": "docs/UNIFIED-RUNTIME-API.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/001-unified-runtime-contracts.md",
+      "target": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/001-unified-runtime-contracts.md",
+      "target": "docs/CURRENT-ARCHITECTURE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/001-unified-runtime-contracts.md",
+      "target": "docs/RUNTIME-FINAL-ACCEPTANCE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/003-graph-plan-and-generation.md",
+      "target": "docs/GRAPH-PLAN.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/003-graph-plan-and-generation.md",
+      "target": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/003-graph-plan-and-generation.md",
+      "target": "docs/CHECKPOINTS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/004-versioned-task-contracts.md",
+      "target": "docs/TASK-REGISTRY.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/004-versioned-task-contracts.md",
+      "target": "docs/STRATEGY-METADATA.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/004-versioned-task-contracts.md",
+      "target": "MIGRATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/005-graph-value-bindings.md",
+      "target": "docs/GRAPH-BINDINGS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/005-graph-value-bindings.md",
+      "target": "docs/STRATEGY-TASK-MIGRATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/005-graph-value-bindings.md",
+      "target": "docs/adr/002-terminal-result.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/006-instance-compilation-extensions.md",
+      "target": "docs/EXTENSION-REGISTRY.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/006-instance-compilation-extensions.md",
+      "target": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/007-published-graph-identity.md",
+      "target": "docs/GRAPH-PUBLICATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/007-published-graph-identity.md",
+      "target": "docs/DURABLE-RUNTIME.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/007-published-graph-identity.md",
+      "target": "MIGRATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/008-strategy-pipeline-declarations.md",
+      "target": "docs/STRATEGY-METADATA.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/008-strategy-pipeline-declarations.md",
+      "target": "docs/STRATEGY-TASK-MIGRATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/009-optional-jdbc-run-store.md",
+      "target": "docs/DURABLE-RUNTIME.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/009-optional-jdbc-run-store.md",
+      "target": "docs/CHECKPOINTS.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/009-optional-jdbc-run-store.md",
+      "target": "MIGRATION.md",
+      "distributed": true
+    },
+    {
+      "document": "docs/adr/009-optional-jdbc-run-store.md",
+      "target": "docs/RUNTIME-FINAL-ACCEPTANCE.md",
+      "distributed": true
+    },
+    {
+      "document": "examples/novelist/README.md",
+      "target": "docs/NOVELIST-EXECUTION-PLAN.md",
+      "distributed": true
+    }
+  ],
+  "qualified_workspace_links": [
+    {
+      "document": "docs/DURABLE-CRASH-TESTS.md",
+      "target": "docs/evidence/pluggable-runtime-h2-lob-review/report.json",
+      "reason": "workspace-tracking-or-original-evidence-outside-project-zip"
+    }
+  ],
+  "findings": [
+    {
+      "path": "MIGRATION.md",
+      "line": 74,
+      "reason": "unresolved-current-reference"
+    },
+    {
+      "path": "docs/DURABLE-CRASH-TESTS.md",
+      "reason": "missing-distributed-link",
+      "target": "docs/evidence/h2-232-restart-corruption/README.md"
+    },
+    {
+      "path": "docs/RUN-STORE.md",
+      "reason": "missing-distributed-link",
+      "target": "docs/evidence/h2-232-restart-corruption/README.md"
+    }
+  ],
+  "markdown_count": 93,
+  "documentation_changes": [
+    {
+      "path": "README.md",
+      "original_sha256": "21d1b7cad03e901928b859ff923a3aa957b664d0011dab055418ca89eb262f27",
+      "final_sha256": "8a9a19a651aaba7e99e2c7c32d145bfcff652111edc2d14d06b78c1d29ccb6bc",
+      "code_blocks_sha256": "879bf2b83daeb0e2742d03bdc83d42c69cdb3031dc4e4bf6f1e748e9fecc2b90"
+    },
+    {
+      "path": "adapters/README.md",
+      "original_sha256": "511a943b5ef6ada2bc12d6cd160232783e5f3789cecdb5f2d59d6eb4812a7df1",
+      "final_sha256": "045ce90debdf947988c8387b3459923a200ad73194ab88a2aa627cbc73ce89db",
+      "code_blocks_sha256": "c1d577114fcdf86f1c1125e6bcf20d7220d9403c8141794a67facf39aa42eae0"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "original_sha256": "29104a2a74e2504e8d783118c84ef458b31f69c9534fa4bd5fc2691b78216e01",
+      "final_sha256": "e3de89912e61bd67616a3f78549fc2b15fe35ccfa56b56992d6176069ff5d75e",
+      "code_blocks_sha256": "1a740ac6fdb7550aa42d9b7401d47ee0393ca9a8fbc900b382d3443751ba4e1f"
+    }
+  ],
+  "scope_manifest_sha256": "c55002546860bc72f0ce8fb30ff3639ee49802d96f6873e2bcb4a39b3420b623",
+  "actual_source_contracts": {
+    "modules/runtime-core/src/main/java/merak/graph/NodeExecutionPolicy.java": "edda94706e84f7d4945bdfadfdafe4225113f5a3d398fa7578dceb2d5717fc78",
+    "modules/runtime-core/src/main/java/merak/graph/GraphPlan.java": "8b7f4ecdbf2483182d20aca3ca6b94c972b273fcca5e10c40e25b0791e3a6fe1",
+    "modules/runtime-core/src/main/java/merak/api/JobHandle.java": "aef3bded62ac01009225c1a574e14c1abc589eb1ef093c0345ca46ee560a66cf",
+    "modules/runtime-core/src/main/java/merak/api/TaskStateAccess.java": "a236efc6e6e4c71c3609c4f305aac3fca7f7d2f7ebd0b83efdd83f5db67bda11"
+  },
+  "human_semantic_findings": [
+    "重写异步/策略元数据/持久/快照/事务状态与源码职责，去除已删除内部类型、旧构造及兼容入口描述。",
+    "九份ADR与正式2.0合同对齐；历史分析/测量明确标记时点，与当前接入和实际资格分别引用。",
+    "两后端/三执行域、同一生命周期和控制信用、真实取消/迟到结算、四模式/审批/预算及跨后端恢复只陈述当前共有合同。",
+    "GraphPlan17、Agent7、JDBC2及operation.v2唯一格式，旧库隔离备份/还原，不保留升级reader、默认字段或旧任务登记。",
+    "计划/导航不另维护手工进度数字；T18修订2覆盖历史兼容假设，当前状态由TASKS唯一维护。",
+    "源码、SDK消费者及四份Markdown入口全部代码块保持对应资格来源，任何任务/测试/POM/配置或未批准来源变化仍拒绝。",
+    "历史15秒原因未知、89退化格和AUTO无推广、物理回收属宿主及两个附加构建工具缺许可声明的事实保留。"
+  ],
+  "finished_at": "2026-12-09T23:57:32.859404+00:00",
+  "raw_report_sha256": "1039e410c646084dc1f41b1f538529a6ffe3e3882f99b0484a8db691ee7bd987"
+}

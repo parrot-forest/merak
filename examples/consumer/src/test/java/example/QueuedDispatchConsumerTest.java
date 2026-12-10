@@ -99,7 +99,7 @@ class QueuedDispatchConsumerTest {
                             while (engine.activeJobCount() != 0
                                     || engine.queuedTaskCount() != 0
                                     || engine.runningTaskCount() != 0
-                                    || engine.resourceStatistics().reservedNodeActors() != 0
+                                    || engine.resourceStatistics().reservedNodeCells() != 0
                                     || engine.resourceStatistics().admittedNodes() != 0)
                                 Thread.sleep(1);
                         });

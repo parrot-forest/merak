@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "唯一持久格式候选的真实状态提交/强杀恢复相邻回归与实际JAR消费者限定验收",
+  "changes": [
+    "删除未知效果区间及全部豁免消费分支，空taskStates仍显式持久化。",
+    "测试存储屏障判断真实非空状态，不再把字段存在当作已经提交。未放宽超时或隐藏原始失败。"
+  ],
+  "validations": [
+    {
+      "batch": "task-state-shape-17",
+      "success": true,
+      "tests": {
+        "tests": 367,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "1784043eb81ce4e54da9e3470a8b3c3b00f13d325160ff457760ae922cb30001",
+      "source_inputs_sha256": "1c93619bbfb3c5a286a1cc1661110e91bb78e600c1cab9611b85d55a41183007",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "33652e11681bf009bbc758c8fe8c51ed2b03103b78bb98d210876ae1062d8764",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "c22d6400d3e01efaef8fac995df47b597929b0d55d2bd872d20b772d4f05f5a9",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "24f24064b2deed7984f5535a17f2cb2a85d5998bde1d80f1ede14167bd24354e",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "c9e19532e02d006d60bf72450db43aff3bf4cbe8530e8275bf471e8cf5faa475",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "e36d24c35c73cb8f9a9a0b9e1a786ccdf3b9b7817488ecb35c6999db7ba6b8c4",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "1c4ae7f76d5efbaff13979233d578cf61f2089d54f37300b27dc2a7546b034f6",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "de0b15feafafca69c8e2285724ffe064465dfec7e7124b434f9f27506631f880"
+      },
+      "actual_consumer_jar": null
+    },
+    {
+      "batch": "task-state-shape-21",
+      "success": true,
+      "tests": {
+        "tests": 367,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "f4371650b83f9ff2a94643e0cf7ef57d859b8dbe6adc826ec6cf6d3842992529",
+      "source_inputs_sha256": "3aee13066a9e0f93ccd54beb7e2bd6f6218e6c5a955a3db74ad14e002d82d4ef",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1bb14e8e63fa41c5770c3b26b44152b929ce030ff1c11d0c1be9b4e238188482",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "a72ffa3ba99a079d2ad41c8d76c69e0c8ec4d8aeeacc56c2e8e90c2395c8b04f",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "972228dc095d5f472f8bfcd0b067f8aa2df3e0234e16eee62243f4cab2b09711",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "227b50aef515c1339f49434e525526a9db389b48c23802763b204bfbf5fb7f9f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "91b00194b0b9c255e65fa02248be690c88f317c71e133aa570400b7a93b169ef",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "01d59f456312da2f3ff82afcaeb39d622c21af3a2be3916f5d0a1547d57812f8",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "4b9847309508eeb22e8272b5dd85586935979f4686a818a739ce39a253928360"
+      },
+      "actual_consumer_jar": null
+    },
+    {
+      "batch": "final-format-consumer-17",
+      "success": true,
+      "tests": {
+        "tests": 331,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "0c8bc2cae961f3dc708bce6cadd8eaf776fa6f942a5cb12a94c34eace9bf5f05",
+      "source_inputs_sha256": "70a9cf28bd13143c3534942a4de6178ed65bf2b035a91502add844365844a8a5",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "0616099047a34d593e4e7061eddd3e287b3aabf1e8047498f421725c0525d98e",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "baaed6d26eaa93cb2c2accfae562a49c33c93e7e4c4f538912013f2f2e7e0a43",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "4e0f3ebbb923cfb60d096706f4742914ef33c25f5cd78201a4b31a95a661597f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "13b486176c5e40e376c6cd82874c32bc6106393e673c5945ebb1e12431571e75",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "724e067e3953ea5c8e8de06e8e5e71fe924470f03cd53154b242e86988920fff",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "c43f5d66deacf453f9e538b11916624a3528c713338e7279b64b38c85fbed85c",
+        "merak-consumer-2.0.0-SNAPSHOT-javadoc.jar": "3df0733633109875ffa2b7c5466db452c89d5a8f23b2e368b9020bc27f675d46",
+        "merak-consumer-2.0.0-SNAPSHOT-sources.jar": "58b8940ccba19209893ba8ff7d4ed880fb4e1d8c41b41a06b5d6fd417cfc6f4c",
+        "merak-consumer-2.0.0-SNAPSHOT.jar": "0be9d4b252bd09f8d80e7bf60af37f98fa79513d0bc73c733884996bbc6c6455"
+      },
+      "actual_consumer_jar": true
+    },
+    {
+      "batch": "frozen-format-source-consumer-21",
+      "success": true,
+      "tests": {
+        "tests": 331,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "36808e13762325d2fe8d834231e2a47fa76322ea2412e739ea27ff55c13320f1",
+      "source_inputs_sha256": "74f672b8f195d18b2067bc2a7fbc6bc75c288a1d829841a5a2249493b77c8d33",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "57f780e55fbb7a4da1d97c936a17d27fb2de50f07edc94554b84e9d32d74d81f",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "c8ca08c90f8270484b11b11ba862f6868420cb65513b209dd5c7977d5dfe9838",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ea144475b750e8be5254f7e8a2196a51f49cff41dd048e1c7796070c31c48abb",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "2b70b036d53add49504227bda39021e62a237e22faea0642ceaa53289143fe98",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "3e4d19bfca049029438da12f4d5a8074dba7e3f2b8857d945079daf0a0071417",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "f2b09bd8051933e941ba8e80beed45dc33a5a0a892057a2fcd8dd294ab44050a",
+        "merak-consumer-2.0.0-SNAPSHOT-javadoc.jar": "65c3a5f6675d8c1c349511fffa5a7cbae082a964aa69ff1ce8303a03200f7e7f",
+        "merak-consumer-2.0.0-SNAPSHOT-sources.jar": "5ca8603b4f3726444d76ca842433064c28249eb547ef003d4b5641a05f3079b2",
+        "merak-consumer-2.0.0-SNAPSHOT.jar": "bea25d7aa33edff66083fee822807f892a8e4174b13a694d7618c734f8cae38c"
+      },
+      "actual_consumer_jar": true
+    }
+  ],
+  "limits": [
+    "相邻回归各367项及消费者各331项分别计数，不累加。",
+    "四组来源字典逐项相同；来源ZIP因采集时刻不同分别记录摘要。",
+    "双JDK完整核心仍在不可变源码副本中执行；本批不验收完整格式和提交屏障。",
+    "后续共享cell生命周期和Actor接线为新的候选，不包含在本批中。"
+  ]
+}

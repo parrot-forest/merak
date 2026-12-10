@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "scope": "内部JSON复用采用与845源码AST/实际核心公开API预检；v12完整资格待验。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "v12-json-subtree-adoption-v1/report.json",
+      "sha256": "12106416025d8ca3eacafa52bf72937a54e2bfd82267a8afc51a99dcebdc1035",
+      "success": true
+    },
+    {
+      "batch": "v12-source-api-preflight-v1/report.json",
+      "sha256": "8cfd06d12b4b186bfdd83a72105810c0442babdc6230131df66d279a581e7311",
+      "success": true
+    }
+  ],
+  "limits": [
+    "不复用v11成功为v12完整资格；原失败不改写。"
+  ]
+}

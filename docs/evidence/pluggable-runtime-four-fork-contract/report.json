@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "四独立测试JVM的完整相邻合同",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "four-fork-contract-v1-21",
+      "report_sha256": "ec5768792d68d45fb7a5ba3f0aa4cb35a01c3d6b04129e45b37665d8cdccbf7a",
+      "success": true,
+      "tests": {
+        "tests": 172,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "test_backend": "EXECUTOR",
+      "test_execution": "VIRTUAL",
+      "fork_count": 4,
+      "source_changed": false,
+      "source_inputs_sha256": "7ff711c9fb5c205fb4043aea57da6ce4638dacd67f4cf501a2001ab26ce5d37b",
+      "artifacts": {
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-javadoc.jar": "2e663be308a3235fefb3ca440d0c329cf24e1d946d7f4263389b4061c982b2df",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-sources.jar": "461b53860bdf8afaf94b6c57ee8c34149fcd9528ca2c8e0b7f98c6fba1a7c9b8",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "4cb7af3a6f00de5e632373b8046903f840633c4b251fee31b8822c3bdd8d3999",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ffb6f35643eeb678224f3852e118f89b1f8b41979a460a55d50b9ce64e4e136e",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "b91a7e080479245c77134d66a1a5ac9831c8ae25978ebdd4bb48ae3f4d161f5f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "fe2bf4e9a992dbb079a85059a878c488a92490d7d6e0c33cd89f8bf52ecece5d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "9f7dd3c3ccdcf5dfa91e5f84de4bf2ffb36c6915d07430b927e848bbc07b5649",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "5a56b3ddb767b1c3aa35a88bcfcd2275b46a1da99ad27afb4674cba1e114f90a",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "bb2240101907b516d8559755f0644e76279dede55224562eaab9648f108c4ee6",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "f45a2a4577251c9681909c40627ef87cfcbd4a30569f580eddf4bc9ebc4da9be"
+      }
+    }
+  ],
+  "findings": [
+    "Java21 EXECUTOR+VIRTUAL 172项通过。XML实际出现四个独立jvmRun；类内执行次序、原超时及全部断言保持。",
+    "采集器显式记录fork_count；完整矩阵仍使用原覆盖率门禁，不以定向通过替代完整回归。"
+  ],
+  "limits": [
+    "只裁定列出的限定来源和范围，不授予完整T18验收；原始成功、失败、源码、JAR及XML本地保留。"
+  ]
+}

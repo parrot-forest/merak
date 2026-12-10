@@ -1,0 +1,2247 @@
+{
+  "success": true,
+  "scope": "Synthetic retained-task and active-wait capacity only",
+  "authoritySha256": "36f3766cbc5a95000f875acdfc47c4c8dcb0345806b1147edf12b4d3ce7039fe",
+  "candidateSha256": {
+    "before": "f2f57f045ee804606e735bd3304450b546f8977c759c7b50011a098fff56c2ad",
+    "after": "733665798694bb1e47206be75176312d362443514465df1ec737eee4d8631e50"
+  },
+  "toolSha256": "bc67850c9772dd431cfec524d5347cae0528a0c23fd22ec6b475bdb083df151b",
+  "sourceReports": [
+    {
+      "file": "before/merak_async-0/report.json",
+      "sha256": "58b0c5aab37fabf761144f50ee573ba3fc9b0397b1fc858d62236d1293a16100"
+    },
+    {
+      "file": "after/merak_async-0/report.json",
+      "sha256": "ca3ed265693ec5eb65625175b7568a9389f92ad232886583c4d2e4f7142457de"
+    },
+    {
+      "file": "after/future_async-0/report.json",
+      "sha256": "5855667376addd5de8967ffeca0266bbfa89fe1853a2a5be5306b28ffadbe1c3"
+    },
+    {
+      "file": "before/future_async-0/report.json",
+      "sha256": "f4c59700cdc53ef01ca3f38902f01d9dccdc7ca265ebc6decf9f02603902467f"
+    },
+    {
+      "file": "before/platform_pool_blocking-0/report.json",
+      "sha256": "d2612b44daac5804cd769d57a94e95b312ec2a3a7b7e9c88bdd92e062185b667"
+    },
+    {
+      "file": "after/platform_pool_blocking-0/report.json",
+      "sha256": "bbb9f47d867304664b8867ceec9ed8faeb3637bafbd6974a14f8a3dee660f457"
+    },
+    {
+      "file": "after/virtual_blocking-0/report.json",
+      "sha256": "5019a0adc5a48dd87513905df3a0acc6f098376b1088a3dccd405a9f18c17e87"
+    },
+    {
+      "file": "before/virtual_blocking-0/report.json",
+      "sha256": "3346441a97bd2362242c7608dcbd0e8abf261339ecfa78442daebddad5312898"
+    },
+    {
+      "file": "after/future_async-1/report.json",
+      "sha256": "06ac093c009341c5674e0f5cfa77b7eeaa8fd9cbf022674777c462c86d73b0de"
+    },
+    {
+      "file": "before/future_async-1/report.json",
+      "sha256": "eff2487008c45df0a19e7219859965ba97b3dece8df6cf23dcb4e989410b8c8f"
+    },
+    {
+      "file": "before/platform_pool_blocking-1/report.json",
+      "sha256": "ac2694da72390147226a7e4d559ec84d96fd20cf6c4e2db78d288f49cf4414aa"
+    },
+    {
+      "file": "after/platform_pool_blocking-1/report.json",
+      "sha256": "e193941b40d0919e662e792d41d29f8a00ca6e3dea92835b88ba7505af14fe77"
+    },
+    {
+      "file": "after/virtual_blocking-1/report.json",
+      "sha256": "66182f3f8ebb62328f6d2004fe8b051417718e6206ad8500ceaaa815840d0760"
+    },
+    {
+      "file": "before/virtual_blocking-1/report.json",
+      "sha256": "d428ee644a4e9b7a2cb326de26bcee341df06f17c1c493459bf7e0f601ca53cc"
+    },
+    {
+      "file": "before/merak_async-1/report.json",
+      "sha256": "0b053515b088cf932866d58dcc1261ae49015450f48af4218774082c769dd034"
+    },
+    {
+      "file": "after/merak_async-1/report.json",
+      "sha256": "f66568f08b01c37cae77e47cec25e2a5bcdc76a5089c72c1db7bc677b651d0a9"
+    },
+    {
+      "file": "before/platform_pool_blocking-2/report.json",
+      "sha256": "22bffeccd8fc26f44ea6b85f2f0e940612453d308487a25e486c0ac49450d0d6"
+    },
+    {
+      "file": "after/platform_pool_blocking-2/report.json",
+      "sha256": "f788d0b1faaaa7261a26c5261e6bb6d44464129330e1c0b0646b22ec5a7b42c7"
+    },
+    {
+      "file": "after/virtual_blocking-2/report.json",
+      "sha256": "33d28119c8f776c50d7d24786839b7e71fe0f0e81ac5183491866282ae65a8d5"
+    },
+    {
+      "file": "before/virtual_blocking-2/report.json",
+      "sha256": "2960f1a3f334e03dcb989389f3b99c3cfd95846d6943e3ff2b0bf2b19489b5f7"
+    },
+    {
+      "file": "before/merak_async-2/report.json",
+      "sha256": "072b5ffa87a7384dadae08957f1ce62b4602b820acbc7cb2d0139a1dcdc5a002"
+    },
+    {
+      "file": "after/merak_async-2/report.json",
+      "sha256": "8e094e4f65348f650b6e34d6f08bc99aff136a9794bcf733c988376e45d83a21"
+    },
+    {
+      "file": "after/future_async-2/report.json",
+      "sha256": "7798cbd6acb95b551d1df42ade6e78b041caddf02044149dd12dacc3c7ddda0f"
+    },
+    {
+      "file": "before/future_async-2/report.json",
+      "sha256": "9d3af1e62ddf89316930897f5fcca48c6d69eac36eb86dd270c827df829fcbcc"
+    }
+  ],
+  "results": [
+    {
+      "phase": "after",
+      "mode": "FUTURE_ASYNC",
+      "shape": "independent",
+      "requested": 256,
+      "forks": 3,
+      "acceptedPerFork": [
+        256,
+        256,
+        256
+      ],
+      "enteredPerFork": [
+        256,
+        256,
+        256
+      ],
+      "waitingPerFork": [
+        256,
+        256,
+        256
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 0.0,
+      "maximumRetainedHeapBytes": 4594536,
+      "maximumRssKiB": 83216,
+      "maximumPlatformThreads": 7,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.0912295,
+      "medianRegistrationMillis": 108.656875,
+      "medianCancellationMillis": 2.281708,
+      "medianReleaseAndDrainMillis": 1.762458
+    },
+    {
+      "phase": "after",
+      "mode": "FUTURE_ASYNC",
+      "shape": "independent",
+      "requested": 2048,
+      "forks": 3,
+      "acceptedPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "enteredPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "waitingPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 94.91015625,
+      "maximumRetainedHeapBytes": 5349464,
+      "maximumRssKiB": 89344,
+      "maximumPlatformThreads": 7,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.060604,
+      "medianRegistrationMillis": 271.938709,
+      "medianCancellationMillis": 4.715084,
+      "medianReleaseAndDrainMillis": 5.428875
+    },
+    {
+      "phase": "after",
+      "mode": "FUTURE_ASYNC",
+      "shape": "independent",
+      "requested": 8192,
+      "forks": 3,
+      "acceptedPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "enteredPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "waitingPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 333.4365234375,
+      "maximumRetainedHeapBytes": 7441448,
+      "maximumRssKiB": 93504,
+      "maximumPlatformThreads": 7,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.093646,
+      "medianRegistrationMillis": 806.055625,
+      "medianCancellationMillis": 11.01125,
+      "medianReleaseAndDrainMillis": 8.286834
+    },
+    {
+      "phase": "after",
+      "mode": "FUTURE_ASYNC",
+      "shape": "independent",
+      "requested": 32768,
+      "forks": 3,
+      "acceptedPerFork": [
+        32768,
+        32768,
+        32768
+      ],
+      "enteredPerFork": [
+        32768,
+        32768,
+        32768
+      ],
+      "waitingPerFork": [
+        32768,
+        32768,
+        32768
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 332.615966796875,
+      "maximumRetainedHeapBytes": 15712712,
+      "maximumRssKiB": 108752,
+      "maximumPlatformThreads": 7,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.067833,
+      "medianRegistrationMillis": 3049.768917,
+      "medianCancellationMillis": 29.109666,
+      "medianReleaseAndDrainMillis": 13.429875
+    },
+    {
+      "phase": "after",
+      "mode": "FUTURE_ASYNC",
+      "shape": "wide",
+      "requested": 256,
+      "forks": 3,
+      "acceptedPerFork": [
+        256,
+        256,
+        256
+      ],
+      "enteredPerFork": [
+        256,
+        256,
+        256
+      ],
+      "waitingPerFork": [
+        256,
+        256,
+        256
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 440.75,
+      "maximumRetainedHeapBytes": 5041944,
+      "maximumRssKiB": 110304,
+      "maximumPlatformThreads": 7,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.06325,
+      "medianRegistrationMillis": 91.271667,
+      "medianCancellationMillis": 0.000417,
+      "medianReleaseAndDrainMillis": 2.29225
+    },
+    {
+      "phase": "after",
+      "mode": "FUTURE_ASYNC",
+      "shape": "wide",
+      "requested": 2048,
+      "forks": 3,
+      "acceptedPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "enteredPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "waitingPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 309.29296875,
+      "maximumRetainedHeapBytes": 5579296,
+      "maximumRssKiB": 110560,
+      "maximumPlatformThreads": 7,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.069146,
+      "medianRegistrationMillis": 89.956708,
+      "medianCancellationMillis": 0.000458,
+      "medianReleaseAndDrainMillis": 4.322542
+    },
+    {
+      "phase": "after",
+      "mode": "FUTURE_ASYNC",
+      "shape": "wide",
+      "requested": 8192,
+      "forks": 3,
+      "acceptedPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "enteredPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "waitingPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 429.75,
+      "maximumRetainedHeapBytes": 8254032,
+      "maximumRssKiB": 113200,
+      "maximumPlatformThreads": 7,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.0590835,
+      "medianRegistrationMillis": 90.160917,
+      "medianCancellationMillis": 0.000208,
+      "medianReleaseAndDrainMillis": 13.226958
+    },
+    {
+      "phase": "after",
+      "mode": "MERAK_ASYNC",
+      "shape": "independent",
+      "requested": 256,
+      "forks": 3,
+      "acceptedPerFork": [
+        256,
+        256,
+        256
+      ],
+      "enteredPerFork": [
+        256,
+        256,
+        256
+      ],
+      "waitingPerFork": [
+        256,
+        256,
+        256
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 20737.0625,
+      "maximumRetainedHeapBytes": 14379448,
+      "maximumRssKiB": 174576,
+      "maximumPlatformThreads": 21,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 2.91825,
+      "medianRegistrationMillis": 1726.510375,
+      "medianCancellationMillis": 35.706041,
+      "medianReleaseAndDrainMillis": 26.304041
+    },
+    {
+      "phase": "after",
+      "mode": "MERAK_ASYNC",
+      "shape": "independent",
+      "requested": 2048,
+      "forks": 3,
+      "acceptedPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "enteredPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "waitingPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 21534.82421875,
+      "maximumRetainedHeapBytes": 53294648,
+      "maximumRssKiB": 264400,
+      "maximumPlatformThreads": 21,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 1.669896,
+      "medianRegistrationMillis": 1090.564334,
+      "medianCancellationMillis": 118.444542,
+      "medianReleaseAndDrainMillis": 80.275084
+    },
+    {
+      "phase": "after",
+      "mode": "MERAK_ASYNC",
+      "shape": "independent",
+      "requested": 8192,
+      "forks": 3,
+      "acceptedPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "enteredPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "waitingPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 21794.7138671875,
+      "maximumRetainedHeapBytes": 187883336,
+      "maximumRssKiB": 479536,
+      "maximumPlatformThreads": 22,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 1.1673125,
+      "medianRegistrationMillis": 2735.897583,
+      "medianCancellationMillis": 525.397417,
+      "medianReleaseAndDrainMillis": 341.808333
+    },
+    {
+      "phase": "after",
+      "mode": "MERAK_ASYNC",
+      "shape": "independent",
+      "requested": 32768,
+      "forks": 3,
+      "acceptedPerFork": [
+        22528,
+        22528,
+        22528
+      ],
+      "enteredPerFork": [
+        22528,
+        22528,
+        22528
+      ],
+      "waitingPerFork": [
+        22528,
+        22528,
+        22528
+      ],
+      "capacityStops": [
+        "60-percent-retained-heap-watermark",
+        "60-percent-retained-heap-watermark",
+        "60-percent-retained-heap-watermark"
+      ],
+      "allForksReachedRequestedScale": false,
+      "medianRetainedBytesPerAcceptedTask": 21913.139204545456,
+      "maximumRetainedHeapBytes": 502778984,
+      "maximumRssKiB": 1090784,
+      "maximumPlatformThreads": 22,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.4882915,
+      "medianRegistrationMillis": 8069.770875,
+      "medianCancellationMillis": 992.630041,
+      "medianReleaseAndDrainMillis": 595.817083
+    },
+    {
+      "phase": "after",
+      "mode": "MERAK_ASYNC",
+      "shape": "wide",
+      "requested": 256,
+      "forks": 3,
+      "acceptedPerFork": [
+        256,
+        256,
+        256
+      ],
+      "enteredPerFork": [
+        256,
+        256,
+        256
+      ],
+      "waitingPerFork": [
+        256,
+        256,
+        256
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 9232.90625,
+      "maximumRetainedHeapBytes": 11086640,
+      "maximumRssKiB": 565952,
+      "maximumPlatformThreads": 21,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.3153125,
+      "medianRegistrationMillis": 217.549833,
+      "medianCancellationMillis": 0.000541,
+      "medianReleaseAndDrainMillis": 39.414042
+    },
+    {
+      "phase": "after",
+      "mode": "MERAK_ASYNC",
+      "shape": "wide",
+      "requested": 2048,
+      "forks": 3,
+      "acceptedPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "enteredPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "waitingPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 6706.6875,
+      "maximumRetainedHeapBytes": 23263160,
+      "maximumRssKiB": 572160,
+      "maximumPlatformThreads": 20,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.6079585,
+      "medianRegistrationMillis": 351.817542,
+      "medianCancellationMillis": 0.00025,
+      "medianReleaseAndDrainMillis": 295.586959
+    },
+    {
+      "phase": "after",
+      "mode": "MERAK_ASYNC",
+      "shape": "wide",
+      "requested": 8192,
+      "forks": 3,
+      "acceptedPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "enteredPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "waitingPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 7073.6689453125,
+      "maximumRetainedHeapBytes": 66830496,
+      "maximumRssKiB": 574464,
+      "maximumPlatformThreads": 21,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.4541035,
+      "medianRegistrationMillis": 764.130333,
+      "medianCancellationMillis": 0.000125,
+      "medianReleaseAndDrainMillis": 2195.320375
+    },
+    {
+      "phase": "after",
+      "mode": "PLATFORM_POOL_BLOCKING",
+      "shape": "independent",
+      "requested": 256,
+      "forks": 3,
+      "acceptedPerFork": [
+        256,
+        256,
+        256
+      ],
+      "enteredPerFork": [
+        4,
+        4,
+        4
+      ],
+      "waitingPerFork": [
+        4,
+        4,
+        4
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 0.0,
+      "maximumRetainedHeapBytes": 4348200,
+      "maximumRssKiB": 77072,
+      "maximumPlatformThreads": 11,
+      "lightProbesCompletedWithin250ms": 0,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 255.0750625,
+      "medianRegistrationMillis": 98.553667,
+      "medianCancellationMillis": 2.594125,
+      "medianReleaseAndDrainMillis": 1.114875
+    },
+    {
+      "phase": "after",
+      "mode": "PLATFORM_POOL_BLOCKING",
+      "shape": "independent",
+      "requested": 2048,
+      "forks": 3,
+      "acceptedPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "enteredPerFork": [
+        4,
+        4,
+        4
+      ],
+      "waitingPerFork": [
+        4,
+        4,
+        4
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 165.71484375,
+      "maximumRetainedHeapBytes": 5253112,
+      "maximumRssKiB": 87216,
+      "maximumPlatformThreads": 11,
+      "lightProbesCompletedWithin250ms": 0,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 254.9855,
+      "medianRegistrationMillis": 270.744625,
+      "medianCancellationMillis": 5.350042,
+      "medianReleaseAndDrainMillis": 2.326333
+    },
+    {
+      "phase": "after",
+      "mode": "PLATFORM_POOL_BLOCKING",
+      "shape": "independent",
+      "requested": 8192,
+      "forks": 3,
+      "acceptedPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "enteredPerFork": [
+        4,
+        4,
+        4
+      ],
+      "waitingPerFork": [
+        4,
+        4,
+        4
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 287.7060546875,
+      "maximumRetainedHeapBytes": 7066496,
+      "maximumRssKiB": 92000,
+      "maximumPlatformThreads": 11,
+      "lightProbesCompletedWithin250ms": 0,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 255.0726455,
+      "medianRegistrationMillis": 813.982125,
+      "medianCancellationMillis": 13.922875,
+      "medianReleaseAndDrainMillis": 4.878542
+    },
+    {
+      "phase": "after",
+      "mode": "PLATFORM_POOL_BLOCKING",
+      "shape": "independent",
+      "requested": 32768,
+      "forks": 3,
+      "acceptedPerFork": [
+        32768,
+        32768,
+        32768
+      ],
+      "enteredPerFork": [
+        4,
+        4,
+        4
+      ],
+      "waitingPerFork": [
+        4,
+        4,
+        4
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 285.179443359375,
+      "maximumRetainedHeapBytes": 14158496,
+      "maximumRssKiB": 105312,
+      "maximumPlatformThreads": 11,
+      "lightProbesCompletedWithin250ms": 0,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 254.8513955,
+      "medianRegistrationMillis": 2998.449667,
+      "medianCancellationMillis": 51.555625,
+      "medianReleaseAndDrainMillis": 5.019042
+    },
+    {
+      "phase": "after",
+      "mode": "PLATFORM_POOL_BLOCKING",
+      "shape": "wide",
+      "requested": 256,
+      "forks": 3,
+      "acceptedPerFork": [
+        256,
+        256,
+        256
+      ],
+      "enteredPerFork": [
+        4,
+        4,
+        4
+      ],
+      "waitingPerFork": [
+        4,
+        4,
+        4
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 1342.40625,
+      "maximumRetainedHeapBytes": 5031648,
+      "maximumRssKiB": 110336,
+      "maximumPlatformThreads": 11,
+      "lightProbesCompletedWithin250ms": 0,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 254.9789585,
+      "medianRegistrationMillis": 90.549209,
+      "medianCancellationMillis": 0.000292,
+      "medianReleaseAndDrainMillis": 2.340333
+    },
+    {
+      "phase": "after",
+      "mode": "PLATFORM_POOL_BLOCKING",
+      "shape": "wide",
+      "requested": 2048,
+      "forks": 3,
+      "acceptedPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "enteredPerFork": [
+        4,
+        4,
+        4
+      ],
+      "waitingPerFork": [
+        4,
+        4,
+        4
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 144.43359375,
+      "maximumRetainedHeapBytes": 5483072,
+      "maximumRssKiB": 110448,
+      "maximumPlatformThreads": 11,
+      "lightProbesCompletedWithin250ms": 0,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 255.0467085,
+      "medianRegistrationMillis": 88.754958,
+      "medianCancellationMillis": 0.000209,
+      "medianReleaseAndDrainMillis": 3.287834
+    },
+    {
+      "phase": "after",
+      "mode": "PLATFORM_POOL_BLOCKING",
+      "shape": "wide",
+      "requested": 8192,
+      "forks": 3,
+      "acceptedPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "enteredPerFork": [
+        4,
+        4,
+        4
+      ],
+      "waitingPerFork": [
+        4,
+        4,
+        4
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 381.978515625,
+      "maximumRetainedHeapBytes": 7864256,
+      "maximumRssKiB": 112208,
+      "maximumPlatformThreads": 11,
+      "lightProbesCompletedWithin250ms": 0,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 255.0476665,
+      "medianRegistrationMillis": 90.677958,
+      "medianCancellationMillis": 0.00025,
+      "medianReleaseAndDrainMillis": 10.755
+    },
+    {
+      "phase": "after",
+      "mode": "VIRTUAL_BLOCKING",
+      "shape": "independent",
+      "requested": 256,
+      "forks": 3,
+      "acceptedPerFork": [
+        256,
+        256,
+        256
+      ],
+      "enteredPerFork": [
+        256,
+        256,
+        256
+      ],
+      "waitingPerFork": [
+        256,
+        256,
+        256
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 2141.125,
+      "maximumRetainedHeapBytes": 5262320,
+      "maximumRssKiB": 78816,
+      "maximumPlatformThreads": 12,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.0522085,
+      "medianRegistrationMillis": 112.939583,
+      "medianCancellationMillis": 2.509083,
+      "medianReleaseAndDrainMillis": 18.935208
+    },
+    {
+      "phase": "after",
+      "mode": "VIRTUAL_BLOCKING",
+      "shape": "independent",
+      "requested": 2048,
+      "forks": 3,
+      "acceptedPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "enteredPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "waitingPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 3422.20703125,
+      "maximumRetainedHeapBytes": 12025472,
+      "maximumRssKiB": 94176,
+      "maximumPlatformThreads": 12,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.027396,
+      "medianRegistrationMillis": 358.435875,
+      "medianCancellationMillis": 6.095208,
+      "medianReleaseAndDrainMillis": 30.667583
+    },
+    {
+      "phase": "after",
+      "mode": "VIRTUAL_BLOCKING",
+      "shape": "independent",
+      "requested": 8192,
+      "forks": 3,
+      "acceptedPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "enteredPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "waitingPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 2405.892578125,
+      "maximumRetainedHeapBytes": 24728808,
+      "maximumRssKiB": 112048,
+      "maximumPlatformThreads": 12,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.0179795,
+      "medianRegistrationMillis": 1173.823708,
+      "medianCancellationMillis": 8.543167,
+      "medianReleaseAndDrainMillis": 44.95275
+    },
+    {
+      "phase": "after",
+      "mode": "VIRTUAL_BLOCKING",
+      "shape": "independent",
+      "requested": 32768,
+      "forks": 3,
+      "acceptedPerFork": [
+        32768,
+        32768,
+        32768
+      ],
+      "enteredPerFork": [
+        32768,
+        32768,
+        32768
+      ],
+      "waitingPerFork": [
+        32768,
+        32768,
+        32768
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 1365.9755859375,
+      "maximumRetainedHeapBytes": 50154056,
+      "maximumRssKiB": 139040,
+      "maximumPlatformThreads": 12,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.0154375,
+      "medianRegistrationMillis": 4944.463208,
+      "medianCancellationMillis": 43.902791,
+      "medianReleaseAndDrainMillis": 93.404834
+    },
+    {
+      "phase": "after",
+      "mode": "VIRTUAL_BLOCKING",
+      "shape": "wide",
+      "requested": 256,
+      "forks": 3,
+      "acceptedPerFork": [
+        256,
+        256,
+        256
+      ],
+      "enteredPerFork": [
+        256,
+        256,
+        256
+      ],
+      "waitingPerFork": [
+        256,
+        256,
+        256
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 1465.375,
+      "maximumRetainedHeapBytes": 5725184,
+      "maximumRssKiB": 174496,
+      "maximumPlatformThreads": 12,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.0180625,
+      "medianRegistrationMillis": 89.620958,
+      "medianCancellationMillis": 0.000333,
+      "medianReleaseAndDrainMillis": 4.136875
+    },
+    {
+      "phase": "after",
+      "mode": "VIRTUAL_BLOCKING",
+      "shape": "wide",
+      "requested": 2048,
+      "forks": 3,
+      "acceptedPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "enteredPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "waitingPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 1887.19140625,
+      "maximumRetainedHeapBytes": 10138576,
+      "maximumRssKiB": 175248,
+      "maximumPlatformThreads": 12,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.020354,
+      "medianRegistrationMillis": 91.85475,
+      "medianCancellationMillis": 0.00025,
+      "medianReleaseAndDrainMillis": 21.762375
+    },
+    {
+      "phase": "after",
+      "mode": "VIRTUAL_BLOCKING",
+      "shape": "wide",
+      "requested": 8192,
+      "forks": 3,
+      "acceptedPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "enteredPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "waitingPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 1469.3935546875,
+      "maximumRetainedHeapBytes": 25397736,
+      "maximumRssKiB": 177776,
+      "maximumPlatformThreads": 12,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.0158955,
+      "medianRegistrationMillis": 96.021,
+      "medianCancellationMillis": 8.3e-05,
+      "medianReleaseAndDrainMillis": 24.780417
+    },
+    {
+      "phase": "before",
+      "mode": "FUTURE_ASYNC",
+      "shape": "independent",
+      "requested": 256,
+      "forks": 3,
+      "acceptedPerFork": [
+        256,
+        256,
+        256
+      ],
+      "enteredPerFork": [
+        256,
+        256,
+        256
+      ],
+      "waitingPerFork": [
+        256,
+        256,
+        256
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 0.0,
+      "maximumRetainedHeapBytes": 4595408,
+      "maximumRssKiB": 76624,
+      "maximumPlatformThreads": 7,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.0714375,
+      "medianRegistrationMillis": 99.429334,
+      "medianCancellationMillis": 2.245917,
+      "medianReleaseAndDrainMillis": 1.826917
+    },
+    {
+      "phase": "before",
+      "mode": "FUTURE_ASYNC",
+      "shape": "independent",
+      "requested": 2048,
+      "forks": 3,
+      "acceptedPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "enteredPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "waitingPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 212.63671875,
+      "maximumRetainedHeapBytes": 5349528,
+      "maximumRssKiB": 87568,
+      "maximumPlatformThreads": 7,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.080396,
+      "medianRegistrationMillis": 271.045125,
+      "medianCancellationMillis": 3.190292,
+      "medianReleaseAndDrainMillis": 5.440083
+    },
+    {
+      "phase": "before",
+      "mode": "FUTURE_ASYNC",
+      "shape": "independent",
+      "requested": 8192,
+      "forks": 3,
+      "acceptedPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "enteredPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "waitingPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 333.4365234375,
+      "maximumRetainedHeapBytes": 7441504,
+      "maximumRssKiB": 92992,
+      "maximumPlatformThreads": 7,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.074167,
+      "medianRegistrationMillis": 806.124167,
+      "medianCancellationMillis": 10.865333,
+      "medianReleaseAndDrainMillis": 7.734875
+    },
+    {
+      "phase": "before",
+      "mode": "FUTURE_ASYNC",
+      "shape": "independent",
+      "requested": 32768,
+      "forks": 3,
+      "acceptedPerFork": [
+        32768,
+        32768,
+        32768
+      ],
+      "enteredPerFork": [
+        32768,
+        32768,
+        32768
+      ],
+      "waitingPerFork": [
+        32768,
+        32768,
+        32768
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 332.615966796875,
+      "maximumRetainedHeapBytes": 15712760,
+      "maximumRssKiB": 106944,
+      "maximumPlatformThreads": 7,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.0695415,
+      "medianRegistrationMillis": 3042.693708,
+      "medianCancellationMillis": 29.830792,
+      "medianReleaseAndDrainMillis": 16.340167
+    },
+    {
+      "phase": "before",
+      "mode": "FUTURE_ASYNC",
+      "shape": "wide",
+      "requested": 256,
+      "forks": 3,
+      "acceptedPerFork": [
+        256,
+        256,
+        256
+      ],
+      "enteredPerFork": [
+        256,
+        256,
+        256
+      ],
+      "waitingPerFork": [
+        256,
+        256,
+        256
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 440.75,
+      "maximumRetainedHeapBytes": 5042000,
+      "maximumRssKiB": 108048,
+      "maximumPlatformThreads": 7,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.0511665,
+      "medianRegistrationMillis": 93.228125,
+      "medianCancellationMillis": 0.000375,
+      "medianReleaseAndDrainMillis": 1.498792
+    },
+    {
+      "phase": "before",
+      "mode": "FUTURE_ASYNC",
+      "shape": "wide",
+      "requested": 2048,
+      "forks": 3,
+      "acceptedPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "enteredPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "waitingPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 309.29296875,
+      "maximumRetainedHeapBytes": 5579328,
+      "maximumRssKiB": 108240,
+      "maximumPlatformThreads": 7,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.074146,
+      "medianRegistrationMillis": 89.366209,
+      "medianCancellationMillis": 0.000417,
+      "medianReleaseAndDrainMillis": 4.318541
+    },
+    {
+      "phase": "before",
+      "mode": "FUTURE_ASYNC",
+      "shape": "wide",
+      "requested": 8192,
+      "forks": 3,
+      "acceptedPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "enteredPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "waitingPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 429.75,
+      "maximumRetainedHeapBytes": 8254064,
+      "maximumRssKiB": 109504,
+      "maximumPlatformThreads": 7,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.0650625,
+      "medianRegistrationMillis": 91.258708,
+      "medianCancellationMillis": 0.000375,
+      "medianReleaseAndDrainMillis": 13.958917
+    },
+    {
+      "phase": "before",
+      "mode": "MERAK_ASYNC",
+      "shape": "independent",
+      "requested": 256,
+      "forks": 3,
+      "acceptedPerFork": [
+        256,
+        256,
+        256
+      ],
+      "enteredPerFork": [
+        256,
+        256,
+        256
+      ],
+      "waitingPerFork": [
+        256,
+        256,
+        256
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 19633.625,
+      "maximumRetainedHeapBytes": 14476928,
+      "maximumRssKiB": 178592,
+      "maximumPlatformThreads": 21,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 2.9898545,
+      "medianRegistrationMillis": 1110.455875,
+      "medianCancellationMillis": 39.347334,
+      "medianReleaseAndDrainMillis": 28.152209
+    },
+    {
+      "phase": "before",
+      "mode": "MERAK_ASYNC",
+      "shape": "independent",
+      "requested": 2048,
+      "forks": 3,
+      "acceptedPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "enteredPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "waitingPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 21602.7109375,
+      "maximumRetainedHeapBytes": 53985832,
+      "maximumRssKiB": 262624,
+      "maximumPlatformThreads": 22,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 1.5841045,
+      "medianRegistrationMillis": 2071.332541,
+      "medianCancellationMillis": 164.100958,
+      "medianReleaseAndDrainMillis": 103.860042
+    },
+    {
+      "phase": "before",
+      "mode": "MERAK_ASYNC",
+      "shape": "independent",
+      "requested": 8192,
+      "forks": 3,
+      "acceptedPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "enteredPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "waitingPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 22053.2197265625,
+      "maximumRetainedHeapBytes": 190507536,
+      "maximumRssKiB": 483952,
+      "maximumPlatformThreads": 22,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 1.119063,
+      "medianRegistrationMillis": 2538.478292,
+      "medianCancellationMillis": 437.457041,
+      "medianReleaseAndDrainMillis": 412.67
+    },
+    {
+      "phase": "before",
+      "mode": "MERAK_ASYNC",
+      "shape": "independent",
+      "requested": 32768,
+      "forks": 3,
+      "acceptedPerFork": [
+        21504,
+        21504,
+        21504
+      ],
+      "enteredPerFork": [
+        21504,
+        21504,
+        21504
+      ],
+      "waitingPerFork": [
+        21504,
+        21504,
+        21504
+      ],
+      "capacityStops": [
+        "60-percent-retained-heap-watermark",
+        "60-percent-retained-heap-watermark",
+        "60-percent-retained-heap-watermark"
+      ],
+      "allForksReachedRequestedScale": false,
+      "medianRetainedBytesPerAcceptedTask": 22232.933779761905,
+      "maximumRetainedHeapBytes": 487224328,
+      "maximumRssKiB": 1048432,
+      "maximumPlatformThreads": 22,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.554937,
+      "medianRegistrationMillis": 8326.288167,
+      "medianCancellationMillis": 1035.911125,
+      "medianReleaseAndDrainMillis": 620.779708
+    },
+    {
+      "phase": "before",
+      "mode": "MERAK_ASYNC",
+      "shape": "wide",
+      "requested": 256,
+      "forks": 3,
+      "acceptedPerFork": [
+        256,
+        256,
+        256
+      ],
+      "enteredPerFork": [
+        256,
+        256,
+        256
+      ],
+      "waitingPerFork": [
+        256,
+        256,
+        256
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 9553.875,
+      "maximumRetainedHeapBytes": 11201936,
+      "maximumRssKiB": 545936,
+      "maximumPlatformThreads": 21,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.4713965,
+      "medianRegistrationMillis": 227.245583,
+      "medianCancellationMillis": 0.000583,
+      "medianReleaseAndDrainMillis": 39.875542
+    },
+    {
+      "phase": "before",
+      "mode": "MERAK_ASYNC",
+      "shape": "wide",
+      "requested": 2048,
+      "forks": 3,
+      "acceptedPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "enteredPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "waitingPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 7148.609375,
+      "maximumRetainedHeapBytes": 23956032,
+      "maximumRssKiB": 553552,
+      "maximumPlatformThreads": 20,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.6739795,
+      "medianRegistrationMillis": 386.331458,
+      "medianCancellationMillis": 0.000417,
+      "medianReleaseAndDrainMillis": 443.6055
+    },
+    {
+      "phase": "before",
+      "mode": "MERAK_ASYNC",
+      "shape": "wide",
+      "requested": 8192,
+      "forks": 3,
+      "acceptedPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "enteredPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "waitingPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 7380.35546875,
+      "maximumRetainedHeapBytes": 69549680,
+      "maximumRssKiB": 559632,
+      "maximumPlatformThreads": 21,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.619125,
+      "medianRegistrationMillis": 708.804042,
+      "medianCancellationMillis": 0.000208,
+      "medianReleaseAndDrainMillis": 3299.158958
+    },
+    {
+      "phase": "before",
+      "mode": "PLATFORM_POOL_BLOCKING",
+      "shape": "independent",
+      "requested": 256,
+      "forks": 3,
+      "acceptedPerFork": [
+        256,
+        256,
+        256
+      ],
+      "enteredPerFork": [
+        4,
+        4,
+        4
+      ],
+      "waitingPerFork": [
+        4,
+        4,
+        4
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 0.0,
+      "maximumRetainedHeapBytes": 4347528,
+      "maximumRssKiB": 82704,
+      "maximumPlatformThreads": 11,
+      "lightProbesCompletedWithin250ms": 0,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 255.0860835,
+      "medianRegistrationMillis": 98.834,
+      "medianCancellationMillis": 2.636,
+      "medianReleaseAndDrainMillis": 1.144125
+    },
+    {
+      "phase": "before",
+      "mode": "PLATFORM_POOL_BLOCKING",
+      "shape": "independent",
+      "requested": 2048,
+      "forks": 3,
+      "acceptedPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "enteredPerFork": [
+        4,
+        4,
+        4
+      ],
+      "waitingPerFork": [
+        4,
+        4,
+        4
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 165.71484375,
+      "maximumRetainedHeapBytes": 5252976,
+      "maximumRssKiB": 89360,
+      "maximumPlatformThreads": 11,
+      "lightProbesCompletedWithin250ms": 0,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 255.067667,
+      "medianRegistrationMillis": 267.542208,
+      "medianCancellationMillis": 5.469916,
+      "medianReleaseAndDrainMillis": 2.506458
+    },
+    {
+      "phase": "before",
+      "mode": "PLATFORM_POOL_BLOCKING",
+      "shape": "independent",
+      "requested": 8192,
+      "forks": 3,
+      "acceptedPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "enteredPerFork": [
+        4,
+        4,
+        4
+      ],
+      "waitingPerFork": [
+        4,
+        4,
+        4
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 287.7060546875,
+      "maximumRetainedHeapBytes": 7066360,
+      "maximumRssKiB": 93616,
+      "maximumPlatformThreads": 11,
+      "lightProbesCompletedWithin250ms": 0,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 255.061979,
+      "medianRegistrationMillis": 801.233875,
+      "medianCancellationMillis": 13.936541,
+      "medianReleaseAndDrainMillis": 5.018625
+    },
+    {
+      "phase": "before",
+      "mode": "PLATFORM_POOL_BLOCKING",
+      "shape": "independent",
+      "requested": 32768,
+      "forks": 3,
+      "acceptedPerFork": [
+        32768,
+        32768,
+        32768
+      ],
+      "enteredPerFork": [
+        4,
+        4,
+        4
+      ],
+      "waitingPerFork": [
+        4,
+        4,
+        4
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 285.179443359375,
+      "maximumRetainedHeapBytes": 14158360,
+      "maximumRssKiB": 106592,
+      "maximumPlatformThreads": 11,
+      "lightProbesCompletedWithin250ms": 0,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 255.053521,
+      "medianRegistrationMillis": 2998.380917,
+      "medianCancellationMillis": 54.733917,
+      "medianReleaseAndDrainMillis": 4.679334
+    },
+    {
+      "phase": "before",
+      "mode": "PLATFORM_POOL_BLOCKING",
+      "shape": "wide",
+      "requested": 256,
+      "forks": 3,
+      "acceptedPerFork": [
+        256,
+        256,
+        256
+      ],
+      "enteredPerFork": [
+        4,
+        4,
+        4
+      ],
+      "waitingPerFork": [
+        4,
+        4,
+        4
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 1342.40625,
+      "maximumRetainedHeapBytes": 5031512,
+      "maximumRssKiB": 110272,
+      "maximumPlatformThreads": 11,
+      "lightProbesCompletedWithin250ms": 0,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 255.0526045,
+      "medianRegistrationMillis": 93.73625,
+      "medianCancellationMillis": 0.000416,
+      "medianReleaseAndDrainMillis": 1.831916
+    },
+    {
+      "phase": "before",
+      "mode": "PLATFORM_POOL_BLOCKING",
+      "shape": "wide",
+      "requested": 2048,
+      "forks": 3,
+      "acceptedPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "enteredPerFork": [
+        4,
+        4,
+        4
+      ],
+      "waitingPerFork": [
+        4,
+        4,
+        4
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 144.43359375,
+      "maximumRetainedHeapBytes": 5482936,
+      "maximumRssKiB": 110544,
+      "maximumPlatformThreads": 11,
+      "lightProbesCompletedWithin250ms": 0,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 254.702125,
+      "medianRegistrationMillis": 87.570041,
+      "medianCancellationMillis": 0.000459,
+      "medianReleaseAndDrainMillis": 4.044833
+    },
+    {
+      "phase": "before",
+      "mode": "PLATFORM_POOL_BLOCKING",
+      "shape": "wide",
+      "requested": 8192,
+      "forks": 3,
+      "acceptedPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "enteredPerFork": [
+        4,
+        4,
+        4
+      ],
+      "waitingPerFork": [
+        4,
+        4,
+        4
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 381.95703125,
+      "maximumRetainedHeapBytes": 7863120,
+      "maximumRssKiB": 111776,
+      "maximumPlatformThreads": 11,
+      "lightProbesCompletedWithin250ms": 0,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 255.053375,
+      "medianRegistrationMillis": 90.024083,
+      "medianCancellationMillis": 0.000166,
+      "medianReleaseAndDrainMillis": 10.271625
+    },
+    {
+      "phase": "before",
+      "mode": "VIRTUAL_BLOCKING",
+      "shape": "independent",
+      "requested": 256,
+      "forks": 3,
+      "acceptedPerFork": [
+        256,
+        256,
+        256
+      ],
+      "enteredPerFork": [
+        256,
+        256,
+        256
+      ],
+      "waitingPerFork": [
+        256,
+        256,
+        256
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 2139.78125,
+      "maximumRetainedHeapBytes": 5261680,
+      "maximumRssKiB": 78880,
+      "maximumPlatformThreads": 12,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.048604,
+      "medianRegistrationMillis": 113.275209,
+      "medianCancellationMillis": 3.304125,
+      "medianReleaseAndDrainMillis": 17.828041
+    },
+    {
+      "phase": "before",
+      "mode": "VIRTUAL_BLOCKING",
+      "shape": "independent",
+      "requested": 2048,
+      "forks": 3,
+      "acceptedPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "enteredPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "waitingPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 3386.24609375,
+      "maximumRetainedHeapBytes": 12041744,
+      "maximumRssKiB": 93776,
+      "maximumPlatformThreads": 12,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.0302495,
+      "medianRegistrationMillis": 357.7405,
+      "medianCancellationMillis": 3.923625,
+      "medianReleaseAndDrainMillis": 37.029084
+    },
+    {
+      "phase": "before",
+      "mode": "VIRTUAL_BLOCKING",
+      "shape": "independent",
+      "requested": 8192,
+      "forks": 3,
+      "acceptedPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "enteredPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "waitingPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 2309.7275390625,
+      "maximumRetainedHeapBytes": 24093016,
+      "maximumRssKiB": 111968,
+      "maximumPlatformThreads": 12,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.0212915,
+      "medianRegistrationMillis": 1171.779708,
+      "medianCancellationMillis": 7.441417,
+      "medianReleaseAndDrainMillis": 44.100959
+    },
+    {
+      "phase": "before",
+      "mode": "VIRTUAL_BLOCKING",
+      "shape": "independent",
+      "requested": 32768,
+      "forks": 3,
+      "acceptedPerFork": [
+        32768,
+        32768,
+        32768
+      ],
+      "enteredPerFork": [
+        32768,
+        32768,
+        32768
+      ],
+      "waitingPerFork": [
+        32768,
+        32768,
+        32768
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 1367.23046875,
+      "maximumRetainedHeapBytes": 50643856,
+      "maximumRssKiB": 140240,
+      "maximumPlatformThreads": 12,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.0174375,
+      "medianRegistrationMillis": 4948.237625,
+      "medianCancellationMillis": 53.262625,
+      "medianReleaseAndDrainMillis": 123.867917
+    },
+    {
+      "phase": "before",
+      "mode": "VIRTUAL_BLOCKING",
+      "shape": "wide",
+      "requested": 256,
+      "forks": 3,
+      "acceptedPerFork": [
+        256,
+        256,
+        256
+      ],
+      "enteredPerFork": [
+        256,
+        256,
+        256
+      ],
+      "waitingPerFork": [
+        256,
+        256,
+        256
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 1899.9375,
+      "maximumRetainedHeapBytes": 5727192,
+      "maximumRssKiB": 177056,
+      "maximumPlatformThreads": 12,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.0184585,
+      "medianRegistrationMillis": 91.870625,
+      "medianCancellationMillis": 0.000416,
+      "medianReleaseAndDrainMillis": 4.20925
+    },
+    {
+      "phase": "before",
+      "mode": "VIRTUAL_BLOCKING",
+      "shape": "wide",
+      "requested": 2048,
+      "forks": 3,
+      "acceptedPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "enteredPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "waitingPerFork": [
+        2048,
+        2048,
+        2048
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 1901.66015625,
+      "maximumRetainedHeapBytes": 9266408,
+      "maximumRssKiB": 178736,
+      "maximumPlatformThreads": 12,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.019854,
+      "medianRegistrationMillis": 90.745208,
+      "medianCancellationMillis": 0.0005,
+      "medianReleaseAndDrainMillis": 18.903334
+    },
+    {
+      "phase": "before",
+      "mode": "VIRTUAL_BLOCKING",
+      "shape": "wide",
+      "requested": 8192,
+      "forks": 3,
+      "acceptedPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "enteredPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "waitingPerFork": [
+        8192,
+        8192,
+        8192
+      ],
+      "capacityStops": [
+        null,
+        null,
+        null
+      ],
+      "allForksReachedRequestedScale": true,
+      "medianRetainedBytesPerAcceptedTask": 1477.326171875,
+      "maximumRetainedHeapBytes": 21134768,
+      "maximumRssKiB": 180784,
+      "maximumPlatformThreads": 12,
+      "lightProbesCompletedWithin250ms": 24,
+      "lightProbeCount": 24,
+      "medianLightProbeMillis": 0.0181245,
+      "medianRegistrationMillis": 101.502167,
+      "medianCancellationMillis": 0.000125,
+      "medianReleaseAndDrainMillis": 21.764375
+    }
+  ],
+  "limits": [
+    "Simple Future comparators do not implement full Merak reliability semantics.",
+    "Watermark stops are safe observed bounds, not a theoretical capacity maximum.",
+    "Platform queued tasks are reported separately from entered waits.",
+    "Heap/RSS, registration, response probes and drain describe different costs."
+  ],
+  "verified_task_ids": [
+    "T17-10"
+  ]
+}

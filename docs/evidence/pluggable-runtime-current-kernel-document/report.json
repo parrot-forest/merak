@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "scope": "内核中文审查文档整理：历史叙述原件保留，当前职责及版本不变；当前代码/测试/POM与v11冻结一致，不授予任务验收",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "runtime-kernel-current-document-v1/report.json",
+      "sha256": "3a9f02edaa906105daccfc270e0ac3f5a8ca0c825ffc580deac6812f4a621c3d",
+      "success": true
+    }
+  ],
+  "failed_attempts": [],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

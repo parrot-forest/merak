@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "full-novelist",
+  "requested_tests": [
+    "*"
+  ],
+  "missing_tests": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "tests": {
+    "tests": 39,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "module_tests": {
+    "adapters/external-api": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "adapters/external-executor": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "adapters/model-api": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "examples/novelist": {
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "reports": [
+    {
+      "path": "reports/adapters/external-api/target-verification-daeb58ee67d445b8/surefire-reports/TEST-merak.external.CallOptionsTest.xml",
+      "sha256": "555757b8dd4f90298016afe1ce5259ea753bb902d552316f54bae75dbde7e02e",
+      "module": "adapters/external-api",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/adapters/external-executor/target-verification-daeb58ee67d445b8/surefire-reports/TEST-merak.external.executor.DispatcherTest.xml",
+      "sha256": "b6d1e06917e809c3f5f37760e0d21e63adcc220ec21b2c8696bfa8c2df065f52",
+      "module": "adapters/external-executor",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/adapters/model-api/target-verification-daeb58ee67d445b8/surefire-reports/TEST-merak.model.GatewayBridgeTest.xml",
+      "sha256": "136dc9674dd70bc28ce163c9ad7ac6191ca97459296d39245479a4b55ac906ef",
+      "module": "adapters/model-api",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/adapters/model-api/target-verification-daeb58ee67d445b8/surefire-reports/TEST-merak.model.ProtocolTest.xml",
+      "sha256": "e050c43eaff8611635831d01200b2ad8f38c7521512e2d4db5762a09283da044",
+      "module": "adapters/model-api",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/novelist/target-verification-daeb58ee67d445b8/surefire-reports/TEST-merak.examples.novelist.ReferenceToolTest.xml",
+      "sha256": "934ad88c94cee81b8b30d26005b37cb07501c5907226648286d0d7d8d98a2dca",
+      "module": "examples/novelist",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/novelist/target-verification-daeb58ee67d445b8/surefire-reports/TEST-merak.examples.novelist.ServiceContractTest.xml",
+      "sha256": "b02036b091b3975954d740f74c6941e3a404e11c8f4b31e676fd3167547ad8db",
+      "module": "examples/novelist",
+      "tests": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/novelist/target-verification-daeb58ee67d445b8/surefire-reports/TEST-merak.examples.novelist.ToolAndStoreTest.xml",
+      "sha256": "8ce2047070168978a850e38df0b6c60a933b18996e54dce937ad0e42335cc2f5",
+      "module": "examples/novelist",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/novelist/target-verification-daeb58ee67d445b8/surefire-reports/TEST-merak.examples.novelist.TransportTest.xml",
+      "sha256": "7ba492f63ce4df0ad0804264e796e4697205cfbf78a7e750e6c3c8f61270e7f2",
+      "module": "examples/novelist",
+      "tests": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/novelist/target-verification-daeb58ee67d445b8/surefire-reports/TEST-merak.examples.novelist.WorkflowPerformanceTest.xml",
+      "sha256": "7ea7482475df79427f9e6d876c1cdf8452264cc36d38618769294db95f978e53",
+      "module": "examples/novelist",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/examples/novelist/target-verification-daeb58ee67d445b8/surefire-reports/TEST-merak.examples.novelist.WorkflowTest.xml",
+      "sha256": "125fbc2329faff5ff4da454827e0d5f3e2cae247cc02150b988630dabe120b02",
+      "module": "examples/novelist",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    }
+  ],
+  "report_integrity_problems": [],
+  "temporary_directory": "<local-workspace>/merak-archives/control-mailbox-20261208/actor-kernel-reviewed-novelist-17/temporary",
+  "coverage": {},
+  "missing_coverage": [],
+  "source_changed": false,
+  "actual_consumer_jar": null,
+  "artifacts": {
+    "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "70a0a7f07a7ac1e86505a72a012900b8d01314d96254441b055cd92f75dd4abb",
+    "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "43e8975b5e6e559b0f73db8796513c3ac0b10aa64f611ed6942de7705f003298",
+    "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7fbcca3b3ebdd7fae97b8497f39e6515337e37ee4802013e3f044426dddcf5c3",
+    "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "a2b196daddfc8d693c46beb6688a6534960b2188153b698a9d9e1199e59d5ed4",
+    "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "b816e38bbd540fb354e6181bec6339bdcb15d006d1d2a45714e0cd1dfbb9bc7c",
+    "merak-runtime-core-2.0.0-SNAPSHOT.jar": "572ba44f5461f1568f0fcc4cea0343f91ca395817916ccc5c8c7176d8f5a6b7e",
+    "merak-external-api-2.0.0-SNAPSHOT-javadoc.jar": "9f3b90a7a60af7aeeb1ee907c90ffa535b25a7190b327397a6af295712fd1933",
+    "merak-external-api-2.0.0-SNAPSHOT-sources.jar": "ef11886929995740690cdda62834bc79613d4cfa69b8f1d660710cdebde6ef07",
+    "merak-external-api-2.0.0-SNAPSHOT.jar": "6b7d754814fb83d3105c8da3684b6d42f7e863b45df5b171a0c8f4de1ebfec7a",
+    "merak-external-executor-2.0.0-SNAPSHOT-javadoc.jar": "efae6da3c190b008499457f4314309d3d6cb8f50b4a30a195d9d173c5814f40c",
+    "merak-external-executor-2.0.0-SNAPSHOT-sources.jar": "800db68b0dac240129baf35a8905b5e0882ba4d83d5b087e3b7efd584ee9103d",
+    "merak-external-executor-2.0.0-SNAPSHOT-tests.jar": "e807cb7acba27be07aefce78c6ed8b471fa27e34de3eb2753dcccd5798ecfec3",
+    "merak-external-executor-2.0.0-SNAPSHOT.jar": "fb6b694ae13ac794907a5a87f39527244fcb837fe869695015e435bb3a10de21",
+    "merak-model-api-2.0.0-SNAPSHOT-javadoc.jar": "aebc16de6c4dbc1b59516b252dbdb4eb0938f61a4bfdb398c7de2cb3dce037ae",
+    "merak-model-api-2.0.0-SNAPSHOT-sources.jar": "98c586ac338b39834e27ce442ecb04e88c2281c8f8bc8287a986408caca26cb1",
+    "merak-model-api-2.0.0-SNAPSHOT.jar": "89290a33b54c7a6d3e5acb1bb24954819c7288dc1b75945e3ad275c819aad4cb",
+    "novelist-2.0.0-SNAPSHOT-javadoc.jar": "fd1ecd13c894f206ab2bdae280743d43a9a9b4d196d71a637630f1012d6b70f3",
+    "novelist-2.0.0-SNAPSHOT-sources.jar": "b585a68352d1458755111e00681e0a1b55178882a188a4cf56d4231f4367cb43",
+    "novelist-2.0.0-SNAPSHOT.jar": "d01a7e6d8714a4e1b2b6c9f0a6d8e2e2e61667d6fb1a017b04a1b418205a7c65"
+  },
+  "build_output": "target-verification-daeb58ee67d445b8",
+  "source_inputs_sha256": "8b4c1794e19640ce252bf0c8998d4aeb608096b60a5e546f203ed2014def414a",
+  "log_sha256": "a45a8d14d3b950141d6551df2c1958bd8838186a2187da523e64e400553fc309",
+  "limitations": [
+    "A single module/JDK run does not qualify all runtime combinations.",
+    "Dependencies and sources must be bound again for final delivery."
+  ]
+}

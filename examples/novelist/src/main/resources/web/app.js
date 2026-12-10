@@ -6,7 +6,15 @@ function icon(name){const node=document.createElement('i');node.dataset.lucide=n
 function element(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;}
 function icons(){if(window.lucide)window.lucide.createIcons();}
 function toast(text){$('toast').textContent=text;$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,5000);}
-async function api(path,body){const response=await fetch(path,{method:body===undefined?'GET':'POST',headers:body===undefined?{}:{'Content-Type':'application/json','X-Novelist-Token':token},body:body===undefined?undefined:JSON.stringify(body)});const data=await response.json();if(!response.ok)throw new Error(data.error||'请求失败');return data;}
+async function api(path,body){
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),path==='/api/config/check'?105000:15000);
+ try{
+  const response=await fetch(path,{method:body===undefined?'GET':'POST',signal:controller.signal,headers:body===undefined?{}:{'Content-Type':'application/json','X-Novelist-Token':token},body:body===undefined?undefined:JSON.stringify(body)});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'请求失败');return data;
+ }catch(error){if(error.name==='AbortError')throw new Error('连接超时，请稍后重试');throw error;}
+ finally{clearTimeout(timeout);}
+}
 function projectPath(action=''){return '/api/projects/'+project.id+(action?'/'+action:'');}
 const busy=()=>project&&['running','waiting'].includes(project.status);
 async function guardEdit(){if(!dirty)return true;toast('请先保存当前手稿，再切换作品、章节或开始协作');return false;}
@@ -24,7 +32,11 @@ function render(){if(!project)return;
   const active=busy();$('cancel').hidden=!active;$('write').disabled=active||project.stage<4||!configuration.configured;$('revise').disabled=active||!project.chapters[String(chapter)]||!configuration.configured;$('send').disabled=active||!configuration.configured;$('discuss').disabled=active||!configuration.configured;$('save').disabled=active||!dirty;$('message').disabled=active;$('chapter-title').disabled=active;$('manuscript').disabled=active;$('export').href=projectPath('export');
   $('question').textContent=project.stage===4?(project.question||'你想怎样继续这个故事？'):project.question;
   $('suggestions').replaceChildren();if(!active)for(const suggestion of project.suggestions||[]){const button=element('button','suggestion');button.append(icon('arrow-up-right'),element('span','',suggestion));button.addEventListener('click',()=>{$('message').value=suggestion;$('message').focus();});$('suggestions').append(button);}
-  const current=project.chapters[String(chapter)];const key=project.id+':'+chapter+':'+(current?.revision||0);if(!dirty&&key!==loadedDocument){$('chapter-title').value=current?.title||project.outline.find(row=>row.number===chapter)?.title||'';$('manuscript').value=current?.manuscript||'';loadedDocument=key;}$('chapter-kicker').textContent='第 '+chapter+' 章';updateWordCount();
+  const draft=active&&project.workingDraft?.chapter===chapter?project.workingDraft:null;
+  const current=draft||project.chapters[String(chapter)];
+  const key=project.id+':'+chapter+':'+(draft?'working:'+project.runId+':'+draft.round:(current?.revision||0));
+  if(!dirty&&key!==loadedDocument){$('chapter-title').value=current?.title||project.outline.find(row=>row.number===chapter)?.title||'';$('manuscript').value=current?.manuscript||'';loadedDocument=key;}
+  $('chapter-kicker').textContent='第 '+chapter+' 章'+(draft?' · 第 '+draft.round+' 轮工作稿，正在审校':'');updateWordCount();
   const conversationKey=JSON.stringify(project.messages);if(conversationKey!==lastConversation){lastConversation=conversationKey;const container=$('conversation');container.replaceChildren();for(const message of project.messages){const node=element('div','message '+message.role);node.append(element('div','message-label',(labels[message.role]||message.role)+' · '+date(message.at)),element('div','',message.text));container.append(node);}if(active){const row=element('div','message');row.append(element('div','message-label','创作团队'),element('div','','正在协作…'));container.append(row);}container.scrollTop=container.scrollHeight;}
   const activityKey=JSON.stringify(project.activity);if(activityKey!==lastActivity){lastActivity=activityKey;$('activity').replaceChildren();for(const entry of [...project.activity].reverse()){const row=element('div','activity-entry');row.append(element('strong','',(labels[entry.role]||entry.role)+' · '+date(entry.at)),element('div','',entry.text));$('activity').append(row);}}
   const latest=(project.activity||[]).filter(row=>['role.started','plan','tool'].includes(row.type)).slice(-1)[0];for(const role of $('roles').children)role.classList.toggle('active',active&&role.dataset.role===latest?.role);

@@ -1,0 +1,33 @@
+{
+  "success": true,
+  "scope": "实际Java21阶段4875项通过：一致性4861项与上游虚拟14项。原方法核对器错误拒绝上游XML；保留真实拒绝及4个新增反例失败，修复后分别核对所有XML/各模块/总计，仅核心方法参与AST映射，不能借上游补齐缺方法。344类/1756方法对账与210项工具回归通过，97现行/56归档分类一致。运行时/测试源码/POM不变，不重启v11，不授予总资格。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "v11-method-inventory-upstream-green-v1/report.json",
+      "sha256": "0034b9e43a1b6c59b1c49b484058404feaec1ee430ab7fdce0c9c0283592efd5",
+      "success": true
+    },
+    {
+      "batch": "v11-tooling-upstream-inventory-v1/report.json",
+      "sha256": "436885265ff6a5ad1f4496b78b058779718ede85ddd3ea021f94ab23a87933e5",
+      "success": true,
+      "tests": {
+        "tests": 210,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "failed_attempts": [
+    {
+      "batch": "v11-method-inventory-upstream-red-v1/report.json",
+      "sha256": "139e318ce4de0e470babe05e1587fad3d8041ebc04f598a1c7d3808392460e1d",
+      "success": false
+    }
+  ],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

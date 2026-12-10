@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "scope": "Agent窗口与作用域单格式初次回归；原失败保留，修复与复验另立批次。",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "subformat-17",
+      "success": false,
+      "tests": {
+        "tests": 529,
+        "failures": 1,
+        "errors": 3,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "ddfdd69639228d50dc1566571a39b85cb7d3aae291795f4dd7fd0e354a624bc3",
+      "source_inputs_sha256": "c4a35c7efadc9f5a962e75d7c3f1b1f1da08a1c7c40d7547cd874e4dc398d2fc"
+    },
+    {
+      "batch": "subformat-21",
+      "success": false,
+      "tests": {
+        "tests": 529,
+        "failures": 1,
+        "errors": 3,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "a27dfd60a0c61f8a03510d8df2eff71387edbf9ed911f9d6851d86316dd09395",
+      "source_inputs_sha256": "c4a35c7efadc9f5a962e75d7c3f1b1f1da08a1c7c40d7547cd874e4dc398d2fc"
+    }
+  ],
+  "findings": [
+    "三个用例仍期待旧scopeHistory格式1能被迁移成功，须迁入明确拒绝旧格式的新合同。",
+    "缺失controls列表的当前档案仍被legacyControls根据图与历史自动补写，导致一个损坏数据用例未拒绝。"
+  ],
+  "resolution": "已删除ScopeHistoryCheckpoint的旧档案/控制声明推断方法及RunController调用；旧档案在恢复前拒绝，新格式保存空列表。当前v2双JDK另行复验，尚不授予任务资格。"
+}

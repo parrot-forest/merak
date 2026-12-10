@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "scope": "持久选项调用方首次编译失败",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "execution-descriptor-v1-core-17",
+      "report_sha256": "eef1b5fefd04e1607152cf6d4907de7d81ddae2d8675073060f62522b5035986",
+      "success": false,
+      "tests": {
+        "tests": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "source_inputs_sha256": "26b7a62334add4017746ee6baec391ceb7e033316322c83db45bc46dd6516c1e",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "5082f09e620db5689b58da76cbc8442c70984f5688c559b70f0e7585f9abc797",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "de04c2ba4af577cab0d24fcaa699121307d55720e5c5d87a9a41bbf47c04421f",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "9d09fa96c266f25c42a819896b2b189d9d2242bc306867cb2f8d8065311a3829",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      }
+    }
+  ],
+  "findings": [
+    "内部压力夹具仍调用已删除的RuntimeManager单参持久入口，测试编译失败且零测试执行；夹具直接改用正式RunOptions后复验，不恢复旧入口。"
+  ],
+  "limits": [
+    "限定绑定来源和测试范围；不同来源结果不合并为完整任务验收。",
+    "原始成功、失败、XML、源码和制品在对应本地归档中保持，不修改过去报告。"
+  ]
+}

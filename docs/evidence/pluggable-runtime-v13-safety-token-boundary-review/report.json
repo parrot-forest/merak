@@ -1,0 +1,38 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "首轮令牌子串误把task-/disk-开头证据编号中的sk-识别为令牌；逐处核前缀，保留失败原件，不修改文档或合法编号。",
+  "findings": [
+    {
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-IMPLEMENTATION.md",
+      "matched_digest": "7393d93b54ddd30ece54f65f2dc7da2ca47c91d55d63919374b49007d1216bdc",
+      "length": 28,
+      "evidence_identifier_prefix": "task-",
+      "line": 1743
+    },
+    {
+      "path": "docs/TASKS.md",
+      "matched_digest": "7393d93b54ddd30ece54f65f2dc7da2ca47c91d55d63919374b49007d1216bdc",
+      "length": 28,
+      "evidence_identifier_prefix": "task-",
+      "line": 1409
+    },
+    {
+      "path": "docs/TASKS.md",
+      "matched_digest": "5c52e5aa0393d18449bc7232866f397505ec5caa2ca91c28e81e39a822b8e7f5",
+      "length": 28,
+      "evidence_identifier_prefix": "disk-",
+      "line": 2138
+    },
+    {
+      "path": "docs/TASKS.md",
+      "matched_digest": "5c52e5aa0393d18449bc7232866f397505ec5caa2ca91c28e81e39a822b8e7f5",
+      "length": 28,
+      "evidence_identifier_prefix": "disk-",
+      "line": 2156
+    }
+  ],
+  "previous_scan_report_sha256": "19be95c5cbbf526cf49cbbdfeb30c1769060b0fa78cb85addd18d8ccec2f8d2c",
+  "raw_report_sha256": "41da3bee821ade23c8b92702475c201883b400701f64e8a2b84973c93fa885f6"
+}

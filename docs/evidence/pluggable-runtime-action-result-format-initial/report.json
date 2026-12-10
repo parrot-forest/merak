@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "verified_task_ids": [],
+  "scope": "Agent动作及动态图回执唯一正式格式3",
+  "validations": [
+    {
+      "batch": "canonical-action-result-initial-17",
+      "success": false,
+      "tests": {
+        "tests": 641,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "9ab2ca802567fd58ad4fdf69e1f3ceb41a69c2a4b76c96d1d8aa43f45b419de5",
+      "source_inputs_sha256": "5867f8a9263830df6af3c686fea08daf0ff39aaacc810f3a727f95b30b5e816d",
+      "log_sha256": "6fa633f224aec56c7de03bd8a4cd0764542a63fe5418ae90ad522f197fbd319c",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "e6d158328169cd3384b090c39922230a81dbe402c90b5aec01cbf17aca4b3955",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "a29a583303ed2d51830701533d2db633083a0c4887ba3956ac5f9d66343dfd0a",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "901e8a82471a931bf18a482a55a7f641143cf39315e9f1bf708c595e19a96bc5",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "8942d4b9e25a32e2e1cb61a27d7e2a99d2a9a2f7011a95ffe68914f4ad95ca77",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "ae4f33726c9e61ab9c4270c1aed82fdf1d7f8bbbb7041ffbe13cf4b31778660a",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "eaf3bb089c73330a1a0676cd9ef0f0270d2e5e4bbc5d353e4e99221ed1095507"
+      }
+    },
+    {
+      "batch": "canonical-action-result-initial-21",
+      "success": false,
+      "tests": {
+        "tests": 641,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "95207dc545855444b9fac7c862f7f7817d3b3db6dacc23c70f5b1d9624ac8152",
+      "source_inputs_sha256": "d2b1955b22e18c1771582b18d7aacf09a1429acdb6c4e46e327682d0ae9d9f26",
+      "log_sha256": "27936e7c8d8d3a7504c247916f0693c1d2c5986cac7db034d95cbb1536340bb4",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "12867102c5a37e328be42f7fadfdd9945f42024f4dda4051e223a15aa7ff2fe7",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "a29a583303ed2d51830701533d2db633083a0c4887ba3956ac5f9d66343dfd0a",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "45e82d3a38fff54eef89beaae5136a1fdbc9c44ea0965af54fcbf61fd37bd4e6",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "5f7e1b886a9005d9dd7c512920e5ba2d986cadb4dee7a8b4afad6239d88c85e4",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "f48e44e30c7c994b0df0ad946e39f2e2a50966bb598f6527f2b3f3b2b954b9ad",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "3c1fbe28a00957104a0593c8dbbf6185b973b8273a4ada5aaa381419a6dfc172"
+      }
+    }
+  ],
+  "findings": [
+    "旧用例要求GraphPlan/动作协议升级后仍保持原发布hash，与破坏性迁移合同冲突；改验旧摘要不再接受和新摘要确定。"
+  ],
+  "limits": [
+    "后续正式图JSON的schemaVersion统一另批，不据此关闭C07/G1。",
+    "历史格式、来源SHA和原始失败保留，不继续提供历史版本reader或身份兼容。"
+  ]
+}

@@ -1,75 +1,61 @@
-# 引擎实例扩展与兼容登记
+# 引擎实例扩展
 
-ExtensionRegistry 管理旧策略 Task 类、DSLParser 和 DAGScheduler 的实例登记。
-它与 JSON 的 TaskRegistry 分工不同：后者仍负责统一 Task 工厂、确切版本和配置schema，
-不依赖全局表。两种注册入口都进入唯一 TaskGraphCompiler、ActorAgentGraph 和运行时。
+`ExtensionRegistry`登记策略任务类型、DSL解析器和DAG调度器。JSON的`TaskRegistry`
+负责版本化任务工厂及配置schema；两者最终编译到同一图和运行时。
+静态登记器及隐式线程作用域已经删除，所有查找都使用明确的注册实例。
 
-## 创建与快照
+## 注册与快照
 
-`new ExtensionRegistry()` 只带内置 parser/scheduler 的每次编译工厂，没有自动扫描或全局任务。
-用 registerTask(type) 或 registerTask(alias, type) 登记策略类；公开构造器和具体类型检查
-沿用 TaskMetadata，不试构造普通Task。类型静态名称检查与显式别名均保留。
-同一实例内重名拒绝；批次并发发布使用不可变状态CAS，已取得快照不会改变。
+`new ExtensionRegistry()`只带内置parser/scheduler工厂，不自动扫描任务。
+用`registerTask(type)`、`registerTask(alias, type)`或`registerTasks(map)`登记任务。
+批量登记在全部名字和构造器验证通过后，以CAS一次发布；重复或非法项不发布部分状态。
+普通任务不在登记时构造。显式别名不要求任务类声明静态名字。
 
-`MerakEngine.createAndStart(configuration, registry)` 或 `new MerakEngine(registry)` 在启动时
-固定只读快照。启动后的源注册表修改供其它引擎使用，不改变已经启动的引擎或运行。
-`engine.extensions()` 返回本引擎固定快照，关闭后仍可读取；未启动时抛生命周期错误。
-在宿主线程构图时用 `engine.extensions().newTask(alias, jobName)` 明确选择本引擎工厂。
-成功启动后引擎释放可变源registry引用，只持有固定快照，不连带保留源表未来新增的对象。
-带 MerakJob 的 newTask 重载保留旧有专用构造器合同，不自动回退到无参构造器。
+`discoverTasks("example.tasks", "example.shared")`将宿主明确指定包内的注解声明加入当前实例。框架不会扫描未指定的包，也不会把扫描范围固定为框架自身包。
+包名必须明确且合法，空参数、null、重复项或通配符在扫描前拒绝；不要求宿主使用框架包名。普通静态名字只读取元数据；
+自定义实例别名需要构造一次探针。重复发现也按重复登记拒绝，不覆盖已有声明。
 
-没有显式registry的兼容引擎启动时发现 `merak` 包中声明自动登记的策略类型，并合入
-当时全局TaskFactory、parser和scheduler的登记快照；显式全局任务登记优先于发现类型。
-自动发现仅填充新引擎本地快照，不改写全局TaskFactory。宿主仍可显式调用
-AnnotationProcesser.process 操作旧全局表。自定义注解实例别名可能需要构造一次探针，
-这是既有注解发现合同；显式别名登记避免这类初始化。
+`MerakConfigurator.builder().extensions(registry).build()`构建时固定只读快照。
+`MerakEngine.createAndStart(configuration)`只接受完整配置，创建成功即为可用引擎。扩展快照构建时冻结，默认配置不带宿主任务。
+默认配置只有内置parser/scheduler，不隐式发现任务；宿主如需注解扫描，应先显式调用
+`new ExtensionRegistry().discoverTasks("example.tasks")`，再将结果放入配置。
+`engine.extensions()`与`configuration.extensions()`返回同一只读快照；只读快照上的发现和登记操作在扫描前拒绝。
+源表后续新增声明仅影响此后从源表构建的新配置；`toBuilder()`沿用已经固定的快照。
+配置与引擎均不保留可变源表引用，避免未来新增对象延长宿主类加载器的生命周期。
+释放注册实例和运行后，元数据缓存不会独自保留任务类加载器。
 
-配置默认parser/scheduler名称按选定快照校验，未登记即在创建运行时前拒绝；
-`configuration.validate(registry)` 可显式预检对应实例，普通validate保留兼容查询。
-普通限额、超时、执行池及默认名称校验先于注解发现，不因无效配置触发别名探针构造。
+宿主构图可以显式使用`engine.extensions().newTask(alias, jobName)`。
+带`MerakJob`的创建重载使用对应构造器，不回退到无参构造器。
+创建返回的失败保留原始原因；任务会初始化独立身份和作业名字。
 
-## 每次编译工厂
+## 解析器上下文
 
-`registerParserFactory(name, supplier)`、`registerSchedulerFactory(name, supplier)` 登记惰性工厂。
-注册、快照、配置预检和启动不会调用supplier，实际编译才创建实例。
-默认parser和scheduler也按每次编译创建，不共享 StaticDAGScheduler 的可变dag字段。
+`DSLParser.parse(MerakJobDSL dsl, ExtensionRegistry extensions)`接收本次编译的只读快照。
+解析器使用`extensions.newTask(...)`创建策略任务；不会读取其它引擎或源表后续新增的声明。
+直接调用`registry.parse(name, dsl)`也会固定同一份解析器与任务类型快照。
+宿主自行创建的线程或任务需要显式持有快照；框架不通过线程局部状态传播注册表。
 
-工厂必须每次返回新的实例，不能用返回缓存对象的supplier冒充工厂。包括顺序复用在内的
-重复实例会在使用前失败；null或工厂抛错同样成为该次运行FAILED，保留原始异常。
-实例身份检查不调用业务对象的equals/hashCode/toString。登记使用弱身份引用，
-不因为历史工厂实例而永久保留业务对象或类加载器；活跃定义本身仍持有其工厂和类。
-supplier闭包的线程安全由宿主负责，两个编译线程可能并发调用同一supplier。
+配置默认parser/scheduler名字按选定快照校验，未登记则在运行时启动前拒绝。
+`configuration.validate()`预检本配置自己的冻结扩展表，没有另传注册表的校验旁路。
+无效限额、超时、执行器或默认名字不会触发注解别名探针。
 
-## 旧单例与静态兼容
+## 编译工厂与共享单例
 
-registerParser(name, parser)、registerScheduler(name, scheduler) 用于显式共享单例。
-引擎使用全局弱身份索引为同一对象找到同一把可中断锁，跨注册表和引擎也串行调用。
-parser的完整parse在锁内，scheduler的setDag、optimize和scheduler组成一次锁内操作。
-等待占用原有界编译线程和总deadline；取消或超时中断锁等待，不在锁释放后再调用扩展。
-已经执行且忽略中断的宿主方法仍无法被强行停止，迟到编译结果按原协议丢弃。
+`registerParserFactory(name, supplier)`和`registerSchedulerFactory(name, supplier)`只登记工厂，
+注册、快照和启动不会调用supplier。每次实际编译才创建新实例，默认扩展也遵守此合同。
+工厂返回null、抛错或复用旧实例时，该次编译失败并保留原始原因。
+身份检查使用弱引用，不调用业务对象的equals、hashCode或toString。
+supplier本身可能被并发调用，其闭包线程安全由宿主保证。
 
-旧 MerakEngine.registerMerakTask/registerDslParser/registerDagScheduler 和底层静态登记
-保留覆盖语义，但只影响之后启动的兼容引擎及显式全局调用。
-新增静态 registerDslParserFactory/registerDagSchedulerFactory 提供同样的惰性工厂兼容方式。
-旧单例parser现在串行化，依赖单个对象并发parse的宿主应改为每次编译工厂。
-底层 create 返回原始扩展对象的手工调用不属于引擎的受控编译流程，由调用者管理并发。
+`registerParser(name, parser)`和`registerScheduler(name, scheduler)`显式共享单例。
+同一对象跨注册表和引擎使用同一把可中断锁。parser的完整parse、scheduler的
+setDag/optimize/scheduler分别作为一段操作串行执行。
+锁等待消耗有界编译资源与总deadline；取消或超时中断等待，不在释放后补执行。
+已经运行且忽略中断的宿主代码不能被强行终止，迟到结果由运行时拒绝。
 
-## 线程作用域与边界
+快照固定名字和对象引用，不深复制扩展对象。解析器必须返回本次请求独立的可变Dag，
+调度器不得在后续编译中修改已经交付的节点。任务和节点实例仍遵守并发复用保护合同。
 
-编译和节点工作调用进入引擎快照作用域，静态TaskFactory.newTask/taskIsRegister以及
-parser/scheduler兼容查询读取该快照，未知任务不能回退到其它引擎或全局登记。
-编译或任务失败、正常返回时都恢复先前线程状态，借入线程不残留引擎类引用。
-作用域只覆盖同步调用栈，不传播到宿主自行创建的线程、Future回调或取消动作；
-这些位置需要显式持有只读registry。运行内部的静态全局登记或注销明确拒绝，
-避免业务调用改写其它引擎的未来默认值；实例局部TaskRegistry不受此限制。
-
-扩展对象的业务字段不会反射深复制；实例快照固定名称和对象引用，不保证宿主对象本身
-不可变。使用原始Task对象直接构建的策略Dag仍遵守原有任务实例并发保护合同。
-parser应返回本请求独立的可变Dag，scheduler不得在后续编译中改写已经交付的节点。
-这里没有新增编译器、工作池、执行引擎或运行状态模型。
-
-独立JAR例子：[InstanceExtensionsExample.java](../examples/consumer/src/main/java/example/InstanceExtensionsExample.java)。
-ExtensionIsolationTest覆盖双实例同名解析、在飞编译期间全局覆盖/注销、实际并发工厂、
-重复实例、共享单例取消/超时锁等待、借入线程清理、原始工厂异常、CAS登记和注解发现隔离。
-ExtensionRetentionTest真实GC验证运行中引擎不保留可变源表和已完成的工厂实例；修复前的
-源表保留反例报告独立保存，不用功能回归通过替代引用释放验证。
+独立JAR例子见[InstanceExtensionsExample.java](../examples/consumer/src/main/java/example/InstanceExtensionsExample.java)。
+隔离测试覆盖同名双实例、在飞编译、惰性工厂、单例锁等待取消、批量登记原子性、
+借入线程上的显式查找、注解隔离和实际GC释放；各批结果以任务证据为准。

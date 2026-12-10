@@ -1,0 +1,37 @@
+{
+  "success": true,
+  "scope": "真实正式成本失败的原件、直接事实与待定位边界；分析成功不表示性能或根因修复通过。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "v11-native-async-durable-wait-failure-analysis-v1/report.json",
+      "sha256": "80cbe597dce5e3601244d0f2ca03712dfe0c274a3c7000859cde8e3da6bbd20a",
+      "success": true
+    }
+  ],
+  "failed_attempts": [
+    {
+      "batch": "runtime-v11-performance-campaign-v1/cost-matrix/akka-native_async-evolution-0/report.json",
+      "sha256": "c5b9b30a66ae2019ead7b538bb502ab51b42ef6b235f9b963caa7b813015d213",
+      "success": false
+    },
+    {
+      "batch": "runtime-v11-performance-campaign-v1/cost-matrix/report.json",
+      "sha256": "014363debdedcf8965e1d361f5c8a44d23df2ce562990d8b1dd5688a77fe82fe",
+      "success": false
+    },
+    {
+      "batch": "runtime-v11-performance-campaign-v1/report.json",
+      "sha256": "156ed9972a6b3c37fdb559ab3bc64d8b4c68cf8395bc55b5f875a55249a36e60",
+      "success": false
+    },
+    {
+      "batch": "runtime-v11-independent-release-campaign-v1/report.json",
+      "sha256": "2b30d10ac49793fa245979ef143d8c00f72bc392263f320eb48aa516a3cf45a8",
+      "success": false
+    }
+  ],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

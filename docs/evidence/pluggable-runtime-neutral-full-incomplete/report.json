@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "scope": "完整Actor回归尝试超时及失败原件",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "neutral-business-v3-full-akka-platform-17",
+      "report_sha256": "ff5c0b69adb8bdb0ff9385b731eb52bbfaee6ec26df950ffc6677f01febb58c5",
+      "success": false,
+      "tests": {
+        "tests": 4192,
+        "failures": 2,
+        "errors": 183,
+        "skipped": 0
+      },
+      "exit_code": 124,
+      "timed_out": true,
+      "test_backend": "AKKA",
+      "test_execution": "PLATFORM",
+      "source_changed": false,
+      "source_inputs_sha256": "efb7a01d933fe0e4f34fe38cd9798053fd31d1949366d81df0738aa12410e228",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "e64782aff3570d5c2df81584aa6f4f0e8a36f849b2ac4ec14ccfd088c9a0950e",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "64c31debfc0b22090ae70294d6767a9e276e056c10b3eccedfb63b8fea4a67ed",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "744f0275bee6564625035484e3d160ab0fc64087a385ccc1baab2875c6437db4",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      }
+    }
+  ],
+  "findings": [
+    "2400秒完整尝试只完成4192项报告，2失败183错误，进程124且缺aggregate coverage XML，不通过也没有完成全量。",
+    "已知错误来自旧摘要投影、3类强杀测试的私有反射和未补新描述的句柄夹具；后续修复分别留证，不能用局部通过替代该次完整失败。",
+    "实际144格GeneratedToolReconciliation强杀用例耗时704秒，整库含多类串行真实进程矩阵；最终完整运行需设置足够窗口，并继续调查任何单个用例超时。"
+  ],
+  "limits": [
+    "限定各自来源及测试范围，不累计跨候选数量，不授予完整T18任务验收。",
+    "原始成功、失败、源ZIP、JAR和XML都保留在对应本地归档。"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "共享策略生命周期限定候选真实制品消费者",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "strategy-lifecycle-v5-consumer-17",
+      "success": true,
+      "tests": {
+        "tests": 331,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": true,
+      "report_sha256": "34c4aadbcf423cfdfba0af70819aff49d5eaa708a11769d59df53b24e63a2c42",
+      "source_inputs_sha256": "9268f398987752d73eef476f9b527a043637808db99c358efb3a533454f6f3f8",
+      "log_sha256": "b6f8a52929427f0b96d1b1cb2ec78030fd7c785396ade1f71eea68e105fb006f",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "e595b2b9b12fc9e3258ed392908093f2ca3abc883905fecdb07f8c41da544717",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "a6c4fd345c8a78d71ff56784a5448a60e3d0017f23d2681690c59dbc0d1ec734",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "f2ab1ce93df5f70b233760c8209094d1e44e6d1bca7f26ec106e94b5cebf811c",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "f72b4b5a6f78c4e2e9bc0cd1086d59959c9418df4df501e5cdcb6a48495b5013",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "2fc5a5d0786e275dfc48f9476f059a2079686f74289ec4bc4a952ea846025d40",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "42e2c1cb24a33ec98128504b4a81d15000488a4de23b9ff5265a9fa991448683",
+        "merak-consumer-2.0.0-SNAPSHOT-javadoc.jar": "c1ca8024c4a59d4ce3d0368d17e157902567b71206a70a2f565c4e53bf121ddb",
+        "merak-consumer-2.0.0-SNAPSHOT-sources.jar": "6d37005ec102911bc128b2e9274df2eeb6dd30faad567eec4d8faedf1f052ec2",
+        "merak-consumer-2.0.0-SNAPSHOT.jar": "1242c766eb0d5041adb9b74100bac8d2858d583b2f8faae8b9214404dbe034d1"
+      }
+    },
+    {
+      "batch": "strategy-lifecycle-v5-consumer-21",
+      "success": true,
+      "tests": {
+        "tests": 331,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": true,
+      "report_sha256": "ad195512b1d03c7ab7e909ed1415563720ede90ea64ca5c311186daa6acdb838",
+      "source_inputs_sha256": "9268f398987752d73eef476f9b527a043637808db99c358efb3a533454f6f3f8",
+      "log_sha256": "154f88bcad3f19badcfb013b2ff5bbea6583a5f0e243e54c1376399d2fb6336b",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "b67c13455160cff7853488fd9b36623c7c38bcf3e30eb4b7bcf709ed0506dc66",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "417ac27f592d92bda4efa7f108aa7a82b270e8335a50acbb32fd9613b5484d5d",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "f776d7645197ff091070be82f41c055e5f7f174414cdea4638408f016a2c87a3",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "da44931b52c1efc9fab679b5f687fc1fedacedd6a1dfd5f3481e82307e180dad",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "2fc5a5d0786e275dfc48f9476f059a2079686f74289ec4bc4a952ea846025d40",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "14ffd9311f579e968dea470fabd9d40ebd68c1b3ce4cfe357213e76f3d49f1f0",
+        "merak-consumer-2.0.0-SNAPSHOT-javadoc.jar": "e2e911fe3246cdce5161e764c285e6ce90d9a3d88cebc5dc91db1cbe3b192163",
+        "merak-consumer-2.0.0-SNAPSHOT-sources.jar": "2942ad6fff1cfd82dbe5d4717ab996522a6329abbc984f944ed48f51d2bf6f68",
+        "merak-consumer-2.0.0-SNAPSHOT.jar": "1c2b531652f201e7403878148cc47e5da41ff0a2a9e06e02ab50b9aa920003ec"
+      }
+    }
+  ],
+  "findings": [
+    "实际classpath加载的核心/后端JAR与产物摘要一致，所有策略及声明节点示例从正式JAR运行。"
+  ],
+  "limits": [
+    "不是完整Actor/G1验收，后续真实JAR/全部适配器/小说与完整核心必须绑定最终同候选。",
+    "成功/失败原件均保留，不累计跨候选测试数或降低覆盖率门槛。"
+  ]
+}

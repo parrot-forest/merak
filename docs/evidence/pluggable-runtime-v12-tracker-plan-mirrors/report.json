@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "created_at": "2026-12-09T07:51:33.974611+00:00",
+  "scope": "专项计划状态同步/漂移检查/保存点覆盖与工具职责限定验收，不授予运行时总任务完成。",
+  "verified_task_ids": [],
+  "source_files": {
+    "tools/progress_tracker.py": "a4bf98f96831ecd6419cbb5513fb4a676099f876e93ecfdd14453138020834ea",
+    "tools/test_progress_plan_mirrors.py": "d737553b7ffd5a3ebd084b750fefd1988eaa0abd4ebab3c3abb078ca60de817e",
+    "docs/RUNTIME-TOOL-MIGRATION.json": "c4702e1a1be4ca83e44012fd6859905eae9485a8877c6c0636776ffc6b22600a",
+    "docs/progress/config.json": "1bd8838e3fcfebc8f305747ed60b9121465cae6316938be3dfac42723e2820e2"
+  },
+  "targeted_tests": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "a38159ea8479b0eef3c963320108a25e1e1513375ecc8915e4bdd26756e30389"
+  },
+  "common_tests_report_sha256": "467cce6e225779487ac4e9abb6169cca4f9e532ab8ff17cbe9454f187f7ee440",
+  "tool_migration_report_sha256": "49841640160f4f727ff96ae6e060ccd5bdd9f8c89d36954d706278c091e1e161",
+  "acceptance": [
+    "显式登记的专项任务集不得缺失/重复/越界；任一计划范围错误在全部写入前拒绝。",
+    "sync-plan只同步任务标题和状态；实现/验证/退出/交付物正文保持。",
+    "check核对正式计划与任务清单；checkpoint备份已登记正式计划的精确字节。"
+  ],
+  "limits": [
+    "仅维护工具发生后冻结变更；当前v12生产/测试/POM保持矩阵冻结来源，不能用维护工具回归替代业务回归。"
+  ],
+  "raw_report_sha256": "7990e57026d9add0a6e44298284f6ad8122fdf505b4e40574377a8e9c7d6f0c8"
+}

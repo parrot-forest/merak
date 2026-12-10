@@ -1,5 +1,21 @@
 # 持久运行时真实强杀回归
 
+## 当前候选新增H2 LOB反例（2026-12-08）
+
+统一运行时当前候选的Java17完整回归中，AgentGraphCrashTest第4个参数用例在读取独立
+模拟供应商数据库后的Connection.close触发GeneralError，底层为H2 2.4.240的
+LobStorageMap.doRemoveLob断言；该类46项中1错误。Java21的同类46项通过。
+原始XML、失败数据库和trace已单独保存。完整回归仍在执行，本段不授予完整候选资格。
+
+复制同一失败数据库，只加载H2自带JDBC Shell即可读到MODEL/epoch=1和297字符响应，
+随后关闭连接复现同一断言，不需要Merak类。当前公开H2 2.5.252读取另一份相同副本也
+失败；两版本各40轮新建纯JDBC强杀未再次触发，尚未定位产生LOB引用不一致的精确交错。
+这证明失败可脱离框架复现，没有证明更换驱动能够修复新产生的数据库。
+
+未修改供应商表的CLOB类型、关闭断言、降低强杀时点或删减场景；项目测试依赖继续保持
+2.4.240，生产制品仍不携带H2。独立诊断与原件摘要见
+[H2 LOB复现报告](evidence/pluggable-runtime-h2-lob-review/report.json)。后续成功批次不覆盖此失败。
+
 ## 结构演进派发准入强杀（2026-12-02）
 
 `merak.internal.DurableDispatchCrashTest`新增四个真实子JVM窗口。先用公开引擎
@@ -84,7 +100,7 @@ FACTORY/QUERY/SDK/EFFECT计数。每个场景核对本地revision、outbox序号
 扩大到嵌套恢复后，H2 2.3.232 在频繁连接关闭的自动压缩中触发断言，已成功提交的
 revision 14/epoch 2 随后变为 revision 4/epoch 1。`durable-runtime-crash-retained`
 保留 33 项中的 1 失败、6 错误，5 次重复嵌套恢复均复现。数据库和 driver trace 已
-[固定归档](evidence/h2-232-restart-corruption/README.md)，与上游 4123/4247/4249 相符。
+单独本地归档（原反例编号`h2-232-restart-corruption`），与上游4123/4247/4249相符；当前候选的实际强杀结果见[最终资格](RUNTIME-FINAL-ACCEPTANCE.md)。
 
 当前主库和 JAR 消费者的测试驱动改为公开 H2 2.4.240。生产 Merak 没有引入 H2 依赖，
 DataSource 仍由宿主提供；JdbcRunStore 在任何 schema 语句之前拒绝已证实不安全的

@@ -23,7 +23,8 @@ public final class RuntimeRegionExample {
                                         constant,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 configuration ->
                                         context ->
                                                 context.setOutput(
@@ -35,7 +36,8 @@ public final class RuntimeRegionExample {
                                         sum,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 configuration ->
                                         context -> {
                                             int total = 0;
@@ -230,7 +232,7 @@ public final class RuntimeRegionExample {
                     || !topology.holds().isEmpty()
                     || !topology.barriers().isEmpty())
                 throw new IllegalStateException("Unexpected runtime topology");
-            return result.getInteger("answer").get();
+            return result.result().get("answer", Integer.class).get();
         }
     }
 

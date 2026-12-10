@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "小说单一业务场景支持宿主后端及执行资源配置",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "novelist-runtime-v1-21",
+      "report_sha256": "411f59402d637124dfde80e357b2f32cd65e90e65f34ab6ce093eda147d35093",
+      "success": true,
+      "tests": {
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "test_backend": null,
+      "test_execution": null,
+      "source_changed": false,
+      "source_inputs_sha256": "e07ee0f7641be1380d2338aadcd60c488cdb9711d9ed11edfe6a9e2dad41c827",
+      "artifacts": {
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-javadoc.jar": "2e663be308a3235fefb3ca440d0c329cf24e1d946d7f4263389b4061c982b2df",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-sources.jar": "461b53860bdf8afaf94b6c57ee8c34149fcd9528ca2c8e0b7f98c6fba1a7c9b8",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "4cb7af3a6f00de5e632373b8046903f840633c4b251fee31b8822c3bdd8d3999",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ffb6f35643eeb678224f3852e118f89b1f8b41979a460a55d50b9ce64e4e136e",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "19cd4dc7fbd05fdf854685c3359fbb9ab1cfa1299f106b25b6900d2fa3e3e122",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "d99cdc41dd0af76ce33982fa4bd0f6b879f80f5a400089b420d5e0a596ecdd04",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "41df7068e828c6f231bd3393f3e2d91513dbfe3201412a0ff4619f28d6353f5b",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "bb2240101907b516d8559755f0644e76279dede55224562eaab9648f108c4ee6",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "f45a2a4577251c9681909c40627ef87cfcbd4a30569f580eddf4bc9ebc4da9be",
+        "merak-external-api-2.0.0-SNAPSHOT-javadoc.jar": "cd2361051e474b8c7b8cd0a8589fc945b82086a00a75d585de3aabcee4a6fa20",
+        "merak-external-api-2.0.0-SNAPSHOT-sources.jar": "085a351462815a54ecfce4b6ee9666aa87aafc34a95297f5483957a9f5306c9d",
+        "merak-external-api-2.0.0-SNAPSHOT.jar": "45d42f4c27febe99944db0ee9f7b985b257b2b91a0a919c82426e33b07a6ea7a",
+        "merak-external-executor-2.0.0-SNAPSHOT-javadoc.jar": "1fcdb103c6d163678b5f8cfdc2d1abac90012f8a416c43eec4257321e0e2d7a8",
+        "merak-external-executor-2.0.0-SNAPSHOT-sources.jar": "87903e764ff96417d19eb531f10a9fed11b1cda88ba97a11026b82c3046ec013",
+        "merak-external-executor-2.0.0-SNAPSHOT-tests.jar": "77f5f31871546b12ac2c4d5c45f968627f1d7d689e18b9d3d666ea072448c85b",
+        "merak-external-executor-2.0.0-SNAPSHOT.jar": "994beef8f70c35060ae7d2f23c28058ec234890e719c95c9128626bc1d115380",
+        "merak-model-api-2.0.0-SNAPSHOT-javadoc.jar": "e40bb426f2c9a5219af79ae07e47132b0cd68610a37667a4ec5029fab93361c0",
+        "merak-model-api-2.0.0-SNAPSHOT-sources.jar": "c571b485d7d147de41b577f1c1c09c58c74725fce0e0ca1ad9964bbee63a9394",
+        "merak-model-api-2.0.0-SNAPSHOT.jar": "f077fbcef0d50275a4f30956c52327a568ddfb8a130e046796e299c1c48f8562",
+        "novelist-2.0.0-SNAPSHOT-javadoc.jar": "4cd4d9004fa79e36a239e1289b0c55f40be99b1f13a64bab1630b3c1f7d3a99b",
+        "novelist-2.0.0-SNAPSHOT-sources.jar": "75644088996bca0fd7ddd3f411df8921ce35aa11899440a33822c34d6d58608f",
+        "novelist-2.0.0-SNAPSHOT.jar": "5903d8e51b6bfb4bf71ddcd195d264276e215b4252b28aeb11880351e8eaf963"
+      }
+    },
+    {
+      "archive": "novelist-runtime-v2-17",
+      "report_sha256": "cd9787089c5854d4d1249a15e8efb1b873e80dfa0f975e421e3dbf4b03f14629",
+      "success": true,
+      "tests": {
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "test_backend": null,
+      "test_execution": null,
+      "source_changed": false,
+      "source_inputs_sha256": "62cd7ce085d70c7f61ebde6ad1eca7ca567b8d7884fdb0ab24f844af1bc985ea",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "84404d4137870cd08dd82ad1c8f88298979396ffe7ebc21b7dc877a9bde91bbb",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "d99cdc41dd0af76ce33982fa4bd0f6b879f80f5a400089b420d5e0a596ecdd04",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "a0009722338781f3ea341db646725ad0406fdc97c5491488cc6bdf4002082039",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9",
+        "merak-external-api-2.0.0-SNAPSHOT-javadoc.jar": "761c5542aa53ed8e849883ea319bc6042e34cb9253b2bb0f82029d6b66be47a1",
+        "merak-external-api-2.0.0-SNAPSHOT-sources.jar": "085a351462815a54ecfce4b6ee9666aa87aafc34a95297f5483957a9f5306c9d",
+        "merak-external-api-2.0.0-SNAPSHOT.jar": "457763a01262e3c3f4baf0b70f2020b39446f75f20cd771aadd0e0fd0fcee164",
+        "merak-external-executor-2.0.0-SNAPSHOT-javadoc.jar": "b3687b01b8c3de81a1163b9e1fb4306ddaeb398086b7dcbffa61cfefcc791b2b",
+        "merak-external-executor-2.0.0-SNAPSHOT-sources.jar": "87903e764ff96417d19eb531f10a9fed11b1cda88ba97a11026b82c3046ec013",
+        "merak-external-executor-2.0.0-SNAPSHOT-tests.jar": "15aac5addddccb2513db1b3c9e0ef33525343c01830b074a6617514d39ea6b11",
+        "merak-external-executor-2.0.0-SNAPSHOT.jar": "6f8e742190df6f92653c1e942098417d2758d0a9a6d806d47f944048691116cd",
+        "merak-model-api-2.0.0-SNAPSHOT-javadoc.jar": "97ce5a6e8c561ee55cd9f34df421b8552b814df475f665ca2c3b87229db51198",
+        "merak-model-api-2.0.0-SNAPSHOT-sources.jar": "c571b485d7d147de41b577f1c1c09c58c74725fce0e0ca1ad9964bbee63a9394",
+        "merak-model-api-2.0.0-SNAPSHOT.jar": "2105146613a31878f398e617eed991d3338cc48f551917ce111f0306f618dd7a",
+        "novelist-2.0.0-SNAPSHOT-javadoc.jar": "503777ab106aad804b42370aa4edc4d7bc056477d2028dba2fcbb9ded41f9561",
+        "novelist-2.0.0-SNAPSHOT-sources.jar": "07b4461479b88cb5940edddafbb853e9050bf2366b638bd64b104e9c89e31757",
+        "novelist-2.0.0-SNAPSHOT.jar": "e14888c6a3d6f1c3d42f99abca7d7ef88b283704f5f4840c40f385e066b2a6a5"
+      }
+    }
+  ],
+  "findings": [
+    "NovelRuntime只在宿主启动读取NOVEL_BACKEND/NOVEL_EXECUTION；界面和模型不接触实现选择。NovelServer改为唯一带配置的完整构造器并迁移全部调用方。",
+    "同一多角色创作/反馈修订场景在Java17四组合及Java21六组合通过相应原始批次；全部使用本机HTTP模型夹具，不调用付费模型。",
+    "Java17新候选另验证构造失败回收运行时；两批来源不同，不能作为最终同候选双JDK交付验收。"
+  ],
+  "limits": [
+    "限定各自来源及测试范围，不累计跨候选数量，不授予完整T18任务验收。",
+    "原始成功、失败、源ZIP、JAR和XML都保留在对应本地归档。"
+  ]
+}

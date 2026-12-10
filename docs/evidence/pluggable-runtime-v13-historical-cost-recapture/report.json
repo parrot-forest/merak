@@ -1,0 +1,89 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "新JSON统计口径精确历史Actor六个独立JVM原始成功；完整DB摘要与逐格比较在后续串行审阅，不与正在进行的一小时长稳并行重读大文件。",
+  "rows": [
+    {
+      "id": "historical-ordinary-0",
+      "success": true,
+      "pid": 74684,
+      "raw_report_sha256": "724a2f450912f87bdfe7a2103b71db8b70a0ebf670162c6bfeaaaaeed06d5bae",
+      "binding_report_sha256": "c3d69ae6c7d91612876b13a7c8012d425e0eb9db3a39b409771489efeafdc60a",
+      "candidate_sha256": "40e2e9158eae4ef537fca522682317fd797150329eff1d0cfbfdbfdf440683ed",
+      "tool_sources": {
+        "RuntimeQualification.java": "bf8110900a074237c7a8149ed10e356f5c387f41f2a1cadf09004597014ec18f",
+        "EvolutionQualification.java": "4cdbe3ca64564d9c339a61e9e47ad042a49bba25ca54413e3c653610efb24a02"
+      }
+    },
+    {
+      "id": "historical-evolution-0",
+      "success": true,
+      "pid": 75664,
+      "raw_report_sha256": "dd21f59ae617081fca8fe8216314259386ebcd6602ecd5e74d4e504d50e90b58",
+      "binding_report_sha256": "811cb724c45649118742cd74899a1a59915971621cfe5eec90433f3a796da5f2",
+      "candidate_sha256": "40e2e9158eae4ef537fca522682317fd797150329eff1d0cfbfdbfdf440683ed",
+      "tool_sources": {
+        "RuntimeQualification.java": "bf8110900a074237c7a8149ed10e356f5c387f41f2a1cadf09004597014ec18f",
+        "EvolutionQualification.java": "4cdbe3ca64564d9c339a61e9e47ad042a49bba25ca54413e3c653610efb24a02"
+      }
+    },
+    {
+      "id": "historical-ordinary-1",
+      "success": true,
+      "pid": 76411,
+      "raw_report_sha256": "308079cd2080907937e6dd41dc2a7c5830f9a0f0aa11d1660e45e6f08214bad8",
+      "binding_report_sha256": "4a036b2804d436c4a5c9b666b7f9b89a0ab82bd7e6d1d963d64e3002d7e2bcc1",
+      "candidate_sha256": "40e2e9158eae4ef537fca522682317fd797150329eff1d0cfbfdbfdf440683ed",
+      "tool_sources": {
+        "RuntimeQualification.java": "bf8110900a074237c7a8149ed10e356f5c387f41f2a1cadf09004597014ec18f",
+        "EvolutionQualification.java": "4cdbe3ca64564d9c339a61e9e47ad042a49bba25ca54413e3c653610efb24a02"
+      }
+    },
+    {
+      "id": "historical-evolution-1",
+      "success": true,
+      "pid": 77464,
+      "raw_report_sha256": "5c6e80b254a0767adf688294b1185f7a61a519141b603ae4ffa8a04abab3aeb7",
+      "binding_report_sha256": "b981d27e43c57af64b04b806df7cbb22f3dbbdbeae843dc5f708ec906e641906",
+      "candidate_sha256": "40e2e9158eae4ef537fca522682317fd797150329eff1d0cfbfdbfdf440683ed",
+      "tool_sources": {
+        "RuntimeQualification.java": "bf8110900a074237c7a8149ed10e356f5c387f41f2a1cadf09004597014ec18f",
+        "EvolutionQualification.java": "4cdbe3ca64564d9c339a61e9e47ad042a49bba25ca54413e3c653610efb24a02"
+      }
+    },
+    {
+      "id": "historical-ordinary-2",
+      "success": true,
+      "pid": 78182,
+      "raw_report_sha256": "9658f8abc5f56d427616ea3fc185e8ef9ccbbe1c8ff98e2b61c4ea7a740481f4",
+      "binding_report_sha256": "b30e1006ff07c0dbdd2f179dc64270b7e3dbe1c6ce6b648a97e3001e303bd021",
+      "candidate_sha256": "40e2e9158eae4ef537fca522682317fd797150329eff1d0cfbfdbfdf440683ed",
+      "tool_sources": {
+        "RuntimeQualification.java": "bf8110900a074237c7a8149ed10e356f5c387f41f2a1cadf09004597014ec18f",
+        "EvolutionQualification.java": "4cdbe3ca64564d9c339a61e9e47ad042a49bba25ca54413e3c653610efb24a02"
+      }
+    },
+    {
+      "id": "historical-evolution-2",
+      "success": true,
+      "pid": 79167,
+      "raw_report_sha256": "4096d36d7dabd09e424e3d99c12bd5c21205c610810a19b9d7ec93f69b5eda20",
+      "binding_report_sha256": "6f3b365dbc4d2fe8056b5403c4978ae12986f9345e1f6cce8f520f4f6dd3fe70",
+      "candidate_sha256": "40e2e9158eae4ef537fca522682317fd797150329eff1d0cfbfdbfdf440683ed",
+      "tool_sources": {
+        "RuntimeQualification.java": "bf8110900a074237c7a8149ed10e356f5c387f41f2a1cadf09004597014ec18f",
+        "EvolutionQualification.java": "4cdbe3ca64564d9c339a61e9e47ad042a49bba25ca54413e3c653610efb24a02"
+      }
+    }
+  ],
+  "observation_contract": 1,
+  "historical_jvms": 6,
+  "old_jar_sha256": "40e2e9158eae4ef537fca522682317fd797150329eff1d0cfbfdbfdf440683ed",
+  "coverage_binding_sha256": "fba0eb718f854e103a123a68dd3e8875608296f3d26476dc38c73dfd835b9e1a",
+  "preparation_sha256": "1d45dfb1d890e1c99f2d869cd0c41b56b3869c4e40deae67069c36b978f359a0",
+  "limits": [
+    "历史协调池ForkJoin最少2/最多4，当前Actor固定4线程；迁移总成本对照，不进入严格同资源AUTO。",
+    "不能把本批成本成功或旧45分钟长稳失败当作双小时长稳或完整交付。"
+  ]
+}

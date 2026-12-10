@@ -1,0 +1,28 @@
+{
+  "success": false,
+  "scope": "Preserved rejected optimization candidates; none counted as performance improvement.",
+  "candidateSha256": "dcbf8f0b3a9bf7c1eee28aa9db6c76301804c432d61c575b209cae8a48c6a581",
+  "originalCaptureSha256": "59389c1cbe545b7262cd3f32d33dd86ae16218f0ba83a290f83daea6a1897820",
+  "firstFailedForkSha256": "24972b3fe639a5ae76706f4fc9915174753c228049e63a11fb7ab5a7938c95d8",
+  "failures": [
+    {
+      "name": "async-wide warmup",
+      "detail": "Worker queue rejection during concurrent async completions."
+    },
+    {
+      "name": "legacy synchronous overload contract",
+      "detail": "Initial global deferral returned TIMED_OUT where the original contract requires immediate FAILED. Global behavior was not accepted; retry was restricted to contention with ready async continuations."
+    },
+    {
+      "name": "novelist legacy project initialization",
+      "detail": "A missing design marker became a null story value. Fixed by omitting absent marker; subsequent 24 local tests passed."
+    }
+  ],
+  "stages": [
+    {
+      "name": "concurrency-0",
+      "exit_code": 1
+    }
+  ],
+  "verified_task_ids": []
+}

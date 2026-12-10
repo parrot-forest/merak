@@ -1,0 +1,90 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "仅同项目已关闭历史证据透明压缩；保留路径/读取字节/SHA/权限/mtime，当前测量JVM自然结束后串行操作。",
+  "started_at": "2026-12-09T17:29:11.831445+00:00",
+  "paused_driver_pid": 19995,
+  "files": 1879,
+  "bytes": 38741464135,
+  "reclaimed_bytes": 10433798144,
+  "free_bytes_before": 13334491136,
+  "no_measurement_jvm_confirmed_at": "2026-12-09T17:29:11.882580+00:00",
+  "candidates": 1879,
+  "groups": {
+    "control-mailbox-20261208:.html": {
+      "files": 254,
+      "allocated_bytes": 413511680
+    },
+    "control-mailbox-20261208:.json": {
+      "files": 207,
+      "allocated_bytes": 528166912
+    },
+    "control-mailbox-20261208:.xml": {
+      "files": 281,
+      "allocated_bytes": 1528143872
+    },
+    "control-mailbox-20261208:.db": {
+      "files": 225,
+      "allocated_bytes": 19885264896
+    },
+    "control-mailbox-20261208:.csv": {
+      "files": 504,
+      "allocated_bytes": 3241263104
+    },
+    "control-mailbox-20261208:.log": {
+      "files": 3,
+      "allocated_bytes": 6406144
+    },
+    "control-mailbox-20261208:.txt": {
+      "files": 2,
+      "allocated_bytes": 2887680
+    },
+    "control-mailbox-20261208:.jsonl": {
+      "files": 1,
+      "allocated_bytes": 44404736
+    },
+    "evidence:.xml": {
+      "files": 138,
+      "allocated_bytes": 1817968640
+    },
+    "evidence:.db": {
+      "files": 35,
+      "allocated_bytes": 7314780160
+    },
+    "evidence:.jsonl": {
+      "files": 1,
+      "allocated_bytes": 49008640
+    },
+    "evidence:.json": {
+      "files": 2,
+      "allocated_bytes": 4804608
+    },
+    "load-performance-20261207:.xml": {
+      "files": 8,
+      "allocated_bytes": 15159296
+    },
+    "load-performance-20261207:.json": {
+      "files": 5,
+      "allocated_bytes": 68857856
+    },
+    "load-performance-20261207:.csv": {
+      "files": 188,
+      "allocated_bytes": 1158533120
+    },
+    "load-performance-20261207:.html": {
+      "files": 5,
+      "allocated_bytes": 11075584
+    },
+    "load-performance-20261207:.db": {
+      "files": 20,
+      "allocated_bytes": 2763137024
+    }
+  },
+  "candidate_allocated_bytes": 38853373952,
+  "operations_sha256": "df681453e6b4d18705196f2ced4453b35159f35e8c25d7530001cb4f54cce701",
+  "driver_resumed_at": "2026-12-09T17:34:49.026796+00:00",
+  "finished_at": "2026-12-09T17:34:49.026808+00:00",
+  "free_bytes_after": 17984155648,
+  "raw_report_sha256": "1bddf06badaeee91e5367dc9ef7eb840bb279eb485c5b5be1df37a19b9a581ff"
+}

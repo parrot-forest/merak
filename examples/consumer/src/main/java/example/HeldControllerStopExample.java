@@ -26,14 +26,16 @@ public final class HeldControllerStopExample {
                                         replacement,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 ignored -> context -> context.setResult("answer", 42))
                         .registerVersion(
                                 new TaskDescriptor(
                                         original,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.READ_ONLY,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 ignored ->
                                         (AsyncTask)
                                                 context -> {
@@ -141,7 +143,7 @@ public final class HeldControllerStopExample {
                     || !handle.topologySnapshots().get("/").holds().isEmpty()
                     || !handle.topologySnapshots().get("/").barriers().isEmpty())
                 throw new IllegalStateException("Held controller leaked a region");
-            return result.getInteger("answer").get();
+            return result.result().get("answer", Integer.class).get();
         }
     }
 }

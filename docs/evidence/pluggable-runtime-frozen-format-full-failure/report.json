@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "verified_task_ids": [],
+  "scope": "同来源完整核心Java17执行4627项失败6项，Java21执行4627项失败7项，完整验收不通过。",
+  "changes": [
+    "来源在独立冻结源码目录执行，source_changed均为false，所有原始报告和制品摘要核验。",
+    "六项为遗漏的旧格式版本/零值缺省断言，已安排迁移到唯一格式的显式值。",
+    "Java21额外发现历史SDK恢复视图与并行状态写入竞争，正在加入阻塞清理的确定性复现，尚未修复或关闭。"
+  ],
+  "validations": [
+    {
+      "batch": "frozen-format-source-full-17",
+      "success": false,
+      "tests": {
+        "tests": 4627,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "964483d533db287daec34dd7c15aeda67475023c7dd5409721aae55b8b0386c7",
+      "source_inputs_sha256": "74f672b8f195d18b2067bc2a7fbc6bc75c288a1d829841a5a2249493b77c8d33",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1672f0440644d255940941b689b1a96e9da467e2ece4173326234b5ea7d3cc81",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "c8ca08c90f8270484b11b11ba862f6868420cb65513b209dd5c7977d5dfe9838",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "719fbd2c329d72a34707afed1958ab53763bb50a5d6e762f3d9eed2bf49b18bc",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "69ba19f66bbb257de22fc7a5c1aafa775d2f240b3a747761909a37092df04484",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "3e4d19bfca049029438da12f4d5a8074dba7e3f2b8857d945079daf0a0071417",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "7acf77a4f4dd2043b31f3ce6c1bb5c10ecf6ad3834b577129398c31f42841045"
+      },
+      "failures": [
+        {
+          "test": "merak.DurableStopAdmissionTest.unsupportedMemberRejectsTheWholeBatchBeforeCancellingAnyOtherMember(String)[1]",
+          "message": "expected: <null> but was: <0>"
+        },
+        {
+          "test": "merak.DurableStopAdmissionTest.unsupportedMemberRejectsTheWholeBatchBeforeCancellingAnyOtherMember(String)[2]",
+          "message": "expected: <null> but was: <0>"
+        },
+        {
+          "test": "merak.DurableStopAdmissionTest.unsupportedMemberRejectsTheWholeBatchBeforeCancellingAnyOtherMember(String)[3]",
+          "message": "expected: <null> but was: <0>"
+        },
+        {
+          "test": "merak.DurableStopAdmissionTest.unsupportedMemberRejectsTheWholeBatchBeforeCancellingAnyOtherMember(String)[4]",
+          "message": "expected: <null> but was: <0>"
+        },
+        {
+          "test": "merak.internal.AttemptResourceBudgetTest.recoveryExecutionsUseTheSameGlobalCapacityWithoutConsumingLogicalAttempts",
+          "message": "expected: <3> but was: <5>"
+        },
+        {
+          "test": "merak.internal.AttemptResourceBudgetTest.releasingAllAdditionalRecordsRestoresTheOriginalFormatAndClosedBudgetStillReleasesThem",
+          "message": "expected: <1> but was: <5>"
+        }
+      ]
+    },
+    {
+      "batch": "frozen-format-source-full-21",
+      "success": false,
+      "tests": {
+        "tests": 4627,
+        "failures": 7,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "79388b44cb48e091127796fd136c148c72ab1ba478e79c12adeb57c584fa9bcf",
+      "source_inputs_sha256": "74f672b8f195d18b2067bc2a7fbc6bc75c288a1d829841a5a2249493b77c8d33",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "ea51b65a049c1b74a41bac776b0cc790e0bc72e3f0f76cfcd1609970ec7fda1f",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "c8ca08c90f8270484b11b11ba862f6868420cb65513b209dd5c7977d5dfe9838",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ea144475b750e8be5254f7e8a2196a51f49cff41dd048e1c7796070c31c48abb",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "d4163971c1d81464bcf761047c93e90a5d189067bab54082d140dd9f210e2c68",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "3e4d19bfca049029438da12f4d5a8074dba7e3f2b8857d945079daf0a0071417",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "bc370324594d6b841b552fddd3c25e6a260f40a7b47771a75dc0e7100473ed52"
+      },
+      "failures": [
+        {
+          "test": "merak.DurableStopAdmissionTest.unsupportedMemberRejectsTheWholeBatchBeforeCancellingAnyOtherMember(String)[1]",
+          "message": "expected: <null> but was: <0>"
+        },
+        {
+          "test": "merak.DurableStopAdmissionTest.unsupportedMemberRejectsTheWholeBatchBeforeCancellingAnyOtherMember(String)[2]",
+          "message": "expected: <null> but was: <0>"
+        },
+        {
+          "test": "merak.DurableStopAdmissionTest.unsupportedMemberRejectsTheWholeBatchBeforeCancellingAnyOtherMember(String)[3]",
+          "message": "expected: <null> but was: <0>"
+        },
+        {
+          "test": "merak.DurableStopAdmissionTest.unsupportedMemberRejectsTheWholeBatchBeforeCancellingAnyOtherMember(String)[4]",
+          "message": "expected: <null> but was: <0>"
+        },
+        {
+          "test": "merak.internal.AttemptResourceBudgetTest.recoveryExecutionsUseTheSameGlobalCapacityWithoutConsumingLogicalAttempts",
+          "message": "expected: <3> but was: <5>"
+        },
+        {
+          "test": "merak.internal.AttemptResourceBudgetTest.releasingAllAdditionalRecordsRestoresTheOriginalFormatAndClosedBudgetStillReleasesThem",
+          "message": "expected: <1> but was: <5>"
+        },
+        {
+          "test": "merak.internal.OwnerCheckpointIntegrationTest.newStopRequestReconcilesHistoricalSdkAndKeepsOriginalIntentAcrossPendingAndConfirmedTakeover(String)[3]",
+          "message": "expected: <76fa8363-5a33-42fa-b002-aa0f63dae95b> but was: <same.owner.metadata>"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "两组完整核心均失败，不能沿用相邻或消费者通过宣布全量通过。",
+    "Maven因测试失败未生成aggregate XML，覆盖率门禁没有通过；执行数据原件仍保留。",
+    "本冻结来源不包含后续共享cell生命周期和通知接线。"
+  ]
+}

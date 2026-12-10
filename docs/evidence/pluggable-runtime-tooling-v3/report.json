@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "当前全部220项工具回归",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "current-tooling-v3",
+      "report_sha256": "7971180e0e28ceeab11cea15e77bf6ba7e7b9c30ed4b3493217b58ba5889f4a5",
+      "success": true,
+      "tests": {
+        "tests": 220,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": null,
+      "source_inputs_sha256": null,
+      "artifacts": null,
+      "error": null
+    }
+  ],
+  "findings": [
+    "220项通过；新增独立交付门禁反例，实际交付仍待完整矩阵后执行。"
+  ],
+  "limits": [
+    "仅验收列出的候选和限定范围，不授予完整T18资格；原始成功、失败、源码与制品本地保留。"
+  ]
+}

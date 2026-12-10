@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "26项实验/架构/清理工具反例及当前421生产类型架构扫描",
+  "report_sha256": "c3ebadc49c7b3fecb5cbc07231122c1800ed4a154b22b940ec5c6f521daadd7c",
+  "tests": 26,
+  "inputs": {
+    "test_runtime_experiment.py": "fa1f1a351391e339542c6b54919e87c27fc136ebce9ed6819d029e92c4a051d2",
+    "runtime_experiment.py": "404a4f07535d75bc9857e329f2e5a3437402b93cf6cbd44f33828b96cee44a69",
+    "test_runtime_architecture.py": "68f3672b7913afedbdd7001ebf78d8df0a9fbc69fbb2783785452ef41e818237",
+    "check_runtime_architecture.py": "6e99b422f2a9f1ef02eb878474a52e19df08f206d0efe1ff6271d7114780c364",
+    "test_runtime_cleanup.py": "7c8557e8e0a7ff4a5383bcc395e9eb34da91d0bb271a5bfbbd50c9769d7ae9ca",
+    "audit_runtime_cleanup.py": "d6a96fa100ea357befa8b6e232d1115abade19b378c4d9cde05ae15484e458f0"
+  },
+  "log_sha256": "debe2223fa15921ff5196f185d82cdf102bf0e4888ad849d116b30a903547920",
+  "architecture_sha256": "aa4aef8175f55984f97d8e7afcc0227a5032f57c914d077c12b6406ce6a1a3ff",
+  "cleanup_sha256": "82561552ec25adf693ffa443b6391bd30b97fb15c845ab14785761457816eb6f",
+  "pending_cleanup_items": 6,
+  "limits": [
+    "工具成功不是实际性能收益或功能验收。",
+    "6项删除/人工审查仍待：单一格式、策略上下文/生命周期、指标、交付/调用方等，不据扫描无命中自动验收。"
+  ]
+}

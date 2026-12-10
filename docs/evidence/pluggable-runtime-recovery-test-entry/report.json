@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "恢复验证入口和历史摘要投影迁移复验",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "recovery-test-entry-v1-contracts-17",
+      "report_sha256": "470f7fe3ddecfdbe2e2f0252ceda97e1816abd4e0e341ccf5d7958e68754a893",
+      "success": true,
+      "tests": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "test_backend": "AKKA",
+      "test_execution": "PLATFORM",
+      "source_changed": false,
+      "source_inputs_sha256": "8173793dc58b9fdf7e9ea2e3279eae67e60023c4e8d2b973037ec22c6e135c03",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "408c348ac239198a7a588ed99637781f41acd8040a771be900e09d212fff7898",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "84404d4137870cd08dd82ad1c8f88298979396ffe7ebc21b7dc877a9bde91bbb",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "3cf10e9dd9e9e3dbd1a08984fb6b3c5d727ee0d98a001bade70e1c0c5d38763b",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "64b7c367cac308e15491be6a3793eae7a26d10066627bf288f3830ef42676919",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      }
+    },
+    {
+      "archive": "recovery-test-entry-v1-crash-17",
+      "report_sha256": "2ba59d078f76a9304498386bd9a21720610f3d0f05a25e0a21ca96e4deeed608",
+      "success": true,
+      "tests": {
+        "tests": 186,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "test_backend": "AKKA",
+      "test_execution": "PLATFORM",
+      "source_changed": false,
+      "source_inputs_sha256": "ee44cf6d4266335ae9eb2a2e97127590dde45ca789d5d7565f42dee1eaca2c94",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "408c348ac239198a7a588ed99637781f41acd8040a771be900e09d212fff7898",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "84404d4137870cd08dd82ad1c8f88298979396ffe7ebc21b7dc877a9bde91bbb",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "3cf10e9dd9e9e3dbd1a08984fb6b3c5d727ee0d98a001bade70e1c0c5d38763b",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "64b7c367cac308e15491be6a3793eae7a26d10066627bf288f3830ef42676919",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      }
+    }
+  ],
+  "findings": [
+    "同来源相邻19项和真实强杀186项分别通过；不把186与19加为完整核心数量。",
+    "原强杀测试不再反射被删除的私有durableSubmission过渡重载，直接通过test-only完整数据夹具调用生产恢复内核，无存储效果。",
+    "历史摘要常量原样保留，历史投影在测试侧去掉新增字段；生产只有当前写入格式。"
+  ],
+  "limits": [
+    "限定各自来源及测试范围，不累计跨候选数量，不授予完整T18任务验收。",
+    "原始成功、失败、源ZIP、JAR和XML都保留在对应本地归档。"
+  ]
+}

@@ -23,7 +23,8 @@ public final class AsyncOperationAdmissionExample {
                         new TaskReference("remote", "1"),
                         ConfigurationSchema.anyObject(),
                         TaskDescriptor.Effect.READ_ONLY,
-                        TaskDescriptor.Recovery.REPLAY_SAFE);
+                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                        merak.graph.TaskDescriptor.StopContract.NONE);
         var registry =
                 new TaskRegistry()
                         .registerVersion(
@@ -90,7 +91,7 @@ public final class AsyncOperationAdmissionExample {
                     || stats.completed() != 1
                     || stats.cancellationAcknowledged() != 1)
                 throw new IllegalStateException("Operation accounting is inconsistent");
-            return result.getInteger("answer").get();
+            return result.result().get("answer", Integer.class).get();
         }
     }
 

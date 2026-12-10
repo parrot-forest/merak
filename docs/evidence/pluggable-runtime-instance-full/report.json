@@ -1,0 +1,110 @@
+{
+  "success": true,
+  "scope": "冻结实例登记候选双JDK完整一致性回归，早于控制器拆分、状态包装删除与引擎装配修改。",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "instance-full-17",
+      "success": true,
+      "tests": {
+        "tests": 4534,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "1131403bcaff44d06bd37f4e47d00440c1c9cd9e00138fc6e3107672824ddfe0",
+      "source_snapshot_sha256": "972e97cbf033d46c0614afe6218cb1d9ee702c020371a1153298b069f02f4287",
+      "source_inputs_sha256": "d88c7d54baca09066f38ee325bc9165094d22e829bbba1601abb2f5e383e5728",
+      "log_sha256": "cdd5c88f9bb129b683ee67100e49c1c347995f7f4d102fec8cd108ac086f03bb",
+      "coverage_sha256": "0fec8243ef9812019576b6fa538b09d3a036d220ad528ed4ddd885ea0d26ae35",
+      "coverage": {
+        "INSTRUCTION": {
+          "covered": 133056,
+          "missed": 7436
+        },
+        "BRANCH": {
+          "covered": 12757,
+          "missed": 3137,
+          "ratio": 0.8026299232414748
+        },
+        "LINE": {
+          "covered": 28011,
+          "missed": 1677,
+          "ratio": 0.9435125303152789
+        },
+        "COMPLEXITY": {
+          "covered": 9131,
+          "missed": 3213
+        },
+        "METHOD": {
+          "covered": 4159,
+          "missed": 211
+        },
+        "CLASS": {
+          "covered": 626,
+          "missed": 10
+        }
+      },
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "3b5ba3df7622107e976efe01515546ca0bbc8e0d4ad184d2686618db325c9003",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "b2b0700b0ec0cb75a5e937f89e65c6c24d58e16d93cd82139e302e14d1b330b3"
+      },
+      "actual_consumer_jar": null
+    },
+    {
+      "batch": "instance-full-21",
+      "success": true,
+      "tests": {
+        "tests": 4534,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "8d2750490fcfbea6d5eea952643e5fc21bac013e727151805eef9ccd612301a3",
+      "source_snapshot_sha256": "972e97cbf033d46c0614afe6218cb1d9ee702c020371a1153298b069f02f4287",
+      "source_inputs_sha256": "a08fae7fe92ab4b1e335bb3dbca0c3ca24c194f22c5786d7b20ed29e44158921",
+      "log_sha256": "7eec446f7e0c35abf2e144705e237f74a79bf3ceaee7d7c854af9acdc66c8420",
+      "coverage_sha256": "593c6ea8ab593bf7fd7a5e5f9fa7205f6fc914a4fcbef531e7fb1e0b5b073474",
+      "coverage": {
+        "INSTRUCTION": {
+          "covered": 133124,
+          "missed": 7436
+        },
+        "BRANCH": {
+          "covered": 12762,
+          "missed": 3132,
+          "ratio": 0.8029445073612684
+        },
+        "LINE": {
+          "covered": 28011,
+          "missed": 1677,
+          "ratio": 0.9435125303152789
+        },
+        "COMPLEXITY": {
+          "covered": 9137,
+          "missed": 3207
+        },
+        "METHOD": {
+          "covered": 4159,
+          "missed": 211
+        },
+        "CLASS": {
+          "covered": 626,
+          "missed": 10
+        }
+      },
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "727e7c5e25495274a569e05b5808fed234e552a6ed7f42225934016519ab3c9d",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "9e60137814da112c141b30fc94e0c31ec515abd3e24bc79ff565edff2bd19f53"
+      },
+      "actual_consumer_jar": null
+    }
+  ],
+  "limits": [
+    "各JDK独立4534项，不将批次测试数相加。",
+    "原采集器把非消费者actual_consumer_jar设为true，该字段不作为消费者证据；本摘要明确为null。",
+    "新持久格式、可靠消息预留、EXECUTOR和路由未完成，不能关闭T18完整实施任务。"
+  ]
+}

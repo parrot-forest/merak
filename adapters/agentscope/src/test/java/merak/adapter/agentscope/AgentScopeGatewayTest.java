@@ -42,7 +42,21 @@ class AgentScopeGatewayTest {
                             List.of(),
                             List.of(),
                             100,
-                            100);
+                            100,
+                            merak.graph.ConfigurationSchema.anyObject(),
+                            new merak.agent.AgentUsage(
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    false),
+                            0,
+                            0,
+                            merak.api.Values.empty());
             var response =
                     gateway.execute(request, CallOptions.within(Duration.ofSeconds(2)))
                             .completion()
@@ -92,7 +106,21 @@ class AgentScopeGatewayTest {
                             List.of(),
                             List.of(),
                             100,
-                            100);
+                            100,
+                            merak.graph.ConfigurationSchema.anyObject(),
+                            new merak.agent.AgentUsage(
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    false),
+                            0,
+                            0,
+                            merak.api.Values.empty());
             var call = gateway.execute(request, CallOptions.within(Duration.ofSeconds(2)));
             assertThrows(
                     ExecutionException.class,
@@ -150,7 +178,9 @@ class AgentScopeGatewayTest {
                             Set.of(),
                             Set.of(),
                             ConfigurationSchema.anyObject(),
-                            AgentLimits.defaults());
+                            AgentLimits.defaults(),
+                            merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                            java.util.Optional.empty());
             var result =
                     engine.submit(AgentJobs.job("agentscope", definition, AgentInput.goal("test")))
                             .completion()
@@ -187,7 +217,21 @@ class AgentScopeGatewayTest {
                             List.of(),
                             List.of(),
                             100,
-                            100);
+                            100,
+                            merak.graph.ConfigurationSchema.anyObject(),
+                            new merak.agent.AgentUsage(
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    false),
+                            0,
+                            0,
+                            merak.api.Values.empty());
             var call = gateway.execute(request, CallOptions.within(Duration.ofSeconds(5)));
             assertTrue(subscribed.await(3, TimeUnit.SECONDS));
             call.cancel();

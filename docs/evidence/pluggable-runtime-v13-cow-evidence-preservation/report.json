@@ -1,0 +1,70 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "已关闭历史证据写时复制保存及两次替换前失败的完整审阅；不授予任何业务任务验收。",
+  "reports": [
+    {
+      "version": 1,
+      "success": false,
+      "files_shared": 0,
+      "error": "AttributeError: module 'os' has no attribute 'listxattr'",
+      "report_sha256": "38ca05b38b8e10539a43b6cdfa548486c805d6863578ef1b97318f0a726c906b",
+      "schedulers_resumed_at": "2026-12-09T17:48:56.413570+00:00"
+    },
+    {
+      "version": 2,
+      "success": false,
+      "files_shared": 0,
+      "error": "AssertionError: ",
+      "report_sha256": "8802d582c73cff92cecbffb5c419854a31c5ee0709734ceb2410be8fdea90324",
+      "schedulers_resumed_at": "2026-12-09T17:50:52.496275+00:00"
+    },
+    {
+      "version": 3,
+      "success": true,
+      "files_shared": 672247,
+      "error": null,
+      "report_sha256": "513001291d4cc22d629412e251c9c2a4dd2dafe502ec1b0408d7cb7f2cb84e53",
+      "schedulers_resumed_at": "2026-12-09T18:11:49.924257+00:00"
+    }
+  ],
+  "completed": {
+    "success": true,
+    "verified_task_ids": [],
+    "full_objective_complete": false,
+    "scope": "仅已关闭历史档案的HTML/class字节相同文件，以APFS写时复制共享数据块；保留独立路径/读取字节/SHA/权限/mtime/xattr，不使用硬链接、不删除原证据。",
+    "started_at": "2026-12-09T17:53:48.466485+00:00",
+    "files_scanned": 905874,
+    "files_shared": 672247,
+    "logical_duplicate_bytes": 10050194343,
+    "free_bytes_before": 16629809152,
+    "st_blocks_is_not_physical_savings": true,
+    "all_measurement_jvms_finished_at": "2026-12-09T17:55:08.670529+00:00",
+    "cow_isolation_probe": {
+      "success": true,
+      "source_sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9",
+      "modified_clone_sha256": "54100a8a031bc7b1da23b8f532ad898b7b12c5ae8ba031c9fe4fef35cfa81899",
+      "independent_inodes": true
+    },
+    "candidate_files": 905874,
+    "operations_sha256": "aef32ad1d031f8ae5e036998584f4a5bfa34f0c5c07755d394f35c0082dc0b9e",
+    "schedulers_resumed_at": "2026-12-09T18:11:49.924257+00:00",
+    "finished_at": "2026-12-09T18:11:49.924289+00:00",
+    "free_bytes_after": 28810895360,
+    "filesystem_free_delta_bytes": 12181086208,
+    "limits": [
+      "APFS clone的st_blocks仍可能计入共享块，logical_duplicate_bytes不是实际回收量；仅报告实际文件系统可用差值，包含系统其它活动。",
+      "每个副本保有独立inode，后续写入由文件系统写时复制隔离；实际探针已验证。",
+      "仅历史闭合文件，当前v4采集/长稳/诊断/交付目录及所有真实测量JVM均不修改或暂停。"
+    ]
+  },
+  "findings": [
+    "v1当前Python缺少os.listxattr，在替换前退出；v2探针遗漏系统自动com.apple.provenance属性，在替换前退出。原报告保持，均自动恢复原调度器。",
+    "v3通过本机系统接口保留全部原扩展属性，写时复制探针证明副本写入与原文件隔离；逐件校验读取字节/SHA、权限、mtime及独立inode。",
+    "672247份相同副本的10050194343逻辑字节改为共享数据块；不以逻辑字节或st_blocks声称精确回收量。",
+    "实际可用空间增加12181086208字节，包含系统其它活动；以实际最终28810895360字节预算后续成本/长稳和交付。",
+    "所有维护仅在当前JVM自然结束后的间隙，未暂停任何真实测量或长稳JVM；当前v4采集/诊断/交付目录排除，原成功/失败/数据库不删除。"
+  ],
+  "raw_report_sha256": "442d7f9bc46953230f6eb436d1d0a8d5da0e1a09bdd451ca65ec3ef997652ac1"
+}

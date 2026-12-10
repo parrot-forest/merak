@@ -1,0 +1,19 @@
+{
+  "success": false,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "同v13实际JAR的双后端虚拟同步/异步/MDC生命周期补充验证；不是性能或全部资格。",
+  "raw_report_sha256": "f5e7243e88275e9dce74dcf8f37b2c48d9ea1ad754fef07ccb8c0af6b4f1fb9e",
+  "candidate_report_sha256": "f2f1bef988b9b4fb997a9d86d0c406fe92aa96c7591d5e0dfcb41bb997952bf5",
+  "source_inputs_sha256": "8e5a8f5f10edb5743ea863065bf37da39aa93e8859d383cce59b0ba5434d16f5",
+  "matrix_source_sha256": "becb43e41139c7c0ec2ce3a5a1243407bc90e48caaa4526efd8b7acd5d1ab713",
+  "error": "RuntimeError: Project JAR set differs",
+  "candidate_artifacts": null,
+  "probe_source_sha256": null,
+  "results": [],
+  "jfr_sha256": {},
+  "limits": [
+    "同v13实际JAR限定补验；不替代完整矩阵、资源/取消原件、正式成本、长稳及交付。",
+    "JFR pinning来自明确设置的同步monitor反例；不是应用吞吐或容量测量。"
+  ]
+}

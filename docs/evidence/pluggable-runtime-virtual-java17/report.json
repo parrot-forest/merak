@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "实际JAR在Java17安全发现并明确拒绝虚拟模式",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "execution-profiles-v3-java17-discovery",
+      "report_sha256": "beb1194eb90b6685014b910009218f00dd82c3accb6d8d4da5604ad8bf09eb4b",
+      "success": true,
+      "tests": null,
+      "test_backend": null,
+      "source_changed": null,
+      "source_inputs_sha256": null,
+      "artifacts": {
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "ac55988ef0f15d1b9b7f49635d03b46fb52d5e5cb7558c651b94af15b8bc663e",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5"
+      }
+    }
+  ],
+  "findings": [
+    "来自v3实际JAR的Provider入口class版本61，虚拟实现版本65；Java17实际运行可发现并读取声明，创建时明确要求Java21。",
+    "class-load日志确认Java17未装入Java21实现；本探针与v5功能报告分属不同来源，不能合并为同候选最终验收。"
+  ],
+  "limits": [
+    "限定候选及列出的用例，不授予完整T18任务验收。",
+    "测试后端选择器只改变已经迁入中立夹具的测试，其余机制专属配置独立解释。",
+    "原始失败、成功、源码ZIP及制品保持在本地归档，摘要不替代原件。"
+  ]
+}

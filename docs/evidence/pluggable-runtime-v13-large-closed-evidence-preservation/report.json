@@ -1,0 +1,42 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "正式诊断结束后的闭合证据无损存储维护；全部原路径/读取字节/SHA/权限/mtime保持，不授予业务或性能任务完成。",
+  "reports": [
+    {
+      "path": "v13-diagnostic-json-storage-preservation-v1/report.json",
+      "sha256": "1c37a2169c0ba953cda4a1eb52d46bf9100381116d999e4fc5f828a2ebbacb42",
+      "success": true
+    },
+    {
+      "path": "v13-task-local-afsctool-v1/report.json",
+      "sha256": "d18b70ff5740a09750f2d595a5811350de36b0bd2f3f9b6cdd4f7dfd6896833b",
+      "success": true
+    },
+    {
+      "path": "v13-large-diagnostic-json-storage-preservation-v2/report.json",
+      "sha256": "4b7f8bb9bfdadf788afdfd70a09771c57d045af39f5c64a9a04569fc8e4785de",
+      "success": true
+    },
+    {
+      "path": "v13-closed-cost-native-storage-preservation-v1/report.json",
+      "sha256": "ed405076eb94390e3f5a99dbbe054c1dead7c509e91c4dcd9b948bab399dc916",
+      "success": true
+    }
+  ],
+  "large_jfr_json_files": 6,
+  "jfr_json_reclaimed_blocks_bytes": 4440588288,
+  "closed_cost_database_files": 6,
+  "database_reclaimed_blocks_bytes": 2757951488,
+  "available_bytes_after": 9309257728,
+  "public_utility_bottle_sha256": "551e9f8910b53ce228f1f710e100c54266cbed7ffa3a087ecec516c71bba5dbb",
+  "public_utility_executable_sha256": "fceb1affaa1e642ce7f305b952cce5e017b92f6b60fffe896a98b265b98a83ba",
+  "host_installer_failure_log_sha256": "d26f0422ba8bfbffc12ea68716c6b7c025d4b8d19d54e21b11ed47aafd192ddb",
+  "limits": [
+    "系统ditto对前三大JSON未减少分配块，明确记为0，不声称节省。",
+    "Homebrew全局安装因未知macOS版本在安装前失败；改用官方校验值固定的预编译包，在任务专用目录执行；不进入运行时依赖或源码包。",
+    "逻辑字节与原件摘要保持；分配块减少不等于可用空间净差，后者受系统其他活动影响。",
+    "透明读取由文件系统处理；原JFR、事件JSON、数据库及失败报告均不删除。"
+  ]
+}

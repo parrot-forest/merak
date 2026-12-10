@@ -71,7 +71,11 @@ class EvolutionEntryConsumerTest {
                 mode,
                 0,
                 GraphDocument.of(Values.copyOf(Map.of("schemaVersion", 1, "nodes", nodes))),
-                Values.empty());
+                Values.empty(),
+                null,
+                null,
+                merak.api.GraphEvolutionRequest.FailurePolicy.FAIL_NODE,
+                null);
     }
 
     @ParameterizedTest
@@ -96,7 +100,8 @@ class EvolutionEntryConsumerTest {
                                             UNIT,
                                             ConfigurationSchema.anyObject(),
                                             TaskDescriptor.Effect.PURE,
-                                            TaskDescriptor.Recovery.REPLAY_SAFE),
+                                            TaskDescriptor.Recovery.REPLAY_SAFE,
+                                            merak.graph.TaskDescriptor.StopContract.NONE),
                                     configuration -> {
                                         assertEquals(
                                                 1,
@@ -164,20 +169,17 @@ class EvolutionEntryConsumerTest {
                                 () ->
                                         new MerakStrategyTask() {
                                             @Override
-                                            public boolean preMerakStrategyExecute(
-                                                    MerakTaskContext context) {
+                                            public boolean preExecute(MerakTaskContext context) {
                                                 return true;
                                             }
 
                                             @Override
-                                            public void merakStrategyExecute(
-                                                    MerakTaskContext context) {
+                                            public void execute(MerakTaskContext context) {
                                                 context.requestGraphEvolution(proposal);
                                             }
 
                                             @Override
-                                            public void postMerakStrategyExecute(
-                                                    MerakTaskContext context) {
+                                            public void postExecute(MerakTaskContext context) {
                                                 posts.incrementAndGet();
                                             }
                                         });
@@ -211,7 +213,7 @@ class EvolutionEntryConsumerTest {
                 var handle = engine.submit(MerakJob.of("consumer.entry", graph.build()));
                 var result = handle.completion().toCompletableFuture().get(8, TimeUnit.SECONDS);
                 assertTrue(result.isSucceed(), () -> String.valueOf(result.cause()));
-                assertEquals(count, result.getInteger("answer").get());
+                assertEquals(count, result.result().get("answer", Integer.class).get());
                 assertEquals(count, children.get());
                 assertEquals(1, posts.get());
                 assertEquals(0, old.get());
@@ -221,7 +223,7 @@ class EvolutionEntryConsumerTest {
                         () -> {
                             while (engine.activeJobCount() != 0
                                     || engine.resourceStatistics().admittedNodes() != 0
-                                    || engine.resourceStatistics().reservedNodeActors() != 0)
+                                    || engine.resourceStatistics().reservedNodeCells() != 0)
                                 Thread.sleep(1);
                         });
             }

@@ -25,8 +25,9 @@ def sources(root):
                             cwd=root, capture_output=True, check=True).stdout
     names = {os.fsdecode(name) for name in result.split(b"\0") if name}
     return sorted(name for name in names if name.endswith(".java")
-                  and Path(name).parts[0] in ("src", "adapters", "examples", "tools")
+                  and Path(name).parts[0] in ("src", "modules", "adapters", "examples", "tools")
                   and not {"target", ".git", "__pycache__"}.intersection(Path(name).parts)
+                  and not any(part.startswith("target-") for part in Path(name).parts)
                   and (root / name).is_file())
 
 

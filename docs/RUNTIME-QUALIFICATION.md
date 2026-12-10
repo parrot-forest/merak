@@ -1,5 +1,17 @@
 # 最终候选性能与长期资源资格验证
 
+> 本文以下结果与命令属于历史候选，原始成功和失败原件单独本地归档。
+> 当前可替换运行时尚未完成最终验收；现行命令见 [测试说明](../TESTING.md)、
+> [运行时接入指南](PLUGGABLE-RUNTIME-GUIDE.md)及 [T18总计划](PLUGGABLE-RUNTIME-EXECUTION-PLAN.md)。
+> 已归档的旧脚本不作为新候选入口，旧数据不参与新格式恢复。
+
+
+## 当前可替换运行时资格（2026-12-10）
+
+当前v13完整19阶段、性能/长稳及双JDK独立交付已分别验收；全24项及中文文档当前状态以TASKS为准，完成状态及实际制品由最终封套固定。新口径36当前/6历史成本JVM、20组负载、两批60决策JVM、双后端各真实3600秒和完整磁盘观察、六配置独立JFR/归属审阅均完成；89个退化格全部保留，18个AUTO格均未达推广，Actor默认不变。
+
+原15秒超时原因仍未知，不宣称已证明根因消除；原成功及失败分别固定。[真实性能报告](PLUGGABLE-RUNTIME-PERFORMANCE-REPORT.md)、[逐格审阅](PLUGGABLE-RUNTIME-REGRESSION-REVIEW.json)和[超时调查](RUNTIME-TIMEOUT-INVESTIGATION.md)记录当前证据，以下章节保持历史边界。
+
 ## P10当前边界（2026-12-03）
 
 当前v7资格已通过`evolution-c23-final-acceptance-v7`正式验收，T13-23已退出。

@@ -1,0 +1,566 @@
+{
+  "schema_version": 1,
+  "revision": "runtime-clean-contract-20261208-immutable-terminal-result",
+  "scan_roots": [
+    "src",
+    "modules",
+    "adapters",
+    "examples",
+    "tools"
+  ],
+  "items": [
+    {
+      "id": "C01",
+      "owner_task": "T18-05",
+      "old": "字符串运行时选择及隐式actor默认",
+      "replacement": "类型化runtime配置、RunOptions与唯一默认来源",
+      "pattern": "\\b(?:defaultExecutorType|executorType|getDefaultExecutorType|setDefaultExecutorType|getExecutorType|setExecutorType)\\b",
+      "paths": [],
+      "verification": [
+        "启动未知配置在效果前拒绝",
+        "提交覆盖/引擎默认明确",
+        "全部调用方编译"
+      ],
+      "allowed_path_prefixes": [
+        "modules/runtime-conformance/src/test/java/merak/OriginalRegressionTest.java"
+      ],
+      "allowed_path_reason": "反射断言旧字符串API不存在，非兼容实现。"
+    },
+    {
+      "id": "C02",
+      "owner_task": "T18-05",
+      "old": "配置位置参数构造器、setter及重复getter/别名",
+      "replacement": "不可变配置、唯一builder与fluent属性",
+      "pattern": "new (?:merak\\.)?MerakConfigurator\\(|MerakConfigurator\\.conf\\(|\\b(?:getWorkerExecutor|getCompilerExecutor|getDefaultTaskTimeout|getDefaultTaskTimeoutUnit|getDefaultDslParserType|getDefaultDagSchedulerType)\\(",
+      "paths": [],
+      "verification": [
+        "配置及集合不可变",
+        "builder默认和校验",
+        "源码/实际JAR消费者迁移"
+      ]
+    },
+    {
+      "id": "C03",
+      "owner_task": "T18-05",
+      "old": "全局扩展兼容快照及静态登记",
+      "replacement": "实例ExtensionRegistry及冻结发现结果",
+      "pattern": "\\bcompatibilitySnapshot\\(|MerakEngine\\.register(?:MerakTask|DslParser|DagScheduler)|\\b(?:DSLParserCreate|DAGSchedulerCreate)\\b|import merak\\.core\\.task\\.TaskFactory;|\\bExtensionScope\\b",
+      "paths": [],
+      "verification": [
+        "多引擎注册隔离",
+        "启动失败清理",
+        "注解发现不修改全局"
+      ],
+      "allowed_path_prefixes": [
+        "modules/runtime-conformance/src/test/java/merak/PublicApiContractTest.java"
+      ],
+      "allowed_path_reason": "仅反射断言已删除的全局注册类型不在实际交付classpath。"
+    },
+    {
+      "id": "C04",
+      "owner_task": "T18-04",
+      "old": "无行为弃用占位类型",
+      "replacement": "删除空壳，使用实际引擎、存储、任务和图合同",
+      "pattern": "\\b(?:EngineApi|StoreApi|StrategyLoader|StrategyManager)\\b|merak\\.extension\\.Extension",
+      "paths": [
+        "modules/runtime-core/src/main/java/merak/extension/Extension.java"
+      ],
+      "verification": [
+        "无生产/消费者引用",
+        "JobContext移除占位注入字段",
+        "功能清单确认无丢失"
+      ],
+      "allowed_path_prefixes": [
+        "modules/runtime-conformance/src/test/java/merak/PublicApiContractTest.java"
+      ],
+      "allowed_path_reason": "交付classpath旧类型不存在的反例断言。"
+    },
+    {
+      "id": "C05",
+      "owner_task": "T18-06",
+      "old": "ActorRuntime/ExecutionActors同时负责业务状态与承载",
+      "replacement": "共享控制器加独立Akka/执行器适配",
+      "pattern": "^\\s*import akka\\.",
+      "paths": [],
+      "verification": [
+        "Akka引用仅在runtime-akka实现及专属测试",
+        "共享控制器无后端引用",
+        "单owner和完整功能差分"
+      ],
+      "allowed_path_prefixes": [
+        "modules/runtime-akka/"
+      ]
+    },
+    {
+      "id": "C06",
+      "owner_task": "T18-10",
+      "old": "历史checkpoint恢复重建与legacy资源修复",
+      "replacement": "单一新checkpoint合同，旧格式在效果前拒绝",
+      "pattern": "\\blegacyControls\\(|ScopeHistoryCheckpoint\\.legacy\\(|AttemptEffectCheckpoint\\.legacy\\(|boolean legacy\\b|\\bunknownThrough\\b|\\bunknownEffects\\b",
+      "paths": [],
+      "verification": [
+        "单一codec",
+        "旧输入拒绝且不变",
+        "完整强杀/恢复/账本测试"
+      ],
+      "allowed_path_prefixes": [
+        "modules/runtime-conformance/src/test/java/merak/internal/AttemptEffectCheckpointTest.java",
+        "examples/consumer/src/test/java/example/TopologyIdentityConsumerTest.java"
+      ],
+      "allowed_path_reason": "两个文件仅构造unknownThrough或旧拓扑格式并断言拒绝；没有历史恢复实现，实际JAR消费者保留历史输入拒绝用例。"
+    },
+    {
+      "id": "C07",
+      "owner_task": "T18-10",
+      "old": "历史多格式checkpoint和JDBC自动迁移",
+      "replacement": "正式新格式与schema，删除旧reader/writer",
+      "pattern": null,
+      "paths": [],
+      "verification": [
+        "逐文件删除历史分支",
+        "新格式错误/取消/提交屏障",
+        "隔离原数据且无自动重置"
+      ],
+      "manual_review_required": true,
+      "review_paths": [
+        "modules/runtime-core/src/main/java/merak/agent/AgentActionCodec.java",
+        "modules/runtime-core/src/main/java/merak/agent/AgentActionSchema.java",
+        "modules/runtime-core/src/main/java/merak/agent/AgentBudget.java",
+        "modules/runtime-core/src/main/java/merak/agent/AgentCheckpointValidation.java",
+        "modules/runtime-core/src/main/java/merak/agent/AgentGraphApproval.java",
+        "modules/runtime-core/src/main/java/merak/agent/AgentInput.java",
+        "modules/runtime-core/src/main/java/merak/agent/AgentResult.java",
+        "modules/runtime-core/src/main/java/merak/agent/AgentSessionState.java",
+        "modules/runtime-core/src/main/java/merak/agent/AgentWindow.java",
+        "modules/runtime-core/src/main/java/merak/api/FanOutResult.java",
+        "modules/runtime-core/src/main/java/merak/api/GraphEvolutionRequest.java",
+        "modules/runtime-core/src/main/java/merak/api/GraphEvolutionResult.java",
+        "modules/runtime-core/src/main/java/merak/api/LoopResult.java",
+        "modules/runtime-core/src/main/java/merak/api/LoopStep.java",
+        "modules/runtime-core/src/main/java/merak/api/WaitResult.java",
+        "modules/runtime-core/src/main/java/merak/graph/GraphBindingManifest.java",
+        "modules/runtime-core/src/main/java/merak/graph/GraphDocument.java",
+        "modules/runtime-core/src/main/java/merak/graph/GraphEvolutionPolicy.java",
+        "modules/runtime-core/src/main/java/merak/graph/GraphPatch.java",
+        "modules/runtime-core/src/main/java/merak/graph/GraphPlan.java",
+        "modules/runtime-core/src/main/java/merak/graph/JsonGraphParser.java",
+        "modules/runtime-core/src/main/java/merak/internal/AttemptDeadline.java",
+        "modules/runtime-core/src/main/java/merak/internal/AttemptEffectCheckpoint.java",
+        "modules/runtime-core/src/main/java/merak/internal/CoordinatorCheckpoint.java",
+        "modules/runtime-core/src/main/java/merak/internal/DeadlineBudget.java",
+        "modules/runtime-core/src/main/java/merak/internal/DurableRunSession.java",
+        "modules/runtime-core/src/main/java/merak/internal/EvolutionBudget.java",
+        "modules/runtime-core/src/main/java/merak/internal/EvolutionControlCheckpoint.java",
+        "modules/runtime-core/src/main/java/merak/internal/EvolutionJournal.java",
+        "modules/runtime-core/src/main/java/merak/internal/EvolutionOperations.java",
+        "modules/runtime-core/src/main/java/merak/internal/EvolutionRequestCheckpoint.java",
+        "modules/runtime-core/src/main/java/merak/internal/FanOutState.java",
+        "modules/runtime-core/src/main/java/merak/internal/HoldCheckpoint.java",
+        "modules/runtime-core/src/main/java/merak/internal/JournalCheckpoint.java",
+        "modules/runtime-core/src/main/java/merak/internal/LoopState.java",
+        "modules/runtime-core/src/main/java/merak/internal/NodeSnapshotIndex.java",
+        "modules/runtime-core/src/main/java/merak/internal/OwnerCheckpoint.java",
+        "modules/runtime-core/src/main/java/merak/internal/RevokedDispatchCheckpoint.java",
+        "modules/runtime-core/src/main/java/merak/internal/RunController.java",
+        "modules/runtime-core/src/main/java/merak/internal/RunResources.java",
+        "modules/runtime-core/src/main/java/merak/internal/ScopeHistoryCheckpoint.java",
+        "modules/runtime-core/src/main/java/merak/internal/StopRecoveryCheckpoint.java",
+        "modules/runtime-core/src/main/java/merak/internal/StopRecoveryViewCheckpoint.java",
+        "modules/runtime-core/src/main/java/merak/internal/TerminalTaskStates.java",
+        "modules/runtime-core/src/main/java/merak/internal/TopologyCheckpoint.java",
+        "modules/runtime-core/src/main/java/merak/store/JdbcRunStore.java",
+        "modules/runtime-core/src/main/java/merak/store/RunArchive.java",
+        "modules/runtime-core/src/main/java/merak/store/RunDocuments.java"
+      ]
+    },
+    {
+      "id": "C08",
+      "owner_task": "T18-04",
+      "old": "重叠的策略Task/上下文/节点桥接及弃用钩子",
+      "replacement": "统一任务生命周期、图/流水线、输入输出及分支合同",
+      "pattern": "@deprecated|Nested compatibility sequences",
+      "paths": [
+        "modules/runtime-core/src/main/java/merak/core/task/TaskContext.java",
+        "modules/runtime-core/src/main/java/merak/core/task/strategy/StrategyTask.java",
+        "modules/runtime-core/src/main/java/merak/core/task/strategy/StrategyStartTask.java",
+        "modules/runtime-core/src/main/java/merak/core/task/strategy/StrategyEndTask.java",
+        "modules/runtime-core/src/main/java/merak/internal/RuntimeTaskLifecycle.java",
+        "modules/runtime-core/src/main/java/merak/core/dag/StrategyControlDeclaration.java",
+        "modules/runtime-core/src/main/java/merak/core/task/ReadyDetector.java",
+        "modules/runtime-core/src/main/java/merak/core/task/SimpleReadyDetector.java"
+      ],
+      "verification": [
+        "策略pre/body/post与输入输出能力迁入正式API",
+        "整段覆写和异步语义明确",
+        "全部原case映射",
+        "唯一上下文、旧包装及构造器不存在，策略控制替换层和弃用钩子完整删除且调用方迁移"
+      ],
+      "manual_review_required": true,
+      "review_paths": [
+        "modules/runtime-core/src/main/java/merak/core/task/Task.java",
+        "modules/runtime-core/src/main/java/merak/api/MerakTaskContext.java",
+        "modules/runtime-core/src/main/java/merak/core/task/TaskNode.java",
+        "modules/runtime-core/src/main/java/merak/internal/TaskGraphCompiler.java",
+        "modules/runtime-core/src/main/java/merak/internal/RuntimeTaskSequence.java",
+        "modules/runtime-core/src/main/java/merak/internal/AttemptController.java",
+        "modules/runtime-core/src/main/java/merak/internal/TaskLifecycle.java",
+        "modules/runtime-core/src/main/java/merak/api/MerakStrategyTask.java",
+        "modules/runtime-core/src/main/java/merak/api/MerakStrategyStartTask.java",
+        "modules/runtime-core/src/main/java/merak/api/MerakStrategyEndTask.java",
+        "modules/runtime-core/src/main/java/merak/internal/StrategyNodeTemplate.java",
+        "modules/runtime-core/src/main/java/merak/core/dag/StrategyNodeDeclaration.java",
+        "modules/runtime-core/src/main/java/merak/graph/GraphPlan.java"
+      ]
+    },
+    {
+      "id": "C09",
+      "owner_task": "T18-16",
+      "old": "以Actor数量冒充中立节点数的指标投影",
+      "replacement": "逻辑单元与真实后端资源分离的唯一指标",
+      "pattern": "public Snapshot\\(\\s*long submissions|public ObservationStatistics\\(Dispatch callbacks, Dispatch completions\\)",
+      "paths": [],
+      "verification": [
+        "双后端指标真实",
+        "消费者/JSON统一迁移",
+        "指标快照只有完整构造合同，无旧构造转发或静默补零"
+      ],
+      "manual_review_required": true,
+      "review_paths": [
+        "modules/runtime-core/src/main/java/merak/api/ResourceStatistics.java",
+        "modules/runtime-core/src/main/java/merak/metrics/Metrics.java",
+        "modules/runtime-core/src/main/java/merak/api/BackendStatistics.java",
+        "modules/runtime-core/src/main/java/merak/api/ControlTrafficStatistics.java",
+        "modules/runtime-core/src/main/java/merak/runtime/control/ControlCells.java",
+        "modules/runtime-akka/src/main/java/merak/runtime/akka/AkkaBackend.java",
+        "modules/runtime-executor/src/main/java/merak/runtime/executor/ExecutorBackend.java"
+      ]
+    },
+    {
+      "id": "C10",
+      "owner_task": "T18-23",
+      "old": "旧单JAR布局、坐标壳和重复核心打包",
+      "replacement": "正式模块+BOM+统一分发清单",
+      "pattern": "<artifactId>merak</artifactId>",
+      "paths": [],
+      "verification": [
+        "无兼容模块或重复类",
+        "干净消费者独立重建",
+        "EXECUTOR无Akka/Scala"
+      ],
+      "review_paths": [
+        "pom.xml"
+      ],
+      "manual_review_required": true
+    },
+    {
+      "id": "C11",
+      "owner_task": "T18-19",
+      "old": "旧调用方与示例的多套接入路径",
+      "replacement": "全部迁入正式API，一套业务示例切后端",
+      "pattern": null,
+      "paths": [],
+      "verification": [
+        "三框架与外部客户端适配",
+        "全部示例和脚本迁移",
+        "小说多轮工具审批/改图/恢复"
+      ],
+      "manual_review_required": true,
+      "review_paths": [
+        "examples/consumer/pom.xml",
+        "examples/novelist/pom.xml",
+        "adapters/pom.xml"
+      ]
+    },
+    {
+      "id": "C12",
+      "owner_task": "T18-05",
+      "old": "JobHandle的多级公开构造器链和手工句柄兜底模式",
+      "replacement": "公共JobHandle接口及唯一完整内部实现",
+      "pattern": "public JobHandle\\(|new JobHandle\\(|Manual handle has",
+      "paths": [],
+      "verification": [
+        "公共句柄无构造器或实现选择",
+        "内部实现必须完整装配视图",
+        "真实运行观察/恢复及异步等待回归"
+      ]
+    },
+    {
+      "id": "C13",
+      "owner_task": "T18-05",
+      "old": "重复的同步/异步/回调执行入口",
+      "replacement": "单一提交及句柄等待/观察合同",
+      "pattern": "\\b(?:runJob|runJobAsync|runJobWithCallBack)\\b",
+      "paths": [],
+      "verification": [
+        "所有调用方使用正式提交合同",
+        "中断/回调错误/结果隔离和受限通知保持",
+        "无旧入口转发"
+      ],
+      "allowed_path_prefixes": [
+        "modules/runtime-conformance/src/test/java/merak/RunOptionsTest.java"
+      ],
+      "allowed_path_reason": "反射断言旧执行入口不存在，无兼容转发。"
+    },
+    {
+      "id": "C14",
+      "owner_task": "T18-05",
+      "old": "作业伪资源选择字段及仅承载少量属性的历史基类",
+      "replacement": "单一MerakJob定义与统一引擎/节点资源合同",
+      "pattern": "\\b(?:MerakJobResourceType|jobResourceType|getJobResourceType|setJobResourceType|MerakBaseJob)\\b",
+      "paths": [],
+      "verification": [
+        "作业不再携带伪资源模式",
+        "真实准入/预算/队列限制仍生效",
+        "调用方及错误用例迁入正式资源合同"
+      ]
+    },
+    {
+      "id": "C15",
+      "owner_task": "T18-05",
+      "old": "控制提交消息的位置构造器链及空资源兜底",
+      "replacement": "唯一完整Submit数据和显式运行资源所有权",
+      "pattern": "public Submit\\(",
+      "paths": [],
+      "verification": [
+        "控制提交要求完整身份/观察/资源字段",
+        "派发前校验运行资源的引擎所有者",
+        "恢复与调度用例同步迁移且无旧构造转发"
+      ]
+    },
+    {
+      "id": "C16",
+      "owner_task": "T18-16",
+      "old": "单字段状态包装和重复计数入口",
+      "replacement": "唯一activeJobCount及正式资源/运行快照",
+      "pattern": "\\b(?:MerakStatusInfo|getStatusInfo|getRunJobNumber|setRunJobNumber)\\b",
+      "paths": [],
+      "verification": [
+        "旧状态包装不在交付classpath",
+        "运行中及关闭后的活动数使用同一视图",
+        "指标与状态调用方完整迁移"
+      ],
+      "allowed_path_prefixes": [
+        "modules/runtime-conformance/src/test/java/merak/PublicApiContractTest.java"
+      ],
+      "allowed_path_reason": "仅断言旧包装类型不在交付classpath。"
+    },
+    {
+      "id": "C17",
+      "owner_task": "T18-05",
+      "old": "引擎未启动状态、公开构造器和多组启动装配重载",
+      "replacement": "完整不可变配置与创建即就绪的唯一工厂",
+      "pattern": "public MerakEngine\\(|\\bstartMerakEngine\\(",
+      "paths": [],
+      "verification": [
+        "配置构建冻结扩展，默认启动不扫描任务",
+        "extensions与durability只在配置中装配",
+        "双JDK生命周期、持久入口与实际JAR调用方回归"
+      ]
+    },
+    {
+      "id": "C18",
+      "owner_task": "T18-10",
+      "old": "JDBC schema1自动升级到2的写入路径",
+      "replacement": "新空库直接创建schema2，旧schema在DDL/DML前拒绝",
+      "pattern": "UPDATE merak_schema SET format_version=2|INSERT INTO merak_schema VALUES \\(1,1\\)",
+      "paths": [],
+      "verification": [
+        "旧schema拒绝前后原数据与备份保持",
+        "新库并发初始化及完整事务强杀",
+        "原表不自动补写或改marker"
+      ]
+    },
+    {
+      "id": "C19",
+      "owner_task": "T18-11",
+      "old": "Akka后端绕过统一配置的静态启动重载",
+      "replacement": "只保留Provider的RuntimeConfiguration装配入口",
+      "pattern": "\\bAkkaBackend\\.start\\(|public static <T> CellSystem<T> start\\(",
+      "paths": [],
+      "verification": [
+        "全部承载用例通过正式Provider配置启动",
+        "单owner/定时/watch/结构停止及排队竞争保持",
+        "后端无额外公开Config装配旁路"
+      ]
+    },
+    {
+      "id": "C20",
+      "owner_task": "T18-04",
+      "old": "TaskRegistry无版本登记与legacy解析、TaskBinding可空描述",
+      "replacement": "唯一确切版本任务登记、必需描述及JSON显式版本",
+      "pattern": "public TaskRegistry register\\(String|resolve\\(String type, Values configuration\\)|state\\.legacy\\(\\)|source\\.legacy\\(\\)",
+      "paths": [],
+      "verification": [
+        "全部登记与JSON调用方迁入确切版本",
+        "缺版本在业务工厂及持久claim前拒绝",
+        "已存在用例保留并迁移，匿名代码任务继续通过普通Supplier执行"
+      ],
+      "allowed_path_prefixes": [
+        "tools/test_runtime_cleanup.py"
+      ],
+      "allowed_path_reason": "仅此审计器受控负例包含已删除符号；实际生产源码和其它调用方仍全量扫描。"
+    },
+    {
+      "id": "C21",
+      "owner_task": "T18-10",
+      "old": "为保持旧计划字节而省略默认停止合同及扇出结果模式",
+      "replacement": "正式计划显式完整字段，只有一个导出格式",
+      "pattern": "\\bDefaultStopContract\\b|\\bDefaultResultMode\\b",
+      "paths": [],
+      "verification": [
+        "默认和非默认值都进入正式图身份",
+        "旧快照仅作拒绝/历史测试输入，不参与生产转换",
+        "计划与真实JAR所有调用方回归"
+      ],
+      "allowed_path_prefixes": [
+        "tools/test_runtime_cleanup.py"
+      ],
+      "allowed_path_reason": "仅此审计器受控负例包含已删除符号；实际生产源码和其它调用方仍全量扫描。"
+    },
+    {
+      "id": "C22",
+      "owner_task": "T18-08",
+      "old": "取消能力UNSPECIFIED与旧构造器隐含合作确认",
+      "replacement": "明确的取消能力和唯一完整上下文/工具合同",
+      "pattern": "CancellationCapability\\.UNSPECIFIED|^\\s*UNSPECIFIED,",
+      "paths": [],
+      "verification": [
+        "模型和工具明确声明能力",
+        "Future取消不能冒充确认停止",
+        "所有适配器与停止/迟到/预算/恢复用例迁移"
+      ],
+      "allowed_path_prefixes": [
+        "tools/test_runtime_cleanup.py"
+      ],
+      "allowed_path_reason": "仅此审计器受控负例包含已删除符号；实际生产源码和其它调用方仍全量扫描。"
+    },
+    {
+      "id": "C23",
+      "owner_task": "T18-10",
+      "old": "初始节点generation0使用旧operation.v1身份分支",
+      "replacement": "所有操作采用含显式零代际的唯一operation.v2身份",
+      "pattern": "\"merak\\.operation\\.v1\\.\"",
+      "paths": [],
+      "verification": [
+        "跨尝试及owner保留同一逻辑操作键",
+        "不同节点/代际保持隔离",
+        "原始旧格式输入不改写，SDK恢复和真实强杀回归"
+      ],
+      "allowed_path_prefixes": [
+        "tools/test_runtime_cleanup.py"
+      ],
+      "allowed_path_reason": "仅此审计器受控负例包含已删除符号；实际生产源码和其它调用方仍全量扫描。"
+    },
+    {
+      "id": "C24",
+      "owner_task": "T18-04",
+      "old": "TaskBinding的recoversStop与recoversStopping同义方法",
+      "replacement": "唯一停止恢复能力名称并迁移全部调用方",
+      "pattern": "\\brecoversStopping\\(",
+      "paths": [],
+      "verification": [
+        "同义方法及调用点删除",
+        "停止证明、恢复与策略任务能力完整保留"
+      ],
+      "allowed_path_prefixes": [
+        "tools/test_runtime_cleanup.py"
+      ],
+      "allowed_path_reason": "仅此审计器受控负例包含已删除符号；实际生产源码和其它调用方仍全量扫描。"
+    },
+    {
+      "id": "C25",
+      "owner_task": "T18-04",
+      "old": "空ApplicationInfo应用兼容标记及JobContext未使用appInfo字段",
+      "replacement": "直接删除空类型、字段和构造参数；实际附加数据使用ExtData及正式元数据",
+      "pattern": "\\bApplicationInfo\\b|\\bappInfo\\b|\\bgetAppInfo\\b|\\bsetAppInfo\\b",
+      "paths": [
+        "modules/runtime-core/src/main/java/merak/ApplicationInfo.java"
+      ],
+      "allowed_path_prefixes": [
+        "modules/runtime-conformance/src/test/java/merak/PublicApiContractTest.java"
+      ],
+      "verification": [
+        "空标记无生产引用，调用方使用唯一完整元数据构造器",
+        "保留原来源身份和SHA，删除/替代关系显式对账",
+        "策略、上下文、真实JAR和完整矩阵复验"
+      ]
+    },
+    {
+      "id": "C26",
+      "owner_task": "T18-19",
+      "old": "ModelRequest部分字段构造器隐式补齐预算及图权限",
+      "replacement": "模型请求只使用完整12字段正式合同，所有宿主与SDK调用方显式提供预算和能力",
+      "pattern": "public ModelRequest\\(",
+      "paths": [],
+      "verification": [
+        "模型请求只有一个完整构造合同",
+        "图能力为空仍明确拒绝动态图动作，非空能力继续受宿主策略限制",
+        "全部三框架、小说与真实SDK调用方迁移且无旧构造转发"
+      ]
+    },
+    {
+      "id": "C27",
+      "owner_task": "T18-04",
+      "old": "公共数据对象随历史字段追加形成的位置构造器链",
+      "replacement": "公共DTO及异步上下文只有完整正式构造合同；正常使用由构图builder、请求与结果工厂表达",
+      "pattern": null,
+      "paths": [],
+      "verification": [
+        "27个公共数据类型的59个转发构造器删除；调用方显式使用完整字段",
+        "默认值移至正式builder或业务工厂；不合成历史恢复数据，不提供旧签名",
+        "全部调用方及同候选完整回归、实际制品API和中文示例一致"
+      ],
+      "manual_review_required": true,
+      "review_paths": [
+        "modules/runtime-core/src/main/java/merak/agent/AgentDefinition.java",
+        "modules/runtime-core/src/main/java/merak/agent/AgentGraphPolicy.java",
+        "modules/runtime-core/src/main/java/merak/agent/AgentLimits.java",
+        "modules/runtime-core/src/main/java/merak/api/AsyncTaskContext.java",
+        "modules/runtime-core/src/main/java/merak/api/GraphEvolutionRequest.java",
+        "modules/runtime-core/src/main/java/merak/api/GraphEvolutionResult.java",
+        "modules/runtime-core/src/main/java/merak/api/LoopRequest.java",
+        "modules/runtime-core/src/main/java/merak/api/NodeIdentity.java",
+        "modules/runtime-core/src/main/java/merak/api/PrepareEvolutionRequest.java",
+        "modules/runtime-core/src/main/java/merak/api/PreparedEvolution.java",
+        "modules/runtime-core/src/main/java/merak/api/RunEvent.java",
+        "modules/runtime-core/src/main/java/merak/api/ScopeTopologySnapshot.java",
+        "modules/runtime-core/src/main/java/merak/api/StopRecoveryRequest.java",
+        "modules/runtime-core/src/main/java/merak/api/TaskCheckpointView.java",
+        "modules/runtime-core/src/main/java/merak/api/TaskOutcome.java",
+        "modules/runtime-core/src/main/java/merak/core/dag/StrategyNodeDeclaration.java",
+        "modules/runtime-core/src/main/java/merak/graph/ActorAgentGraph.java",
+        "modules/runtime-core/src/main/java/merak/graph/FanOutDefinition.java",
+        "modules/runtime-core/src/main/java/merak/graph/GraphBindingManifest.java",
+        "modules/runtime-core/src/main/java/merak/graph/GraphEvolutionPolicy.java",
+        "modules/runtime-core/src/main/java/merak/graph/GraphLimits.java",
+        "modules/runtime-core/src/main/java/merak/graph/GraphPlan.java",
+        "modules/runtime-core/src/main/java/merak/graph/JsonGraphParser.java",
+        "modules/runtime-core/src/main/java/merak/graph/TaskDescriptor.java"
+      ]
+    },
+    {
+      "id": "C28",
+      "owner_task": "T18-05",
+      "old": "MerakJobResult可变兼容分支、JobSucceed/JobFailed/JobTimeout、结果getter转发与MerakValue/JobResult空壳",
+      "replacement": "唯一final不可变终态结果，完整completed工厂、Values读取及Status/cause元数据；任务局部数据直接使用ValueMap",
+      "pattern": "MerakJobResult\\.(?:succeed|failed|timeout)\\(|MerakJobResult\\.(?:JobSucceed|JobFailed|JobTimeout)\\b|class (?:MerakValue|JobResult)\\b",
+      "paths": [
+        "modules/runtime-core/src/main/java/merak/api/MerakValue.java",
+        "modules/runtime-core/src/main/java/merak/core/job/JobResult.java"
+      ],
+      "verification": [
+        "终态类型final且全部实例字段final，只有完整8字段生成入口，无可变继承/旧子类/结果getter转发",
+        "任务局部默认/命名槽、浅载荷所有权及终态原因/超时/部分结果/只读快照全部迁入正式合同",
+        "所有源码/消费者/工具/中文文档迁移，保留原来源身份；同候选完整矩阵和实际JAR API复验"
+      ],
+      "manual_review_required": true,
+      "review_paths": [
+        "modules/runtime-core/src/main/java/merak/api/MerakJobResult.java",
+        "modules/runtime-core/src/main/java/merak/api/MerakTaskContext.java",
+        "modules/runtime-core/src/main/java/merak/api/Values.java",
+        "modules/runtime-core/src/main/java/merak/core/base/ValueMap.java",
+        "modules/runtime-conformance/src/test/java/merak/ResultContractTest.java"
+      ]
+    }
+  ]
+}

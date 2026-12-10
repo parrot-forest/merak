@@ -1,5 +1,7 @@
 package example;
 
+import merak.api.MerakTaskContext;
+
 import merak.MerakEngine;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
@@ -257,7 +259,7 @@ class ConsumerTest {
                             "merak/core/executor/",
                             "merak/core/job/Job.class",
                             "merak/core/job/JobStatus.class",
-                            "merak/api/TaskContext.class")) {
+                            "merak/core/task/TaskContext.class")) {
                 assertTrue(
                         jar.stream().noneMatch(entry -> entry.getName().startsWith(absent)),
                         absent);
@@ -279,7 +281,7 @@ class ConsumerTest {
 
     @Test
     void legacyRoutingAndReadinessUseThePublishedUnifiedRuntime() throws Exception {
-        assertEquals(168, LegacyControlExample.run());
+        assertEquals(168, StrategyControlsExample.run());
     }
 
     @Test
@@ -330,7 +332,7 @@ class ConsumerTest {
                                     () -> context -> context.setResult("answer", 42))
                             .build();
             var handle = engine.submit(merak.api.MerakJob.of("metrics", graph));
-            assertEquals(42, handle.await().getInteger("answer").get());
+            assertEquals(42, handle.await().result().get("answer", Integer.class).get());
             var metrics = engine.metrics();
             assertEquals(1, metrics.submissions());
             assertEquals(0, metrics.control().retries());
@@ -392,7 +394,13 @@ class ConsumerTest {
                                             new java.util.concurrent.CountDownLatch(1).await();
                                         })
                         .build();
-        try (var engine = MerakEngine.createAndStart(new merak.MerakConfigurator(2, 32, 8))) {
+        try (var engine =
+                MerakEngine.createAndStart(
+                        merak.MerakConfigurator.builder()
+                                .workerThreads(2)
+                                .queueCapacity(32)
+                                .maxActiveJobs(8)
+                                .build())) {
             var handle = engine.submit(merak.api.MerakJob.of("consumer_observation", graph));
             assertTrue(entered.await(5, java.util.concurrent.TimeUnit.SECONDS));
             try (var subscription =

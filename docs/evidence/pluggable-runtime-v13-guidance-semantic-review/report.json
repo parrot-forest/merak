@@ -1,0 +1,35 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "当前中文接入/迁移/恢复/停止/依赖/性能/交付文档人工语义复核；最终状态文字与最终制品扫描仍在独立交付后收口。",
+  "documents": {
+    "README.md": "474280a5e4e7f8041cff4c8a57b0f792316a331ae5b43ecfe54dae0ae607a5fa",
+    "MIGRATION.md": "6ab455901c1e5173941f270f9c43d8b3b913957774b50f98935c9153d6946b84",
+    "RELEASE-NOTES.md": "c8b969127a8a514776281c8f117beaf69f68ea36b0bb1131f10bec3735b684ff",
+    "TESTING.md": "a30d6833da85613fc7e9fa0cb0a75f3c35f6f0475e279679dcabbfc2a2ddb071",
+    "DEPENDENCIES.md": "94e86f71713116be056a8892f86ebe9ef47ce203970ee5801b6b0fbcf5bc633a",
+    "docs/DELIVERY.md": "1517a4dc83fe1f0c03979dea038526c02c131fc29200568000f933a8227674b9",
+    "docs/PLUGGABLE-RUNTIME-GUIDE.md": "fed0161bc06e762d907cc6088c0a65ffdc294a8eb92e6ca6169fbe87e5f962ce",
+    "docs/LOW-LEVEL-MIGRATION.md": "e419f45f0284dd6e991d0e58a2d9a2b2b7c5bc7443bf2a6f227cb3cfe73ed194",
+    "docs/UNIFIED-RUNTIME-API.md": "10fecbd1e78a3290bc449cd5660c2ce0b7434af7860d2e2527b3f014ae8609a5",
+    "docs/PLUGGABLE-RUNTIME-PERFORMANCE-REPORT.md": "88e99e0bc3c4ae85073e67cf4744df3d63f2227ffc7d9d9b716513491f06e684",
+    "docs/RUNTIME-TIMEOUT-INVESTIGATION.md": "c969ffc23d2715be21faeebb9803265bbb434b0a9e72d91d3e344ab52c8c3163"
+  },
+  "reviewed_findings": [
+    "正式BOM/模块、唯一MerakEngine/JobHandle、四字段节点策略和确切版本任务，无旧入口兼容命令。",
+    "协调后端和节点执行资源两维明确；NATIVE_ASYNC不自动把阻塞SDK变异步，VIRTUAL创建前准入及真实退出结算，Java17无隐式虚拟降级。",
+    "GraphPlan17、Agent7、operation.v2及嵌套checkpoint各自显式版本，旧库隔离备份和独立还原、不重置旧数据。",
+    "双向暂停/接管/回退沿用原run、预算、期限、审批和操作键；内存H2两次审批恢复与真实文件强杀分开表述。",
+    "SDK框架仅单轮调用，Merak负责Agent图、权限/审批/预算/恢复；命名多Agent内存合同未被冒充持久新能力。",
+    "性能18格无推广和89退化格保持，历史15秒原因未知、物理文件不自动缩小；不以架构收益冒充普遍速度收益。",
+    "默认/宿主/SDK/最小执行器/命名模块与双JDK空缓存是独立交付必需条件，当前仍等实际报告。"
+  ],
+  "frozen_readme_and_guide_code_blocks_equal": true,
+  "backup_and_round_trip_test_sources": {
+    "modules/runtime-conformance/src/test/java/merak/store/JdbcRunRetentionTest.java": "942e99eed6f2efd74d0319f4dbb7534e635608288b3db96bdf9d347b1b28e2b1",
+    "modules/runtime-conformance/src/test/java/merak/CrossBackendAgentEvolutionRecoveryTest.java": "80a7c2b7d76f9529b5109eb76f306fd14ebd6f9915e9a4eb23b7dac7b7f63474"
+  },
+  "missing_links": [],
+  "raw_report_sha256": "de539c3bd4e103189dd38db4ff11fb22865fce09bfe8514333adc2fbd795540c"
+}

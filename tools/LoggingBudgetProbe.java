@@ -32,10 +32,16 @@ public class LoggingBudgetProbe {
                                 ctx.setResult("n", 1);
                                 ctx.setResult("private", payload);
                             });
-        try (var engine = MerakEngine.createAndStart(new MerakConfigurator(4, 64, 4))) {
+        try (var engine =
+                MerakEngine.createAndStart(
+                        MerakConfigurator.builder()
+                                .workerThreads(4)
+                                .queueCapacity(64)
+                                .maxActiveJobs(4)
+                                .build())) {
             boolean debug = org.slf4j.LoggerFactory.getLogger("merak.execution").isDebugEnabled();
             if (!debug) throw new AssertionError("Probe requires actual debug logging");
-            var result = engine.runJob(MerakJob.of("log-budget", builder.build()));
+            var result = engine.submit(MerakJob.of("log-budget", builder.build())).await();
             if (!result.isSucceed()
                     || result.outputs().size() != 40
                     || result.result().require("n", Integer.class) != 1)

@@ -29,14 +29,18 @@ public final class GraphPublicationExample {
                         .node(
                                 "answer",
                                 List.of(),
-                                tasks.resolve("constant", "1", Values.of("value", 21)))
+                                tasks.bind(
+                                        new merak.graph.TaskReference("constant", "1"),
+                                        Values.of("value", 21)))
                         .build();
         var two =
                 ActorAgentGraph.builder()
                         .node(
                                 "answer",
                                 List.of(),
-                                tasks.resolve("constant", "1", Values.of("value", 42)))
+                                tasks.bind(
+                                        new merak.graph.TaskReference("constant", "1"),
+                                        Values.of("value", 42)))
                         .build();
         var registry = new GraphRegistry();
         var first = registry.publish("answer", "1", "handlers-1", one, "stable");
@@ -48,14 +52,14 @@ public final class GraphPublicationExample {
         try (var engine = MerakEngine.createAndStart()) {
             var job = MerakJob.referenced("published", registry.selectAlias("answer", "stable"));
             var old = engine.submit(job);
-            if (old.await().getInteger("answer").get() != 21
+            if (old.await().result().get("answer", Integer.class).get() != 21
                     || !old.graphReference().orElseThrow().equals(first.reference()))
                 throw new IllegalStateException("Wrong pinned graph");
             registry.activate("stable", second.reference());
-            if (engine.runJob(job).getInteger("answer").get() != 42)
+            if (engine.submit(job).await().result().get("answer", Integer.class).get() != 42)
                 throw new IllegalStateException("Alias did not switch");
             registry.activate("stable", first.reference());
-            if (engine.runJob(job).getInteger("answer").get() != 21
+            if (engine.submit(job).await().result().get("answer", Integer.class).get() != 21
                     || !old.graphReference().orElseThrow().equals(first.reference()))
                 throw new IllegalStateException("Rollback changed an earlier run");
             var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
@@ -69,7 +73,7 @@ public final class GraphPublicationExample {
             var exact = engine.submit(MerakJob.of("exact_reference", graph));
             if (!exact.graphReference().orElseThrow().equals(second.reference()))
                 throw new IllegalStateException("Wrong exact JSON identity");
-            return exact.await().getInteger("answer").get();
+            return exact.await().result().get("answer", Integer.class).get();
         }
     }
 }

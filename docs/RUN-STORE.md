@@ -23,11 +23,13 @@ Agent预算/审批与效果intent、实际运行时强杀矩阵仍待完成，�
 编码是封闭的JSON类型标签，保留Byte/Short/Integer/Long/BigInteger/BigDecimal/Float/Double、
 精度/scale、负零及对象键顺序；不使用Java对象反序列化、类名查找或Jackson默认多态。
 宿主codec引用描述checkpoint内容版本，存储的结构格式仍为版本1，SQL schema现为版本2。
-schema1到2只增加生命周期目录，不改写原快照BLOB、摘要、修订、事件或去重记录。
+schema1不再自动升级；初始化在执行任何schema或数据写入前拒绝，原快照和去重记录保留。
 
 `StoreLimits`限制编码后的快照、单事件、整个事务字节数、批次条数、每运行保留的outbox
 数量、去重ID数量、分页大小和SQL查询超时。默认值分别为1MiB、64KiB、8MiB、128、65536、
 65536、128和5秒；同时沿用JSON深度/条目/字符串限制。超限明确失败，不截断或静默淘汰。
+
+运行头和生命周期行在首次提交的同一事务创建；读取缺失的生命周期行按CORRUPT_DATA拒绝，不补写或重新推断保留时钟。
 
 每个payload有SHA-256完整性校验，读取BLOB时最多读到上限加1字节，避免先整体分配
 损坏的超大记录。损坏、未知标签、schema不符或不兼容记录直接失败，不降级重跑任务。
@@ -89,12 +91,11 @@ observer回调上直接调用。SQL语句设置queryTimeout；DataSource连接�
 
 初始化使用幂等DDL，表未准备完整时不发布schema版本。必要outbox索引作为同一条建表
 语句中的唯一约束创建，避开H2并发独立CREATE INDEX IF NOT EXISTS的内部错误。当前
-schema1在预检原表后幂等添加生命周期表，再发布版本2；版本2缺表或列/约束错误时明确
-失败，不自动修复已声明完成的schema。未知版本也直接拒绝，已经初始化的实例在每次
-事务开始时核对版本2。迁移需要停止旧写入方；不支持旧二进制混写或原地降级。
+新空库同时创建生命周期目录，校验完整结构后直接发布版本2。schema1或未知版本在
+任何DDL/DML前拒绝；版本2缺表或列/约束错误也明确失败，不自动修复已声明完成的schema。
+已经初始化的实例在每次事务开始时核对版本2。备份保留在独立位置，不混写或原地降级。
 
-H2 2.3.232在本项目真实嵌套强杀恢复中复现关闭压缩断言及已提交修订回退，归档原件见
-[驱动反例](evidence/h2-232-restart-corruption/README.md)。initialize在执行schema语句前
+H2 2.3.232在本项目真实嵌套强杀恢复中复现关闭压缩断言及已提交修订回退，原始数据库和trace已单独本地归档，反例编号为`h2-232-restart-corruption`；当前实际资格见[强杀合同](DURABLE-CRASH-TESTS.md)。initialize在执行schema语句前
 返回UNSUPPORTED_DATABASE_VERSION拒绝该版本。主库测试和实际JAR消费者改用公开
 2.4.240，不关闭压缩或改变连接生命周期；其它驱动版本仍须通过合同才能声明支持。
 
@@ -108,6 +109,6 @@ H2 2.3.232在本项目真实嵌套强杀恢复中复现关闭压缩断言及已�
 
 新增[真实运行时强杀](DURABLE-CRASH-TESTS.md)覆盖原引擎28种边界及5次嵌套重复，
 含首次提交、派发/完成/等待/事件、终态/暂停/接管/取消/期限与动态树、未知写不重放。
-`JdbcRunRetentionCrashTest`另覆盖迁移marker前后、归档准备提交前后以及退休首批/末批
+`JdbcRunRetentionCrashTest`另覆盖旧schema拒绝前后、归档准备提交前后以及退休首批/末批
 提交前后的8个真实子JVM强杀。定向回归和实际JAR流程见[迁移与历史回收](RUN-RETENTION.md)。
 完整Agent和异步/重试/内部聚合剩余强杀、P9门槛仍按TASKS推进，全部原范围保留。

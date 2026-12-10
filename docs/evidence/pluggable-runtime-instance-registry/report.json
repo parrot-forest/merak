@@ -1,0 +1,99 @@
+{
+  "success": true,
+  "scope": "实例注册及显式编译上下文的限定回归；两个完整Actor候选仍在独立目录运行。",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "instance-registry-17-v2",
+      "success": true,
+      "tests": {
+        "tests": 78,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": true,
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "cdf9e5fdc51de403c55194d123d459cfae1416fa245232f78e44e2eda48a2145",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "d67626efd24bbde2dc8a35670abeb3cb24a5b4cf580254054f06549e39ed4c7e"
+      },
+      "report_sha256": "258abf320eb7ff81a026e5da1873aedfa0be10f76556cc1d289481e567b398c0",
+      "source_snapshot_sha256": "972e97cbf033d46c0614afe6218cb1d9ee702c020371a1153298b069f02f4287"
+    },
+    {
+      "batch": "instance-registry-21",
+      "success": true,
+      "tests": {
+        "tests": 78,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": true,
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "3303b0c3aea50a2334c3f7f853cd583a5d0fb2326048e9bfac3992ecbbc5e310",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "9c8f8c49a1c923d6461b0e481bde46ef9dd6786114cc41bffea1b6b77d9c6e18"
+      },
+      "report_sha256": "7bf09c2d4c98fbfaf06ee47b0fed55650497974bc0a677c9a2f0b256f96398d4",
+      "source_snapshot_sha256": "972e97cbf033d46c0614afe6218cb1d9ee702c020371a1153298b069f02f4287"
+    },
+    {
+      "batch": "migration-map-fix-17",
+      "success": true,
+      "tests": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": true,
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ff19a3f1a827699004e61e343c1f46a70614fe2a76c39f40efab5229f100efe7",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "31b5ff513ab35168e415db1db52ace3a3628dff41c77f03344570d990690fc81"
+      },
+      "report_sha256": "bf2b5e749b6adb89c38936292cdb1bf4174e253016fcd37ca4357661b1520fb9",
+      "source_snapshot_sha256": "d5480910c2ffc0405479584409d5130e8f182424d2c0fad1aea71e875f6b392b"
+    },
+    {
+      "batch": "submission-consumer-17",
+      "success": true,
+      "tests": {
+        "tests": 330,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": true,
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "c73449e5e01e560f56d1b4c1b44825b49aca47f816a7b6a362f387efb319d825",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "a9e7ff4dd983d6359ce86a4f03d34d88abb0a76b169e6c4c37044932bee7f5b0"
+      },
+      "report_sha256": "67874820b81873200b803e910a64b9af2490d2c3cfa5d51dc14c8a475c99570c",
+      "source_snapshot_sha256": "d07578fd31e09c17df12ced5db6b1d0ca857c0f59ec3f4a8735cdd8bd31dbfb3"
+    }
+  ],
+  "removed_types": [
+    "merak.core.task.TaskFactory",
+    "merak.core.dsl.DSLParserCreate",
+    "merak.core.dag.DAGSchedulerCreate",
+    "merak.internal.ExtensionScope"
+  ],
+  "failures": [
+    {
+      "batch": "instance-registry-17",
+      "report_sha256": "7de23f6d26996b5ce092a57cecca710326fed5f59c1eb2798f8b1fbf833674cf",
+      "reason": "重复登记错误消息及测试夹具缺少显式基础类型，两项错误原件保留；v2修复后复验。"
+    }
+  ],
+  "architecture_report_sha256": "981cd65e198ff0d3953ee9f88b6d867d46c835cf90fe971f02914b601499128c",
+  "cleanup_report_sha256": "26ab65dbe7e21c836d7929f412f699e9ea540a9a29a63c7f54e113a49cd601be",
+  "limits": [
+    "该批未关闭完整T18实施任务。",
+    "持久格式、派发容量、全局路由和EXECUTOR仍未完成。",
+    "独立适配消费者POM和部分旧交付工具尚待模块化迁移。"
+  ]
+}

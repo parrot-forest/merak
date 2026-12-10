@@ -1,12 +1,12 @@
 # 回调与事件观察
 
-这些接口观察同一个MerakEngine运行，不创建第二种调度器。运行owner只提交状态、元数据和内部结果，不执行用户回调。内存事件有丢弃边界，持久事件续读仍随持久功能实现。
+这些接口观察同一个MerakEngine运行，不创建第二种调度器。运行owner只提交状态、元数据和内部结果，不执行用户回调。内存事件有丢弃边界，持久事件续读遵守RunStore/outbox的同事务确认与去重合同。
 
 ## 结果与回调
 
-`JobHandle.await()`读取内部结果，不等待回调执行。`completion()`返回调用方独立的Future视图；取消、complete或obtrude该视图不能修改内部结果，也不取消运行。每次接收预留首个视图的发布容量；未完成运行的额外视图另行准入，完成后的新视图可直接读取已有结果。
+`JobHandle.await()`读取内部结果，不等待回调执行。`completion()`返回调用方独立的CompletionStage视图；其`toCompletableFuture()`提供Future操作；取消、complete或obtrude该视图不能修改内部结果，也不取消运行。每次接收预留首个视图的发布容量；未完成运行的额外视图另行准入，完成后的新视图可直接读取已有结果。
 
-需要轮询完成状态时，在循环外取得一次视图，循环中复用它的`isDone()`；同一观察者
+需要轮询完成状态时，在循环外取得一次`completion().toCompletableFuture()`视图，循环中复用它的`isDone()`；同一观察者
 不应每轮重新调用`completion()`。每次调用都申请独立视图，未完成的视图会一直占用
 发布容量，达到`completionQueueCapacity`后明确拒绝。只需等待结果时直接使用
 `handle.await()`或对取得的视图调用有期限的`get`。完整审批轮询示例见
@@ -16,7 +16,7 @@
 
 显式指定Executor的Async变体保留宿主选择，宿主负责线程上下文和资源生命周期。JDK静态allOf/anyOf返回的普通Future不继承本库子类行为，其同步延续可能占用发布线程；发布池独立有界，在新提交时预留容量，不能因此把Actor阻塞或把内部结果覆盖。
 
-`runJobWithCallBack`在接收业务前预留回调容量。主回调失败计入metrics.callbackFailures，失败处理函数也在该回调工作中执行；失败处理函数再抛错单独计数，不修改运行结果。日志只记录runId和错误类型，不输出异常消息或业务值。
+`engine.submit(job, RunOptions.builder().observer(observer).build())`在接收业务前预留回调容量。`RunObserver.onCompletion`失败计入metrics.callbackFailures，`onFailure`也在该回调工作中执行；失败处理函数再抛错单独计数，不修改运行结果。日志只记录runId和错误类型，不输出异常消息或业务值。
 
 同Job的运行标记在内部终态公开前由框架释放，因此回调可重新提交该Job。回调或观察者可调用close；关闭不等待当前执行面自己的线程，已经接受的工作继续排空。关闭后仍可await、get完成视图和读取事件；新默认回调登记拒绝，显式宿主Executor仍可处理已读取结果。既有异步组合等待外部stage时可能晚于close返回，空闲执行线程允许退出，不保持无限空闲线程。
 
@@ -24,7 +24,7 @@
 
 `handle.events()`返回EventSnapshot，包含runId、lastSequence、历史丢弃、交付丢弃、观察失败计数、terminal标记及保留事件。列表和记录不可变，旧快照不随新事件变化。lastSequence从1递增，历史丢弃数加保留数量等于已提交事件数。
 
-RunEvent分为运行状态、节点状态与完成拒绝。事件只含身份、执行revision、状态及拒绝枚举，不含Values、参数或Throwable。未经校验的完成身份不进入拒绝事件，避免把随机ID和巨量字符串保留到历史中。状态变化仍由同一JobActor/ExecutionCoordinator提交，观察者错误不推进执行修订。
+RunEvent分为运行状态、节点状态与完成拒绝。事件只含身份、执行revision、状态及拒绝枚举，不含Values、参数或Throwable。未经校验的完成身份不进入拒绝事件，避免把随机ID和巨量字符串保留到历史中。状态变化仍由同一RunController/ExecutionCoordinator提交，观察者错误不推进执行修订。
 
 事件新增可选graphReference，记录当时已经确定的发布图完整身份。提交时固定的引用进入
 接收及后续全部事件；参数生成图在编译前引用为空，历史事件不事后改写。句柄的

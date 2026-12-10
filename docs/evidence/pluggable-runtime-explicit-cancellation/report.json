@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "取消能力、统一操作身份及恢复校验限定回归",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "explicit-cancellation-v3-17",
+      "report_sha256": "59d8fc6dc671b27cc1e95e96bd3c1a66c60d20ed6a53e7f4ff4932e03200a142",
+      "success": true,
+      "tests": {
+        "tests": 222,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "test_backend": "AKKA",
+      "test_execution": "PLATFORM",
+      "source_changed": false,
+      "source_inputs_sha256": "7cfec9188522be8a7a6059b77403f5e1c5ec4d99f880560b01617c8dca173a56",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "408c348ac239198a7a588ed99637781f41acd8040a771be900e09d212fff7898",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "43f96aeaab074fcd27e781060028829f3db89c092ad89cb2cf4bacf7b3b0e44f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "0d852ece8716be1ff805949da1181b103e32ae2942cad9a7fe1b5cb0bd23800e",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "eb3a2c18b36f3eee82b4f223c13426c62344cb47f595338ca2be1657ebe32da4",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      }
+    },
+    {
+      "archive": "explicit-cancellation-v4-21",
+      "report_sha256": "e3f6949197ad557eebf8cacc769cc84d6fb8116074364be4a8a5754c5f3b6c58",
+      "success": true,
+      "tests": {
+        "tests": 228,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "test_backend": "EXECUTOR",
+      "test_execution": "VIRTUAL",
+      "source_changed": false,
+      "source_inputs_sha256": "29f0ebc5b7d0b952a22d3284d86323040b04345e5defcbf1c7a3070692b45b12",
+      "artifacts": {
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-javadoc.jar": "2e663be308a3235fefb3ca440d0c329cf24e1d946d7f4263389b4061c982b2df",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-sources.jar": "461b53860bdf8afaf94b6c57ee8c34149fcd9528ca2c8e0b7f98c6fba1a7c9b8",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "4cb7af3a6f00de5e632373b8046903f840633c4b251fee31b8822c3bdd8d3999",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ffb6f35643eeb678224f3852e118f89b1f8b41979a460a55d50b9ce64e4e136e",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "b91a7e080479245c77134d66a1a5ac9831c8ae25978ebdd4bb48ae3f4d161f5f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "fe2bf4e9a992dbb079a85059a878c488a92490d7d6e0c33cd89f8bf52ecece5d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "9f7dd3c3ccdcf5dfa91e5f84de4bf2ffb36c6915d07430b927e848bbc07b5649",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "5a56b3ddb767b1c3aa35a88bcfcd2275b46a1da99ad27afb4674cba1e114f90a",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "bb2240101907b516d8559755f0644e76279dede55224562eaab9648f108c4ee6",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "f45a2a4577251c9681909c40627ef87cfcbd4a30569f580eddf4bc9ebc4da9be"
+      }
+    }
+  ],
+  "findings": [
+    "模型默认REQUEST_ONLY，工具取消能力必需声明；只有明确CONFIRMABLE且已取消的实际调用接受停止确认。",
+    "操作身份统一含零代际的operation.v2，会话正式版本7；恢复前置校验和读写共用版本常量，旧1至6在SDK调用前拒绝。",
+    "Java17的222项与Java21的228项绑定不同测试来源；后者增加六个旧会话前置拒绝用例，不累计测试数或充完整双JDK验收。"
+  ],
+  "limits": [
+    "全部原始成功、失败、源码ZIP、实际JAR及XML本地保留。",
+    "完整Actor、所有业务组合、适配器和SDK强杀仍须同候选验收。"
+  ]
+}

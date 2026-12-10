@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "verified_task_ids": [],
+  "scope": "正式NodeControls及GraphPlan15冻结候选完整Actor回归",
+  "validations": [
+    {
+      "batch": "canonical-controls-frozen-full-17",
+      "success": false,
+      "tests": {
+        "tests": 4714,
+        "failures": 14,
+        "errors": 1,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "877b5f9f73ab15e4ee999f5b52af6c3dc6066390816beed5516fc7ca050a4149",
+      "source_inputs_sha256": "e952b9a6df06484c0fbc0f600219b992eadc7ab7bd03a97d47a62c6ff162c008",
+      "log_sha256": "f1cf925362f2f908d0123a1a58d7f5f3576b3933c62f009e5b36d449a502f489",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "b8bf8c9525c476f5f79fcb9812c80b8420557b5a8ec6eb476e2890943f2fe582",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "a61e34f0d172ed519ca6612e433f90fba6d992398d88683990742a02c9f7abde",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "80850cd74ea5ce9faa9d70c79d25487e8acf05696f4f2311bbd1498b619c0fdd",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "58604a49c30dbfd8abaa50bdcca2b3735010cdea5c21032a8d1b0d315c14b9df",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "8dca4af0f809271b86d818fa6578e555f748137ebbc13a31ea965865b773e642",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "68c97a37df59b5726ddc44b22861132d05999c6b6e33f1044f7e0c50a60c4c21"
+      },
+      "failed_cases": [
+        "merak.HistoricalCheckpointCompatibilityTest#historicalP9CheckpointIsRejectedBeforeOwnerClaimOrTaskConstruction(String)[1]",
+        "merak.HistoricalCheckpointCompatibilityTest#historicalP9CheckpointIsRejectedBeforeOwnerClaimOrTaskConstruction(String)[2]",
+        "merak.HistoricalCheckpointCompatibilityTest#historicalP9CheckpointIsRejectedBeforeOwnerClaimOrTaskConstruction(String)[3]",
+        "merak.HistoricalCheckpointCompatibilityTest#historicalP9CheckpointIsRejectedBeforeOwnerClaimOrTaskConstruction(String)[4]",
+        "merak.HistoricalCheckpointCompatibilityTest#historicalP9CheckpointIsRejectedBeforeOwnerClaimOrTaskConstruction(String)[5]",
+        "merak.HistoricalCheckpointCompatibilityTest#historicalP9CheckpointIsRejectedBeforeOwnerClaimOrTaskConstruction(String)[6]",
+        "merak.InitialDispatchBackpressureTest#initialDispatchWaitsForWorkerCapacityWithoutClaimingAnAttempt(String)[1]",
+        "merak.MigrationCompletenessTest#everyOriginalSourceAndTestHasAnImplementationOrMergedReplacement",
+        "merak.agent.AgentRuntimeGraphTest#theDisabledAgentKeepsThePreviouslyPublishedGraphIdentity",
+        "merak.graph.GraphHashCacheContractTest#publicationCopiesDerivedCacheWithoutHashingReferencesOrSharingMutableEntries",
+        "merak.graph.GraphHashCacheContractTest#repeatedAndEvictedKeysKeepHistoricalHashAndPublicPlanIdentity",
+        "merak.graph.GraphHashCacheContractTest#concurrentHandlerVersionsCannotReturnAnotherKeysHash",
+        "merak.graph.GraphPlanTest#planIndexesForwardReferencesAndMultipleRootsWithoutCallingFactories",
+        "merak.graph.WriteStopContractTest#defaultContractKeepsPreviouslyPublishedDefinitionAndCapabilityHashes",
+        "merak.graph.WriteStopContractTest#explicitContractIsBoundToEveryPublishedAndGeneratedIdentity"
+      ]
+    },
+    {
+      "batch": "canonical-controls-frozen-full-21",
+      "success": false,
+      "tests": {
+        "tests": 4714,
+        "failures": 13,
+        "errors": 1,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "054d9ba14b64b95bde3e1083cf8e70705f2f6244d409c34d9872c0119499c0e5",
+      "source_inputs_sha256": "e952b9a6df06484c0fbc0f600219b992eadc7ab7bd03a97d47a62c6ff162c008",
+      "log_sha256": "67ce7c00d19bbfffeada3adc87e1e6e32c1c4f3628cb86ff7e9bf7ddfbeb114e",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "40ad3855e472d5908bd2786d887b70e7dac03a0f8807ce34abf64bc7374f1f87",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "a61e34f0d172ed519ca6612e433f90fba6d992398d88683990742a02c9f7abde",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "193566b1a098691d251a6f47acae8dcd997df8aff96970cac6ad6829676d587c",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "477502653cb76be2fd2e5c4769589579d3e7976b8d46bf495fe93c68eae4bda2",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "501a31d17db041a4e01576b8899dbf075e739aa5dff40e15145968e057209574",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "c7d217a5f1104bce6d219a1cc16cae5f901ccfa59dfa99c8d7569facdce83795"
+      },
+      "failed_cases": [
+        "merak.HistoricalCheckpointCompatibilityTest#historicalP9CheckpointIsRejectedBeforeOwnerClaimOrTaskConstruction(String)[1]",
+        "merak.HistoricalCheckpointCompatibilityTest#historicalP9CheckpointIsRejectedBeforeOwnerClaimOrTaskConstruction(String)[2]",
+        "merak.HistoricalCheckpointCompatibilityTest#historicalP9CheckpointIsRejectedBeforeOwnerClaimOrTaskConstruction(String)[3]",
+        "merak.HistoricalCheckpointCompatibilityTest#historicalP9CheckpointIsRejectedBeforeOwnerClaimOrTaskConstruction(String)[4]",
+        "merak.HistoricalCheckpointCompatibilityTest#historicalP9CheckpointIsRejectedBeforeOwnerClaimOrTaskConstruction(String)[5]",
+        "merak.HistoricalCheckpointCompatibilityTest#historicalP9CheckpointIsRejectedBeforeOwnerClaimOrTaskConstruction(String)[6]",
+        "merak.MigrationCompletenessTest#everyOriginalSourceAndTestHasAnImplementationOrMergedReplacement",
+        "merak.agent.AgentRuntimeGraphTest#theDisabledAgentKeepsThePreviouslyPublishedGraphIdentity",
+        "merak.graph.GraphHashCacheContractTest#publicationCopiesDerivedCacheWithoutHashingReferencesOrSharingMutableEntries",
+        "merak.graph.GraphHashCacheContractTest#repeatedAndEvictedKeysKeepHistoricalHashAndPublicPlanIdentity",
+        "merak.graph.GraphHashCacheContractTest#concurrentHandlerVersionsCannotReturnAnotherKeysHash",
+        "merak.graph.GraphPlanTest#planIndexesForwardReferencesAndMultipleRootsWithoutCallingFactories",
+        "merak.graph.WriteStopContractTest#defaultContractKeepsPreviouslyPublishedDefinitionAndCapabilityHashes",
+        "merak.graph.WriteStopContractTest#explicitContractIsBoundToEveryPublishedAndGeneratedIdentity"
+      ]
+    }
+  ],
+  "findings": [
+    "旧图格式/摘要及六个已删除类型来源映射断言未迁完；保留旧输入与摘要，迁移正式断言，不恢复旧身份。",
+    "Java17初始派发因异步续跑在拒绝回调前结束而错误失败，属于真实竞争；新增受控失败原件，修复后另批复验。"
+  ],
+  "limits": [
+    "不同冻结候选不得相加测试数；本批不关闭G1及T18完整总目标。",
+    "全部原始日志、XML、源码ZIP及制品保留在本地归档，失败修复另批复验。"
+  ]
+}

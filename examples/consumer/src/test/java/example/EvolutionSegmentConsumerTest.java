@@ -61,7 +61,8 @@ class EvolutionSegmentConsumerTest {
                                         old,
                                         ConfigurationSchema.anyObject(),
                                         effect,
-                                        TaskDescriptor.Recovery.IDEMPOTENT),
+                                        TaskDescriptor.Recovery.IDEMPOTENT,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 ignored ->
                                         (AsyncTask)
                                                 context -> {
@@ -73,7 +74,8 @@ class EvolutionSegmentConsumerTest {
                                         leaf,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 ignored -> {
                                     calls.incrementAndGet();
                                     return context -> context.setResult("answer", 42);
@@ -110,7 +112,10 @@ class EvolutionSegmentConsumerTest {
                                 "old",
                                 List.of(),
                                 new NodeExecutionPolicy(
-                                        Duration.ofMillis(200), Duration.ZERO, RetryPolicy.none()),
+                                        Duration.ofMillis(200),
+                                        Duration.ZERO,
+                                        RetryPolicy.none(),
+                                        null),
                                 tasks.bind(old, Values.empty()))
                         .evolvingNode(
                                 "planner",
@@ -146,7 +151,7 @@ class EvolutionSegmentConsumerTest {
                 assertTimeoutPreemptively(
                         Duration.ofSeconds(5),
                         () -> {
-                            while (engine.resourceStatistics().reservedNodeActors() != 1
+                            while (engine.resourceStatistics().reservedNodeCells() != 1
                                     || engine.runningTaskCount() != 0) Thread.sleep(1);
                         });
                 assertEquals(2, engine.asyncOperationStatistics().inFlight());
@@ -155,7 +160,7 @@ class EvolutionSegmentConsumerTest {
                 var result = handle.completion().toCompletableFuture().get(5, TimeUnit.SECONDS);
                 if (completed) {
                     assertTrue(result.isSucceed(), () -> String.valueOf(result.cause()));
-                    assertEquals(42, result.getInteger("answer").get());
+                    assertEquals(42, result.result().get("answer", Integer.class).get());
                 } else if (failurePolicy == GraphEvolutionRequest.FailurePolicy.RETURN_OUTCOME) {
                     assertTrue(result.isSucceed(), () -> String.valueOf(result.cause()));
                     var receipt = GraphEvolutionResult.from(result.outputs().get("planner"));

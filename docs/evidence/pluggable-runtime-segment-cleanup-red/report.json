@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "scope": "历史图段SDK结算/本地清理竞争的受控诊断",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "segment-cleanup-controlled-red-17",
+      "success": false,
+      "tests": {
+        "tests": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "f5438de373144f976489506345e26ed778098b1e88055b7bba9534538a229cb3",
+      "source_inputs_sha256": "be7056c614d75c1a0466a38b43aeddae65a119bad1590257d76a1cbb710657d7",
+      "log_sha256": "31aa1a17b6583bd9a3d904ed99f32e1d42f13a2e5eb4875efe3f7865d728ad1d",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "13815d0db94c3ebe03847a7f2f7a0a13c61cc54eb286b1ed215f1b1103cc5e07",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "3abe448e8bc2fe2d174e6769dc9b6c70743f27e9f4d067ad0311b5bd4fa831f2",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "71705c79467e4110bec2c394603ceea64dea8b8f92775eb12ef5341b97393185",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "39cebe90e654074d52bfab5cbf466cb19e9508f45f7a0bf2741e8b1c05e35bf4",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "b4274626aac2d77f0a8619bc75f4c0ba3262d5f4f8c23b51038efa329173f5e8",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "f64a3e3f77a3e19bc1e81155e864e9c4bcacba65ae246c8318769ca3eb0d99d3"
+      },
+      "coverage": {},
+      "missing_coverage": []
+    },
+    {
+      "batch": "segment-cleanup-controlled-red-21",
+      "success": false,
+      "tests": {
+        "tests": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "f8ee5e3e9ac1d1109eb4b7e167e9adc0eaf2bf2f4821c7dda4f72cfb8c9e3fab",
+      "source_inputs_sha256": "ef4b36d2acee8d6367376f31df339d11b57a5a002f14b4b4276b006d2f1f9dd2",
+      "log_sha256": "048066301e428b810624063b13c4f6b2eff5eabc5c1b6c633b17a8475812fb08",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "b873cd366989473654b77e31168a7988d3886265f8baaad07ceb986b6d8a841d",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "3abe448e8bc2fe2d174e6769dc9b6c70743f27e9f4d067ad0311b5bd4fa831f2",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "4a94240a51c7480ddfc55eac471b758c122e3e6735629a9afe80193cbf9d4558",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "cd8e83d0e6c98ba553c6ced35fbaf7c07cfaf37c193a4d95e43914fe9a8f4a3d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "0289c218251ed7cf6b5364320436932ddfc7edc92d32ad7d95795dc4c0d00aa6",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "a1a34f46b30db63390fdf38d1bec292a4512dc8e5f3b0494890d4f41e1106c95"
+      },
+      "coverage": {},
+      "missing_coverage": []
+    },
+    {
+      "batch": "segment-cleanup-controlled-red-v2-17",
+      "success": false,
+      "tests": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "256bc76eff805f915c8ac067c987c830b8957581f862e6046a0edd3c5012a68a",
+      "source_inputs_sha256": "e3c23295b85241e417f4172764619f8c1c6cb106098806a0eb0a4832c6c7d1ff",
+      "log_sha256": "cadae492c88f73c9d4326c35eb2792caaefd95eb071a0dd12b9141edca11ca99",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "8c1b10f0fd40926f7b7c96b03affb2874097a98fad7e0eeab635565ed84b7462",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "0f572f820d8744e0349824bbe852aacc17d8a0c0bb94c0b801b3bdfb5a48c3ed",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "d39911444583fc827f515c1b49913f81893e52143be5e44a30bef640c46a59ef",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "1af07f5434f106fd0e8c6581d7aa07921ad3f716db9862e498e8201b496e5d16",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "4da35b973af8b830c3772b83bd7a39e259ea6b35e65650dd2281fe0cfb0696b1",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "623cebeb345a382a9a99015e4d13431c706a12836e2c6b99b67d6591a818c1b5"
+      },
+      "coverage": {},
+      "missing_coverage": []
+    },
+    {
+      "batch": "segment-cleanup-controlled-red-v2-21",
+      "success": false,
+      "tests": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "a06cca14719bafc47c210f43c58fe21b6399071b2d996b94d7b359776299b8df",
+      "source_inputs_sha256": "e3c23295b85241e417f4172764619f8c1c6cb106098806a0eb0a4832c6c7d1ff",
+      "log_sha256": "e38c80b0b602942706b2e605b3788e3bce199f44f9d446222425411a4c7cc4d8",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "ffd726dd27fe39cf1009b35b0febcb6bfa874f1d19c1e9aef76ecc6ee6132a12",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "0f572f820d8744e0349824bbe852aacc17d8a0c0bb94c0b801b3bdfb5a48c3ed",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "1510242b373956fe2d6b56b19e82c29fd68ca0a0a151624871bf778f44a1fb26",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "cf6a85766a08b17cb5a8bd1465f770904c3b82fc9df0062aafece2e2323216f7",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "41d59854da21adb6e436947210f1a77c4dc249e252ddce98d98bd9772cbd33a1",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "21bd2e4037ddf0e323c1f85cb66269d2cf870dcd658ae6e3cc03371917af354a"
+      },
+      "coverage": {},
+      "missing_coverage": []
+    }
+  ],
+  "findings": [
+    "在借用worker中拦住首个异步清理进入Merak执行登记之前，planner仍能执行；外部SDK已结算，runningTaskCount为0，但异步登记2且清理尚排队。",
+    "原成功断言因此失败，证明原测试等待条件不足；运行时安全拒绝符合正式合同。"
+  ],
+  "limits": [
+    "不关闭G1或任何尚有必需退出条件的T18任务。",
+    "失败与成功各归原候选，不把重跑通过作为未定位问题的修复。"
+  ]
+}

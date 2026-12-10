@@ -71,7 +71,7 @@ class PreparedAsyncConsumerTest {
                                 .asyncCategoryLimits(Map.of("model", 1))
                                 .build())) {
             var handle = engine.submit(MerakJob.of("prepared", graph));
-            assertEquals(42, handle.await().getInteger("answer").get());
+            assertEquals(42, handle.await().result().get("answer", Integer.class).get());
             assertEquals(1, calls.get());
             assertEquals(1, engine.asyncOperationStatistics().accepted());
             assertEquals(0, engine.asyncOperationStatistics().inFlight());

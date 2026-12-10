@@ -89,7 +89,8 @@ class EvolutionSegmentExportConsumerTest {
                         STEP,
                         ConfigurationSchema.anyObject(),
                         TaskDescriptor.Effect.PURE,
-                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                        merak.graph.TaskDescriptor.StopContract.NONE),
                 configuration ->
                         context -> {
                             calls.incrementAndGet();
@@ -116,7 +117,10 @@ class EvolutionSegmentExportConsumerTest {
                                                                 document("leaf", "leaf")
                                                                         .contentHash(),
                                                                 Values.empty(),
-                                                                Values.empty())
+                                                                Values.empty(),
+                                                                merak.api.GraphEvolutionResult
+                                                                        .Status.COMPLETED,
+                                                                java.util.Optional.empty())
                                                         .toValues()
                                                         .get(GraphEvolutionResult.OUTPUT_KEY)
                                                         .orElseThrow());

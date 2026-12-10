@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "共享消息/唤醒基础及预留自动关闭语义；双JDK专项和实际JAR反例验证，不代表真实后端容量或完整核心验收。",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "close-final-17",
+      "success": true,
+      "tests": {
+        "tests": 39,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "timed_out": false,
+      "source_changed": false,
+      "missing_coverage": [],
+      "source_inputs_sha256": "df2821b416512e7b87aaa4fe24cb89eb07255a25c5999c9900a5a5a040236a01",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "4589579aaf04b6db6ada514b6cfb49487ade8c60e4018eec28503b17a54770c1",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "c379069cff164b03f27de094a1e4d9ca9c6f53d33c985aab55be7b12fbb4dced",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "6cadf45232732637eb625fea529aedf3a8add0563cef3fb1b6d2c1b78e6ecd9c",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "44cf41a9adb21d89c5a899fb5594ffd1e657e972a61f8fedaedef15a89977c3d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "ecca0dee0fa4c2763797d215fcb265bf855c66526bf0dd5e4c721232421fe6cf",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "9b340cd60b5313d8979b6b668846f989437e99b7a49c2b7c6660f8e976ce0e8a",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "454d4696fdb31cb5bd79d50725812369852b99b4845af71f083ba9a7e80943bb"
+      },
+      "report_sha256": "78daa8a3237f81a251784ef7e408e30fcef13b1a8a5159af6281318516b415ef"
+    },
+    {
+      "batch": "close-final-21",
+      "success": true,
+      "tests": {
+        "tests": 39,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "timed_out": false,
+      "source_changed": false,
+      "missing_coverage": [],
+      "source_inputs_sha256": "df2821b416512e7b87aaa4fe24cb89eb07255a25c5999c9900a5a5a040236a01",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "9f28ac6d56830dca73357b63eaea85c67cd8970bee4e92c375833498aa2105db",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "c379069cff164b03f27de094a1e4d9ca9c6f53d33c985aab55be7b12fbb4dced",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "db6545f97cc47f71068bf00afb2e85cb333581caf11e9dac68293f64731e7099",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "b5d396381fd5ab389ddb7de4c52a71799617f1aff44bd3620d06aa9687b26ecb",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "44fb568029255ed73e1086b5a013090700e36acee159457a4a6816e3bacbae34",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "9b340cd60b5313d8979b6b668846f989437e99b7a49c2b7c6660f8e976ce0e8a",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "818e81719d8cfb05b2d7a83687d63d87cba93a1238e8c6195344b554191233c6"
+      },
+      "report_sha256": "a8028b71cb9c3e3d1f09286e6c537c6d36f555a5f8f1d8669bfa1ad378c41e0f"
+    }
+  ],
+  "incomplete_full_attempts": [
+    {
+      "batch": "current-full-17",
+      "success": false,
+      "tests": {
+        "tests": 2718,
+        "failures": 0,
+        "errors": 1,
+        "skipped": 0
+      },
+      "timed_out": true,
+      "source_changed": false,
+      "missing_coverage": [
+        "aggregate_xml"
+      ],
+      "source_inputs_sha256": "d5ef7bf992e2fbc02b798a93f9b178fa8f3cab58b7355f63c671028423ddfb57",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "924972205c0a097d61e6732fe41212f216ea2a572ed2b5ba1022326b45566f64",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "b8595dbd10e7c1cba6516f04247a6874d4e9dcad9d8e39166cedc3e228e1d90d",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "8f9b61794192a07333c34021421eddaa0c10b990e960132b25f880c878fd4254",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "0bdbdb580e584e8821b296ee7b6400297575a96a8af8996012972bbb4f845ace",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "b294a5b0b6cfa3656158d5283df013568284a8fcabfc10c0a7a9808f148e6d8a",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "e022e462a1803fa4c672b7789878b620f430583a9865f8f45773b7300d63824b"
+      },
+      "report_sha256": "e6de0109cb1a6e679ff65e9d902e7cf36fd2d1151d3e4f222ebaea47eb02ccef"
+    },
+    {
+      "batch": "current-full-21",
+      "success": false,
+      "tests": {
+        "tests": 3371,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "timed_out": true,
+      "source_changed": false,
+      "missing_coverage": [
+        "aggregate_xml"
+      ],
+      "source_inputs_sha256": "d5ef7bf992e2fbc02b798a93f9b178fa8f3cab58b7355f63c671028423ddfb57",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "bf32959c131bec2cc6bf9f556933f90cb04bf87209418fd04b29f4dc28f9acde",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "b8595dbd10e7c1cba6516f04247a6874d4e9dcad9d8e39166cedc3e228e1d90d",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "aad39effd9c4d2bc5b7e00a9acf807ab530ae5332d57a8188c093aad03cf17d9",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "70f50fd3cb837494df9d7a0964c6fba5d530dc07fc675f61a129b3027c9e0044",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "b294a5b0b6cfa3656158d5283df013568284a8fcabfc10c0a7a9808f148e6d8a",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "6b8209a730ed35209f66ad79c773c05f469b3a1158d34e81f58044d35ff663f6"
+      },
+      "report_sha256": "2ac148ec290c41d1ca8316f4fc8185550b8ac5ee71506b3df071adb57adef17e"
+    }
+  ],
+  "full_attempt_resolution": "40分钟采集窗口不足，两组均超时；Java17另有独立H2错误。原件保留，已冻结独立源码候选，用100分钟窗口重新采集，不相加局部计数。",
+  "close_counterexample": {
+    "before_sha256": "393f38108f9519094fe3d22292e223bce0fd291d1370dde0c264c21788fbce75",
+    "actual_jar_java17_sha256": "dc77c16069f807f373ff43b7c018c8346bff9eb8f357f717ccfd9d933ed21264",
+    "actual_jar_java21_sha256": "74e7bc1a05ee9031d7b52ce340cede43e8350b50cf3426d450914daae234b860",
+    "result": "自动关闭只回滚未发布预留，已发布通知保留；显式cancel才撤回允许撤回的排队消息。"
+  },
+  "source_backup": {
+    "files": 1194,
+    "zip_sha256": "54aa57aba67b1fc92947c0a4bd3934e57a98d2abfeea4861812b8d2320c2909d",
+    "manifest_sha256": "fa0aaa2e62b6b644514dc9d2a67eed49542b573c593c8646a6ea288e2e5dc26e"
+  },
+  "format_report_sha256": "d5c53ee541a4543cd51a5a6fce6181b519665c2b4bc333f8e0aded0b5a02ff00",
+  "limits": [
+    "共享组件尚未接入实际CellRef、任务派发、定时/watch和存储通知；当前公开容量限制仍未生效。",
+    "全局唤醒额度包含未发布义务、排队及已领取时间片，成本仍待完整业务接线后测量。",
+    "H2关闭断言的精确触发交错尚未解决；新版本读取原失败副本也复现，不依赖新建探针成功宣布修复。",
+    "新的完整回归绑定冻结候选；后续持久子格式清理必须另留证据，不能沿用冻结候选作当前源码全量资格。"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "全部正式库实际JAR公开API与源码AST对账",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "api-public-inventory-v1",
+      "report_sha256": "4e839819d3e317735d574b60376202b9ab1b5cee52db8b8bbec55cf84bd5d71d",
+      "success": true,
+      "tests": null,
+      "source_changed": null,
+      "source_inputs_sha256": null,
+      "artifacts": {
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ffb6f35643eeb678224f3852e118f89b1f8b41979a460a55d50b9ce64e4e136e",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "66c8e312b76f830df764a47c9df7d3b5a6ef6913db211945b0054632af3c2cc7",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "f45a2a4577251c9681909c40627ef87cfcbd4a30569f580eddf4bc9ebc4da9be",
+        "merak-agentscope-2.0.0-SNAPSHOT.jar": "f8166c647b1602a2b5513262f510828885f8c8d9bb18041adaef9173fb5de22e",
+        "merak-external-api-2.0.0-SNAPSHOT.jar": "45d42f4c27febe99944db0ee9f7b985b257b2b91a0a919c82426e33b07a6ea7a",
+        "merak-external-executor-2.0.0-SNAPSHOT.jar": "994beef8f70c35060ae7d2f23c28058ec234890e719c95c9128626bc1d115380",
+        "merak-external-virtual-2.0.0-SNAPSHOT.jar": "a0d08a2aff067571f0a9624955695f04c449a8d148f3accd73e4aab201497e35",
+        "merak-langchain4j-2.0.0-SNAPSHOT.jar": "9a36cbb5f2fda4599b55c1da4df9b5de03708597bb0b05ff6109bfe662b77f59",
+        "merak-model-api-2.0.0-SNAPSHOT.jar": "f077fbcef0d50275a4f30956c52327a568ddfb8a130e046796e299c1c48f8562",
+        "merak-spring-ai-2.0.0-SNAPSHOT.jar": "2d010e6a6ab3a64d40d1d289a099d1e227cc6429d5775ac0843a42139e94c31b"
+      },
+      "error": null
+    }
+  ],
+  "findings": [
+    "11个正式库模块、437个公开可见类型和26个源码根；不据结构清单裁定行为通过。",
+    "API校验反射类型实际来自指定JAR。"
+  ],
+  "limits": [
+    "仅验收列出的候选和限定范围，不授予完整T18资格；原始成功、失败、源码与制品本地保留。"
+  ]
+}

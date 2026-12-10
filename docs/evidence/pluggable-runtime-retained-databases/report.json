@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "700份已停止测试数据库分两批无损压缩并逐件解压SHA验证，原日志及恢复路径保留",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "manifest": "<local-workspace>/merak-archives/control-mailbox-20261208/retained-crash-databases/archive-1796733059787829000.json",
+      "sha256": "b0a3aee4cf0e80368dd29524039e358d0bb917ed590f374b946e59565e4e292e",
+      "keys": [
+        "success",
+        "reason",
+        "records",
+        "reclaimed_bytes"
+      ],
+      "entries": 0
+    },
+    {
+      "manifest": "<local-workspace>/merak-archives/control-mailbox-20261208/retained-crash-databases/archive-1796735554136200000.json",
+      "sha256": "88c75c9aa1077b4ebecdf4ae4337ae1bfca3a60bd327bfaeea7795f30b49f6c2",
+      "keys": [
+        "success",
+        "reason",
+        "records",
+        "reclaimed_bytes"
+      ],
+      "entries": 0
+    }
+  ],
+  "findings": [
+    "仅处理已停止超过两小时的Merak失败测试数据库，原运行目录保留归档定位标记；压缩原件和逐件原路径/SHA清单均本地保存。",
+    "第二批附存fixture其它文件的metadata ZIP；累计释放约47.7GB。不改变旧失败报告，不把资源环境失败记为通过。"
+  ],
+  "limits": [
+    "限定来源和范围，不授予完整总目标、G1或性能资格。",
+    "全部原始成功和失败原件保留，测试数不跨候选相加。"
+  ]
+}

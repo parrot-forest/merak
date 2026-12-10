@@ -88,12 +88,13 @@ public final class EvolutionQualification {
     }
 
     private static MerakConfigurator configuration() {
-        return MerakConfigurator.builder()
-                .workerThreads(4)
-                .maxMaterializedNodes(16)
-                .queueCapacity(64)
-                .eventHistoryCapacity(64)
-                .build();
+        return QualificationRuntime.configure(
+                MerakConfigurator.builder()
+                        .workerThreads(4)
+                        .maxMaterializedNodes(16)
+                        .queueCapacity(64)
+                        .eventHistoryCapacity(64)
+                        .build());
     }
 
     private EvolutionQualification(Path output) throws Exception {
@@ -105,18 +106,7 @@ public final class EvolutionQualification {
         check(
                 MerakEngine.class.getResource("MerakEngine.class").toString().startsWith("jar:"),
                 "Actual JAR required");
-        var loaded =
-                Path.of(
-                                MerakEngine.class
-                                        .getProtectionDomain()
-                                        .getCodeSource()
-                                        .getLocation()
-                                        .toURI())
-                        .toRealPath();
-        check(
-                loaded.equals(
-                        output.toAbsolutePath().getParent().resolve("candidate.jar").toRealPath()),
-                "JVM did not load the fixed candidate JAR");
+        QualificationRuntime.record(report, engine);
         var data = new JdbcDataSource();
         data.setURL(
                 "jdbc:h2:file:"
@@ -129,15 +119,11 @@ public final class EvolutionQualification {
         report.put("pid", ProcessHandle.current().pid());
         report.put("jdk", System.getProperty("java.version"));
         report.put("scope", "runtime graph evolution, bounded mixed qualification");
+        report.put("platform_mechanism_scenarios", List.of("patch.queued-revocation"));
         report.put("samples", samples);
         report.put("scenarios", scenarios);
         report.put("durable_rotation_contract", 1);
-        report.put(
-                "loaded_candidate_sha256",
-                HexFormat.of()
-                        .formatHex(
-                                java.security.MessageDigest.getInstance("SHA-256")
-                                        .digest(Files.readAllBytes(loaded))));
+        report.put("resource_snapshot_contract", 1);
         report.put(
                 "thresholds",
                 Map.of(
@@ -153,6 +139,10 @@ public final class EvolutionQualification {
                         256,
                         "actor_cells",
                         64,
+                        "control_cells",
+                        64,
+                        "executor_carriers",
+                        64,
                         "handles",
                         16,
                         "metadata",
@@ -164,7 +154,7 @@ public final class EvolutionQualification {
     }
 
     private static <T> T await(CompletionStage<T> value) throws Exception {
-        return value.toCompletableFuture().get(15, TimeUnit.SECONDS);
+        return QualificationRuntime.await(value);
     }
 
     private static void until(BooleanSupplier condition) throws Exception {
@@ -180,7 +170,8 @@ public final class EvolutionQualification {
                 ref,
                 ConfigurationSchema.anyObject(),
                 TaskDescriptor.Effect.PURE,
-                TaskDescriptor.Recovery.REPLAY_SAFE);
+                TaskDescriptor.Recovery.REPLAY_SAFE,
+                merak.graph.TaskDescriptor.StopContract.NONE);
     }
 
     private void record(String scenario, JobHandle handle, String hash, long began)
@@ -255,7 +246,11 @@ public final class EvolutionQualification {
                 mode,
                 0,
                 GraphDocument.of(Values.copyOf(Map.of("schemaVersion", 1, "nodes", nodes))),
-                Values.empty());
+                Values.empty(),
+                null,
+                null,
+                merak.api.GraphEvolutionRequest.FailurePolicy.FAIL_NODE,
+                null);
     }
 
     private void graphRun(GraphEvolutionMode mode, boolean agent) throws Exception {
@@ -329,7 +324,8 @@ public final class EvolutionQualification {
                             2,
                             3,
                             Set.of("read"),
-                            false);
+                            false,
+                            merak.agent.CancellationCapability.REQUEST_ONLY);
             var tools =
                     new ToolRegistry()
                             .register(
@@ -405,7 +401,9 @@ public final class EvolutionQualification {
                                     Set.of(TOOL),
                                     Set.of("read"),
                                     ConfigurationSchema.anyObject(),
-                                    AgentLimits.defaults())
+                                    AgentLimits.defaults(),
+                                    merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                                    java.util.Optional.empty())
                             .withGraphPolicy(AgentGraphPolicy.of(policy, Map.of(EXPOSED, TOOL)));
             job =
                     AgentJobs.job(
@@ -450,7 +448,7 @@ public final class EvolutionQualification {
                             .withParameters(Values.of("count", count));
         }
         var handle = engine.submit(job);
-        var result = await(handle.completion());
+        var result = QualificationRuntime.await(handle, engine);
         check(result.isSucceed(), "Runtime plan failed: " + result.cause());
         check(
                 calls.get() == count && sums.get() == (agent ? 0 : 1),
@@ -528,7 +526,11 @@ public final class EvolutionQualification {
                 mode,
                 0,
                 GraphDocument.of(Values.copyOf(Map.of("schemaVersion", 1, "nodes", nodes))),
-                Values.empty());
+                Values.empty(),
+                null,
+                null,
+                merak.api.GraphEvolutionRequest.FailurePolicy.FAIL_NODE,
+                null);
     }
 
     private static boolean hasNumber(Object raw, String key, int expected) {
@@ -789,7 +791,12 @@ public final class EvolutionQualification {
                                                                                         List.of(
                                                                                                 node
                                                                                                         .asMap())))),
-                                                                Values.empty());
+                                                                Values.empty(),
+                                                                null,
+                                                                null,
+                                                                merak.api.GraphEvolutionRequest
+                                                                        .FailurePolicy.FAIL_NODE,
+                                                                null);
                                             hashes.add(request.contentHash());
                                             context.requestGraphEvolution(request);
                                         });
@@ -822,7 +829,9 @@ public final class EvolutionQualification {
                                         context ->
                                                 context.requestLoop(
                                                         new LoopRequest(
-                                                                "rounds", Values.of("round", 0))))
+                                                                "rounds",
+                                                                Values.of("round", 0),
+                                                                java.util.Optional.empty())))
                         .build();
         var handle = engine.submit(MerakJob.of("qualification.repeated." + mode.name(), graph));
         var result = await(handle.completion());
@@ -989,7 +998,10 @@ public final class EvolutionQualification {
                                         Set.of("target"),
                                         Duration.ofSeconds(10)))
                         .build();
-        var handle = engine.submit(MerakJob.of("qualification.queued.revoke", graph));
+        var handle =
+                engine.submit(
+                        MerakJob.of("qualification.queued.revoke", graph),
+                        merak.api.RunOptions.builder().executionProfile("platform").build());
         try {
             var before = await(original);
             check(oldCalls.get() == 0, "Queued factory already ran");
@@ -1028,7 +1040,8 @@ public final class EvolutionQualification {
                                         leaf,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.READ_ONLY,
-                                        TaskDescriptor.Recovery.NONE),
+                                        TaskDescriptor.Recovery.NONE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 ignored ->
                                         (AsyncTask)
                                                 context -> {
@@ -1112,7 +1125,8 @@ public final class EvolutionQualification {
                                         old,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.READ_ONLY,
-                                        TaskDescriptor.Recovery.NONE),
+                                        TaskDescriptor.Recovery.NONE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 ignored ->
                                         (AsyncTask)
                                                 context -> {
@@ -1367,7 +1381,12 @@ public final class EvolutionQualification {
                                                                                     "nodes",
                                                                                     List.of(
                                                                                             node)))),
-                                                            Values.empty());
+                                                            Values.empty(),
+                                                            null,
+                                                            null,
+                                                            merak.api.GraphEvolutionRequest
+                                                                    .FailurePolicy.FAIL_NODE,
+                                                            null);
                                     context.requestGraphEvolution(request);
                                 });
         var graph =
@@ -1398,7 +1417,8 @@ public final class EvolutionQualification {
                         2,
                         3,
                         Set.of("read"),
-                        false);
+                        false,
+                        merak.agent.CancellationCapability.REQUEST_ONLY);
         var tools =
                 new ToolRegistry()
                         .register(
@@ -1472,7 +1492,9 @@ public final class EvolutionQualification {
                                 AgentLimits.defaults().toBuilder()
                                         .deadline(Duration.ofHours(3))
                                         .maxApprovalWait(Duration.ofHours(3))
-                                        .build())
+                                        .build(),
+                                merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                                java.util.Optional.empty())
                         .withGraphPolicy(AgentGraphPolicy.of(agentPolicy, Map.of(EXPOSED, TOOL)));
         var agentGraph =
                 graphs.publish(
@@ -1501,9 +1523,10 @@ public final class EvolutionQualification {
                 "Durable registry grew beyond four exact pairs");
         durableEngine =
                 MerakEngine.createAndStart(
-                        configuration(),
-                        new ExtensionRegistry(),
-                        DurabilityOptions.using(store, graphs));
+                        configuration().toBuilder()
+                                .extensions(new ExtensionRegistry())
+                                .durability(DurabilityOptions.using(store, graphs))
+                                .build());
         durable =
                 await(
                         durableEngine.submitDurable(
@@ -1640,9 +1663,10 @@ public final class EvolutionQualification {
         durableEngine.close();
         durableEngine =
                 MerakEngine.createAndStart(
-                        configuration(),
-                        new ExtensionRegistry(),
-                        DurabilityOptions.using(store, graphs));
+                        configuration().toBuilder()
+                                .extensions(new ExtensionRegistry())
+                                .durability(DurabilityOptions.using(store, graphs))
+                                .build());
         durable = await(durableEngine.resume(previous.id()));
         var restored = waiting(durable);
         durableAgent = resumeAgent(previousAgent.id());
@@ -1768,8 +1792,8 @@ public final class EvolutionQualification {
                 && runtime.queuedTaskCount() == 0
                 && runtime.runningCompilationCount() == 0
                 && runtime.queuedCompilationCount() == 0
-                && resources.reservedNodeActors() == 0
-                && resources.materializedNodeActors() == 0
+                && resources.reservedNodeCells() == 0
+                && resources.materializedNodeCells() == 0
                 && resources.activeEventWaits() == waiting
                 && runtime.asyncOperationStatistics().inFlight() == 0
                 && runtime.storageStatistics().reserved() == 0
@@ -1778,7 +1802,7 @@ public final class EvolutionQualification {
                 && runtime.observationStatistics().completions().reserved() == waiting
                 && resources.admittedNodes() == nodes
                 && resources.retainedAttemptRecords() == attempts
-                && resources.reservedJobActors() == waiting
+                && resources.reservedRunCells() == waiting
                 && resources.waitingRuns() == 0;
     }
 
@@ -1796,8 +1820,14 @@ public final class EvolutionQualification {
                 process.waitFor(30, TimeUnit.SECONDS) && process.exitValue() == 0,
                 "Histogram failed");
         var counts = new LinkedHashMap<String, Long>();
-        for (String name : List.of("futures", "actor_cells", "handles", "metadata"))
-            counts.put(name, 0L);
+        for (String name :
+                List.of(
+                        "futures",
+                        "actor_cells",
+                        "control_cells",
+                        "executor_carriers",
+                        "handles",
+                        "metadata")) counts.put(name, 0L);
         var pattern = Pattern.compile("\\s*\\d+:\\s+(\\d+)\\s+\\d+\\s+(\\S+).*");
         for (var line : Files.readAllLines(path)) {
             var match = pattern.matcher(line);
@@ -1812,7 +1842,12 @@ public final class EvolutionQualification {
                     || name.equals("akka.actor.UnstartedCell")
                     || name.equals("akka.actor.typed.internal.adapter.ActorAdapter"))
                 counts.merge("actor_cells", count, Long::sum);
-            if (name.equals("merak.api.JobHandle")) counts.merge("handles", count, Long::sum);
+            if (name.equals("merak.runtime.control.ControlCells$Cell"))
+                counts.merge("control_cells", count, Long::sum);
+            if (name.equals("merak.runtime.executor.ExecutorBackend$BackendSystem$Carrier"))
+                counts.merge("executor_carriers", count, Long::sum);
+            if (name.equals("merak.internal.DefaultJobHandle"))
+                counts.merge("handles", count, Long::sum);
             if (name.startsWith("merak.api.")
                     || name.startsWith("merak.graph.GraphPlan")
                     || name.startsWith("merak.internal.NodeSnapshotIndex"))
@@ -1830,10 +1865,14 @@ public final class EvolutionQualification {
         row.put("runs", runs);
         row.put("cancellations", cancellations);
         row.put("recoveries", recoveries);
-        row.put("resources", engine.resourceStatistics());
+        // 证据保存普通JSON数据，避免采集器长持API快照而污染自己的metadata直方图。
+        row.put("resources", JSON.convertValue(engine.resourceStatistics(), Map.class));
+        row.put("runtime", JSON.convertValue(engine.runtimeStatistics(), Map.class));
         row.put(
                 "durable_resources",
-                durableEngine == null ? null : durableEngine.resourceStatistics());
+                durableEngine == null
+                        ? null
+                        : JSON.convertValue(durableEngine.resourceStatistics(), Map.class));
         if (collect) {
             var counts = histogram();
             row.put("histogram", counts);
@@ -1847,6 +1886,10 @@ public final class EvolutionQualification {
                                         256L,
                                         "actor_cells",
                                         64L,
+                                        "control_cells",
+                                        64L,
+                                        "executor_carriers",
+                                        64L,
                                         "handles",
                                         16L,
                                         "metadata",
@@ -1857,6 +1900,7 @@ public final class EvolutionQualification {
                                     <= baseline.get(bound.getKey()) + bound.getValue(),
                             "Retained " + bound.getKey() + " exceeded fixed threshold");
         }
+        row.put("process_rss_bytes", QualificationRuntime.residentBytes());
         samples.add(row);
         JSON.writerWithDefaultPrettyPrinter()
                 .writeValue(output.resolve("progress.json").toFile(), report);
@@ -2055,6 +2099,7 @@ public final class EvolutionQualification {
             store.close();
             databaseConnection.close();
         } finally {
+            QualificationRuntime.closeDiagnostics();
             journal.close();
             until(
                     () ->
@@ -2086,6 +2131,9 @@ public final class EvolutionQualification {
                         Long.parseLong(args[1]),
                         Integer.parseInt(args[2]),
                         Integer.parseInt(args[3]));
+        } catch (Exception | Error failure) {
+            qualification.report.put("error", failure.toString());
+            throw failure;
         } finally {
             qualification.finish();
         }

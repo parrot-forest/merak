@@ -1,0 +1,43 @@
+{
+  "success": true,
+  "scope": "原生产/测试类不变，4504项全部通过；637执行类CRC64匹配精确历史JAR",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "historical-actor-exact-classes-jdk21-v2/report.json",
+      "sha256": "e59b1fb4b405ebd2351795433a1fdecb65bb8b4ee8bba768ca6f6e79d77b494b",
+      "success": true,
+      "tests": {
+        "tests": 4504,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "candidate_sha256": "40e2e9158eae4ef537fca522682317fd797150329eff1d0cfbfdbfdf440683ed"
+    },
+    {
+      "batch": "historical-jar-coverage-binding-jdk21-v3/report.json",
+      "sha256": "fba0eb718f854e103a123a68dd3e8875608296f3d26476dc38c73dfd835b9e1a",
+      "success": true,
+      "candidate_sha256": "40e2e9158eae4ef537fca522682317fd797150329eff1d0cfbfdbfdf440683ed",
+      "matched_classes": 637
+    }
+  ],
+  "failed_attempts": [
+    {
+      "batch": "historical-actor-exact-classes-jdk21-v1/report.json",
+      "sha256": "ba25260004ad78a4c0052679e40caebd0a6a6c7477997b8dc424113668d0bd1f",
+      "success": false,
+      "tests": {
+        "tests": 4504,
+        "failures": 23,
+        "errors": 0,
+        "skipped": 0
+      },
+      "candidate_sha256": "40e2e9158eae4ef537fca522682317fd797150329eff1d0cfbfdbfdf440683ed"
+    }
+  ],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

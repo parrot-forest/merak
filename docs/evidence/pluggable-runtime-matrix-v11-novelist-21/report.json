@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "冻结矩阵的单个完整阶段：novelist-21",
+  "verified_task_ids": [],
+  "tests": {
+    "tests": 61,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "raw_report_sha256": "28c56545e9cc8178ad322d2fd825652df977c7c8aa68a2693d364da3e1526c5e",
+  "source_inputs_sha256": "985aef3a815555e59a2141d6caff9486bebd75806fbd9b536d6d07b1522f8b52",
+  "artifacts": {
+    "merak-dispatch-virtual-2.0.0-SNAPSHOT-javadoc.jar": "2e663be308a3235fefb3ca440d0c329cf24e1d946d7f4263389b4061c982b2df",
+    "merak-dispatch-virtual-2.0.0-SNAPSHOT-sources.jar": "461b53860bdf8afaf94b6c57ee8c34149fcd9528ca2c8e0b7f98c6fba1a7c9b8",
+    "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+    "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "4cb7af3a6f00de5e632373b8046903f840633c4b251fee31b8822c3bdd8d3999",
+    "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "9227013eba0282749aac57224a824fa1c0049133bf82eeeedf7ae06cef3f42ae",
+    "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "d7137fd8e1905be91f85d2014a94be48342bb640eb3c416546cf2ab4f8ef233c",
+    "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "914b725caec2bf26f81e98f2b57d633a1003b64a6e89a05c459174d9fefd0cdd",
+    "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "8fceb74042d6a823a415ba18cdd32dba34b7b37ad50113fcf4b16ee0014fef92",
+    "merak-runtime-core-2.0.0-SNAPSHOT.jar": "11d55fd9e51d0c3077ab269aab7cd6e9a713fe97c57bf89ae2100c6aefa29301",
+    "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "bb2240101907b516d8559755f0644e76279dede55224562eaab9648f108c4ee6",
+    "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "b10a631ee22881ab76ad19c8a1762bb7918e61dfc6a96ad5e1d2d2ef206ea136",
+    "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "d5f4205fde5fafad257485cabcd1021790ca59fc5502982d2b402f613f1d8d45",
+    "merak-external-api-2.0.0-SNAPSHOT-javadoc.jar": "cd2361051e474b8c7b8cd0a8589fc945b82086a00a75d585de3aabcee4a6fa20",
+    "merak-external-api-2.0.0-SNAPSHOT-sources.jar": "085a351462815a54ecfce4b6ee9666aa87aafc34a95297f5483957a9f5306c9d",
+    "merak-external-api-2.0.0-SNAPSHOT.jar": "45d42f4c27febe99944db0ee9f7b985b257b2b91a0a919c82426e33b07a6ea7a",
+    "merak-external-executor-2.0.0-SNAPSHOT-javadoc.jar": "1fcdb103c6d163678b5f8cfdc2d1abac90012f8a416c43eec4257321e0e2d7a8",
+    "merak-external-executor-2.0.0-SNAPSHOT-sources.jar": "87903e764ff96417d19eb531f10a9fed11b1cda88ba97a11026b82c3046ec013",
+    "merak-external-executor-2.0.0-SNAPSHOT-tests.jar": "77f5f31871546b12ac2c4d5c45f968627f1d7d689e18b9d3d666ea072448c85b",
+    "merak-external-executor-2.0.0-SNAPSHOT.jar": "994beef8f70c35060ae7d2f23c28058ec234890e719c95c9128626bc1d115380",
+    "merak-model-api-2.0.0-SNAPSHOT-javadoc.jar": "da50c0a266286fa3a6a0e1483365621afb049cabae40515cfce3ddc738cdfcfe",
+    "merak-model-api-2.0.0-SNAPSHOT-sources.jar": "c571b485d7d147de41b577f1c1c09c58c74725fce0e0ca1ad9964bbee63a9394",
+    "merak-model-api-2.0.0-SNAPSHOT.jar": "f077fbcef0d50275a4f30956c52327a568ddfb8a130e046796e299c1c48f8562",
+    "novelist-2.0.0-SNAPSHOT-javadoc.jar": "4cd4d9004fa79e36a239e1289b0c55f40be99b1f13a64bab1630b3c1f7d3a99b",
+    "novelist-2.0.0-SNAPSHOT-sources.jar": "e95a8e3200890c0b88ec14f0a8e6d3a547eb7d5d867f1fa7ee475383817adf35",
+    "novelist-2.0.0-SNAPSHOT.jar": "6f6c478929bf3d5f0e86293daa4569f6363b962a9c9ad17b3fd175ae4640b2fe"
+  },
+  "coverage": {},
+  "limits": [
+    "不累计不同来源，不据单个阶段授予全部配置、性能、长稳或交付资格。"
+  ]
+}

@@ -10,7 +10,11 @@ public final class BrowserFixtureMain {
     public static void main(String[] args) throws Exception {
         var fixture = new WorkflowTest.Fixture(true);
         var server =
-                new NovelServer(Integer.parseInt(args[0]), Path.of(args[1]), fixture.settings());
+                new NovelServer(
+                        Integer.parseInt(args[0]),
+                        Path.of(args[1]),
+                        fixture.settings(),
+                        NovelRuntime.configuration(System.getenv()));
         Runtime.getRuntime()
                 .addShutdownHook(
                         new Thread(

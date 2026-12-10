@@ -1,5 +1,7 @@
 # 平台线程、虚拟线程与原生异步对照
 
+> 历史说明：本页只记录相应旧候选、日期和批次；旧类型、构造器、命令及当时未完成状态均不属于2.0现行用法。当前接入见[运行时指南](PLUGGABLE-RUNTIME-GUIDE.md)，当前资格见[最终验收](RUNTIME-FINAL-ACCEPTANCE.md)。
+
 日期：2026-12-04。核心 Actor fork-join dispatcher 保持原样，业务 worker 固定为4。
 实验使用交付模块的实际 BoundedBlockingDispatcher 和 VirtualBlockingDispatcher。
 本页结论仅针对本机可复现实验，不是线上容量承诺。

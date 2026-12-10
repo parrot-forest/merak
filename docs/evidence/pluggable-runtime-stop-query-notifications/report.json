@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "停止恢复查询通知及真实退出时序限定验证",
+  "changes": [
+    "StopRecoveryCall接收效果前预留的CellNotification，取消只拆离观察者，不释放真实SDK账本。",
+    "历史恢复夹具明确等待视图、pendingTarget、本地ended、actorStopped及workers=0；原5秒期限不变。"
+  ],
+  "validations": [
+    {
+      "batch": "stop-query-notifications-17",
+      "success": false,
+      "tests": {
+        "tests": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "82dfe7883ee30b3ba5f1bf35bbac695a251100a1f58e9e0d4b81c73901feb0b8",
+      "source_inputs_sha256": "9bd9819cd53c0b47155f1d105e499965b603ffa797fbe2a32d9164b4aaf631a3",
+      "log_sha256": "7f799b5e33b9601f689484e71aafe7f16f4ab68d5c377b94082fcc05a8cb5fa6",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "f14d2f28917b5fac489218a23651343b6ccc9f442b2c3f6b68230be3590a164c",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "c7d9c6bc011f3607ecf11c56d21d6c0cbc29904f0daf6e1c186ed6794b53034f",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "4e2d1c76a093d8a0a27dbe2131bb45066c7029855e236821fb2c7b0ddb6035cb",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "584fdd3f86b4354c474f222f64a9b83c6246d6d497d6c414bfbb9e91d673937e",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "5d45d2f570eb5800bc12d43e7ac392ec67c42614b3d54368123ae6ca07cd71d4",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "d9582705df22cf1a9206017fdb598d83d82cb21487b169b12b0f1afdc900a1c3"
+      }
+    },
+    {
+      "batch": "stop-query-notifications-21",
+      "success": false,
+      "tests": {
+        "tests": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "0a93b454987351468bc7634aec0a45aa51a1a1c518d5ca245ea6f7b2a7893db6",
+      "source_inputs_sha256": "9bd9819cd53c0b47155f1d105e499965b603ffa797fbe2a32d9164b4aaf631a3",
+      "log_sha256": "f274db761b8234e0f7ea3b6d5d689f774f8377822385868dd85ef4effa2294d6",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "0418957c27bc5e0b57612ac483c8419e0d38c14563510c4e2aa9d1d8314d3786",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "c7d9c6bc011f3607ecf11c56d21d6c0cbc29904f0daf6e1c186ed6794b53034f",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "b31d99e5ee9c5319b5c3977da3de90b676f1e5d2067ee69a6d2e90d3e788b32a",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "53c8d01e50c47aa35e40b8a9600a485ee11988842310c8693eb7ee21788a12ae",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "5d45d2f570eb5800bc12d43e7ac392ec67c42614b3d54368123ae6ca07cd71d4",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "106538acfa33f067193c7eac88f659e1643e5a56d096b7a9f05f72a1be4ec822"
+      }
+    },
+    {
+      "batch": "stop-query-notifications-v2-17",
+      "success": false,
+      "tests": {
+        "tests": 421,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "d10ea577a9f04b1e86246867ac914f5fdeaaa3011de25599206c0586fea3aea3",
+      "source_inputs_sha256": "f3d38113bd9f19e1e283e798b2c7f8bc1305dc26741104fcecd3220b1a3485e1",
+      "log_sha256": "ca011ab41d44a9fee09443f8ebf9263dec5cbd72babec9fe00920262ea97d504",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "03415e2359bd43741c82b3dbb4fc1597d1356d4e825bab72b264f91fa0429954",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "497298555185b8e10392a76d34adefbfd6e0b13b3ac58b6d94835b9a974df096",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "e75a904e76f50f598841c020fdf8519296112092231a128999f17382f5846241",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "ccd7489e8112dbf5fe72c51d0723c08b30aa343b7f1ae1929d7318bbe6489de1",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "a1e327fe5175d41739cb28d64d34cc4c4fd365ea6cddae6c4107e2b6a2fbef4d",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "3bf4d6ed07c6ed5010c9b6984ad085af3b0e5239ca97e6c1e0aa923986eb1982"
+      }
+    },
+    {
+      "batch": "stop-query-notifications-v2-21",
+      "success": false,
+      "tests": {
+        "tests": 421,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "0e6fb0acac6431c780a6fac706fabebceb9aa13ea8f71940175888ae1ebf9b16",
+      "source_inputs_sha256": "f3d38113bd9f19e1e283e798b2c7f8bc1305dc26741104fcecd3220b1a3485e1",
+      "log_sha256": "d857587743c088073035faa2983d46119076510ce867fabf69c7f4e20d2cb96a",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "d639da506010852859b59cd4d93f1c1a46a2ab985a8b142ad776a7ee497cc274",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "497298555185b8e10392a76d34adefbfd6e0b13b3ac58b6d94835b9a974df096",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ea058d47e65f42e5d5151753aeeb7cbfe442e196773707710aadcd53a0b5c6a4",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "40cc6c6c2781564ee4d84c2f7369b2ff9c160b3e88839a5450501d13dea3f4b0",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "eea6252002a0ee6ba9246d397e288f0ff798b329e5a2f43eb01290db26b07952",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "874916b2c9e4012651b580f5d79de5637dd7b7dd6097890d8f621e387633b54a"
+      }
+    },
+    {
+      "batch": "stop-query-notifications-v3-17",
+      "success": true,
+      "tests": {
+        "tests": 421,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "9493dfb20d706c92f81e24c50b9932a9d3b913cafadeb352c73d78de091a9841",
+      "source_inputs_sha256": "b93c0b2ca7f80dc0c03a14407ccdfbd6fef4c693443de002f809359ab9ea367b",
+      "log_sha256": "45dd30bde97e9d0c680ac949963bbc72ef6be77d2f289171eb3f7f628f731cb6",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "120e41a46d6d4d4a66148de395e061a9badaa8aea95e7ea43884588f857e27d8",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "220dbdfd81dd72fded8fce670ef8d8638e04a56a9c3a8777ba1d2dd4c7bbc8e9",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "d35e51f31efd7eeb12bb20f28306aa8683d9c4970e9165da9905357537422483",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "6a91f5660800983950fc311f376e1da34611f265c85ac91c5a678f021f3940a7",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "d99e906c76d2d8d1e6578906d328fdf9d0eb260a4273a0578464561cca7c2b39",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "14e5f70f78ecc2b79a6149b32710f97389aee2a2d7732202c8f0dd35180a4561",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "c52ddcb7c8e92e46c87a65875ce52a548e0a4b68c69feab73c7194d70856cfd2"
+      }
+    },
+    {
+      "batch": "stop-query-notifications-v3-21",
+      "success": true,
+      "tests": {
+        "tests": 421,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "ed6b30d0fab61a197ccc8e9d7c8c530b17ce0381a5c67e3062098d2e450cac21",
+      "source_inputs_sha256": "b93c0b2ca7f80dc0c03a14407ccdfbd6fef4c693443de002f809359ab9ea367b",
+      "log_sha256": "d64f1f5b4fd5ab04fbac79338d3300758ec7c454f3e73d1560daa9e0f81156c8",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "ca68c6a6f07708cf6f79dc9ba843169a81c5e3d511eb6305889ad4d5b2ffe32b",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "1d7c4e44f8f9b7e941096256c33cdace5e3f324b72ee2b7c2217f1a70542ccae",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "6a8ca7fb4fcd3fc8f8d1104551aefa0476d2a5e32ee42d922fba4abd4c18cdf2",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "04e7c5627466055103ceb94642be3ccd23cf5a1f61bcd227416330c7d52c0157",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "9ade29f99caa7ce704e6302449e44efb5e96df20e02be5da260dd89d7bdb2e35",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "3791b62ac6f67243079b7fe480496a3b59c57d4e8111a19451ccd533ec0c3968",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "98d92109f3e62577e4eb64a76e84f92194f29791f4649f44713633972c238c5b"
+      }
+    }
+  ],
+  "limits": [
+    "421项为最终限定相邻，不累加前批，不关闭完整可靠消息或Actor验收。"
+  ]
+}

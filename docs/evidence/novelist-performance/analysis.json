@@ -1,0 +1,252 @@
+{
+  "analysisDate": "2026-12-07",
+  "timeZone": "Asia/Shanghai",
+  "sourceCommit": "36b3f64f1d053bd29598749dfbe9956fa665149c",
+  "projectSample": {
+    "sha256": "cb7bceb227cc61a26e4ecc9cb592ed32aa8cdd36c161d2a33817e98f54b75e37",
+    "bytes": 61253,
+    "activityCount": 119,
+    "usage": {
+      "spentTokens": 467662,
+      "reservedTokens": 0,
+      "uncertainRequests": 0,
+      "modelCalls": 87,
+      "maxTokens": 500000
+    },
+    "status": "failed",
+    "error": "项目token预算不足",
+    "successChapter": {
+      "chapterCharacters": 743,
+      "startLocal": "2026-12-04T21:30:53.582228+08:00",
+      "endLocal": "2026-12-04T21:36:42.234427+08:00",
+      "elapsedSeconds": 348.652199,
+      "stages": [
+        {
+          "phase": "parallel_preparation",
+          "seconds": 25.420417
+        },
+        {
+          "phase": "writer_1",
+          "seconds": 32.111407
+        },
+        {
+          "phase": "reviewer_1",
+          "seconds": 74.071582
+        },
+        {
+          "phase": "writer_2",
+          "seconds": 27.416271
+        },
+        {
+          "phase": "reviewer_2",
+          "seconds": 105.386026
+        },
+        {
+          "phase": "writer_3",
+          "seconds": 34.132932
+        },
+        {
+          "phase": "reviewer_3",
+          "seconds": 50.111143
+        }
+      ],
+      "reviewerShare": 0.6584463016680987,
+      "python": [
+        {
+          "round": 1,
+          "pythonSeconds": 0.089219,
+          "afterPythonUntilReviewSeconds": 60.839396,
+          "inspectToApprovalUpperBoundSeconds": 9.153342
+        },
+        {
+          "round": 2,
+          "pythonSeconds": 0.067937,
+          "afterPythonUntilReviewSeconds": 71.902099,
+          "inspectToApprovalUpperBoundSeconds": 28.83681
+        },
+        {
+          "round": 3,
+          "pythonSeconds": 0.082436,
+          "afterPythonUntilReviewSeconds": 16.575366,
+          "inspectToApprovalUpperBoundSeconds": 28.760424
+        }
+      ],
+      "reviewScores": [
+        82,
+        87,
+        88
+      ]
+    },
+    "interviewSeconds": [
+      18.294305,
+      16.617593,
+      20.003369,
+      31.32685,
+      16.819677,
+      28.559199
+    ],
+    "firstAttemptFailure": {
+      "seconds": 27.630203,
+      "error": "No Agent model turn remains"
+    },
+    "secondChapter": {
+      "seconds": 126.48905,
+      "characters": 1097,
+      "source": "team.partial",
+      "budgetRemainingTokens": 32338,
+      "nextReservationTokens": 32768
+    }
+  },
+  "limitations": [
+    "Historical samples from 2026-12-04; no new paid requests.",
+    "Activity plan events include Continue and Finish; not a model-request counter.",
+    "Role intervals include model, host and approval time; not provider-only latency.",
+    "Approval creation timestamps and input/output token split are absent."
+  ],
+  "isolatedProbe": {
+    "projectBytes": 61253,
+    "saveWithFsync": {
+      "maxMs": 5.192833,
+      "count": 40,
+      "medianMs": 4.678792,
+      "p95Ms": 4.955125,
+      "minMs": 3.737375
+    },
+    "copyAndSerialize": {
+      "maxMs": 3.845708,
+      "count": 40,
+      "medianMs": 0.166333,
+      "p95Ms": 0.321292,
+      "minMs": 0.093708
+    },
+    "coldWorkflowMs": 602.8865,
+    "workflowWarm": {
+      "maxMs": 324.283583,
+      "count": 6,
+      "medianMs": 119.5045,
+      "p95Ms": 324.283583,
+      "minMs": 90.036625
+    },
+    "runs": 7,
+    "requestCount": 98,
+    "scope": "Loopback fixed model, real Merak workflow, two writing/review rounds, no code approval; actual-project-derived context; not a production capacity benchmark.",
+    "promptMetadataByRole": {
+      "planner": {
+        "requestCount": 14,
+        "firstRequest": {
+          "role": "planner",
+          "userJsonBytes": 20411,
+          "messagesBytes": 16758,
+          "toolsBytes": 497,
+          "actionSchemaBytes": 2223,
+          "outputSchemaBytes": 436,
+          "contextMessages": 2,
+          "toolDescriptors": 2
+        },
+        "minUserJsonBytes": 20411,
+        "maxUserJsonBytes": 20504
+      },
+      "characters": {
+        "requestCount": 14,
+        "firstRequest": {
+          "role": "characters",
+          "userJsonBytes": 19970,
+          "messagesBytes": 16670,
+          "toolsBytes": 194,
+          "actionSchemaBytes": 2223,
+          "outputSchemaBytes": 471,
+          "contextMessages": 2,
+          "toolDescriptors": 1
+        },
+        "minUserJsonBytes": 19970,
+        "maxUserJsonBytes": 20063
+      },
+      "writer": {
+        "requestCount": 28,
+        "firstRequest": {
+          "role": "writer",
+          "userJsonBytes": 15113,
+          "messagesBytes": 11937,
+          "toolsBytes": 194,
+          "actionSchemaBytes": 2223,
+          "outputSchemaBytes": 234,
+          "contextMessages": 2,
+          "toolDescriptors": 1
+        },
+        "minUserJsonBytes": 10386,
+        "maxUserJsonBytes": 15206
+      },
+      "reviewer": {
+        "requestCount": 42,
+        "firstRequest": {
+          "role": "reviewer",
+          "userJsonBytes": 14414,
+          "messagesBytes": 10174,
+          "toolsBytes": 790,
+          "actionSchemaBytes": 2223,
+          "outputSchemaBytes": 341,
+          "contextMessages": 2,
+          "toolDescriptors": 3
+        },
+        "minUserJsonBytes": 11848,
+        "maxUserJsonBytes": 14884
+      }
+    },
+    "sourceSha256": "18af1ee83b3066520a3a47a5b4e1ef76d7eb159b4ca628637533655bcc355f23",
+    "javaVersion": "21",
+    "workerThreads": 4,
+    "maxMaterializedNodes": 64
+  },
+  "currentServiceReadOnlyCheck": {
+    "classpathEntries": 31,
+    "missingEntries": 1,
+    "missingClassDirectories": 1,
+    "staticResources": [
+      {
+        "route": "/",
+        "status": 404,
+        "bytes": 30
+      },
+      {
+        "route": "/app.js",
+        "status": 404,
+        "bytes": 30
+      },
+      {
+        "route": "/style.css",
+        "status": 404,
+        "bytes": 30
+      }
+    ]
+  },
+  "independentAcceptanceSample": {
+    "date": "2026-12-04",
+    "model": "deepseek-v4-flash-v2",
+    "chapterCharacters": 1470,
+    "rounds": 3,
+    "usage": {
+      "spentTokens": 274922,
+      "reservedTokens": 0,
+      "uncertainRequests": 0,
+      "modelCalls": 51,
+      "maxTokens": 500000
+    },
+    "approvedTools": 5,
+    "testElapsedSeconds": 384.1,
+    "originalReportSha256": "64010aa0ebcad3b54ec492497911b908273afb6b7817a0467c21f23eee71c173",
+    "localBuildReportMatchesArchive": true
+  },
+  "probeArtifactSha256": {
+    "examples/novelist/target/novelist-1.0.0-SNAPSHOT.jar": "76a6142d702a345b236d6920f5568ba68e856c2c4fb31a08274151d4c9286d2f"
+  },
+  "gatewayConfigurationReview": {
+    "persistedModel": "deepseek-v4-flash-v2",
+    "persistedEndpointClassification": "test endpoint according to user-supplied gateway documentation",
+    "productionEndpointAlsoDocumented": true,
+    "providerRequestsMadeInThisAnalysis": 0,
+    "temperatureExplicitlyConfigured": false,
+    "documentedDefaultTemperature": 1,
+    "thinkingModeExplicitlyConfigured": false,
+    "effectiveProviderParametersVerified": false
+  }
+}

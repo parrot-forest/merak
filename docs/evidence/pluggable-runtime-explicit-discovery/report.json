@@ -1,0 +1,80 @@
+{
+  "success": true,
+  "scope": "双JDK框架发现/配置35项，实际消费者1项；框架外宿主包发现成功，空/重复/通配符及只读快照操作在扫描前拒绝。",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "explicit-packages-scoped-17",
+      "success": true,
+      "tests": {
+        "tests": 35,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "module_tests": {
+        "modules/runtime-conformance": {
+          "tests": 35,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "71016390ac648f1f658f82bf36c71f3831409124a1d1a510e0c87fb20f1852b4",
+      "source_snapshot_sha256": "79df08ef4d44253376d3f9d89a3c215f3c79bf72f224accc2cb08aad5f34742a",
+      "source_inputs_sha256": "de2b70672581c4db4ebabb7be9b02e88a642ddfa48756e0fdc02e0a9c2ba37f1"
+    },
+    {
+      "batch": "explicit-packages-scoped-21",
+      "success": true,
+      "tests": {
+        "tests": 35,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "module_tests": {
+        "modules/runtime-conformance": {
+          "tests": 35,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "5e23560479a7b947964f8cd2122d5db77366b840f2747bb4ec4e6d290f31acc8",
+      "source_snapshot_sha256": "79df08ef4d44253376d3f9d89a3c215f3c79bf72f224accc2cb08aad5f34742a",
+      "source_inputs_sha256": "de2b70672581c4db4ebabb7be9b02e88a642ddfa48756e0fdc02e0a9c2ba37f1"
+    },
+    {
+      "batch": "explicit-packages-scoped-consumer-17",
+      "success": true,
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "module_tests": {
+        "examples/consumer": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "source_changed": false,
+      "actual_consumer_jar": true,
+      "report_sha256": "95beff7b3ba997d55e39de24f43f2469a5c4bc8fbea1b4cb99993d1f18248eaa",
+      "source_snapshot_sha256": "79df08ef4d44253376d3f9d89a3c215f3c79bf72f224accc2cb08aad5f34742a",
+      "source_inputs_sha256": "d907110a9a2ce740ca91b5ebcd940ef2912eebe31c89b8fa39aa43c112f4fc32"
+    }
+  ],
+  "limits": [
+    "限定组件回归不关闭完整运行时任务；当前完整双JDK核心/适配器/消费者证据另见pluggable-runtime-current-final。",
+    "EXECUTOR、虚拟资源、多后端路由、统一ready队列和长期负载仍未实现/验收。"
+  ]
+}

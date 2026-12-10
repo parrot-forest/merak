@@ -11,7 +11,7 @@ BASE = "https://repo.maven.apache.org/maven2/"
 NS = {"m": "http://maven.apache.org/POM/4.0.0"}
 
 
-def main(args):
+def resolved_production_dependencies(directory):
     dependencies = {}
     def walk(node):
         if node.get("scope") == "test":
@@ -21,10 +21,20 @@ def main(args):
             dependencies[key] = node
         for child in node.get("children", []):
             walk(child)
-    for path in sorted(args.directory.glob("*-dependencies.json")):
-        walk(json.loads(path.read_text()))
+    trees = []
+    for path in sorted(directory.glob("*-dependencies.json")):
+        tree = json.loads(path.read_text())
+        trees.append({"path": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+        # Maven树的根就是被审计项目；示例也可能使用自己的groupId，不属于公共依赖。
+        for child in tree.get("children", []):
+            walk(child)
     if not dependencies:
         raise ValueError("No resolved production dependencies")
+    return dependencies, trees
+
+
+def main(args):
+    dependencies, trees = resolved_production_dependencies(args.directory)
 
     def fetch(relative):
         with urllib.request.urlopen(BASE + relative, timeout=30) as response:
@@ -55,7 +65,7 @@ def main(args):
 
     rows = []
     report = dict(success=False, scope="Resolved production dependency POM bytes and JAR checksums compared with exact Maven Central artifacts",
-                  limits=["SHA1 is used only as the repository's published integrity checksum; local SHA256 also recorded",
+                  source_trees=trees, limits=["SHA1 is used only as the repository's published integrity checksum; local SHA256 also recorded",
                           "Direct POM license declarations may inherit from parents; this inventory is not legal approval or a vulnerability scan"], dependencies=rows)
     try:
         with ThreadPoolExecutor(max_workers=4) as pool:

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "verified_task_ids": [],
+  "scope": "可靠通知冻结候选完整核心失败",
+  "changes": [
+    "冻结来源ZIP SHA256为97f7e845288da9ecb3192d9ffa0016a8061f0ba2f4fd6c9071e7d4a8865e3c88。",
+    "两个JDK均在DurableGraphSegmentBoundaryTest恢复发现7项INVALID_CHECKPOINT；Java21另有RuntimeGraphSegmentBoundaryTest停止确认断言失败，继续复现调查。"
+  ],
+  "validations": [
+    {
+      "batch": "control-notifications-frozen-full-17",
+      "success": false,
+      "tests": {
+        "tests": 4683,
+        "failures": 0,
+        "errors": 7,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "c003675bdb540fd0d6377f56958bad8a9814f5ba5bd29240098787527818333c",
+      "source_inputs_sha256": "e36d661ce2cf0f985f1ff19258ac98140dc7bdd32f971be02e49267af735981b",
+      "log_sha256": "c8d73173faec88feb40d695ff8c4e4310566082d6230fe6c35d4f14187d7e3bd",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "6d968b3e10bec67b6b7d51546b6b1992c212eb75419ebbea0ebec275b6f67dd7",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "bd68c4fa2fd19d27e98251f931301fadffc034ed08d5d43af89e9911fbc134e2",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "aba37eed3939aba6a5a122f2055ae4b02154e1cdd26e8c700a18a4d145f5379d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "a88f553a4cca5f586e41b2285fccd81769a2ac78224753767f92824b09e0de35",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "03e0b8f8c6b876ab5072abe843e12e961ae123be96ffd175d6e941e9145abd97",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "31282136c56e111347caabec4b8acbdb181ca7a3d634a0663ebe4a36ca29cfd4"
+      }
+    },
+    {
+      "batch": "control-notifications-frozen-full-21",
+      "success": false,
+      "tests": {
+        "tests": 4683,
+        "failures": 1,
+        "errors": 7,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "1e48dffb66c881ede76c921dee3bcef05094549c2388a4c0b867eefbafd0c3ba",
+      "source_inputs_sha256": "e36d661ce2cf0f985f1ff19258ac98140dc7bdd32f971be02e49267af735981b",
+      "log_sha256": "5bebb9ec1ba595a92919104e732c4ab08d3979016d8286c6960fb3ed73ea347c",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "56da8f8417b8a28e95d3cbf96f228628522ea130b43229279ecf007ce8e85482",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "bd68c4fa2fd19d27e98251f931301fadffc034ed08d5d43af89e9911fbc134e2",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "fcddbb6df74141f63f4293c67e93cd283109e27920549932776fc5dd24ba4ed3",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "3993bb48667dcce325c8439fa63c47f62b10cd64acbf5b5e8458eba81da6d55d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "03e0b8f8c6b876ab5072abe843e12e961ae123be96ffd175d6e941e9145abd97",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "c5b4b9ad020506c4f6d724ecc3b0ae46af4429d05f9d14ae31f953801a0f5126"
+      }
+    }
+  ],
+  "limits": [
+    "冻结来源不包含CellPlacement、RunAdmission、停止查询新通知和CellDeferred；不能代表当前开发候选。",
+    "失败批次保留原XML、日志与制品，不把此前消费者331项通过替代核心验收。"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "fac342a1 Java17完整核心4724项、同build覆盖率与实际公开API通过，Java21及调用方继续",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "actor-kernel-reviewed-full-17",
+      "path": "<local-workspace>/merak-archives/control-mailbox-20261208/actor-kernel-reviewed-full-17/report.json",
+      "report_sha256": "c89b5f8b851873055eaf65214d23e326cd97394d6cfbd785dc20ed04518e3780",
+      "success": true,
+      "tests": {
+        "tests": 4724,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "d93da400aa7102f2c43b2f9269830e4cd02c67bb106a3a171e26774ecc4ad101",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "c8e560ddf0fc080d1bb1ddc0edb317b1cc8303cbff8fdb36b31c85a0b0fd6351",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7be150e98ced595861a0577ab8306105677b895235af6ec20e966edfd0a00156",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "465cd81e8c28e81d1743ed302aadfeb7988e82ab2a915768650d9fe565f037d6",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "529e6ff116325c52633ef5f7d5cedcbc328553df41a503d79c081910ab827a8f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "89c3dc7dccd6fb1c2f7572f50c839491d9d89995e6242403029d6be5aa7d751b",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "7dad0b473318b9dda96e6fe12ea544df9b8424c79132b987913aa1067ac6ac1b"
+      },
+      "details": {
+        "scope": "full-conformance"
+      }
+    },
+    {
+      "batch": "actor-kernel-reviewed-public-api",
+      "path": "<local-workspace>/merak-archives/control-mailbox-20261208/actor-kernel-reviewed-public-api/report.json",
+      "report_sha256": "07227840e7665a36fd9752ecdc3bba630fc27fde3dd15138d311d9919406f2fc",
+      "success": true,
+      "tests": null,
+      "source_changed": null,
+      "artifacts": null,
+      "details": {
+        "scope": "fac342a1核心与Actor实际JAR的Java公开签名快照；内部包public类型不自动成为稳定API承诺"
+      }
+    }
+  ],
+  "findings": [
+    "实际核心/Actor JAR与fac342a1源码冻结绑定，XML完整性零问题、未跳过、source_changed=false。",
+    "同build聚合核心+Actor覆盖率：行28166/29692、分支12291/15320，保持85%/75%门槛。",
+    "当前工作树性能工具有后续修订，fac342a1不包含它们；各工具限定验证分别绑定，不称整个工作树已完整验收。"
+  ],
+  "limits": [
+    "限定来源和范围，不授予完整总目标、G1或性能资格。",
+    "全部原始成功和失败原件保留，测试数不跨候选相加。"
+  ]
+}

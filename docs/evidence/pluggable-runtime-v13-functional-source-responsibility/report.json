@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "当前v13功能职责6项审阅及完整原件绑定；C10仍待最终独立重建，不授予完整删除清单或总目标完成。",
+  "review_report_sha256": "68e474524d965e31caa1b8861572883c1cd584fececf9167f56c7bec2c9cc6c8",
+  "audit_report_sha256": "dae35c35cbe8bfa987bb0c394cf38d3dc151e533d8ce48beb132550980b37688",
+  "reviewed_items": [
+    "C07",
+    "C08",
+    "C09",
+    "C11",
+    "C27",
+    "C28"
+  ],
+  "pending_cleanup_items": 1,
+  "raw_report_sha256": "afa1c8415445ce1d7ac15a8f43d64e496777d6d8ccaf732cedc1c78e8c1d93fd"
+}

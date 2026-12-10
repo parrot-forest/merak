@@ -1,11 +1,24 @@
-# ADR 002：终态数据冻结与异常分离
+# ADR 002：唯一不可变终态结果
 
-状态：采纳，补充ADR001中结果视图的实现选择。
+运行终态使用 final `MerakJobResult`，全部实例字段为 final。它不继承可变数据容器，
+不再提供 `JobSucceed / JobFailed / JobTimeout` 子类、可变手工结果、setter 或结果读取转发。
+`MerakValue` 与 `core.job.JobResult` 空类型壳删除。任务局部可变数据直接使用 `ValueMap`，
+发布及终态数据使用 `Values`；两者承担明确不同的数据所有权职责。
 
-选择冻结引擎发布的终态容器。独立completion调用可以复制容器，但用户复用一个CompletionStage再挂多个观察者时，仍会共享该stage的值；只在completion()复制不能保证全部观察者隔离。冻结后所有set/from/replace入口统一拒绝，复制时显式使用 `result().toValueMap()`。无需复制大批结果，也不依赖回调注册顺序。payload仍为浅引用，异常Throwable保留兼容引用，不承诺任意嵌套对象深不可变。
+`completed` 只有一个完整八参数入口，显式接收运行身份、名称、状态、节点输出、结果、
+原因、实际耗时与配置期限。没有省略期限的转发重载。运行引擎生成终态；测试和外部构造者
+也必须给出完整元数据。未知或不适用的配置期限由显式 null 表达，读取返回 Optional。
 
-`status/cause/elapsed/configuredTimeout`独立于默认数据槽。引擎失败、取消或超时只保存成功节点贡献；从cause访问异常，JobFailed/JobTimeout.getException直接读cause。异常不再覆盖默认业务结果。
+`status / cause / elapsed / configuredTimeout` 独立于业务默认槽。失败、取消或超时
+仅保留成功节点已提交贡献，异常通过 `cause()` 读取，不能覆盖业务数据；成功的业务载荷
+本身可以是 Throwable，不会自动成为失败原因。成功与否通过 Status 或状态谓词判断，
+超时通过 `Status.TIMED_OUT` 判断，不再按子类强转。
 
-兼容静态 `succeed(data)/failed(exception)/timeout(exception,millis)` 仍返回调用方可编辑的数据容器；显式传入的参数保留其历史默认槽值，改写该槽不改变cause。`timeout`不再往默认槽写毫秒阈值，新增configuredTimeout()返回阈值，elapsed()表示实耗时间，静态工厂没有执行所以为ZERO。引擎completed()无论成功失败都冻结。构图失败同样冻结。
+终态直接持有 `Values` 浅快照及保留顺序的只读节点输出映射。重复读取返回同一快照，
+调用方修改原外层容器或 `result().toValueMap()` 得到的独立副本，不影响已发布结果。
+业务载荷对象与 Throwable 继续保持原浅所有权合同，不伪称递归冻结任意对象。
+诊断文本只包含身份、状态、耗时、键数和原因类型，不展开结果或异常正文。
 
-兼容变化：引擎结果的可变setter现在抛UnsupportedOperationException；通过默认槽读取引擎异常的代码改为cause()/exception()/getException()。显式工厂的历史默认值读取保留。这个区别来自调用方主动构造值与引擎发布终态的所有权，不产生另一套Result类型。
+原 mutable-result 兼容断言迁为只读终态、独立副本、默认/命名槽和浅载荷断言；原业务场景
+及来源身份保留。C28要求同候选实际JAR、全部调用方、超时/取消/部分结果、持久恢复及完整矩阵
+复验，单个结果切片通过不能替代总目标验收。

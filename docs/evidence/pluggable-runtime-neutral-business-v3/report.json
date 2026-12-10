@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "原业务中立切片114项和真实虚拟14项通过",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "neutral-business-v3-executor-virtual-21",
+      "report_sha256": "c3c14a24b6c8b0684b74c2efd15e70ad65f088dd9cacf287daf4c998ee32efb9",
+      "success": true,
+      "tests": {
+        "tests": 114,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "test_backend": "EXECUTOR",
+      "test_execution": "VIRTUAL",
+      "source_changed": false,
+      "source_inputs_sha256": "ac5c32c8c7cfadc50ba495248bd69aff2d822539f27e9ab00ebfd8b086eeddfd",
+      "artifacts": {
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-javadoc.jar": "2e663be308a3235fefb3ca440d0c329cf24e1d946d7f4263389b4061c982b2df",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-sources.jar": "461b53860bdf8afaf94b6c57ee8c34149fcd9528ca2c8e0b7f98c6fba1a7c9b8",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "4cb7af3a6f00de5e632373b8046903f840633c4b251fee31b8822c3bdd8d3999",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ffb6f35643eeb678224f3852e118f89b1f8b41979a460a55d50b9ce64e4e136e",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "b91a7e080479245c77134d66a1a5ac9831c8ae25978ebdd4bb48ae3f4d161f5f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "b066beb358dc2698a5678681905cade0419f41a66272e0a80d8f554e9962e738",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "64c31debfc0b22090ae70294d6767a9e276e056c10b3eccedfb63b8fea4a67ed",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "54291384d6a0c4be3d3548da495fd8b36c59f201de722c39e0dbc02c86268ecd",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "bb2240101907b516d8559755f0644e76279dede55224562eaab9648f108c4ee6",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "f45a2a4577251c9681909c40627ef87cfcbd4a30569f580eddf4bc9ebc4da9be"
+      }
+    },
+    {
+      "archive": "neutral-business-v3-virtual-module-21",
+      "report_sha256": "4cfd27b3894d867e1157858ec3df5dc4357cd7331c6e18520422d65c27feef3b",
+      "success": true,
+      "tests": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "test_backend": null,
+      "test_execution": null,
+      "source_changed": false,
+      "source_inputs_sha256": "563ce173acc0ebf606ca1539389e9d68dc4879ae56187d0852d2e0d45a9a4eb4",
+      "artifacts": {
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-javadoc.jar": "2e663be308a3235fefb3ca440d0c329cf24e1d946d7f4263389b4061c982b2df",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-sources.jar": "461b53860bdf8afaf94b6c57ee8c34149fcd9528ca2c8e0b7f98c6fba1a7c9b8",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "4cb7af3a6f00de5e632373b8046903f840633c4b251fee31b8822c3bdd8d3999",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ffb6f35643eeb678224f3852e118f89b1f8b41979a460a55d50b9ce64e4e136e",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "b066beb358dc2698a5678681905cade0419f41a66272e0a80d8f554e9962e738",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "64c31debfc0b22090ae70294d6767a9e276e056c10b3eccedfb63b8fea4a67ed",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "54291384d6a0c4be3d3548da495fd8b36c59f201de722c39e0dbc02c86268ecd",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "bb2240101907b516d8559755f0644e76279dede55224562eaab9648f108c4ee6",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "f45a2a4577251c9681909c40627ef87cfcbd4a30569f580eddf4bc9ebc4da9be"
+      }
+    }
+  ],
+  "findings": [
+    "57份原业务测试文件已迁入显式测试装配，保留业务图及方法；本批只覆盖所选用例，不冒称全部迁入的用例已经通过。",
+    "直接操作借入平台池的饱和用例显式选platform；虚拟域满载另由两后端真实资源和运行统计检验。",
+    "虚拟同步SDK逻辑取消后仍显示真实running/retainedSlots，并可在独立平台域完成探针；原生异步等待后续接保持同一资源。"
+  ],
+  "limits": [
+    "限定各自来源及测试范围，不累计跨候选数量，不授予完整T18任务验收。",
+    "原始成功、失败、源ZIP、JAR和XML都保留在对应本地归档。"
+  ]
+}

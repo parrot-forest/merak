@@ -2,13 +2,13 @@
 
 `AgentJobs.job`已能生成普通MerakJob，在原Loop/分支/FanOut/事件等待中实际执行五动作；
 三类模拟流程、公开JSON/HTTP适配、宿主动态授权及过程事件已实现，P7十一项已逐条退出；
-Agent已接原持久入口、供应商查询恢复及真实SDK强杀，P8完整矩阵仍在实施。
+Agent已接原持久入口、供应商查询恢复及真实SDK强杀，当前v13完整矩阵、跨后端接管及真实SDK故障路径已分别验收。
 原owner的[任务事务状态](TASK-STATE.md)已承接实际Controller的预算、批次、intent、
 操作结果及结算；Controller已移除内存AgentBudget、volatile Batch与Reservation闭包。
 AgentJobs现使用可复用的确切绑定图，诊断由原run/owner所有；模型恢复SPI和claim前会话
 预检已接线，默认模型仍WRITE/NONE。完整验收状态仍以EXECUTION-PLAN、
 TASKS为准；不另建Agent引擎、调度队列、业务线程池或完成协议。P2–P6退出审计见
-PHASE-EXIT-AUDIT；P7裁定见本文末尾，持久缓冲/暂停取消竞争与P9最终验收继续推进。
+PHASE-EXIT-AUDIT；P7裁定见本文末尾，当前完整资格见RUNTIME-FINAL-ACCEPTANCE.md；以下按阶段保留的历史推导不替代2.0正式接入指南。
 
 ## 一条执行路径
 
@@ -39,7 +39,7 @@ goal及初始上下文不进入图hash/计划正文；系统规则、模型/工�
 | Finish | 校验输出schema，产生LoopStep.FINISH |
 | Continue | 产生冻结carry及LoopStep.CONTINUE，消耗下一轮硬额度 |
 | CallTools | 全批预检工具版本/schema/授权及预算，再请求有限FanOut |
-| AwaitEvent | 请求同一JobActor的有界事件等待，等待不占worker或Actor许可 |
+| AwaitEvent | 请求同一RunController的有界事件等待，等待不占业务执行或节点控制载体许可 |
 | Fail | 明确失败原因/类型，进入原失败协议，不自动解释为继续 |
 
 模型输出不得携带工厂、ActorRef、类名、脚本或内部状态修改函数。工具结果作为带
@@ -124,17 +124,21 @@ claim结果当作可盲重试。接管成功后旧owner的SDK查询回调不能�
 ### 实时宿主授权
 
 `AgentDefinition`可传入`ToolAuthorizationPolicy`，包含确切策略引用和宿主`ToolAuthorizer`。
-旧构造器沿用声明的scopes校验；策略的名称/版本参与计划配置摘要，实时撤销状态留在宿主。
+正式Agent定义显式提供授权策略和图能力；声明的scopes仍参与校验。策略的名称/版本参与计划配置摘要，实时撤销状态留在宿主。
 每批工具在DECISION、BEFORE_BATCH以及各工具BEFORE_INVOKE检查；需要审批时额外在
 BEFORE_WAIT和AFTER_APPROVAL检查。整批预检失败不发起任何工具，实际调用前撤销会拒绝
 对应调用；已经发起的兄弟请求遵循原取消/未知效果合同，不承诺撤销远端已有副作用。
 回调在worker上运行，抛出的异常被转换为不含宿主异常消息的`ToolAuthorizationException`。
 策略只能收紧本次会话已授予的scopes，不能扩权。凭证仍通过宿主SDK闭包提供。
 
-`ToolDescriptor.cancellationCapability`声明UNSUPPORTED、REQUEST_ONLY、CONFIRMABLE或
-兼容旧构造器的UNSPECIFIED。前两种不能通过`AgentCallContext.acknowledgeCancellation`
-确认远端停止；真实stage完成仍释放外部在途额度。CONFIRMABLE和UNSPECIFIED仅在运行
-已取消且宿主明确确认时释放并发；均不凭空退还未知费用。Future.cancel不等于远端停止。
+`ToolDescriptor.cancellationCapability`显式声明UNSUPPORTED、REQUEST_ONLY或CONFIRMABLE；
+模型通过`ModelClient.cancellationCapability()`声明，默认REQUEST_ONLY。仅声明CONFIRMABLE
+且运行已取消时，宿主才可用`AgentCallContext.acknowledgeCancellation()`提交真实停止证明。
+前两类不接受确认，真实stage完成仍释放外部在途额度；停止确认不退还未知费用。
+Future.cancel不等于远端停止。取消能力参与正式Agent配置身份，不能在恢复时静默改变。
+
+同一逻辑节点统一使用含显式generation（包括0）的`merak.operation.v2`身份，跨尝试及owner
+保持稳定，不同节点代际使用不同键。会话仅写入和接受格式7，历史会话须隔离，禁止降级读取。
 
 ## 预算与上下文
 
@@ -195,7 +199,7 @@ owner引用，回调只保留受限结算通道、小型诊断投影与元数据
 
 ## 等待与确认
 
-AwaitEvent使用原JobActor的WaitRequest/等待快照及JobHandle唤醒入口。Agent确认已通过
+AwaitEvent使用原RunController的WaitRequest/等待快照及JobHandle唤醒入口。Agent确认已通过
 实际JDBC暂停/恢复流程，审批消费的真实强杀矩阵继续补充。等待记录由原owner拥有，受总量、
 事件字节和期限限制；父取消/超时封闭登记，旧run/attempt/轮次/owner/事件ID被拒绝。
 普通内存提交只保证当前进程；跨重启使用显式持久入口及可恢复供应商合同。
@@ -320,7 +324,7 @@ ModelClient model = (request, control) -> CompletableFuture.completedFuture(
 AgentDefinition definition = new AgentDefinition(
         new TaskReference("example-model", "1"), model, Values.empty(), "Host rules",
         new ToolRegistry(), Set.of(), Set.of(), ConfigurationSchema.anyObject(),
-        AgentLimits.defaults());
+        AgentLimits.defaults(), ToolAuthorizationPolicy.declaredScopes(), Optional.empty());
 JobHandle handle = engine.submit(AgentJobs.job("answer", definition, AgentInput.goal("question")));
 MerakJobResult run = handle.await();
 if (run.isSucceed()) {
@@ -365,7 +369,7 @@ schema、`max_total_tokens`、估计费用预留及剩余轮数/工具调用数�
 
 ```json
 {
-  "action": {"formatVersion": 1, "type": "finish", "output": {"answer": 42}},
+  "action": {"formatVersion": 3, "type": "finish", "output": {"answer": 42}},
   "usage": {"inputTokens": 4, "outputTokens": 4, "estimatedCostMicros": 0}
 }
 ```
@@ -378,7 +382,7 @@ abandoned。默认回归只调用本机临时HTTP替身，验证真实头/请求
 ## P7逐项退出裁定
 
 2026-11-30在P6全部依赖退出后，按EXECUTION-PLAN逐条复核以下十一项。没有新增引擎、
-私有SDK依赖或另一套预算所有者；实际Controller使用原TaskStateAccess和唯一JobActor。
+私有SDK依赖或另一套预算所有者；实际Controller使用原TaskStateAccess和唯一RunController。
 
 | 任务 | 实现与直接验证 | 裁定 |
 |---|---|---|

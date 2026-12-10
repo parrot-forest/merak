@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "C07",
+      "contract_sha256": "2658b5ef181c78ea9d749a854115f594dc5e8786ac72bda137dfac24be8b6177",
+      "candidate_sha256": "72b36fdf9112a5aa1c73e85b5999fee50a7753646ddf0b38e8814126f3864660",
+      "verification": [
+        "逐文件删除历史分支",
+        "新格式错误/取消/提交屏障",
+        "隔离原数据且无自动重置"
+      ],
+      "findings": "逐文件审查48个生产合同文件：图JSON/Document/Patch及GraphPlan15、BindingManifest4；Agent动作3、会话6/窗口2；owner/协调器/资源/效果历史5；演进控制7/操作4/外层3/预算4/hold10；停止目标3/恢复确认4/恢复视图3/未领取撤回确认2；JDBC schema2。每种对象只读写其现行版本，状态差异不用历史version表达。精确字段、scope父链、epoch、原intent、零计数、预算来源和图身份在恢复资源/owner领取前交叉核验。三种停止证明为现行业务种类，不是旧格式回退。JDBC旧schema在DDL/DML前拒绝且原数据不变，无自动重置、双读双写或旧SDK视图补建。不可变Entry统一停止分类及编码。双JDK完整4724含历史六输入拒绝、提交未知、满载、实际存储强杀和恢复；消费者使用完整批次原始JAR逐件绑定。公开ExecutionDescriptor及跨后端恢复格式后续按T18-18迁移，不据此授予第二后端资格。",
+      "source_files": {
+        "modules/runtime-core/src/main/java/merak/agent/AgentActionCodec.java": "806b0bb48a0a7d67862b39a1247d289463e3d04c12123ab1ad6667723f215f9a",
+        "modules/runtime-core/src/main/java/merak/agent/AgentActionSchema.java": "60fb4f6967593c6525aafba480fb21264fa220c1d5d10f05b8922046610b986c",
+        "modules/runtime-core/src/main/java/merak/agent/AgentBudget.java": "0f5fb379d65eeb7c8081b821af418610b8b41d49704a3d8b8f93067933a24f64",
+        "modules/runtime-core/src/main/java/merak/agent/AgentCheckpointValidation.java": "a377cf524bcd239f0d76dcd0ff36e0e9736cc2db7f3e18219b36af174265d8cd",
+        "modules/runtime-core/src/main/java/merak/agent/AgentGraphApproval.java": "dd27806df0730cf2d21241a70eae0024c6d2af681ae390458e2e93f9d5b59ca2",
+        "modules/runtime-core/src/main/java/merak/agent/AgentInput.java": "cf7cbbc7233343c375073c74e24ede6e3dd940c9abd7c67a5fd5cb2b6df9b770",
+        "modules/runtime-core/src/main/java/merak/agent/AgentResult.java": "3050c589036a01614617ee93b0a443ef13e18f5f495b6566547e3bd397879604",
+        "modules/runtime-core/src/main/java/merak/agent/AgentSessionState.java": "49effa87b84dbaa0f061383439d5ca265a719d7e7f7b82f38355bb9a6273d7ba",
+        "modules/runtime-core/src/main/java/merak/agent/AgentWindow.java": "0179dae0b69fcf3e2ffbbcd1e1a773dc051ce7875467c4250f63d1a009ff3d6f",
+        "modules/runtime-core/src/main/java/merak/api/FanOutResult.java": "e9a8f0d3c73a7bf335d63b9a911ef0d7fed4df54b6f7b9b92fbbb6f0b1300fcb",
+        "modules/runtime-core/src/main/java/merak/api/GraphEvolutionRequest.java": "96cf0a58ffe42719bad7699c81062f19cdf17879df3998acf79d9c5559e3f0af",
+        "modules/runtime-core/src/main/java/merak/api/GraphEvolutionResult.java": "d52544d3204364ab4c973da6383bfa560ac61ed9b6ea04093320355ea3a18df6",
+        "modules/runtime-core/src/main/java/merak/api/LoopResult.java": "4330bd0663c14a54e49cc630ca292d534f23e1df55db2cbe31f54b2569e81132",
+        "modules/runtime-core/src/main/java/merak/api/LoopStep.java": "12420e82f78b8a20169ede085fba80358536c76c0b05f1dbbeedb3e2c9550349",
+        "modules/runtime-core/src/main/java/merak/api/WaitResult.java": "34f748c9953661ff86b70c3df868975908bd174be48125a851a179aff4ea119c",
+        "modules/runtime-core/src/main/java/merak/graph/GraphBindingManifest.java": "5740e714dbc456182d39a8e6725cadba910412287c8941f2a93780563d70cf18",
+        "modules/runtime-core/src/main/java/merak/graph/GraphDocument.java": "6a587a9f69cae329e4aa92b2419ca2a8af498d4714d886fccd348b4b44564a31",
+        "modules/runtime-core/src/main/java/merak/graph/GraphEvolutionPolicy.java": "af1c2a74405aca753011b0c15138a8e33df7c7f05586af0f02a7c6966c89f0ee",
+        "modules/runtime-core/src/main/java/merak/graph/GraphPatch.java": "bd4c488d1c05fe7b3995884ab24ebb8a8b3fb82370216ada4e19d62d8c14c7f2",
+        "modules/runtime-core/src/main/java/merak/graph/GraphPlan.java": "d473e3953458f1d51494c9a3f2cdc5613349c7de7c4567dae528717efc9440c6",
+        "modules/runtime-core/src/main/java/merak/graph/JsonGraphParser.java": "5b75a6236bc6ddeccd642532724d0b4af4d1648e3a039009a74ae06f19cfaaf7",
+        "modules/runtime-core/src/main/java/merak/internal/AttemptDeadline.java": "e2c370c24bdb4e2e6fdf08e796e21defdb3ec4e6dcd5e14a576cf52155b78b2a",
+        "modules/runtime-core/src/main/java/merak/internal/AttemptEffectCheckpoint.java": "d8b6b3aa0240113135449bdc6a014e7f0a7f6f408c810fcb90f6a8aa52981778",
+        "modules/runtime-core/src/main/java/merak/internal/CoordinatorCheckpoint.java": "9732613540cd05343c1122780adc1e2a2fbf037072483deb972df4a8436424b1",
+        "modules/runtime-core/src/main/java/merak/internal/DeadlineBudget.java": "25609f125a271c811cf5bff13a9137bf2c00176731c141fa784b3432b215ce5c",
+        "modules/runtime-core/src/main/java/merak/internal/DurableRunSession.java": "1cde2cc88343040ad480db26a8baac2845fa16f8ac22a6cd591747a014c48cbd",
+        "modules/runtime-core/src/main/java/merak/internal/EvolutionBudget.java": "11989b79629e31834babb362076e1f0e202ad9aafe3843f94ddaf8a7a5bf9af5",
+        "modules/runtime-core/src/main/java/merak/internal/EvolutionControlCheckpoint.java": "595bc3aa3c2f3580ca4e980639899bc55ab531d5907e72685f4806abbd103928",
+        "modules/runtime-core/src/main/java/merak/internal/EvolutionJournal.java": "b3a02798955c8593c377d1886bcdc02e122363b3c1bfc84401d245202396ed00",
+        "modules/runtime-core/src/main/java/merak/internal/EvolutionOperations.java": "2ee76f8f20a89825b0d6debffb40d043859f27a658c3e6eb8501e947c39a0f77",
+        "modules/runtime-core/src/main/java/merak/internal/EvolutionRequestCheckpoint.java": "783d85aad268d421bdcba3d3c5cfd10f1c16b183c63ca47033c880edb0f8bbf0",
+        "modules/runtime-core/src/main/java/merak/internal/FanOutState.java": "447cab9affd793bd09b309a5be598b76f8a335170f01db6adb3788ae70cf8438",
+        "modules/runtime-core/src/main/java/merak/internal/HoldCheckpoint.java": "e2a419f839a6bcc53147529a718dda690482154bdaef7f0bd256a2eabae0a10e",
+        "modules/runtime-core/src/main/java/merak/internal/JournalCheckpoint.java": "ea6265891ef548c2e9355a3ea9945c2d62fdb51a7e88622e6fac291ab087cdba",
+        "modules/runtime-core/src/main/java/merak/internal/LoopState.java": "af2a7af6c997d2c09a377572a4b7b47ce6c441c1a3a2d67ac9a46a133d602303",
+        "modules/runtime-core/src/main/java/merak/internal/NodeSnapshotIndex.java": "268e806f8fe75b9ed80d6da1a28b466d416e8d0dfb2bc9d72a67894f32653ec4",
+        "modules/runtime-core/src/main/java/merak/internal/OwnerCheckpoint.java": "0f260c0828e30c16bf2c3ab0b189f427ff323fc00173f276af2564faf2bceb3b",
+        "modules/runtime-core/src/main/java/merak/internal/RevokedDispatchCheckpoint.java": "e4cb7bd219ccf13265cbebe1fb37568d2cb8500bd4663d236c691b8d989df60a",
+        "modules/runtime-core/src/main/java/merak/internal/RunController.java": "aa6da5b61b3ff11d4165dbabcfeef7a3d892e538b33728e9f06e25162fd60051",
+        "modules/runtime-core/src/main/java/merak/internal/RunResources.java": "e68e40c6b4fc3c3fa939b6ca9e0b405eb35b786ea42471e55dfce9cbfa76d621",
+        "modules/runtime-core/src/main/java/merak/internal/ScopeHistoryCheckpoint.java": "76eec449710b123af77ee6c2d6fc584eaf9698e13c63dba53b430f76737fc26e",
+        "modules/runtime-core/src/main/java/merak/internal/StopRecoveryCheckpoint.java": "fa24bfc6ecb2685ce9be645f85763e83d5214fabf097c181a3abe2f7e68d55fe",
+        "modules/runtime-core/src/main/java/merak/internal/StopRecoveryViewCheckpoint.java": "b61b921c20fd864f79fefcc668792ed8b1f1247b9ae9eb2cea96a569807b3fe4",
+        "modules/runtime-core/src/main/java/merak/internal/TerminalTaskStates.java": "a430a4f7f212e7941337caf34507b804ffa3115eda479cf7cdd1fc7fcaeaf12f",
+        "modules/runtime-core/src/main/java/merak/internal/TopologyCheckpoint.java": "6c3e7bb726501ead707918019a037baecd21aaf2b4f70a7dab6aa39dd2c55993",
+        "modules/runtime-core/src/main/java/merak/store/JdbcRunStore.java": "ac9bda9288f60f1e908b9ba1f94ea76eaeb84df5a50d6616559553443fafd69b",
+        "modules/runtime-core/src/main/java/merak/store/RunArchive.java": "1ce500872a8ec60e590b3bb631b04cfc2934eecaa9fa39ff6847b5f29d3e4a59",
+        "modules/runtime-core/src/main/java/merak/store/RunDocuments.java": "8946ceda2ed7c88a41216aa7cc587b425472369ea440a6b36361cbb53ab46eca"
+      },
+      "evidence_reports": [
+        {
+          "path": "docs/evidence/pluggable-runtime-actor-kernel-qualified/report.json",
+          "sha256": "c33596f7114785ecec45f6787bcb68a3f70418833f521a116a5056094672ca1c"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "contract_sha256": "2658b5ef181c78ea9d749a854115f594dc5e8786ac72bda137dfac24be8b6177",
+      "candidate_sha256": "72b36fdf9112a5aa1c73e85b5999fee50a7753646ddf0b38e8814126f3864660",
+      "verification": [
+        "策略pre/body/post与输入输出能力迁入正式API",
+        "整段覆写和异步语义明确",
+        "全部原case映射",
+        "唯一上下文、旧包装及构造器不存在，策略控制替换层和弃用钩子完整删除且调用方迁移"
+      ],
+      "findings": "逐文件审查13个生产类型：唯一final完整MerakTaskContext直接用于工厂/任务；TaskLifecycle管理策略验证、输入、实例占用、pre/body/post/输出。前置Throwable释放占用，pre异常不走post，body/post失败保留suppressed；同步整节点覆写共用生命周期，异步必须正式Pipeline续接，未在owner等待stage。StrategyNodeTemplate冻结结构与元数据，工厂拒绝原型/复用实例，TaskDescriptor效果/恢复/停止合同完整进入TaskPlan身份。StrategyNodeDeclaration直接使用NodeControls；分支和Join由共享owner处理。删除原上下文包装、三个中间策略基类、RuntimeTaskLifecycle、检测器/过滤替换层与弃用monitor/onReady/onToOutNode。所有原122搬迁及134文件851声明记录按正式目标映射，原身份/摘要/声明与execution_verified保持，不以文件存在替代行为。1702测试方法和完整4724项双JDK对账、所有实际JAR调用方与相邻受控失败修复均保留。",
+      "source_files": {
+        "modules/runtime-core/src/main/java/merak/core/task/Task.java": "391f725a54bec969b16b8099a704974e1cbde00261351d25730cc084c71ad8a9",
+        "modules/runtime-core/src/main/java/merak/api/MerakTaskContext.java": "2ca1aa5a8857232dacf8bedf9943e5b6e5a91a48066d87f25bf0de255a9ecfd5",
+        "modules/runtime-core/src/main/java/merak/core/task/TaskNode.java": "7770abcd127b64418360a2abbc06f7a3b2265c0c142e4185ab6186a4460a1561",
+        "modules/runtime-core/src/main/java/merak/internal/TaskGraphCompiler.java": "472e6092571d5dfda1bf685597c8010904ce62c18a71abd66e570769e7b230c5",
+        "modules/runtime-core/src/main/java/merak/internal/RuntimeTaskSequence.java": "6f8bb520b96b5b2ba52fa3fefb9e1a4fd2494e224a5a48752fccc035fad1dfba",
+        "modules/runtime-core/src/main/java/merak/internal/AttemptController.java": "d21d8386cd301142bb42727a64a2c2bc056d8e8c9646d0f1c8d9eadf6ee141d1",
+        "modules/runtime-core/src/main/java/merak/internal/TaskLifecycle.java": "9882358c818fe77cae8358f71ca2cc66dbb243328d994b716e1872547111af96",
+        "modules/runtime-core/src/main/java/merak/api/MerakStrategyTask.java": "8fb2600b91d05717d26f0e2f0ad4f3798f15a0e256e31b6f44f955827c31ea42",
+        "modules/runtime-core/src/main/java/merak/api/MerakStrategyStartTask.java": "6a704654a729b1ccd8a00afdcd2198d218e618b0349ff3fc916a3fbf33262a86",
+        "modules/runtime-core/src/main/java/merak/api/MerakStrategyEndTask.java": "970df747da9adde9e7ffe00e3db1e51da47c820767d6e5da3b9d50f1c2a9cad7",
+        "modules/runtime-core/src/main/java/merak/internal/StrategyNodeTemplate.java": "a34ed75f9f3baa5c02be1dee63d027f5fa4c9d298520f3c3ec3b06856d96980b",
+        "modules/runtime-core/src/main/java/merak/core/dag/StrategyNodeDeclaration.java": "8acdb973095b5f9f19ac59f64eb19916655dec6e854c01baf686370856c51d8e",
+        "modules/runtime-core/src/main/java/merak/graph/GraphPlan.java": "d473e3953458f1d51494c9a3f2cdc5613349c7de7c4567dae528717efc9440c6"
+      },
+      "evidence_reports": [
+        {
+          "path": "docs/evidence/pluggable-runtime-actor-kernel-qualified/report.json",
+          "sha256": "c33596f7114785ecec45f6787bcb68a3f70418833f521a116a5056094672ca1c"
+        }
+      ]
+    }
+  ]
+}

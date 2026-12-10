@@ -1,0 +1,42 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "created_at": "2026-12-09T22:37:39.031355+00:00",
+  "scope": "当前v13所有阈值退化格、同配置独立JFR归属、双后端真实长稳/完整磁盘窗口及未知历史超时的人工语义审阅；最终独立交付仍另验。",
+  "evidence_reports": {
+    "runtime-matrix-v13/report.json": "0acee1fbc6c61d10e5f90a20b649c1cb9f5a07f6979fcf3d5c02937859e118e9",
+    "v13-full-load-comparison-v1/report.json": "95f066f896ebe27eec928155a975c4d64377d9b41bd156622b84a5774c44480d",
+    "v13-full-cost-comparison-v3/report.json": "9e945a627d979bd87f5d17b4c0c7ce6d613ec543368c6e41e496d6b70177bec4",
+    "runtime-v13-performance-campaign-v3/decision-matrix/report.json": "fa1836b344b400c6c450d065c8df6be4d3a3a711df5d87a23bba8b8ffacf821d",
+    "runtime-v13-performance-campaign-v3/decision-matrix/decisions.json": "8385a40c8e00e65e2f5e8f514dad7529801de90cf3e2fd9943469806d82f1a41",
+    "v13-jfr-ownership-review-v1/report.json": "65e81881d10b1f3da9158586d87cab6a1ccfb62311fc2be775717a1757442337",
+    "runtime-v13-performance-campaign-v4/report.json": "0fa9417dd6566773da07e17f6dc2f1549c95d86a7727b32f91ce4548fed3361b",
+    "runtime-v13-performance-campaign-v4/akka-platform-soak-audit/report.json": "6822d81825ba00ae5ac14868d53ca198f657131c6c5d08c3d5aa14370dbe8410",
+    "v13-executor-virtual-disk-covered-hour-v1/report.json": "cb896d65b9fb7da8435806838c31366d9881fcef1a9382ce284870f7de4c4c4a",
+    "v13-executor-virtual-disk-covered-hour-v1/executor-virtual-covered-hour-audit/report.json": "504151ec3a8ce4066b4ac2fff240724d7db0835dceae213d86deca1e09190e88",
+    "v13-actor-disk-observation-reaudit-v1/report.json": "baad76fb5b7dcf3f69184658d7023709acbe7d1b814e03d14cb547eb3e1762b6",
+    "v13-executor-virtual-disk-covered-hour-v1/disk-observation-report.json": "e368532112a22db0ecbd0a2b6e0b1ec6b6945fff8516f4daee5b198e7291a5dd",
+    "v13-closed-soak-store-metadata-v1/report.json": "c7f1018078dd89c0fcf45b234a58a569f5d4e6eea167a8ee158a632e0016fa3e"
+  },
+  "portable_review_sha256": "c441d8747c9cfc56373629aa1a616d1fccb3ba60e92011c4a5c74208dbe6bb56",
+  "reviewed_regression_counts": {
+    "同合同并发": 32,
+    "同合同完整成本": 23,
+    "历史迁移总成本": 34
+  },
+  "current_rewrite_samples": 540,
+  "maximum_current_rewrite_ns": 293483250,
+  "default_backend": "AKKA",
+  "auto_rule": "conservative-auto-1",
+  "promoted_rules": [],
+  "historical_timeout_cause_proven": false,
+  "semantic_findings": [
+    "89个阈值退化格逐项固定原指标/样本/对应诊断上下文及处置；全部保留不利方向，不要求性能胜出才能交付显式可替换能力。",
+    "两后端真实3600秒、固定资源门槛、逐操作四模式持久轮换及最终线程/额度排空均已原件审计；EXECUTOR额外完整磁盘窗口通过。",
+    "隔离只读数据库显示运行/outbox/接收回执为0，PURGED墓碑数为退休对数两倍；原DB和副本字节保持，不把文件长度当活跃数据。",
+    "当前540个1000节点自身重写样本最长293483250ns；历史15秒失败缺少当时等待中的栈/节点快照，当前重复成功不是历史因果修复证明。",
+    "共享源码/Actor真实承载/EXECUTOR完整语义的架构收益另有完整功能/API/依赖/消费者证据，性能规则保持未推广；独立交付及全24项总收口仍待。"
+  ],
+  "raw_report_sha256": "feda71e18817a1092fd12023e7af7e96e8497cd784b385ef48f7609fbe092b72"
+}

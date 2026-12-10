@@ -24,7 +24,8 @@ public final class AgentRuntimeGraphExample {
                                         constant,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 config ->
                                         context ->
                                                 context.setOutput(
@@ -35,7 +36,8 @@ public final class AgentRuntimeGraphExample {
                                         sum,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 ignored ->
                                         context -> {
                                             int total = 0;
@@ -107,7 +109,11 @@ public final class AgentRuntimeGraphExample {
                                                                     1,
                                                                     "nodes",
                                                                     nodes))),
-                                            Values.empty());
+                                            Values.empty(),
+                                            null,
+                                            null,
+                                            merak.api.GraphEvolutionRequest.FailurePolicy.FAIL_NODE,
+                                            null);
                         action = new AgentAction.EvolveGraph(plan);
                     } else {
                         var feedback =
@@ -146,7 +152,9 @@ public final class AgentRuntimeGraphExample {
                                 Set.of(),
                                 Set.of(),
                                 ConfigurationSchema.anyObject(),
-                                AgentLimits.defaults())
+                                AgentLimits.defaults(),
+                                merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                                java.util.Optional.empty())
                         .withGraphPolicy(AgentGraphPolicy.of(policy));
         try (var engine =
                 MerakEngine.createAndStart(

@@ -1,7 +1,7 @@
 # 运行时图生成与结构演进：详细设计和执行方案
 
 状态：用户已授权全面实施，任务T13-01至24跟踪；实现与验证以各任务真实证据为准。本文是现有交付之后的新增能力方案，不沿用既有125项
-“已验证”状态证明本能力存在。本文保留初始方案及分阶段推导；当前公开API与
+“已验证”状态证明本能力存在。本文保留初始方案及分阶段推导；T18修订已撤销旧API/构造器和历史数据兼容要求，当前只保留唯一正式合同。当前公开API与
 可编译示例见[接入指南](RUNTIME-GRAPH-EVOLUTION-USAGE.md)，逐项实现/验收以
 [TASKS](TASKS.md)和[验收记录](RUNTIME-GRAPH-EVOLUTION-ACCEPTANCE.md)为准。
 
@@ -51,21 +51,21 @@ TASKS逐条实施与验收。固定模板、提交前构图与本轮运行时结
 ## 3. 总体结构
 
 ```text
-Task / AsyncTask / StrategyTask / Agent模型响应
+Task / AsyncTask / MerakStrategyTask / Agent模型响应
                     |
            GraphEvolutionRequest（纯数据）
                     |
-           当前JobActor：身份/权限/容量初检
+           当前RunController：身份/权限/容量初检
                     |
            原有界compiler池：解析、绑定、纯结构校验
                     |
-       JobActor：目标前置条件复核 + 结构事务准备
+       RunController：目标前置条件复核 + 结构事务准备
                     |
      内存原子接纳 / 原checkpoint事务提交确认
                     |
        同一ExecutionCoordinator更新运行拓扑修订
                     |
-         原WorkScope / Actor配额 / 异步执行面
+         共享WorkScope / 控制载体配额 / 选中执行域
                     |
          GraphEvolutionResult + 原JobHandle事件
 ```
@@ -116,9 +116,9 @@ GraphDocument与GraphPlan分工：前者是执行及恢复输入，后者是编�
 可执行图至少一个节点。请求不能在Values中的某个普通字符串键被隐式发现并执行，
 必须通过显式控制API提交，避免业务JSON意外获得执行权限。
 
-### 4.3 控制API与兼容性
+### 4.3 正式控制API
 
-拟议用法，具体Builder名称在实现前固定：
+当前控制入口：
 
 ```java
 // 同步任务：普通输出与图控制分别传递。
@@ -129,9 +129,8 @@ return CompletableFuture.completedStage(
     TaskOutcome.evolving(Values.empty(), Values.empty(), request));
 ```
 
-TaskOutcome新增可选演进控制并保留现有公开构造器；内部可引入一个互斥ControlAction
-封装减少分支，但不借此破坏公开record的旧调用方式。演进、FanOut、Loop、事件等待
-仍每attempt至多一个；分支选择能否并存采用显式组合规则，不因字段增加而默许组合。
+TaskOutcome使用唯一完整七字段record合同，普通调用通过正式结果工厂构造；不保留旧构造器或转发入口。
+演进、FanOut、Loop、事件等待每attempt至多一个；演进不能与分支选择并存，组合校验在正式数据入口执行。
 
 演进请求必须在节点最后一个执行任务产生，整个流水线及post成功后提交。
 任务失败或post失败不会接纳图。已经产生并成功提交的图不会因模型重试被再展开。
@@ -284,7 +283,8 @@ topologyRevision只统计图结构接纳，不能复用目前每次节点状态�
 
 不能简单规定“旧topologyRevision所有消息一律拒绝”：未受影响的在飞节点仍应合法
 完成。接纳按现存节点实例/attempt/lease校验，被替代代际消息才拒绝。
-公开AttemptIdentity/NodeIdentity若扩展须保留构造器兼容，内部优先使用额外信封。
+公开AttemptIdentity/NodeIdentity使用当前完整身份合同，不保留旧签名或缺字段补写；
+派发信封只承担实际承载所需的事件身份，不能作为旧身份兼容分支。
 
 结果合并顺序：原节点保留原声明序，新节点按接纳修订及本次声明序取得单调序号，
 子图仍按显式投影/孩子序聚合。删除节点不重排旧序号，replace取得新序号。
@@ -365,15 +365,16 @@ STALE_ATTEMPT、CANCELLED、DEADLINE、IDEMPOTENCY_CONFLICT、STORAGE_UNCERTAIN�
 
 增加第六类AgentAction.EvolveGraph，包含mode/document或patch、operationId、
 目标及预期修订、imports/outputMapping，解析为纯数据，复用统一控制协议。
-AgentActionCodec及ModelResponse schema显式版本化；旧五动作继续接受，旧Agent
-默认不获得计划权限。新增动作进入模型提示能力清单和响应schema时须由宿主开启。
+AgentActionCodec及ModelResponse schema显式版本化。finish/continue/callTools/awaitEvent/fail
+与图动作均采用正式格式3，不接受旧格式；Agent默认不获得图计划权限。
+图动作进入模型提示能力清单和响应schema时须由宿主开启。
 
 例如模型在“收集事实”后输出如下结构。JSON为拟议协议示意，inputBindings的确切
 字段沿用现有schema，实施时由正式schema和实际测试生成完整示例：
 
 ```json
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "type": "evolveGraph",
   "operationId": "research-plan-1",
   "mode": "EXECUTE_SUBGRAPH",
@@ -405,7 +406,7 @@ AgentController新增plan分支和after.plan，不把计划强制转换成固定
 有限错误正文；超预算/撤权/取消/总deadline按原硬终止，不被修正循环吞掉。
 计划本身不能改写Agent外层控制节点、模型版本、授权器、预算账本或凭证绑定。
 
-## 11. 持久化、重启与兼容
+## 11. 持久化、重启与正式格式
 
 ### 11.1 必须保存的数据
 
@@ -456,72 +457,18 @@ claim确认返回后、将运行交给owner前再次执行BEFORE_APPLY，覆盖c
 失效。已进入效果调用的节点按原REPLAY_SAFE/RECONCILE/NONE合同恢复，不因图更改
 重新归类为未执行。不存在可证明“恰好一次”的任意外部写回放。
 
-### 11.3 格式与发布兼容
+### 11.3 正式格式与破坏性发布
 
-新增checkpoint组件版本；如果仍可存现有BLOB，优先不改物理SQL schema。只有确实
-需要新增索引/表时再做版本迁移及强杀测试，不能先假设必须加数据库表。
-GraphPlan导出新增字段须升formatVersion，现有格式10及更早固定hash保持回归，
-不重算旧发布图引用。根图定义hash、动态实际图hash及topologyRevision三者分开。
+T18采用单一正式合同，旧API、旧配置和旧checkpoint不自动升级、补字段或解释为静态revision0。
+当前JDBC新库直接创建schema2，历史schema在DDL/DML前拒绝；数据与程序备份隔离保留，不能重置原库冒充迁移。
+每个checkpoint组件只接受其唯一正式版本；组件间类型不同，不要求共享同一个版本数字。
+GraphPlan统一导出格式17，NodeControls作为唯一节点控制声明，发布引用按新定义摘要重新准备。
+根图定义hash、动态实际图hash及topologyRevision仍分别核验，旧引用不会被静默重算。
 
-旧checkpoint缺演进字段解释为静态revision0；新格式旧库明确拒绝。RunStore旧SPI
-保持可用，持久能力检查在接纳前完成。新生成图档案随RunArchive保留，retire不能
-漏删其正文，也不能让旧事件重新创建已退休run。
-
-## 12. 查询、审计与可观测性
-
-`handle.plan()`继续表示初始编译计划，避免旧调用方看到含义漂移。新增拟议接口：
-
-- topologySnapshot(scope, afterRevision)：当前有效结构及受限修改记录。
-- graphEvolutions(cursor, limit)：纯元数据操作状态、源attempt、hash、结果引用。
-- effectivePlan(scope)：当前有效编译计划；完整配置正文需要显式授权的宿主接口。
-
-事件增加PROPOSED/VALIDATED/APPLIED/REJECTED/COMPLETED等固定类型，不把每节点
-大图正文复制到RunEvent或日志；持久outbox只引用稳定hash和有限摘要。
-event/任务诊断/MDC仍沿用原边界，指标使用固定mode/rejection类别，不以hash/runId
-作为默认标签。详细图历史/结果查询分页并限字节，不做无限增长内存列表。
-
-## 13. 主要代码改动位置
-
-| 模块 | 改动 |
-|---|---|
-| merak.graph | GraphDocument、版本codec、纯编译核心、能力绑定manifest及演进policy |
-| merak.api | 演进request/result/snapshot；TaskOutcome/Context受控入口，保留旧构造器 |
-| internal.ExecutionActors | 新控制消息、compiler往返、hold/lease、原子候选及提交后派发 |
-| internal.ExecutionCoordinator | RuntimeTopology修订、代际、边/join/ready增量重算及确定性贡献 |
-| internal.WorkScope/工作登记 | DispatchLease claim/revoke与worker入场围栏 |
-| internal.RunResources | 演进/图字节/边/代际累计预算与候选预留回滚 |
-| internal checkpoint组件 | 新图正文、manifest、代际/操作账本及结构事务恢复 |
-| merak.agent | 第六动作、schema/codec、计划权限/审批、plan执行与after.plan反馈 |
-| merak.store | 原StoreCommit复用、归档/清理扩展；必要才迁移SQL schema |
-| examples/consumer | 运行时未知拓扑、实际改图、自身重写、Agent规划和耐久恢复例子 |
-
-## 14. 分阶段执行清单
-
-以下为新增P10的初始工作分解，制定时均未实施；当前实现和验证状态只以
-[TASKS](TASKS.md)及其证据裁定为准，不以本表推断完成。工时是初始未校准的工程人日，非日历承诺。
-各阶段依赖前一阶段；同阶段表中明确独立部分可顺序穿插，不默认启动多个代理。
-
-| 阶段 | 任务 | 退出证据 | 参考人日 |
-|---|---|---|---:|
-| E0 | 固定4模式语义、权限/状态表/JSON schema、失败优先级；以现库建立缺口反例 | 原实现无法执行运行中新结构的真实反例，兼容基线固定 | 2–3 |
-| E1 | GraphDocument/codec/共享解析及确切绑定、hash、policy和有限校验预算 | 数据往返、未知字段/版本/schema/循环/大文档拒绝，工厂零调用 | 3–5 |
-| E2 | 同步/异步/策略控制接线，运行中新子图和新图段 | 真实未知节点组合；单worker/单Actor、回接/取消/嵌套及JAR | 4–6 |
-| E3 | RuntimeTopology、operation幂等、PENDING/READY区域patch、屏障/hold及代际 | 增删边/区域替换、自身重写、多提案冲突、join/结果确定性 | 6–9 |
-| E4 | DispatchLease与QUEUED撤回；运行后继改写和停止确认边界 | claim/revoke竞态、工厂入口围栏、旧消息拒绝、无许可泄漏 | 4–6 |
-| E5 | Agent第六动作、能力/审批/预算、plan反馈及有限修正 | 模型真实返回新结构→执行→下一轮，写工具不可越权 | 4–6 |
-| E6 | checkpoint版本、结构提交确认、恢复/归档/清理及真实强杀 | 接纳/派发/SDK前后强杀，恢复不重问模型/不重放未知写 | 5–8 |
-| E7 | 完整消费者、性能/资源、中文文档、依赖/制品及跟踪交付 | 双JDK集成、代表性长稳、独立包与所有新增任务逐项退出 | 3–5 |
-
-执行清单细化为24项后，初始取整合计37–61工程人日；上表阶段参考与细项取整口径不相加，剩余以TASKS实时记录。E2只能称“新图执行已实现”，不能称完整结构演进已完成；
-E3/E4不是可选，E6不能以“内存版先够用”从本轮必需交付移除。
-真正正在运行节点的替换以取消/效果停止确认后新实例执行交付，不承诺无法实现的
-Java方法原地修改。遇到无法确认停止的写操作返回明确不可替换状态。
-
-实施启动时把本表拆成唯一TASKS中的新增任务、依赖、退出条件及证据编号，新增
-阶段/范围/current队列并同步计划；旧125项和交付清单继续代表旧版本，不改写历史。
-设计阶段不将这些任务标为已实现或已验证。
-
-## 15. 必须通过的测试矩阵
+Agent动作统一格式3，全部动作按type区分，动态图能力由宿主schema白名单限制；
+GraphEvolutionResult统一格式3，成功和失败都显式保存status和failureReason列表，删除旧版本及默认状态推断。
+持久恢复在授权、claim、业务准入和外部效果之前核验格式、合同与身份。新生成图档案随RunArchive保留，
+retire不能漏删正文，旧事件不能重新创建已退休run。
 
 ### 15.1 数据与编译
 
@@ -562,8 +509,9 @@ Java方法原地修改。遇到无法确认停止的写操作返回明确不可�
 5. patch/取消/接管相邻提交，恢复版本缺失、hash不符及撤权。
 6. 动态正文归档/回收前后，墓碑阻止旧事件重建。
 
-要求已提交结构只应用一次、已提交模型响应不重问、外部写未知时不盲重发，旧版本
-checkpoint照常恢复。源码/JAR消费者各有真实流程，不以组件测试代替宿主路径。
+要求已提交结构只应用一次、已提交模型响应不重问、外部写未知时不盲重发；
+正式checkpoint在同后端或跨后端恢复，旧格式在claim及副作用前拒绝且保持原数据不变。
+源码/JAR消费者各有真实流程，不以组件测试代替宿主路径。
 
 ## 16. 回归效率与阶段门禁
 

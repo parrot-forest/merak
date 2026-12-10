@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "verified_task_ids": [],
+  "scope": "首次派发与异步续跑共享有界worker队列",
+  "validations": [
+    {
+      "batch": "dispatch-drained-controlled-red-17",
+      "success": false,
+      "tests": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "558b5aac8e6f8710a5f263c0f7f543949d10f3b989d7eef3c7bd529845fafe89",
+      "log_sha256": "7f1ae72c0a0e572fe6cc0b1135df93eb3767ef78c90e33456769a73250f35584",
+      "source_inputs_sha256": "98d33330a4b842c49ecf741f607f1312a49be5f4428d920df593227e9a90eecd",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "f36a3a13287beda2c4e4753d010d38df13e715f855b3d417bafd2d8f32d4bfe2",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "964b77c6685c234e65b7b8fae3a01b06a29e3e08511084ed1ca4a64bc33c3c5e",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7eb4e8f6863be6fe8f808f5251da97453969b7febd78299cee578d4ed2ef1ca1",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "f3c9d9f40fe620e4ca9ee8d906394b63acb706aa24cb9e40e6287ded8a4b80cd",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "d09843edf853cd68f58ffdc5923907bd31e9ab62b9bfaf1978386a3fefa9c183",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "ce1ecef5a4bfe6e9b18053bfba143bbfa36747a753c6a3c1618ffc2e8ad521e9"
+      },
+      "actual_consumer_jar": null,
+      "report_integrity_problems": null
+    }
+  ],
+  "findings": [
+    "借用池在拒绝返回前释放worker并等待原续跑完成，原hasReadyContinuation瞬时读法丢失压力事实。"
+  ],
+  "limits": [
+    "限定证据不关闭G1或总目标；不同候选的测试数不累计。",
+    "全部原始失败、日志、XML、源码ZIP与实际制品保留本地归档。"
+  ]
+}

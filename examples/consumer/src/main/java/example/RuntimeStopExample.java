@@ -40,7 +40,8 @@ public final class RuntimeStopExample {
                                 old,
                                 ConfigurationSchema.anyObject(),
                                 TaskDescriptor.Effect.READ_ONLY,
-                                TaskDescriptor.Recovery.NONE);
+                                TaskDescriptor.Recovery.NONE,
+                                merak.graph.TaskDescriptor.StopContract.NONE);
         var tasks =
                 new TaskRegistry()
                         .registerVersion(
@@ -62,7 +63,8 @@ public final class RuntimeStopExample {
                                         constant,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 configuration ->
                                         context ->
                                                 context.setOutput(
@@ -74,7 +76,8 @@ public final class RuntimeStopExample {
                                         sum,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 ignored ->
                                         context -> {
                                             int total = 0;
@@ -255,7 +258,7 @@ public final class RuntimeStopExample {
                                             node.node().identity().nodeId().equals("target")
                                                     && node.node().state() == NodeState.CANCELLED))
                 throw new IllegalStateException("Old cancellation history was lost");
-            return result.getInteger("answer").get();
+            return result.result().get("answer", Integer.class).get();
         }
     }
 

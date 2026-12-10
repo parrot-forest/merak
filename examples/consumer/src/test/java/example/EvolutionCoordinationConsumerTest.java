@@ -34,7 +34,8 @@ class EvolutionCoordinationConsumerTest {
                 ref,
                 ConfigurationSchema.anyObject(),
                 TaskDescriptor.Effect.PURE,
-                TaskDescriptor.Recovery.REPLAY_SAFE);
+                TaskDescriptor.Recovery.REPLAY_SAFE,
+                merak.graph.TaskDescriptor.StopContract.NONE);
     }
 
     private static <T> T await(CompletionStage<T> stage) throws Exception {
@@ -141,7 +142,9 @@ class EvolutionCoordinationConsumerTest {
                                                                                 0,
                                                                                 Set.of("target"),
                                                                                 Duration.ofSeconds(
-                                                                                        20)))
+                                                                                        20),
+                                                                                null,
+                                                                                false))
                                                         .thenApply(
                                                                 hold -> {
                                                                     savedLease.set(hold);
@@ -179,7 +182,9 @@ class EvolutionCoordinationConsumerTest {
                                                                                                 "target"),
                                                                                         Duration
                                                                                                 .ofSeconds(
-                                                                                                        20))));
+                                                                                                        20),
+                                                                                        null,
+                                                                                        false)));
                                         savedLease.set(hold);
                                         var request =
                                                 GraphEvolutionRequest.patch("shared", hold, patch);
@@ -234,9 +239,10 @@ class EvolutionCoordinationConsumerTest {
             Optional<java.time.Instant> deadline;
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle =
                         await(
                                 engine.submitDurable(
@@ -255,9 +261,10 @@ class EvolutionCoordinationConsumerTest {
             }
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle = await(engine.resume(id));
                 var wait = waiting(handle);
                 assertEquals(originalWait.waitId(), wait.waitId());

@@ -42,8 +42,9 @@ class DistributionIntegrityTest(unittest.TestCase):
                 write(content + b" changed")
                 self.assertFalse(run("changed", allowance))
                 write(content)
-                (root / "src").mkdir()
-                (root / "src/Main.java").write_text("legacy-marker")
+                production = root / "modules/runtime-core/src/main/java"
+                production.mkdir(parents=True)
+                (production / "Main.java").write_text("legacy-marker")
                 self.assertFalse(run("source-match", allowance))
 
     def test_archive_paths_are_scanned_even_when_content_is_clean(self):
@@ -81,6 +82,20 @@ class DistributionIntegrityTest(unittest.TestCase):
             report = json.loads((root / "prefetch.json").read_text())
             self.assertEqual(0, report["initial_cache_entries"])
             self.assertEqual(report["artifacts"][0]["expected_sha256"], report["artifacts"][0]["sha256"])
+
+    def test_public_prefetch_excludes_all_first_party_modules_and_parent_poms(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            catalog, destination = root / "catalog", root / "destination"
+            destination.mkdir()
+            for artifact in ("merak-parent", "merak-bom", "merak-runtime-core", "merak-runtime-executor"):
+                path = catalog / "io/github/actoragentgraph" / artifact / "2.0.0-SNAPSHOT" / (artifact + "-2.0.0-SNAPSHOT.pom")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("first-party source build fixture")
+            with patch.object(public_cache.subprocess, "run") as transport:
+                self.assertFalse(public_cache.seed(catalog, destination, root / "prefetch.json"))
+                transport.assert_not_called()
+            self.assertEqual([], json.loads((root / "prefetch.json").read_text())["artifacts"])
 
     def test_public_prefetch_rejects_digest_mismatch(self):
         with tempfile.TemporaryDirectory() as temporary:

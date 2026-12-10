@@ -1,9 +1,6 @@
 # 有限动态子图与共享运行时
 
-当前是P6进行中的运行时交付。有限展开已接入TaskOutcome、MerakTaskContext和唯一
-JobActor的子scope执行；父等待进入CHILD_WAIT，子图复用原WorkScope、资源账本和
-运行事件流。显式有界Loop已加入同一运行时，见[循环合同](LOOPS.md)；Agent及持久
-恢复尚未实现，不能把fan-out验证当作这些能力的验收。
+有限展开通过TaskOutcome、MerakTaskContext和共享RunController进入同一运行时。父节点进入CHILD_WAIT，孩子复用WorkScope、控制载体和全局资源账本。FanOut可组合Loop、Agent、事件等待及持久恢复，全部功能/失败路径和跨后端资格以当前完整矩阵及原件为准，不以FanOut局部验证替代。
 
 ## 定义与请求
 
@@ -44,8 +41,8 @@ sealed=true并立即COMPLETED，但仍检查声明、深度和父资源是否已
 
 账本一次准备全部有限孩子，固定expectedChildren和sealed；不支持未知长度的流式
 继续追加。takeReady最多返回maxConcurrency及调用方本次调度额度允许的子实例。
-JobActor只为窗口内的孩子建立子scope，各scope按轮转方式取得原Actor许可。
-父Task返回请求后停止父NodeActor并等待其PostStop释放许可；CHILD_WAIT不占worker
+RunController只为窗口内的孩子建立子scope，各scope按轮转方式取得共享控制载体许可。
+父Task返回请求后停止父节点控制单元并等待真实停止/清理回执释放许可；CHILD_WAIT不占worker
 调度窗口。单worker、maxMaterializedNodes=1也能执行有限嵌套，不额外创建线程池
 或MerakEngine。节点/尝试累计额度继续保留到主运行关闭。
 
@@ -113,7 +110,7 @@ token/父身份、取消封闭、跨批累计、32次跨运行配额竞争、32�
 JDK21 JAR SHA-256：`e82703945f6b2b95f3f73c9f9f295fcd010dded2bd0c173454bb006a3ce1f06a`。
 消费者验证的是既有静态/异步/分支用户流程的回归，没有通过JAR实际执行动态子图。
 
-本批运行时定向验证覆盖0/1/7/8/9个真实子图、单worker/单Actor额度、异步反序完成、
+本批运行时定向验证覆盖0/1/7/8/9个真实子图、单worker/单控制载体额度、异步反序完成、
 双失败政策、嵌套和累计准入、祖先深度、输入schema预检、重复key、父取消/总deadline、
 最终包装字节和schema、父重试及旧孩子迟到。公开快照记录人数、封闭状态和完成数。
 首轮父重试测试误用了可复用的无状态Lambda，触发既有新Task实例守卫，失败报告

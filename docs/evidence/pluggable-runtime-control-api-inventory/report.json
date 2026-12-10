@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "控制流量API及全部11个库的实际制品清单",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "success": true,
+      "artifacts": {
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "d7137fd8e1905be91f85d2014a94be48342bb640eb3c416546cf2ab4f8ef233c",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "689ce139780296076d04819c4f2c95ca849ed097a1d3a9f98f46febf43f287ac",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "d5f4205fde5fafad257485cabcd1021790ca59fc5502982d2b402f613f1d8d45",
+        "merak-agentscope-2.0.0-SNAPSHOT.jar": "f8166c647b1602a2b5513262f510828885f8c8d9bb18041adaef9173fb5de22e",
+        "merak-external-api-2.0.0-SNAPSHOT.jar": "45d42f4c27febe99944db0ee9f7b985b257b2b91a0a919c82426e33b07a6ea7a",
+        "merak-external-executor-2.0.0-SNAPSHOT.jar": "994beef8f70c35060ae7d2f23c28058ec234890e719c95c9128626bc1d115380",
+        "merak-external-virtual-2.0.0-SNAPSHOT.jar": "a0d08a2aff067571f0a9624955695f04c449a8d148f3accd73e4aab201497e35",
+        "merak-langchain4j-2.0.0-SNAPSHOT.jar": "9a36cbb5f2fda4599b55c1da4df9b5de03708597bb0b05ff6109bfe662b77f59",
+        "merak-model-api-2.0.0-SNAPSHOT.jar": "f077fbcef0d50275a4f30956c52327a568ddfb8a130e046796e299c1c48f8562",
+        "merak-spring-ai-2.0.0-SNAPSHOT.jar": "2d010e6a6ab3a64d40d1d289a099d1e227cc6429d5775ac0843a42139e94c31b"
+      },
+      "outputs": {
+        "current-public-api.xml": "86fdbcab2cd2d23c8575e89acca95ac031c891b5bc12e08c4dcbdeebd27ed23b",
+        "current-source-inventory.xml": "073691251c1b1561e3b1b0588eb95c3031a93b955788945a8e880cd75d5fc3b1"
+      },
+      "public_types": 438,
+      "archive": "api-public-inventory-v3",
+      "report_sha256": "525f13f3dc640cf622be0196446cda71e61ec1c16db3024b03ce4a0afc234ea4"
+    }
+  ],
+  "limits": [
+    "限定来源与范围；不是T18完整功能、性能、长稳或交付的退出证据。成功与失败原件均保持不变。"
+  ]
+}

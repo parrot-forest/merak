@@ -1,0 +1,52 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "仅采集器统计快照自留修正与实际JAR探针；不替代正式成本、长稳或独立交付。",
+  "created_at": "2026-12-09T17:28:15.308296+00:00",
+  "matrix_report_sha256": "0acee1fbc6c61d10e5f90a20b649c1cb9f5a07f6979fcf3d5c02937859e118e9",
+  "source_zip_sha256": "becb43e41139c7c0ec2ce3a5a1243407bc90e48caaa4526efd8b7acd5d1ab713",
+  "production_and_test_build_inputs_unchanged": true,
+  "documentation_changes": [
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "original_sha256": "29104a2a74e2504e8d783118c84ef458b31f69c9534fa4bd5fc2691b78216e01",
+      "final_sha256": "cb329ea6b58a6005d36ea0d47ef9351d38d8385da9c726a9adbc6fb142a76e02",
+      "code_blocks_sha256": "1a740ac6fdb7550aa42d9b7401d47ee0393ca9a8fbc900b382d3443751ba4e1f"
+    }
+  ],
+  "before_manifest_sha256": "1bb655a06ebf14f6ab30d6ccd384dd82c704bd71793ab028b87b4532bae75f1e",
+  "after_evolution_source_sha256": "46f74f52bdcbc9729d3a8db138c07b060ebde23a7256d8b323abca1953cd92a7",
+  "reports": {
+    "v13-snapshot-retention-actual-jar-probe-v1/report.json": "74bb922d540220b4ac4e24e101a3135659a71ea20c3b65336c17144304c0dde5",
+    "v13-actual-sampler-detachment-probe-v1/report.json": "0ead40d76469b900fdba1e4c0140d934e43b4f41f46038b4a326a447e5a1932e",
+    "v13-soak-observation-retention-fix-v1/tool-tests-v1/report.json": "c273ef30bee7a41226004dbca3e88848c019fc13e19f3046be914404587ff752",
+    "v13-soak-observation-retention-fix-v1/tool-migration.json": "9aed7623f5a45058c8bb111104ddfb9adfe6b24a1c1c9d734409e956827484e2"
+  },
+  "failed_soak_originals": {
+    "report.json": "2b40825dd86bfaddb941ebd52ad48b61deb076865fe8fd4711d4c0fbe1976966",
+    "run/report.json": "e9649422b9ab9018f42c05d1fe3d0e36331640576ad4189343aac5c372376b81",
+    "qualification.log": "0ec566c64049f71c8e9a15f5fc63c160f5ad1b0cd49ae02b651d746305be16d0",
+    "run/histogram-0.txt": "7cdfcfd7c6dd9d20eb5c7d1a395a6d66beb3f1267deb242ff2e56250b0376797",
+    "run/histogram-1.txt": "7683b32e9026c79acc5575dc3b533f96448d53ba7360f0450cc512fe9a2db624",
+    "run/histogram-10.txt": "9c9c249aa68ff57bd38548333f4bdf3dff4e28ef2202c0c13d655439430fdd9b",
+    "run/histogram-11.txt": "6ad6b18ce950dc034c7e2ae6e2d4d0ccbe8642918d1c9ee58c9c8b660a8b9572",
+    "run/histogram-12.txt": "303a2f141e5f37fc1ef7a03d36083e389492afd6f8230be9ae1c0547aeb9b220",
+    "run/histogram-2.txt": "965610d55ba3b1d913298de88c25a11c04a8fa71fdc3a4517bcc0e609f5969ff",
+    "run/histogram-3.txt": "59fe92691a0fd949dada0c529ea113d34a3add7772331b47559bb5edf2dfd5e4",
+    "run/histogram-4.txt": "2593b0dc630dd4f8c36982d53405f597c1f9ab756d1a03f17fe7038198609c99",
+    "run/histogram-5.txt": "e8deefb9ce4305229fa343bc48bd8c0eda586cfc2be34cbdd986ceff2b2789c4",
+    "run/histogram-6.txt": "191e07c7f537105042fd7afddb4387f51487f23559025ebc0f8df03117de0a7f",
+    "run/histogram-7.txt": "f188aa363841aa4d13a9d4df23b178f11f440ad8d8be8e44f9c9343ed490bb48",
+    "run/histogram-8.txt": "8ed6e48bb03ca2af3e667ad8d0e2adc70f0bf0164bbec344de45e311fe6aeeb4",
+    "run/histogram-9.txt": "af3329dea18935db4e6932fe8394826a6750e1361c5d8a05dbdab4b90f8dfb66"
+  },
+  "findings": [
+    "唯一Java改动为测量工具：统计resources/runtime/durable_resources保存普通JSON Map、加入口径标记、原异常写入error后原样抛出。",
+    "固定1024对象/32MiB门槛、采样频率、业务、期限及资源均不变；运行时/测试/POM/JAR不变。",
+    "4个实际JAR JVM各256次观测：typed API对象增加1536，detached增加0，输出JSON字段与值逐字节一致。",
+    "真正EvolutionQualification.sample方法两配置各258组观测，metadata保持70/70及71/71；最终线程0；不执行业务，不代表长稳通过。",
+    "84项工具回归通过，99现行/56归档；保留当前Java源码严格校验，不增加旧采集器豁免。",
+    "完整36成本/6历史成本重新采集；两后端各重新真实3600秒。原45分钟失败不计成功时长，未变负载与普通决策原件只计一次。"
+  ]
+}

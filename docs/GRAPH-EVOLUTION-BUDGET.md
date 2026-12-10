@@ -2,7 +2,7 @@
 
 运行时演进沿用原owner、RunResources和全局资源准入，由一份EvolutionBudget维护
 累计结构计数；宿主可调用`handle.graphEvolutionUsage()`获取不可变GraphEvolutionUsage。
-持久句柄只展示已确认帧中的计量。未使用演进的普通静态运行和旧手工句柄返回empty。
+持久句柄只展示已确认帧中的计量。未使用演进的普通静态运行返回empty；句柄只由正式引擎提供。
 返回值没有图正文、参数、结果、工厂或SDK闭包。
 
 ## 计量口径

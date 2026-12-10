@@ -1,0 +1,18 @@
+{
+  "success": false,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "与当前正式长稳并行的只读文件大小/分配块及空间观察；不启动额外负载或读取数据库内容，不替代内核资源/日志审计。",
+  "phase": "watching-akka-platform-soak",
+  "created_at": "2026-12-09T17:25:34.241245+00:00",
+  "driver_sha256": "d652b25867b71efabe3304f72e5eb123423a58aa654e612ed0c01c28453c7d41",
+  "cohorts": [],
+  "limits": [
+    "文件长度及分配块为观察时刻的文件系统值；不等于数据库内活跃记录大小，也不推断为内存或磁盘泄漏。",
+    "持久归档、墓碑及操作日志按实际合同保留，磁盘可随已保留证据增长；最终报告必须结合实际退休对数解释。",
+    "可用空间包含本机其它活动，不能归因为单一候选；观察器本身仅写仓库外证据目录。",
+    "约30秒采样，发生切换时立即补采；不是每一持久操作的精确峰值，也不补造已错过的时点。"
+  ],
+  "error": "AttributeError: 'NoneType' object has no attribute 'startswith'",
+  "finished_at": "2026-12-09T19:56:29.461234+00:00"
+}

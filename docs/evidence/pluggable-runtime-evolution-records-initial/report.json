@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "verified_task_ids": [],
+  "scope": "演进控制/操作/绑定固定格式首轮限定回归",
+  "validations": [
+    {
+      "batch": "evolution-records-17",
+      "success": false,
+      "tests": {
+        "tests": 513,
+        "failures": 0,
+        "errors": 22,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "53e2dc3c1a2ca0503967ef612552cf83db1be210c3d1df6cbe47fdb9cf3bb435",
+      "source_inputs_sha256": "3d574ce17202254bae01e72d1f7e289fdeba0d26e4aa6bcbb2abf6b24cb3589a"
+    },
+    {
+      "batch": "evolution-records-21",
+      "success": false,
+      "tests": {
+        "tests": 513,
+        "failures": 0,
+        "errors": 22,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "5eef4861302e5efe0c3d85fcd0288d32f7cbcefbff6f6731b1b543ae4fa49f80",
+      "source_inputs_sha256": "3d574ce17202254bae01e72d1f7e289fdeba0d26e4aa6bcbb2abf6b24cb3589a"
+    }
+  ],
+  "diagnosis": "双JDK各513项22错误全部来自journal测试夹具直接accept而无正式准入档案；操作JDBC、组合、生成图归档强杀和owner流程通过。夹具改为完整admit，保留原游标/去重/接管语义，另批验证。"
+}

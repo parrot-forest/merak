@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "verified_task_ids": [],
+  "scope": "停止合同修复后的扩大回归",
+  "validations": [
+    {
+      "batch": "strategy-stop-contract-v1-17",
+      "success": false,
+      "tests": {
+        "tests": 206,
+        "failures": 0,
+        "errors": 1,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "c097a8a105b7da8b1d9abd5bba2b197087d7a0cfc82750427b859e447efef960",
+      "log_sha256": "7cb968d088591b260e8ad7a0516a485cd6fb8538c2b999487fbb2065cc433d73",
+      "source_inputs_sha256": "14b065bdaf8c45ada5f21fc3fbc3e451fd92866631ffef2dbf60deea5a9082d4",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "5c03b37338e17e173c959be2528543baf43ce79f9e3e02a8ecc5c0662e2a0958",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "6c04e859c4f90e342be6eaa640112de896b67e4aaaf63e8cf8672f42eba11bff",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "36131c79faa29f9acac1ed90b329050bb892ad2f98368f8bdcaba838c12bc5f7",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "f02d71735a94da0a8cee436dc6fe8c83e2f81714eec6e7d4e0d6574858476942",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "67f54aac5810f0a6410ca102f20b4c7164da74ea02cb0792b005d9e6bafd44da",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "c702d7c39b9d4efb135680763137085d8cc4516956a2d4d7eec37dbc0c6347bd"
+      },
+      "actual_consumer_jar": null
+    },
+    {
+      "batch": "strategy-stop-contract-v1-21",
+      "success": false,
+      "tests": {
+        "tests": 206,
+        "failures": 0,
+        "errors": 1,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "8fce96c3562a2cbdc0bea7c3ed15c648b8e2b8042d702b8402f3f84485055637",
+      "log_sha256": "20d31e5f5f4aab4677d9af22b9ddf4457364e97892ee33a562bd745ba6662d9f",
+      "source_inputs_sha256": "14b065bdaf8c45ada5f21fc3fbc3e451fd92866631ffef2dbf60deea5a9082d4",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "7e35920e29867a3044451fe9b48d3044f69cd345c7f68ac33d9c4740b44eebe8",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "6c04e859c4f90e342be6eaa640112de896b67e4aaaf63e8cf8672f42eba11bff",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "abe37a5d488134c3c1a003561e9f15ac1762fccf93e2120b0c75fd6c438cfde5",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "da4205527386750df56afa7593d7d9f92e0d30caf326195d1a12da202a486155",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "dea83f9873046f6da17bafbc5f56db849b583424229e56e2ab0102086efab3db",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "771eb54299eae558c4edc92978af7930536668fe38db4462d812663956d551d7"
+      },
+      "actual_consumer_jar": null
+    }
+  ],
+  "findings": [
+    "修复测试为所有节点的正式声明/声明工厂，不放宽GraphPlan发布身份限制，不回退到匿名图摘要。"
+  ],
+  "limits": [
+    "限定候选不代替同候选完整Actor、全部职责审查和G1；不关闭总目标。",
+    "不同候选/测试范围不累计测试数，全部原始成功与失败均本地保留。"
+  ]
+}

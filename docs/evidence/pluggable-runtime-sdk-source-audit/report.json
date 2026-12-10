@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "SDK配置扩展后的完整源码AST",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "success": true,
+      "outputs": [
+        {
+          "output": "current-source-inventory.xml",
+          "exit_code": 0,
+          "sha256": "985b5b17ac924688c25be360228d121fbf0276892da8a202bd65c352d23c729d"
+        },
+        {
+          "output": "conformance-source-inventory.xml",
+          "exit_code": 0,
+          "sha256": "370c61a7433c91e251ee1bf03f7f0153a86907575bd9494a126ee3dafa0b9b54"
+        }
+      ],
+      "archive": "sdk-source-inventory-v1",
+      "report_sha256": "6609f8a93b91d5f935cf4070e1dbc09e4bfc75a79a409592cec0662c3b83f9d3"
+    }
+  ],
+  "limits": [
+    "仅验收限定范围；完整矩阵、性能、长稳、公开依赖及源码ZIP交付仍分别验收。"
+  ]
+}

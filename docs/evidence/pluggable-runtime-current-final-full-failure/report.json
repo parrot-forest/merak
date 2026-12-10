@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "scope": "019eff52双JDK完整核心各4723项，23失败、0错误；不通过",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "actor-current-final-full-17",
+      "path": "<local-workspace>/merak-archives/control-mailbox-20261208/actor-current-final-full-17/report.json",
+      "report_sha256": "be39f901d7a07b666a477e76125a624af7f4948267851389b6773a832d1a50cf",
+      "success": false,
+      "tests": {
+        "tests": 4723,
+        "failures": 23,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "8703653f3b505706c3443b68d7430c4576ae29be0f7caec42883c5fdea2d98db",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "8606aecd320957effca7a22607b3c85cf05af8c24a0d559fbf3666b2b28cda29",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "3cdf946c4ccb3c9cd0cd9aa71a7beb251f41d2ec2164dac8a15e60bd2cd532ac",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "26feca06627ec5d1f4954e4ce72640ae76abb05b43491b308576ab46b42f6de1",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "ffb0fa8e9f4446d60e4623240beb1c93edc1cb9866573dd54ea4adb07d8c8a27",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "564e99228bfad522c85921447366aa78edaa8566b285b3248121e8242c3dd821"
+      },
+      "details": {
+        "scope": "full-conformance"
+      }
+    },
+    {
+      "batch": "actor-current-final-full-21",
+      "path": "<local-workspace>/merak-archives/control-mailbox-20261208/actor-current-final-full-21/report.json",
+      "report_sha256": "62bb4b08fb32e2f52d4b7419cfeb4654aeed73aadd533d4a01fa3f966c2e9fb0",
+      "success": false,
+      "tests": {
+        "tests": 4723,
+        "failures": 23,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "ca99d561f74e31d11c5b6575156914786bea132bf4e753f2ba30a6748cab39d9",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "8606aecd320957effca7a22607b3c85cf05af8c24a0d559fbf3666b2b28cda29",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "43f68891528cd27030b99b287d1be1345edc2aadd267a0735de3f915ddc894f6",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "8b6d7a2cfe271e80f0062451fde2c6d2cc960df3cb7bee0ed12521277f578176",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "ffb0fa8e9f4446d60e4623240beb1c93edc1cb9866573dd54ea4adb07d8c8a27",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "b7f73f41028f5ecf6d40b6ed21e66de159f2d6e86d3b7a7ed8012a3c179ab564"
+      },
+      "details": {
+        "scope": "full-conformance"
+      }
+    }
+  ],
+  "findings": [
+    "23失败位于Agent合同/演进操作摘要与JDBC运行库/保留强杀子进程协议测试。JAVA_TOOL_OPTIONS诊断输出进入stdout破坏原协议；后续明确继承stderr，原摘要/边界/超时断言保持。",
+    "019eff52不含后续策略停止合同修复；全部XML完整性正常、source_changed=false，不能以其它调用方通过覆盖完整失败。"
+  ],
+  "limits": [
+    "限定来源和范围，不授予完整总目标、G1或性能资格。",
+    "全部原始成功和失败原件保留，测试数不跨候选相加。"
+  ]
+}

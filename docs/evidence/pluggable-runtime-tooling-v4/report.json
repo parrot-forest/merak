@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "现行工具154项完整回归及历史格式工具原件归档",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "success": true,
+      "tests": {
+        "tests": 154,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "archive": "current-tooling-v4",
+      "report_sha256": "f0bfd2cd99a122229cc50833fce568e0bda6f180fd8e473dc1eedc4d37a76cc1"
+    }
+  ],
+  "limits": [
+    "限定来源与范围；不是T18完整功能、性能、长稳或交付的退出证据。成功与失败原件均保持不变。"
+  ]
+}

@@ -19,12 +19,24 @@ public final class JsonActionProtocol {
     }
 
     public String prompt(ModelRequest request) throws Exception {
+        return prompt(request, true);
+    }
+
+    /**
+     * 控制是否在封装消息中包含固定系统指令。
+     * 只有已经通过模型原生system消息传递完整固定指令的调用方，才可传false。
+     */
+    public String prompt(ModelRequest request, boolean includeSystemMessages) throws Exception {
         var content = new LinkedHashMap<String, Object>();
         content.put("goal", request.goal());
         content.put("configuration", request.configuration().asMap());
         content.put(
                 "messages",
                 request.context().stream()
+                        .filter(
+                                message ->
+                                        includeSystemMessages
+                                                || message.source() != AgentMessage.Source.SYSTEM)
                         .map(
                                 m ->
                                         Map.of(

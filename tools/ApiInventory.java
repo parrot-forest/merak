@@ -28,6 +28,13 @@ public final class ApiInventory {
                             .toList()) {
                 Class<?> type = Class.forName(name, false, ApiInventory.class.getClassLoader());
                 if (!Modifier.isPublic(type.getModifiers())) continue;
+                var loaded =
+                        Path.of(type.getProtectionDomain().getCodeSource().getLocation().toURI())
+                                .toRealPath();
+                if (!loaded.equals(Path.of(arguments[0]).toRealPath())) {
+                    throw new IllegalStateException(
+                            "Public API class was loaded from another candidate: " + name);
+                }
                 Element entry = document.createElement("type");
                 entry.setAttribute("name", name);
                 entry.setAttribute(

@@ -45,7 +45,8 @@ class EvolutionFailureConsumerTest {
                                         unit,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 ignored ->
                                         context -> {
                                             calls.incrementAndGet();
@@ -88,7 +89,16 @@ class EvolutionFailureConsumerTest {
                                                                         "version",
                                                                         unit.version())))))));
         var request =
-                new GraphEvolutionRequest("public.plan", mode, 0, document, Values.empty())
+                new GraphEvolutionRequest(
+                                "public.plan",
+                                mode,
+                                0,
+                                document,
+                                Values.empty(),
+                                null,
+                                null,
+                                merak.api.GraphEvolutionRequest.FailurePolicy.FAIL_NODE,
+                                null)
                         .withFailurePolicy(GraphEvolutionRequest.FailurePolicy.RETURN_OUTCOME);
         var graph =
                 ActorAgentGraph.builder()

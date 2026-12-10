@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "scope": "全量回归中H2 LOB关闭断言的独立诊断，不表示失败已修复或当前全量通过。",
+  "verified_task_ids": [],
+  "original_failure": {
+    "test": "AgentGraphCrashTest.modelPlanAndResultSessionSurviveRealProcessDeath[4]",
+    "jdk": 17,
+    "class_tests": 46,
+    "class_errors": 1,
+    "failure_xml_sha256": "0ff29ac2a7696a7cfabf44f6f0dc4bed2c3d5505db0d6024e454aeb0d2644d5f",
+    "exception": "SQLException: GeneralError caused by AssertionError in LobStorageMap.doRemoveLob",
+    "fixture_files": {
+      "provider.mv.db": "6dcb3844f1863a0744268c6f749e76250bb086c5187cfa72cf3670b146c15440",
+      "child.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "provider.trace.db": "805a9c1c7fa1977306b541c22dd1ce356be2a2147ffc1fa01be5b4f205434ff1",
+      "boundary": "4fe90c88cefe4967b7f6664ae58b50d32bedf7dd880335f09c82a9da4c8d3fa1",
+      "run.mv.db": "25d380ccfe09ef1ed2c9bb17401d1329ab3e18e3b5373d696ba7de029a4bb8ae"
+    }
+  },
+  "independent_read_reproductions": [
+    {
+      "driver": "2.4.240",
+      "report_sha256": "e0ea6f1bdfa9afc99d798aff03f39b620761107b5051b5b23c443342905aad4a",
+      "exit_code": 1,
+      "log_sha256": "8c478145a2e82940302d0ff1401ac534cd7bb6c0c7e4970ab5d7ac7c43da37ee"
+    },
+    {
+      "driver": "2.5.252",
+      "report_sha256": "32a30c03520f282402f7a64ab906f174629ea90c9f3963af15948cfa715201e0",
+      "exit_code": 1,
+      "log_sha256": "02318a1cc85040e308798423611a07a477aba940cea2e45b80cf01380f080539"
+    }
+  ],
+  "new_database_crash_probe": {
+    "report_sha256": "7ab6a9400d8d0eb74cbcdb54010cf3bba03372e093c06abf07d112e4745b41cf",
+    "source_sha256": "e6fc1088a368a2298fc2bb680dd01664f86645ee9490413f52e29698c6612985",
+    "results": [
+      {
+        "version": "2.4.240",
+        "exit_code": 0,
+        "driver_sha256": "29b70e427cc1c40cdc376283adbb0cc62853073797bb5fe5761f81fe73d57ce0",
+        "log_sha256": "9e0af69e9c1c01717d6a76c2f0a42004e1a1047b93eca9fe7161752790d7ec79",
+        "failed_rounds": []
+      },
+      {
+        "version": "2.5.252",
+        "exit_code": 0,
+        "driver_sha256": "90b11dc413da82070ef15fc943282c1408e6ffd34fa68998335fea8603b5ff20",
+        "log_sha256": "9e0af69e9c1c01717d6a76c2f0a42004e1a1047b93eca9fe7161752790d7ec79",
+        "failed_rounds": []
+      }
+    ],
+    "interpretation": "两个版本各40轮新建纯JDBC强杀未触发错误，不能据此认定已消除原失败或新版本已修复。"
+  },
+  "upstream": {
+    "metadata_sha256": "4253299e9046501b3b8d109e0a2d301a13352ea1a30faf37615b5ff6ce76abdc",
+    "sources_240_sha256": "a853be74b3f6d63438c53d19e2c368f158ee622499422ba586d1f8bc17b843e2",
+    "sources_252_sha256": "ff3d277f962df614283d0a754949eea1e4685ed645f603a590f19c5dbbdb83b3",
+    "issues_search_sha256": "0f866326b72a9ea324b319dea64b4481fb7aeee5e3c08c890c9e42126321049f"
+  },
+  "conclusions": [
+    "保存失败数据库后，仅加载H2 JDBC Shell即可复现相同LOB关闭断言；该处失败可脱离Merak复现。",
+    "同一失败副本使用当前公开2.5.252读取仍触发断言；未证明升级能够解决新生成场景。",
+    "已保存首次失败数据库、原始XML和trace；原件未修补，数据库读取实验使用独立副本。"
+  ],
+  "limits": [
+    "触发LOB引用不一致的精确写入/后台清理交错尚未定位。",
+    "未修改数据库表类型、关闭assert、放宽用例或删除强杀场景；没有因80轮新建成功覆盖原失败。",
+    "未更改项目H2依赖版本；H2仍只是测试驱动，不进入Merak运行时制品。",
+    "当前完整回归最终结果另立报告；T18任务维持进行中。"
+  ],
+  "diagnosis_completed": true,
+  "failure_resolved": false,
+  "java21_read_reproductions": {
+    "report_sha256": "d76f12be8bbef998dc89f6dad9cb8bb710e4e41571381044fc8f3b37b74044e8",
+    "results": [
+      {
+        "jdk": 21,
+        "version": "240",
+        "exit_code": 1,
+        "same_lob_assertion": true,
+        "log_sha256": "4352b5b2e81a801ec9ed20759ac75f7a43643e85d7875c09fa749fa7bd9856b9"
+      },
+      {
+        "jdk": 21,
+        "version": "252",
+        "exit_code": 1,
+        "same_lob_assertion": true,
+        "log_sha256": "f05e15f2aac9d4f06348d7d1335c593e631a252789ee170659e2659d4b28b480"
+      }
+    ]
+  },
+  "summary_classification": "诊断已完成，但业务回归失败仍存在，因此页面按失败展示，不授予任何任务验收。"
+}

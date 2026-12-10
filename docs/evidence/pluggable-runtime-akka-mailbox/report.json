@@ -1,0 +1,57 @@
+{
+  "success": true,
+  "scope": "双JDK各38项；RuntimeConfiguration.mailboxCapacity接入Akka cell引用，满容量在业务执行前RejectedExecutionException，子单元和终止合同保持。",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "akka-mailbox-17",
+      "success": true,
+      "tests": {
+        "tests": 38,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "module_tests": {
+        "modules/runtime-conformance": {
+          "tests": 38,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "d984158711244daf729bcc26f041205a7b15acccea5854c7c60a9e5c225dd981",
+      "source_snapshot_sha256": "31d2f12fb162f09b454dad398019718d0e9e5e2274f49a400333accbb78dca59",
+      "source_inputs_sha256": "af6c82eacc633bc97a29b38b9b4fe6f2c4dd702546f0a3e8d4bc25ad4e3fabd2"
+    },
+    {
+      "batch": "akka-mailbox-21",
+      "success": true,
+      "tests": {
+        "tests": 38,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "module_tests": {
+        "modules/runtime-conformance": {
+          "tests": 38,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "6137261d09a194d0bcfaa3e3ec621d5c3e3e95336fb6544ce4a1e60dad7571b5",
+      "source_snapshot_sha256": "31d2f12fb162f09b454dad398019718d0e9e5e2274f49a400333accbb78dca59",
+      "source_inputs_sha256": "af6c82eacc633bc97a29b38b9b4fe6f2c4dd702546f0a3e8d4bc25ad4e3fabd2"
+    }
+  ],
+  "limits": [
+    "限定组件回归不关闭完整运行时任务；当前完整双JDK核心/适配器/消费者证据另见pluggable-runtime-current-final。",
+    "EXECUTOR、虚拟资源、多后端路由、统一ready队列和长期负载仍未实现/验收。"
+  ]
+}

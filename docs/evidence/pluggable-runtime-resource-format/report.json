@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "运行资源格式5、窗口和作用域新格式及原owner恢复的限定回归，不等于完整当前运行时验收。",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "resources-v3-17",
+      "success": true,
+      "tests": {
+        "tests": 653,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "c881f9944f2e96fb54773b87d56bbf0441174517c95981c5f740d5044b87ea2e",
+      "source_inputs_sha256": "2d8ebe734f2145ffba4c7ef2a8b109b7e68e31c9f5423660d73c0d4113d60342",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "5c3f68ed0673d81f5d9301fc083fb8c32ad7039ad81395ccaa276a96b0fea1ab",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "b6cd4667e211c7525f8cd709faca3990dbae4a112cce07b14a6dde782605441a",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "8fa7bc1a1726b4f515d645eae4f314aa54c3228d1be6401130a558d4d14e5b93",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "18c05cdb997dd0624487a3b053c1a146d431a9f739227cbf37c42c95b0883ea6",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "334f5365aac597200c95ebbd232f5dbe4526dbfd2f369f51861013978a725910",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "42e0e7bd8a26a70cbc4ddca51f04b80cd82179d7d122ec419beb9a4944e50894",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "f01be6a0ba87572b030baccc09e81fe3d23b03c5e2513478380b9ba15ce1d902"
+      }
+    },
+    {
+      "batch": "resources-v3-21",
+      "success": true,
+      "tests": {
+        "tests": 653,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "869c99b6159876f2752cc2d262dd3ffbffe95f0f4cf43204dc74121045244e4d",
+      "source_inputs_sha256": "2d8ebe734f2145ffba4c7ef2a8b109b7e68e31c9f5423660d73c0d4113d60342",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "11bbe67dc46edc52a591c20b7e97044f30907ae9b834fcbac2c93749aa866f7c",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "b6cd4667e211c7525f8cd709faca3990dbae4a112cce07b14a6dde782605441a",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "3f55dd6ad11c0016be49aeda2c02de98f5a9e1e241f68e9ce16b1bb9e9d6666e",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "dfc26d0f87c1b32ebaf360083863d26bf4ce7acd92f68f4075cf5eb334d16eb9",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "26c9c4dacb7feef623a697d95a7b066ac7b49a3f3e498ce81bed47aee055b8c2",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "42e0e7bd8a26a70cbc4ddca51f04b80cd82179d7d122ec419beb9a4944e50894",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "6bebc553a5f6ad1b15e221d757dbc7f0f28943d4e67ed9f39169b590b7f2b428"
+      }
+    }
+  ],
+  "earlier_failures": [
+    {
+      "batch": "resources-17",
+      "success": false,
+      "tests": {
+        "tests": 653,
+        "failures": 5,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "6aca8b34cc264a6421993e03614612bac91f0de67430b3d4b2e8027a421035d5",
+      "source_inputs_sha256": "73f7321332d1ccdf979065b990670ca3fed892a8ec28d253e0b5733613b623c3",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "51ed931717b08db4bfefbaa42185e95964c50bafd1380660e1428df3857f81dc",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "15aedb88cf588e39a9834457a07a5e7177fe46f54e4ed00fbfba31a355f2ddff",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ae0e848e2c5babdb188dfae687f2e8254ace1fa68eac01bc4b04955e26ba16f8",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "f93c9d595805556bc98be7af8c62c650e91a152e62b8b6b733a6c1bb5c2c3030",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "0e069f38e9f1df6d529d4296462a323fe1b540ffed011014666b33d520945706",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "ed67b1c2fd984e50c6f27fd5bcd74d09ce7205e73b013a69ec251b3a0932016b"
+      },
+      "reason": "首轮缺少演进账本状态标记并有旧版本期待；v2剩余旧资源自动重算成功期待，v3统一拒绝旧格式并保留当前格式恢复断言。"
+    },
+    {
+      "batch": "resources-21",
+      "success": false,
+      "tests": {
+        "tests": 653,
+        "failures": 5,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "1057016bfcff5d699ca192bae5b204aede702b74a5187a0e3eae628726a0010a",
+      "source_inputs_sha256": "73f7321332d1ccdf979065b990670ca3fed892a8ec28d253e0b5733613b623c3",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "bd3cc078925f9ae31c3b04bc44806a736876914b637f88dcc41df4e2cfe2578d",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "15aedb88cf588e39a9834457a07a5e7177fe46f54e4ed00fbfba31a355f2ddff",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ad58894fca441d53f53dbf8c396767b3f882bd7cd37072b92f46edb7e0524588",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "1dc789c331ea00b64737f4fcbfecdf44c2bb61c5dd5ec212bb8e176c554ca8eb",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "0e069f38e9f1df6d529d4296462a323fe1b540ffed011014666b33d520945706",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "fd3da15265ed346b876bb3c201546211b593a80def73a367ff7c37f2713f225e"
+      },
+      "reason": "首轮缺少演进账本状态标记并有旧版本期待；v2剩余旧资源自动重算成功期待，v3统一拒绝旧格式并保留当前格式恢复断言。"
+    },
+    {
+      "batch": "resources-v2-17",
+      "success": false,
+      "tests": {
+        "tests": 653,
+        "failures": 0,
+        "errors": 2,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "d4c5b069f70d6dce1c9ba75801cc2957741973528128b3752f8751c391ee5dec",
+      "source_inputs_sha256": "d4a82045cc38450a16c6b7f9053ac9603b982c2dff90b8a023fc6d5b7298e68d",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "ebbf5209337238712d1eaaddd49f60b58ea3b11ed41f97c89417e634f42383bb",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "0f0ad59195c556b46995c4784a3d6f20e4c124a98608a596ca6204530758d927",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "403f88f27ca991d9529b89ac1599167f7b703b91539f25ccc5943504f141ded1",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "0bed7f30a61d4d5f2c1d57b5dba85c827e73d6f1e80fe6bc3ab7100a9a9a0806",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "a2cad947626fccf5466c98c97fe918f40d8f07734bfa105cac650230f8b66e46",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "25859bd072f9a4e5b79d339a043a3e673c8060e9476bc67b628e61bd240b4873"
+      },
+      "reason": "首轮缺少演进账本状态标记并有旧版本期待；v2剩余旧资源自动重算成功期待，v3统一拒绝旧格式并保留当前格式恢复断言。"
+    },
+    {
+      "batch": "resources-v2-21",
+      "success": false,
+      "tests": {
+        "tests": 653,
+        "failures": 0,
+        "errors": 2,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "40049bf68380e07963dd94cccd063349c55f8b52f75709617078c8932269cfb7",
+      "source_inputs_sha256": "d4a82045cc38450a16c6b7f9053ac9603b982c2dff90b8a023fc6d5b7298e68d",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "fbe06bb30bd662b8a3c06b0aa498f669f3fe65db9d2cdd7f17454bbddb0ce8c1",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "0f0ad59195c556b46995c4784a3d6f20e4c124a98608a596ca6204530758d927",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "65d0a2cc80addfca4a69dfe3f8337a838df991efb0daa50b4f5a71b5bd33f49b",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "6cf5f4ddb556455b83bc7ebe928400cdaa8f76c6cbd84f4ccd60defdfcc14950",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "0a7dbf21f6968a3163b4762fcd6d0a3ae5a60992782ac906288370d3836e76ba",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "dd2050401ab75eea0a447cd127285aa3b199f9a1d29504a3c17db10cc2a61506"
+      },
+      "reason": "首轮缺少演进账本状态标记并有旧版本期待；v2剩余旧资源自动重算成功期待，v3统一拒绝旧格式并保留当前格式恢复断言。"
+    }
+  ],
+  "changes": [
+    "RunResources只读写格式5，始终保存recoveryRecords和reservedNodes，包含零值。",
+    "evolutionUsed必填，必须与消费账本存在性一致，已使用账本缺失时不能当作未使用恢复。",
+    "删除1至4版本转换、恢复时自动重算及legacy开关；声明计数必须与效果记录匹配。",
+    "旧格式在资源准入前拒绝；保留真实额度、迟到句柄代际、失败回滚、当前格式JDBC及SDK历史恢复断言。"
+  ],
+  "limits": [
+    "两个653项批次已覆盖前一轮窗口/作用域合同，不与529或39相加作为完成度。",
+    "新格式独立JAR消费者另行验证；完整冻结控制消息候选不包含本轮子格式清理。",
+    "owner、hold、Agent会话和停止恢复等剩余旧格式仍在清理；可靠容量尚未接入实际后端，不关闭T18任务。"
+  ]
+}

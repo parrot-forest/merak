@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "仅已关闭的36当前成本及6历史成本数据库APFS透明物理压缩；在决策JVM间隙串行操作，不改路径/逻辑字节/报告/日志/源码。",
+  "started_at": "2026-12-09T15:17:46.527722+00:00",
+  "driver_sha256": "e8292b85dd149b6438dfd7b5b6a9f16834f35d987e65bbaddcfffb013f8a2e70",
+  "paused_driver_pid": 37407,
+  "files": 42,
+  "bytes": 10938638336,
+  "blocks_reclaimed": 215984,
+  "free_bytes_before": 21121744896,
+  "pause_requested_at": "2026-12-09T15:17:46.531522+00:00",
+  "decision_report_before_pause_sha256": "349534d045e2715cc49a544b4840873c252093abadf16595aa11d0d35692b9bc",
+  "all_current_jvms_finished_at": "2026-12-09T15:18:36.637764+00:00",
+  "compression_started_at": "2026-12-09T15:18:42.693509+00:00",
+  "operations_sha256": "2fa89ba3f30b09e70dea8de6fcd2ca989fcae523bfac8dbece9e37f269e2a354",
+  "compression_finished_at": "2026-12-09T15:19:11.520127+00:00",
+  "decision_driver_resumed_at": "2026-12-09T15:19:11.520147+00:00",
+  "finished_at": "2026-12-09T15:19:11.520148+00:00",
+  "free_bytes_after": 21224767488,
+  "raw_report_sha256": "409be96d9b2a261749cee09a4e424020a2453d9c67647f478738a79cce903467"
+}

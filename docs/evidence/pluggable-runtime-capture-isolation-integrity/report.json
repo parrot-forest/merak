@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "测试隔离与真实原件保存",
+  "validations": [
+    {
+      "jdk": "17",
+      "tests": 11,
+      "success": true,
+      "log": "capture-tool-final-17.log",
+      "log_sha256": "5e54082240556a6b37e00eba220e178b14ba97213dd70aef2a9bf9a4f67dde2a"
+    },
+    {
+      "jdk": "21",
+      "tests": 11,
+      "success": true,
+      "log": "capture-tool-final-21.log",
+      "log_sha256": "513cf626d88cdb96b14fcef97620f886418a43dc67a946d0147db17aab19086d"
+    }
+  ],
+  "findings": [
+    "截断或非法统计XML先保存再判失败；不因解析异常丢失整批报告。跨suite和跨文件重复判错，同suite合法RepeatedTest同名仍接受。",
+    "首两轮探针夹具因macOS路径规范化和系统Java源文件启动限制失败，原capture-temporary-initial/final.log保留；改用实际javac编译与类启动，未缩减父子进程验证。"
+  ],
+  "limits": [
+    "限定候选不代替同候选完整Actor、全部职责审查和G1；不关闭总目标。",
+    "不同候选/测试范围不累计测试数，全部原始成功与失败均本地保留。"
+  ]
+}

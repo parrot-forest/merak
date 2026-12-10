@@ -32,7 +32,8 @@ public final class AgentGraphToolExample {
                         2,
                         3,
                         Set.of("example.use"),
-                        approval);
+                        approval,
+                        merak.agent.CancellationCapability.REQUEST_ONLY);
         var registry =
                 new ToolRegistry()
                         .register(
@@ -113,7 +114,11 @@ public final class AgentGraphToolExample {
                                                                     1,
                                                                     "nodes",
                                                                     List.of(first, second)))),
-                                            Values.empty());
+                                            Values.empty(),
+                                            null,
+                                            null,
+                                            merak.api.GraphEvolutionRequest.FailurePolicy.FAIL_NODE,
+                                            null);
                         action = new AgentAction.EvolveGraph(plan);
                     } else {
                         var feedback =
@@ -151,7 +156,9 @@ public final class AgentGraphToolExample {
                                 Set.of(reference),
                                 Set.of("example.use"),
                                 ConfigurationSchema.anyObject(),
-                                AgentLimits.defaults())
+                                AgentLimits.defaults(),
+                                merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                                java.util.Optional.empty())
                         .withGraphPolicy(AgentGraphPolicy.of(policy, Map.of(reference, reference)));
         try (var engine =
                 MerakEngine.createAndStart(

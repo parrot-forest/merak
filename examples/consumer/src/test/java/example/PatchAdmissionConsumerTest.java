@@ -83,7 +83,8 @@ class PatchAdmissionConsumerTest {
                                         LEAF,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 config -> {
                                     int value = config.require("value", Integer.class);
                                     if (value == 42) targetFactories.incrementAndGet();
@@ -144,7 +145,9 @@ class PatchAdmissionConsumerTest {
                                                                                                         3)
                                                                                         : Duration
                                                                                                 .ofSeconds(
-                                                                                                        15)))
+                                                                                                        15),
+                                                                                null,
+                                                                                false))
                                                                 .thenApply(
                                                                         hold ->
                                                                                 TaskOutcome
@@ -248,7 +251,7 @@ class PatchAdmissionConsumerTest {
                                         == GraphEvolutionRequest.FailurePolicy.RETURN_OUTCOME;
                 assertEquals(outcome, result.isSucceed(), () -> String.valueOf(result.cause()));
                 if (outcome) {
-                    assertEquals(11, result.getInteger("old").get());
+                    assertEquals(11, result.result().get("old", Integer.class).get());
                     assertEquals(
                             Optional.of(reason),
                             GraphEvolutionResult.from(result.outputs().get("planner"))
@@ -282,7 +285,7 @@ class PatchAdmissionConsumerTest {
                                         && engine.runningTaskCount() == 0
                                         && engine.runningCompilationCount() == 0
                                         && engine.resourceStatistics().admittedNodes() == 0
-                                        && engine.resourceStatistics().reservedNodeActors() == 0);
+                                        && engine.resourceStatistics().reservedNodeCells() == 0);
                 var usage = handle.graphEvolutionUsage().orElseThrow();
                 assertTrue(usage.sealed());
                 assertEquals(ending.equals("cas") ? 1 : 0, usage.appliedOperations());

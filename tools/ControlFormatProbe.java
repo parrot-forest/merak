@@ -12,7 +12,7 @@ class ControlFormatProbe {
                                 config -> {
                                     throw new AssertionError("factory");
                                 });
-        var binding = tasks.resolve("noop", "1", Values.of("n", 7));
+        var binding = tasks.bind(new merak.graph.TaskReference("noop", "1"), Values.of("n", 7));
         var graph =
                 ActorAgentGraph.builder()
                         .node("sink", List.of("right", "left"), binding)

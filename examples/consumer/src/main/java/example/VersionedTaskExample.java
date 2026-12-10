@@ -25,7 +25,8 @@ public final class VersionedTaskExample {
                         new TaskReference("double", "2"),
                         schema,
                         TaskDescriptor.Effect.PURE,
-                        TaskDescriptor.Recovery.REPLAY_SAFE);
+                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                        merak.graph.TaskDescriptor.StopContract.NONE);
         var registry =
                 new TaskRegistry()
                         .registerVersion(
@@ -40,7 +41,7 @@ public final class VersionedTaskExample {
                 new JsonGraphParser(registry.snapshot())
                         .parse(
                                 """
-                {"nodes":[{"id":"answer","tasks":[{"type":"double","version":"2","config":{"value":21}}]}]}
+                {"schemaVersion":1,"nodes":[{"id":"answer","tasks":[{"type":"double","version":"2","config":{"value":21}}]}]}
                 """);
         try (var engine = MerakEngine.createAndStart()) {
             var handle = engine.submit(MerakJob.of("versioned", graph));

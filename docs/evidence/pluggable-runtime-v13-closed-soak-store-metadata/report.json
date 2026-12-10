@@ -1,0 +1,65 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "Read-only counts on independent APFS clones of closed synthetic qualification stores; no original store opened through JDBC, no payload query, no source or runtime change.",
+  "created_at": "2026-12-09T22:33:21.014559+00:00",
+  "helper_sha256": "6c09f61609c3d47433e0ce3cd6241572d7f13b2b77468f598c530b8498021ae7",
+  "h2_sha256": "29b70e427cc1c40cdc376283adbb0cc62853073797bb5fe5761f81fe73d57ce0",
+  "stages": [
+    {
+      "id": "akka",
+      "success": true,
+      "original_sha256": "938b641e49eaba46ef47fd0d2a21980152748d60f33559094368f6054c746116",
+      "clone_sha256": "938b641e49eaba46ef47fd0d2a21980152748d60f33559094368f6054c746116",
+      "original_unchanged": true,
+      "clone_read_only_unchanged": true,
+      "independent_inode": true,
+      "logical_database_bytes": 3479539712,
+      "retired_pairs": 1772,
+      "counts": {
+        "success": true,
+        "schema_version": 2,
+        "table_counts": {
+          "merak_run": 0,
+          "merak_outbox": 0,
+          "merak_received": 0,
+          "merak_lifecycle": 3544
+        },
+        "purged_tombstones": 3544
+      },
+      "capture_report_sha256": "cb3883f64a847417339f4ea53094eef60922b1f2b7bb5049613cd44d736a8016",
+      "query_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "executor",
+      "success": true,
+      "original_sha256": "bc523140fe2436452d48e2fa231c024ddce1be67cfbc6e67c5a3da0d220f03d8",
+      "clone_sha256": "bc523140fe2436452d48e2fa231c024ddce1be67cfbc6e67c5a3da0d220f03d8",
+      "original_unchanged": true,
+      "clone_read_only_unchanged": true,
+      "independent_inode": true,
+      "logical_database_bytes": 3615465472,
+      "retired_pairs": 1843,
+      "counts": {
+        "success": true,
+        "schema_version": 2,
+        "table_counts": {
+          "merak_run": 0,
+          "merak_outbox": 0,
+          "merak_received": 0,
+          "merak_lifecycle": 3686
+        },
+        "purged_tombstones": 3686
+      },
+      "capture_report_sha256": "1d937267703e640d4a42ae55357cd386651fab09274185796a3fccafc55e3fda",
+      "query_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "finished_at": "2026-12-09T22:33:43.150304+00:00",
+  "limits": [
+    "File length is allocated store history, not active payload size; these exact terminal clones have zero active rows/outbox/receipts and intentional PURGED tombstones.",
+    "No SHUTDOWN COMPACT or original-database mutation; physical reuse/reclamation is host storage maintenance, not a claimed automatic constant disk bound."
+  ],
+  "raw_report_sha256": "c7f1018078dd89c0fcf45b234a58a569f5d4e6eea167a8ee158a632e0016fa3e"
+}

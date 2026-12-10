@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "scope": "纠正T18-04等待后置T18-23的验收交叉：按正式计划分别验收模块结构/消费者初验和最终独立重建，任务依赖、退出条件与全部交付要求保持。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "runtime-acceptance-order-scope-v1/report.json",
+      "sha256": "41790279977bc7d14d4129c7e4d5af59c1cc1d32c7a401e087f013b5d6b5bfbd",
+      "success": true
+    }
+  ],
+  "failed_attempts": [],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

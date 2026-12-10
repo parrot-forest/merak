@@ -1,5 +1,9 @@
 # 运行时结构演进实施记录
 
+> 历史说明：本页只记录相应旧候选、日期和批次；旧类型、构造器、命令及当时未完成状态均不属于2.0现行用法。当前接入见[运行时指南](PLUGGABLE-RUNTIME-GUIDE.md)，当前资格见[最终验收](RUNTIME-FINAL-ACCEPTANCE.md)。
+
+> 本文为T13历史实施记录；其中的旧签名、兼容及当前字样只属于记录时点。T18已取消旧API和格式兼容；现行合同见UNIFIED-RUNTIME-API.md，当前状态见TASKS.md。
+
 当前验收：双JDK各4494/同build覆盖率/1509方法、默认宿主各330及C03至C22
 需求审计完成；当前fa85fe57制品正式成本和10000/2000后另计时3600.081秒长稳
 通过C23。C24当前源码ZIP独立构建及两组各330、中文文档、精确扫描及交付审计
@@ -2243,7 +2247,7 @@ host-versions真实JAR消费者39项全部通过。QueuedPatchExample仅用公�
 
 ## Agent图动作协议起步
 
-EvolveGraph四模式数据采用动作版本2，旧五动作保持1。公开严格schema与codec
+本节记录历史起步阶段；T18当前已统一全部Agent动作到正式格式3，不再保留当时的动作版本1/2。公开严格schema与codec
 绑定mode/document或patch、operationId/预期修订/命名参数；模型不能伪造holdId或
 注入scope/工厂/执行器字段。Values往返保留配置数值类型，日志视图只含模式/键/hash。
 GraphEvolutionPolicy.capabilities导出冻结的允许任务/图、配置schema/效果/恢复/停止

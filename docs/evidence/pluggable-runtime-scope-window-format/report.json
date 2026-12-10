@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "Agent上下文窗口与作用域档案的单格式清理及限定持久恢复回归。",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "subformat-v2-17",
+      "success": true,
+      "tests": {
+        "tests": 529,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "aac6914cc9995bbd710e9cd8e6f4f7d4e666d247c3778a0a1b00fa3fbe0de52d",
+      "source_inputs_sha256": "5b51bd605411a1ab5a5c8e9be3c39f59bee837d0d92cbd1100ab5e76da4b878a",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "57be5d9a35161118d2eb4b60a5091dd77356bd1f7ef37963eea9ed36f39becec",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "90bdf59b39126d1f2598577c3cc7abc0406e927681944b755c1ee550eca367af",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "8fc497262a7674a9d33bda131ff930242ba29eaca056df978a3f38ff07db02bd",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "1d5d142d4a9bbf4c48e2e062e10cf89c47e2c042e615ea8f33ee91b80141dc77",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "80dd37cd95e9590b6d2d6c6ef50c3ef938afb903d21cc37d6d8c93ce24c14d55",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "368edab5e229ca86519ca771d7d5bcca95c978badbda66419a87ee60d11de9ad",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "824d6bb661e392b9da552410632c818f284fe72057f1eb87124960ac84454c6a"
+      }
+    },
+    {
+      "batch": "subformat-v2-21",
+      "success": true,
+      "tests": {
+        "tests": 529,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "e056f502c71b16af2107b02fa918a5153125184e9dd2a193f30264f3ba92fa03",
+      "source_inputs_sha256": "c91ed2e66232e15a2ae72f50aee16082f7f7f17bee2141c7e2d22c1188665d96",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "609b9688bb4f1f2eec01a0f527eff7028c902296a8fe29b6ffdab49137dc64c1",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "9e5b00e2591351e7f308643bb48071cbe226a157c65f4c420a6080c9891b1475",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "c9bf2b69a52c7fed6dc03f1cc6db5e693328aec437294503896c030c0c06da33",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "25d7a5d1d16a4692a3bceae2ea5daa1214fd7e0c51cb1f41dc97c0a634b20723",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "2dd94b8d9b3b4f2bef0f208e5c3afbd22dd237b11a0213cf8983d9730517f864",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "fb70d3938c7c1c104abf3c7993db9c2121b2f7dc7dc57353a9087c3d7c9467cb",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "0f8bb448d2180a8a63cb84ea78161712780b65a346198e1262932b63b467b0f5"
+      }
+    }
+  ],
+  "changes": [
+    "AgentWindow只接受格式2，目标字段必须随上下文保存，调用方不能填补缺失goal。",
+    "ScopeHistory始终写格式2及显式controls列表，空列表合法，旧格式1和缺字段直接拒绝。",
+    "删除legacyControls、legacyControl、legacy、legacyChild及承载调用，不根据历史或模板重建缺失的控制声明和子档案。",
+    "保留声明损坏、SYSTEM伪造及工厂零新增判据；旧迁移用例改为拒绝旧格式，保留新格式JDBC恢复。"
+  ],
+  "initial_failure_report_sha256": "e06773b3029b1a27547e1f2d944d7bbdcd58d191f65f68e9f17a052453519b85",
+  "limits": [
+    "529项包含owner307项和窗口、作用域、资源、公开持久集成等专项，未执行全部当前核心。",
+    "100分钟完整回归属于较早冻结的控制消息候选，不含本次子格式清理，不作为当前源码全量资格。",
+    "其它多版本格式及真实后端容量接线仍待完成，不关闭T18任务。"
+  ]
+}

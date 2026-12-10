@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "正式策略生命周期收敛限定候选",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "strategy-lifecycle-v5-17",
+      "success": true,
+      "tests": {
+        "tests": 123,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "12ad1a2bd52e3c0a20f8030dc388fa2ca93d8896522457f0a5d6b5ac62ca749b",
+      "source_inputs_sha256": "bb9c399d4dba57992dc2820dc82751a0427ae78af6340a8f47076e148e1473d7",
+      "log_sha256": "3f9e7c9b492e48cde9aca638d1789761794a09a2526409e9e5174fbc0429cdc2",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "7ae638e12b9096d0f4446aa0078e6cac575c5f7321e521dd15081160f9aba677",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "bf0d2952ebd85496ba6c5a35aafe65eee7c1940ba60b17428833363277dbfdc2",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "324474213a55163a8eb27b3ccba5f177eb336f41c34eb6d42cad2df0d66bbd70",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "7ff3ca5f584533de8d5ccc5426ab7bdbc71228af3c9ee7da1467e299e0726b32",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "a39b946fe42c453d8a419ccd0bbf336db820ca86520ce38fc0fd87f78036d1f7",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "d8090d3fdcf95f2609466582ef6e0e20ea3a23c1297159f22ff9635159f4a686",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "2e13a8e9a24c94aee66873f1a07bf885c2f05eac6c15243bf41e72cca5dba9f1"
+      }
+    },
+    {
+      "batch": "strategy-lifecycle-v5-21",
+      "success": true,
+      "tests": {
+        "tests": 123,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "531b2789dbc8248d3912a56274dc13d56911ebd2db290aacf58cde9070d44b40",
+      "source_inputs_sha256": "bb9c399d4dba57992dc2820dc82751a0427ae78af6340a8f47076e148e1473d7",
+      "log_sha256": "856d93b21db3d5bd9ecda6b80825ff52b303377f848976c613526aafd8f48bf9",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "33892af3e24125e689b926d8bcd594327f298346fbda37749ae3bebc314479fe",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "bf0d2952ebd85496ba6c5a35aafe65eee7c1940ba60b17428833363277dbfdc2",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "510871fa46310df82c4c03b411201b6ee4f8b6552ec7b0a4a3580df50b622208",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "4ddd0952c5f5c3878b72710cf42feeb3fb818fb2fc205de29f46cc68d2949ad7",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "943b37d2380ff83dd62aa109720832b2d42abd29f262ffbd8a078d7862be105c",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "c85a049491cd85fb49f728ca5dab870751bc9bd03106bdf9ea4de459a4cdb12f",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "2f2b5dd4eee2a4d6e32232347f30f06f561ba44c453c6097e596be2a706ef190"
+      }
+    }
+  ],
+  "findings": [
+    "正式MerakStrategyTask/Start/End承载原真实管理能力；TaskMetadata和所有宿主/测试迁移到唯一类型。",
+    "TaskLifecycle共用实例占用、验证、输入、pre/body/post、输出及suppressed处理，异步续接跨等待持有同一占用。",
+    "删除旧类/同义方法的断言及类加载器隔离、工厂、取消与竞争相邻通过。"
+  ],
+  "limits": [
+    "不是C08/G1验收，正式节点分支/Join清理及最终同候选全部回归另批。",
+    "不同候选测试数不累加；全部失败原件保留。"
+  ]
+}

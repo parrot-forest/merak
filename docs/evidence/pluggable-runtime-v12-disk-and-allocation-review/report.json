@@ -1,0 +1,81 @@
+{
+  "success": false,
+  "diagnostic_collection_incomplete": true,
+  "scope": "八类诊断遭真实磁盘耗尽，最终报告未生成；四路径24JVM分配独立完成，不能据此裁定运行时资格。",
+  "verified_task_ids": [],
+  "created_at": "2026-12-09T08:50:19.534834+00:00",
+  "diagnostic_failure_report_sha256": "a116a617815c966e3eed6f1f3f6153aba514b90efcfda259d60d118bc0dec3a2",
+  "diagnostic_capture_log_sha256": "13af6b4b8a5129e0f7096fbd8b01c86f8e8febe41bd3cd099abf30cfc44b57e7",
+  "diagnostic_maven_log_sha256": "64552e1eb675f7fc44dfdaec962d5a3c8a6f5a9d55d19ddf9044ded61b1b015a",
+  "allocation_report_sha256": "2c301e2d9e21d2f1ba1d7d7cf2135d1f01c408c185f360dc316abdbfee5f7f27",
+  "allocation_summaries": {
+    "initial": {
+      "allocated_bytes": {
+        "before": [
+          114370400,
+          114370400,
+          114370400
+        ],
+        "after": [
+          129439768,
+          128859504,
+          128990952
+        ]
+      },
+      "allocation_ratio_after_before": 1.1278351041877968
+    },
+    "repeat": {
+      "allocated_bytes": {
+        "before": [
+          125340304,
+          125527312,
+          125488720
+        ],
+        "after": [
+          76000,
+          76000,
+          76000
+        ]
+      },
+      "allocation_ratio_after_before": 0.0006056321237478555
+    },
+    "encode": {
+      "allocated_bytes": {
+        "before": [
+          217054336,
+          225257384,
+          226740880
+        ],
+        "after": [
+          98531504,
+          93866408,
+          101400696
+        ]
+      },
+      "allocation_ratio_after_before": 0.4374174211310205
+    },
+    "decode": {
+      "allocated_bytes": {
+        "before": [
+          472684696,
+          463078296,
+          472684696
+        ],
+        "after": [
+          476977480,
+          476820256,
+          476889688
+        ]
+      },
+      "allocation_ratio_after_before": 1.0088959766110135
+    }
+  },
+  "cleanup_report_sha256": "1cf3d5c8fabd3b25357db2f193610c0ba17f73559dfcb8f2801993491e96f62d",
+  "followup": "正式v12代码未改；在隔离v2中将每容器Footprint对象改为内联三项计数，原资源/深度/格式规则保持，待双JDK及新四路径对照。",
+  "limits": [
+    "559项诊断没有完整最终报告，不能宣布通过或累加其测试数。",
+    "旧来源对照因前序报告缺失而未执行；不是旧来源通过或失败。",
+    "重复制品硬链接去重保留全部原路径与确切字节；原时间与权限记录在操作日志。"
+  ],
+  "raw_review_sha256": "833da00d7831c9dc80d97e228fc5b37419500e4912fed2702b6de1ae54ad5a77"
+}

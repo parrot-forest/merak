@@ -1,0 +1,57 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "created_at": "2026-12-10T00:00:50.167944+00:00",
+  "scope": "只允许4个明确Markdown入口的说明文字迁移；当前3份变化的全部代码块与完整矩阵冻结相同。Java/测试/POM/JSON/未批准来源仍严格拒绝，源码/制品原资格不变。",
+  "stages": [
+    {
+      "id": "test_package_runtime_release.py",
+      "tests": 10,
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "f747a2942eed7b79a10c6c936d0588ca1d5f9c43609fc7f928e02774671f7544"
+    },
+    {
+      "id": "test_delivery_checkpoint.py",
+      "tests": 5,
+      "exit_code": 0,
+      "success": true,
+      "log_sha256": "698d24299c31a4461901812fb3f51f2087e293199f689aa57b0e83b9acd2f18f"
+    }
+  ],
+  "tests": 15,
+  "approved_markdown_inputs": [
+    "README.md",
+    "adapters/README.md",
+    "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+    "examples/novelist/README.md"
+  ],
+  "actual_prose_changes": [
+    {
+      "path": "README.md",
+      "original_sha256": "21d1b7cad03e901928b859ff923a3aa957b664d0011dab055418ca89eb262f27",
+      "final_sha256": "8a9a19a651aaba7e99e2c7c32d145bfcff652111edc2d14d06b78c1d29ccb6bc",
+      "code_blocks_sha256": "879bf2b83daeb0e2742d03bdc83d42c69cdb3031dc4e4bf6f1e748e9fecc2b90"
+    },
+    {
+      "path": "adapters/README.md",
+      "original_sha256": "511a943b5ef6ada2bc12d6cd160232783e5f3789cecdb5f2d59d6eb4812a7df1",
+      "final_sha256": "045ce90debdf947988c8387b3459923a200ad73194ab88a2aa627cbc73ce89db",
+      "code_blocks_sha256": "c1d577114fcdf86f1c1125e6bcf20d7220d9403c8141794a67facf39aa42eae0"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "original_sha256": "29104a2a74e2504e8d783118c84ef458b31f69c9534fa4bd5fc2691b78216e01",
+      "final_sha256": "e3de89912e61bd67616a3f78549fc2b15fe35ccfa56b56992d6176069ff5d75e",
+      "code_blocks_sha256": "1a740ac6fdb7550aa42d9b7401d47ee0393ca9a8fbc900b382d3443751ba4e1f"
+    }
+  ],
+  "source_files": {
+    "tools/package_release.py": "2f80458273ed1981d4cf0b9cd33af6f7587e7e50677ffe815d16aebee9ca8edc",
+    "tools/test_package_runtime_release.py": "b412be463d9cb0da5d4c9ac43c23afe700c8f481fdea100cca3da92d31af6aa2",
+    "tools/finalize_delivery.py": "47048bb584491c0ade76dbb8250ed1a9dbced052dd0fa4b3ed7e1f8d16f73d0b",
+    "tools/test_delivery_checkpoint.py": "cf9f76bd4ffa7a40a68acd7b237885ca628e168260def7a719a17441dc9257c2"
+  },
+  "raw_report_sha256": "e7789a7490dec45c911cf97d68a3fdb01ede1c9c644748ba66d8f1ea9f64a3e1"
+}

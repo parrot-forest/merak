@@ -1,0 +1,56 @@
+{
+  "success": true,
+  "scope": "新POM候选11库实际JAR仍为438公开类型，API与源码AST逐字节等于既有正式清单；15个通用工具在Java17、全部17个非词法工具在Java21真实编译，两个专用负载工具明确要求21。初次错误地全部按release17编译的失败保留；不授予性能或完整矩阵资格。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "api-public-inventory-v5/report.json",
+      "sha256": "943289b95ab63ff786e833359d4ae795eea1cdf59d0bca7a92f90d699ef1b5e3",
+      "success": true,
+      "artifacts": {
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "d7137fd8e1905be91f85d2014a94be48342bb640eb3c416546cf2ab4f8ef233c",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "247886c10b22c2398863abe4ded3158af724ddae4fe3d3f4fcd16180503ca62e",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "d5f4205fde5fafad257485cabcd1021790ca59fc5502982d2b402f613f1d8d45",
+        "merak-agentscope-2.0.0-SNAPSHOT.jar": "f8166c647b1602a2b5513262f510828885f8c8d9bb18041adaef9173fb5de22e",
+        "merak-external-api-2.0.0-SNAPSHOT.jar": "45d42f4c27febe99944db0ee9f7b985b257b2b91a0a919c82426e33b07a6ea7a",
+        "merak-external-executor-2.0.0-SNAPSHOT.jar": "994beef8f70c35060ae7d2f23c28058ec234890e719c95c9128626bc1d115380",
+        "merak-external-virtual-2.0.0-SNAPSHOT.jar": "a0d08a2aff067571f0a9624955695f04c449a8d148f3accd73e4aab201497e35",
+        "merak-langchain4j-2.0.0-SNAPSHOT.jar": "9a36cbb5f2fda4599b55c1da4df9b5de03708597bb0b05ff6109bfe662b77f59",
+        "merak-model-api-2.0.0-SNAPSHOT.jar": "f077fbcef0d50275a4f30956c52327a568ddfb8a130e046796e299c1c48f8562",
+        "merak-spring-ai-2.0.0-SNAPSHOT.jar": "2d010e6a6ab3a64d40d1d289a099d1e227cc6429d5775ac0843a42139e94c31b"
+      }
+    },
+    {
+      "batch": "jpms-tools-compilation-v2/report.json",
+      "sha256": "17147ae5ae63f87cace4286057fcde3a7239d5598e93f352a16116f4cfe62622",
+      "success": true
+    },
+    {
+      "batch": "current-tooling-jpms-v2/report.json",
+      "sha256": "48dc9a647ef53c2ed47a6efa537de731a63dd534154a08f5b99263b3b2628f6c",
+      "success": true,
+      "tests": {
+        "tests": 186,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "batch": "tool-summary-cleanup-v1/report.json",
+      "sha256": "92a550a3857dbe70995d854919b17571f4192007988d86c1a7f072d5c76d344d",
+      "success": true
+    }
+  ],
+  "failed_attempts": [
+    {
+      "batch": "jpms-tools-compilation-v1/report.json",
+      "sha256": "fe0954b2454fc18e1e6fd7f181d6545b6fa8ac78d1dfe8354e0280930581ea7b",
+      "success": false
+    }
+  ],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

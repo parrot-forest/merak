@@ -1,0 +1,37 @@
+{
+  "success": true,
+  "scope": "17个实际Maven模块依赖树，默认111/宿主118个生产依赖公开POM与JAR校验值一致，全scope126项有POM或父POM许可声明",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "current-dependency-trees-v1/report.json",
+      "success": true,
+      "sha256": "c7eb0c21fb65ebbc1b2a59953baa6fd710bc51ec15b1c270d4c10ce865594103"
+    },
+    {
+      "batch": "current-dependency-trees-host-v1/report.json",
+      "success": true,
+      "sha256": "ec66b1383f4ca93a8a4b165738a83d515c0dcae18fcf568338f2cceb408649a8"
+    },
+    {
+      "batch": "current-public-origin-v2.json",
+      "success": true,
+      "sha256": "b2151d5a79240053643810f1bc1427434a3d52eb44923969d09cef4ebfddf87c"
+    },
+    {
+      "batch": "current-public-host-origin-v2.json",
+      "success": true,
+      "sha256": "4e0c638c5c55814fa9534dae4f0b0ea5ef5742388a18d248d51792e78b08f7b6"
+    },
+    {
+      "batch": "current-license-inventory-v1.json",
+      "success": true,
+      "sha256": "001b4087c953b1f650281d1dfd86400f998b30abe147bc71a4ca8ad800e2d0af"
+    }
+  ],
+  "limits": [
+    "不冒充空公共缓存源码重建，也不声称重新进行了漏洞扫描。",
+    "首次树根被误计为公共依赖的404及宿主仅解析POM未下载6个JAR的失败均保留；只从Central补取缺失对象并核摘要。",
+    "最终双JDK空缓存、全部交付制品及独立消费者仍待。"
+  ]
+}

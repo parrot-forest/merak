@@ -41,7 +41,8 @@ class DurableRuntimeConsumerTest {
                                         leaf,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 new FinalizingTaskFactory() {
                                     @Override
                                     public Task apply(Values configuration) {
@@ -115,13 +116,18 @@ class DurableRuntimeConsumerTest {
                                                         1,
                                                         "nodes",
                                                         List.of(node.asMap())))),
-                                Values.empty());
+                                Values.empty(),
+                                null,
+                                null,
+                                merak.api.GraphEvolutionRequest.FailurePolicy.FAIL_NODE,
+                                null);
         tasks.registerVersion(
                 new TaskDescriptor(
                         planner,
                         ConfigurationSchema.anyObject(),
                         TaskDescriptor.Effect.PURE,
-                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                        merak.graph.TaskDescriptor.StopContract.NONE),
                 ignored ->
                         context -> {
                             plans.incrementAndGet();
@@ -151,9 +157,10 @@ class DurableRuntimeConsumerTest {
         try (var store = new JdbcRunStore(data)) {
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle =
                         engine.submitDurable(job).toCompletableFuture().get(7, TimeUnit.SECONDS);
                 id = handle.id();
@@ -163,9 +170,10 @@ class DurableRuntimeConsumerTest {
             for (int turn = 0; turn < 2; turn++)
                 try (var engine =
                         MerakEngine.createAndStart(
-                                config,
-                                new ExtensionRegistry(),
-                                DurabilityOptions.using(store, graphs))) {
+                                config.toBuilder()
+                                        .extensions(new ExtensionRegistry())
+                                        .durability(DurabilityOptions.using(store, graphs))
+                                        .build())) {
                     var handle = engine.resume(id).toCompletableFuture().get(7, TimeUnit.SECONDS);
                     var wait = waiting(handle);
                     assertEquals(original.waitId(), wait.waitId());
@@ -281,7 +289,8 @@ class DurableRuntimeConsumerTest {
                         new TaskReference("reserve", "1"),
                         ConfigurationSchema.anyObject(),
                         TaskDescriptor.Effect.PURE,
-                        TaskDescriptor.Recovery.REPLAY_SAFE);
+                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                        merak.graph.TaskDescriptor.StopContract.NONE);
         var task =
                 new TaskRegistry()
                         .registerVersion(
@@ -326,9 +335,11 @@ class DurableRuntimeConsumerTest {
                                 MerakConfigurator.builder()
                                         .workerThreads(1)
                                         .queueCapacity(32)
-                                        .build(),
-                                new ExtensionRegistry(),
-                                DurabilityOptions.using(store, graphs))) {
+                                        .build()
+                                        .toBuilder()
+                                        .extensions(new ExtensionRegistry())
+                                        .durability(DurabilityOptions.using(store, graphs))
+                                        .build())) {
             var handle =
                     engine.submitDurable(
                                     MerakJob.of("settlement", graph)
@@ -376,7 +387,8 @@ class DurableRuntimeConsumerTest {
                         new TaskReference("reserve", "1"),
                         ConfigurationSchema.anyObject(),
                         TaskDescriptor.Effect.PURE,
-                        TaskDescriptor.Recovery.REPLAY_SAFE);
+                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                        merak.graph.TaskDescriptor.StopContract.NONE);
         var task =
                 new TaskRegistry()
                         .registerVersion(
@@ -412,14 +424,15 @@ class DurableRuntimeConsumerTest {
         try (var store = new JdbcRunStore(data)) {
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle =
                         engine.submitDurable(MerakJob.of("terminal", graph))
                                 .toCompletableFuture()
                                 .get(7, TimeUnit.SECONDS);
-                assertEquals(42, handle.await().getInteger("answer").get());
+                assertEquals(42, handle.await().result().get("answer", Integer.class).get());
                 id = handle.id();
                 acknowledgeAll(store, id);
                 var before = store.load(id).orElseThrow();
@@ -445,9 +458,10 @@ class DurableRuntimeConsumerTest {
             }
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, new GraphRegistry()))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, new GraphRegistry()))
+                                    .build())) {
                 assertEquals(
                         new TaskStateSnapshot(2, Values.of("spent", 5L)),
                         engine.terminalTaskState(id, 1)
@@ -487,9 +501,10 @@ class DurableRuntimeConsumerTest {
             assertEquals(1, calls.get());
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, compacted))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, compacted))
+                                    .build())) {
                 var error =
                         assertThrows(
                                 ExecutionException.class,
@@ -528,7 +543,8 @@ class DurableRuntimeConsumerTest {
                         new TaskReference("approval", "1"),
                         ConfigurationSchema.anyObject(),
                         TaskDescriptor.Effect.PURE,
-                        TaskDescriptor.Recovery.REPLAY_SAFE);
+                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                        merak.graph.TaskDescriptor.StopContract.NONE);
         var task =
                 new TaskRegistry()
                         .registerVersion(
@@ -559,9 +575,11 @@ class DurableRuntimeConsumerTest {
                                 MerakConfigurator.builder()
                                         .workerThreads(1)
                                         .queueCapacity(32)
-                                        .build(),
-                                new ExtensionRegistry(),
-                                DurabilityOptions.using(store, graphs))) {
+                                        .build()
+                                        .toBuilder()
+                                        .extensions(new ExtensionRegistry())
+                                        .durability(DurabilityOptions.using(store, graphs))
+                                        .build())) {
             var old =
                     engine.submitDurable(MerakJob.of("approval", graph))
                             .toCompletableFuture()
@@ -613,7 +631,8 @@ class DurableRuntimeConsumerTest {
                         new TaskReference("approval", "1"),
                         ConfigurationSchema.anyObject(),
                         TaskDescriptor.Effect.PURE,
-                        TaskDescriptor.Recovery.REPLAY_SAFE);
+                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                        merak.graph.TaskDescriptor.StopContract.NONE);
         var task =
                 new TaskRegistry()
                         .registerVersion(
@@ -644,9 +663,10 @@ class DurableRuntimeConsumerTest {
         try (var store = new JdbcRunStore(data)) {
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle =
                         engine.submitDurable(
                                         MerakJob.of("approval", graph)
@@ -662,9 +682,10 @@ class DurableRuntimeConsumerTest {
             var beforeMissingGraph = store.load(id).orElseThrow();
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, new GraphRegistry()))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, new GraphRegistry()))
+                                    .build())) {
                 var error =
                         assertThrows(
                                 ExecutionException.class,
@@ -680,9 +701,10 @@ class DurableRuntimeConsumerTest {
             }
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle = engine.resume(id).toCompletableFuture().get(7, TimeUnit.SECONDS);
                 var wait = waiting(handle);
                 assertEquals(saved.waitId(), wait.waitId());
@@ -746,7 +768,8 @@ class DurableRuntimeConsumerTest {
                         reserve,
                         ConfigurationSchema.anyObject(),
                         TaskDescriptor.Effect.PURE,
-                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                        merak.graph.TaskDescriptor.StopContract.NONE),
                 ignored ->
                         (AsyncTask)
                                 context ->
@@ -772,7 +795,8 @@ class DurableRuntimeConsumerTest {
                         settle,
                         ConfigurationSchema.anyObject(),
                         TaskDescriptor.Effect.PURE,
-                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                        merak.graph.TaskDescriptor.StopContract.NONE),
                 ignored ->
                         (AsyncTask)
                                 context ->
@@ -819,9 +843,10 @@ class DurableRuntimeConsumerTest {
         try (var store = new JdbcRunStore(data)) {
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle =
                         engine.submitDurable(
                                         MerakJob.of("session", graph)
@@ -834,9 +859,10 @@ class DurableRuntimeConsumerTest {
             }
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle = engine.resume(id).toCompletableFuture().get(7, TimeUnit.SECONDS);
                 assertEquals(1, handle.taskStateSnapshots().get("session.v1").revision());
                 var wait = waiting(handle);
@@ -846,7 +872,7 @@ class DurableRuntimeConsumerTest {
                                 .toCompletableFuture()
                                 .get(7, TimeUnit.SECONDS)
                                 .status());
-                assertEquals(5L, handle.await().getLong("tokens").get());
+                assertEquals(5L, handle.await().result().get("tokens", Long.class).get());
                 assertEquals(2, handle.taskStateSnapshots().get("session.v1").revision());
             }
         }

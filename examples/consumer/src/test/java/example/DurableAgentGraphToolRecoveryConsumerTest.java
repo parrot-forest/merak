@@ -93,7 +93,11 @@ class DurableAgentGraphToolRecoveryConsumerTest {
                                         1,
                                         "nodes",
                                         nodes.stream().map(Values::asMap).toList()))),
-                Values.empty());
+                Values.empty(),
+                null,
+                null,
+                merak.api.GraphEvolutionRequest.FailurePolicy.FAIL_NODE,
+                null);
     }
 
     private static Stream<Arguments> pendingTools() {
@@ -185,7 +189,8 @@ class DurableAgentGraphToolRecoveryConsumerTest {
                         2,
                         3,
                         Set.of("read"),
-                        false);
+                        false,
+                        merak.agent.CancellationCapability.REQUEST_ONLY);
         var registry = new ToolRegistry().register(descriptor, client);
         ReconcilingModelClient model =
                 new ReconcilingModelClient() {
@@ -236,7 +241,9 @@ class DurableAgentGraphToolRecoveryConsumerTest {
                                 Set.of(TOOL),
                                 Set.of("read"),
                                 ConfigurationSchema.anyObject(),
-                                AgentLimits.defaults())
+                                AgentLimits.defaults(),
+                                merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                                java.util.Optional.empty())
                         .withGraphPolicy(AgentGraphPolicy.of(policy, Map.of(EXPOSED, TOOL)));
         var graphs = new GraphRegistry();
         var graph =
@@ -256,9 +263,10 @@ class DurableAgentGraphToolRecoveryConsumerTest {
             GraphEvolutionUsage evolution;
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle =
                         await(
                                 engine.submitDurable(
@@ -275,9 +283,10 @@ class DurableAgentGraphToolRecoveryConsumerTest {
             WaitSnapshot savedWait = null;
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle = await(engine.resume(id));
                 if (status == AgentOperationResolution.Status.UNKNOWN) {
                     var result = await(handle.completion());
@@ -303,9 +312,10 @@ class DurableAgentGraphToolRecoveryConsumerTest {
             if (savedWait != null)
                 try (var engine =
                         MerakEngine.createAndStart(
-                                config,
-                                new ExtensionRegistry(),
-                                DurabilityOptions.using(store, graphs))) {
+                                config.toBuilder()
+                                        .extensions(new ExtensionRegistry())
+                                        .durability(DurabilityOptions.using(store, graphs))
+                                        .build())) {
                     var handle = await(engine.resume(id));
                     var wait = waiting(handle);
                     assertEquals(savedWait.waitId(), wait.waitId());
@@ -362,7 +372,8 @@ class DurableAgentGraphToolRecoveryConsumerTest {
                         2,
                         3,
                         Set.of("read"),
-                        false);
+                        false,
+                        merak.agent.CancellationCapability.REQUEST_ONLY);
         var registry =
                 new ToolRegistry()
                         .register(
@@ -424,7 +435,9 @@ class DurableAgentGraphToolRecoveryConsumerTest {
                                 Set.of(TOOL),
                                 Set.of("read"),
                                 ConfigurationSchema.anyObject(),
-                                AgentLimits.defaults())
+                                AgentLimits.defaults(),
+                                merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                                java.util.Optional.empty())
                         .withGraphPolicy(AgentGraphPolicy.of(policy, Map.of(EXPOSED, TOOL)));
         var graphs = new GraphRegistry();
         var graph =
@@ -446,9 +459,10 @@ class DurableAgentGraphToolRecoveryConsumerTest {
             GraphEvolutionUsage evolution;
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle =
                         await(
                                 engine.submitDurable(
@@ -467,9 +481,10 @@ class DurableAgentGraphToolRecoveryConsumerTest {
             for (int turn = 0; turn < 2; turn++)
                 try (var engine =
                         MerakEngine.createAndStart(
-                                config,
-                                new ExtensionRegistry(),
-                                DurabilityOptions.using(store, graphs))) {
+                                config.toBuilder()
+                                        .extensions(new ExtensionRegistry())
+                                        .durability(DurabilityOptions.using(store, graphs))
+                                        .build())) {
                     var handle = await(engine.resume(id));
                     var wait = waiting(handle);
                     assertEquals(original.waitId(), wait.waitId());

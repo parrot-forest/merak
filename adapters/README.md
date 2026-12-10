@@ -1,11 +1,11 @@
 # 外部调用与模型框架适配
 
-本目录提供原 MerakEngine 的可选模块，核心仍要求 Java 17，Actor 调度器不变。
+本目录提供MerakEngine的可选模块，核心要求Java17。AKKA/EXECUTOR协调后端与平台/原生异步/受限虚拟执行域独立选择，适配器复用共享内核。
 任务只依赖接口，宿主注入具体客户端和执行器。没有第二套图或 Agent 运行时。
 
 ## 模块与选择
 
-坐标前缀均为 `io.github.actoragentgraph`，版本为 `1.0.0-SNAPSHOT`。
+坐标前缀均为 `io.github.actoragentgraph`，版本为 `2.0.0-SNAPSHOT`。
 
 | artifactId | Java | 用途 | 生产依赖边界 |
 |---|---|---|---|
@@ -13,7 +13,7 @@
 | merak-external-executor | 17 | 受限平台线程、BlockingClient | external-api |
 | merak-external-virtual | 21 | 每调用一个虚拟线程，共用相同准入合同 | external-executor |
 | merak-model-api | 17 | 模型网关、映射、模型/工具/普通任务桥接 | 核心、external-api |
-| merak-spring-ai | 17 | Spring AI 1.1.2 ChatModel | model-api、Spring AI |
+| merak-spring-ai | 17 | Spring AI 1.1.8 ChatModel | model-api、Spring AI |
 | merak-langchain4j | 17 | LangChain4j 1.1.0 ChatModel | model-api、LangChain4j |
 | merak-agentscope | 17 | AgentScope Java 1.0.0 Model | model-api、AgentScope |
 
@@ -32,7 +32,7 @@ mvn -s .mvn/settings.xml -f adapters/pom.xml clean install
 mvn -s .mvn/settings.xml -f adapters/consumer/pom.xml clean verify
 ```
 
-宿主应导入已测依赖管理，统一 Jackson 2.21.7 和 SLF4J API 2.0.16。
+宿主应导入已测依赖管理，并依据实际默认/宿主解析闭包选择Jackson与SLF4J组合；具体版本和来源见根目录DEPENDENCIES.md。
 首次集成测试曾发现框架传递 Jackson 版本与核心不一致导致方法缺失，不能只加框架 JAR。
 以下示例只选 Spring 模块和平台实现；其它框架替换相应 artifactId 即可。
 当前未发布到远端 Maven 仓库，先在本地安装或发布到自己的制品仓库。
@@ -43,7 +43,7 @@ mvn -s .mvn/settings.xml -f adapters/consumer/pom.xml clean verify
     <dependency>
       <groupId>io.github.actoragentgraph</groupId>
       <artifactId>merak-adapters</artifactId>
-      <version>1.0.0-SNAPSHOT</version>
+      <version>2.0.0-SNAPSHOT</version>
       <type>pom</type><scope>import</scope>
     </dependency>
   </dependencies>
@@ -52,7 +52,7 @@ mvn -s .mvn/settings.xml -f adapters/consumer/pom.xml clean verify
   <dependency>
     <groupId>io.github.actoragentgraph</groupId>
     <artifactId>merak-spring-ai</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>2.0.0-SNAPSHOT</version>
   </dependency>
   <dependency>
     <groupId>io.github.actoragentgraph</groupId>
@@ -133,7 +133,8 @@ ModelClient modelClient = new GatewayModelClient(gateway,
 
 var definition = new AgentDefinition(new TaskReference("application.model", "1"),
     modelClient, Values.empty(), "application rules", tools,
-    allowedTools, permissions, ConfigurationSchema.anyObject(), AgentLimits.defaults());
+    allowedTools, permissions, ConfigurationSchema.anyObject(), AgentLimits.defaults(),
+    ToolAuthorizationPolicy.declaredScopes(), Optional.empty());
 var handle = engine.submit(AgentJobs.job("query", definition, AgentInput.goal("question")));
 ```
 

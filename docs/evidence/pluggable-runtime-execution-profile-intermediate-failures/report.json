@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "scope": "执行配置扩大过程原始失败保留",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "execution-profiles-v2-virtual-21",
+      "report_sha256": "0e3b7a135978164f1d906d5b7656aadc514ac24ff08cd0073cd7d669b2c6cac4",
+      "success": false,
+      "tests": {
+        "tests": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_backend": null,
+      "source_changed": false,
+      "source_inputs_sha256": "bbeafc81d30064760c0c4538fa6e3114612af7b1107a1b1d6064dc44e35fb487",
+      "artifacts": {}
+    },
+    {
+      "archive": "execution-profiles-v3-core-17",
+      "report_sha256": "74303e5731ddf76641db49f7485d1491c0820b86c20e9d24b21345739005e51d",
+      "success": false,
+      "tests": {
+        "tests": 151,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_backend": "EXECUTOR",
+      "source_changed": false,
+      "source_inputs_sha256": "5647cb923011f7bea03de0d68d9fb2a93ba32062f17dc73f7c08ec971d783c34",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "bd6fc39a1a2844f57db0a6dc927727e2325554773e6bd3d0895506a93d0f2ffb",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "b008b9284e80da7cf30f0296c3099fc3decfb2f7a43f4e6e112c57df37700038",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "496a6f517fa29ee306e7483d49d4dd95f0325ac515a3081f9f48fe8381a94ba9",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      }
+    },
+    {
+      "archive": "execution-profiles-v4-core-17",
+      "report_sha256": "4de1c03539a5e4f46c26de890d4dbd9fc285d1c1ff77d67295cc7f02c1f5fe0b",
+      "success": false,
+      "tests": {
+        "tests": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_backend": "EXECUTOR",
+      "source_changed": false,
+      "source_inputs_sha256": "96e3bc721acd7ce4a9af7a9fc472d1351d97861696434f2acda0b065e51525bf",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "bd6fc39a1a2844f57db0a6dc927727e2325554773e6bd3d0895506a93d0f2ffb",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "4bf9450e81ee7f1be20690201e477d513d0f5da8f2a82590da043d08ba7c6672",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "f4dfee08d5c9350e7c6fbb1ab52c33734d68c98c017f9587f30d4083e01a2ffe",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      }
+    }
+  ],
+  "findings": [
+    "v2在正式编译阶段发现恢复静态校验遗漏configuration参数，零测试；显式传入唯一宿主配置后修复。",
+    "v3各151项中1个策略固定hash断言仍引用旧合同，策略白名单已改变身份，迁移预期后复验。",
+    "v4新增白名单测试夹具误把Task工厂写成Supplier<Task>，编译失败零测试；按真实TaskRegistry签名修正，不改变生产接口。"
+  ],
+  "limits": [
+    "限定候选及列出的用例，不授予完整T18任务验收。",
+    "测试后端选择器只改变已经迁入中立夹具的测试，其余机制专属配置独立解释。",
+    "原始失败、成功、源码ZIP及制品保持在本地归档，摘要不替代原件。"
+  ]
+}

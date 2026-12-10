@@ -1,0 +1,2079 @@
+{
+  "schema_version": 1,
+  "meaning": "工具审查分类；不是实现完成或发布清单。历史专用工具只有在替代与文档迁移后才移出，不能靠删除工具缩小验收。",
+  "items": [
+    {
+      "path": "tools/AlternatingRuntimeReview.java",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "b736c542fd67064f27030ae743dfea0393c9c18765988a3092b39fb35f23f311"
+    },
+    {
+      "path": "tools/ApiInventory.java",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "登记实际制品 API，包括继承、Lombok 生成和编译器桥接方法。",
+      "reviewed_sha256": "570828e9bcbcd06867952dc39e53a832ba40fa46a9ae730698819066593db1ce",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/CompilationCosts.java",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "单线程纯定义/协调状态测量，不包含Actor、业务执行、网络或持久存储。",
+      "reviewed_sha256": "f6ca5157487d762f711a0cf8e3083247ad38a8a4239c0bd69bb81d5c132bd0dd",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/ConcurrencyBaseline.java",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "Java21独立并发负载与分配原计数；有界运行时对照和轻量线程参考区别记录。",
+      "reviewed_sha256": "653514d33051847f224eb6696a3f10424c329cc48c700a80cc4a8961eabc2e2e",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。",
+      "minimum_jdk": 21
+    },
+    {
+      "path": "tools/ContextBaseline.java",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "固定上下文工作量的局部分配测量；不作为图吞吐或生产容量结论。",
+      "reviewed_sha256": "9783b11fd7a8e322364e7f813091beafa226dbf9b6f495c9e98fb8ada0ef8025",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/ControlFairnessBaseline.java",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "持续热点控制邮箱、低频邮箱、停止和迟到通知的真实后端公平性测量。",
+      "reviewed_sha256": "921aa97f4debae5900f0f58f035b50710d6319c73b8abb6127168dc7657ddd04",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/ControlFormatProbe.java",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "对指定classpath的真实JAR计算固定发布夹具，不调用业务工厂。",
+      "reviewed_sha256": "e43acb761bc4b7c87fa163ade13679ed6f20b18ab7e3d0c4aa888ec2e40dda47",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/DiagnosticBaseline.java",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "在相同已构建候选上比较实际日志关闭/开启的端到端成本，原始延迟保留。",
+      "reviewed_sha256": "53f516061c357fa1c203b6ae017d2ffe65d6554c719ba02ba7d10c5be9ae195b",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/EvolutionQualification.java",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "四模式/七patch/领取撤回、生成Agent和持久恢复；成本、长稳及独立诊断沿用15秒期限。",
+      "reviewed_sha256": "46f74f52bdcbc9729d3a8db138c07b060ebde23a7256d8b323abca1953cd92a7",
+      "review_scope": "真实45分钟失败显示采集器自持类型化统计DTO污染metadata门槛；只保存普通JSON统计数据，258次真实采样的70/71 metadata不增长。业务/期限/频率/门槛和运行时JAR不变，完整成本与双小时另批重跑。"
+    },
+    {
+      "path": "tools/FactoryBaseline.java",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "测量正式实例注册表的元数据与任务构造成本，并固定实际候选。",
+      "reviewed_sha256": "b3cde5d0e5e4b9c1d48346d26c71831e931c8ece012173a7df38b3905cf07dd2",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/JavaLexicalFingerprint.java",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "排版校验：使用JDK词法器对原始token文本逐项计算摘要，不忽略字符串内部空白。",
+      "reviewed_sha256": "ccb2b3746d4a4118c072e0591acc15889ec64cbd40883094fdcf9f7003f467a2",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/LoadReview.java",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "e23a90a5e0a090624b3b91c7f2e4c7dbc34f85267e34bec4f925ebe6e31f76ea"
+    },
+    {
+      "path": "tools/LoggingBudgetProbe.java",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "使用真实SLF4J后端，检验并行节点共享的日志预算及payload隔离。",
+      "reviewed_sha256": "c3a3cac4ff75e916e2955d389a9d94bca8026a19671e9ba32c6b47bf1f123e0a",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/NovelistPerformanceBaseline.java",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "同一固定模型动作序列比较首次创作与修订；不把夹具输出当真实模型质量或速度。",
+      "reviewed_sha256": "107f8de6a1e2d05c30019c401040d7957c8b56fe81c3a5e5686810ac61efb548",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/NovelistWebQualification.java",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "唯一业务/真实页面的本机模型夹具，宿主环境选择后端/执行域；不调用付费模型。",
+      "reviewed_sha256": "64f051cf1e6d6c0c2567d5bfc05b1ec1582ec69ce55d20a176e957a349fd3823",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/OverloadRecoveryBaseline.java",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "突发准入、同时完成、取消和排空后的正常服务恢复；不能把容量拒绝算作成功吞吐。",
+      "reviewed_sha256": "b4cfe1553c65214423049729e1d4681f465e4e55045193755dbc8f064e40c9fc",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/PerformanceBaseline.java",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "8d917517ff436babedfd17cf889801a3f6b0ba5f6d8738ea0885dfe488f5da9b"
+    },
+    {
+      "path": "tools/QualificationRuntime.java",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "正式测量唯一宿主装配，实际后端/执行域/资源和项目JAR身份；机制专属平台例外显式声明。",
+      "reviewed_sha256": "5a4490b8e906596499a5a3b967b0fcc1af7e950f212e8e9290c14a3b8b38e4d6",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/RuntimeQualification.java",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "完整普通图/Agent/等待恢复成本与双批决策；真实结果/资源/线程关闭及原延迟。",
+      "reviewed_sha256": "ede190760e47118fda0d0e145da0f4af325582f35b901bf2bce0486f1643605d",
+      "review_scope": "C28终态读取迁移、实际JAR编译或中立来源输入绑定已审查；完整场景仍由正式原件验收。"
+    },
+    {
+      "path": "tools/SourceInventory.java",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "用 JDK 语法树登记源码结构；不把静态调用观察当作实际执行轨迹。",
+      "reviewed_sha256": "26fc6b6f5b9e5bdddb2f2cdf436d8502c01206007e1499b29e36418bcba71ad3",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/TaskScaleBaseline.java",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "Java21真实活动等待容量阶梯、内存水位停止、取消与排空；不将排队误记为全部执行。 当前容量控制预算合同v1已明确；原4096拒绝保留，新规模对照另批采集并由审计拒绝遗漏/任意超配。",
+      "reviewed_sha256": "91d508b60662a708ae722205f01867246693bf13327b095d19b34bdcd200559d",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。",
+      "minimum_jdk": 21
+    },
+    {
+      "path": "tools/TopologyCosts.java",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "b45d4ef3e9e6d908234d2fcdb4e78534db0d46adc17397a0ee888bd0658d8a38"
+    },
+    {
+      "path": "tools/TopologyRuntimeCosts.java",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "7f5073b35049e7c4db6d0d89fe20e37f8376c47dc01dc81ba4a024533420586b"
+    },
+    {
+      "path": "tools/audit_adapter_dependencies.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "Verify resolved production dependencies against exact public Maven Central objects.",
+      "reviewed_sha256": "05c7a821975c78084f98f2e855116c3f0a8334fcb06fd3af06730eab5ddec8ce",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/audit_dependencies.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "Audit resolved Maven coordinates against OSV and retain raw license/advisory evidence.",
+      "reviewed_sha256": "119dcb930ab46801d3cc6d6b58ba618fe9bbd57b2726c75a3922f811a14f58e5",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/audit_evolution_acceptance.py",
+      "reviewed_sha256": "545cf8c9ceb0abb4f80706e351e62ea1c4bcef4a0bf690ae32da826c0892072e",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "545cf8c9ceb0abb4f80706e351e62ea1c4bcef4a0bf690ae32da826c0892072e",
+      "replacement": "tools/runtime_experiment.py"
+    },
+    {
+      "path": "tools/audit_evolution_costs.py",
+      "reviewed_sha256": "9eb92916d6eab0ef9d756b861109c382a9e1790b8b8ecf22ac0ce93d6dc6b02a",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "9eb92916d6eab0ef9d756b861109c382a9e1790b8b8ecf22ac0ce93d6dc6b02a",
+      "replacement": "tools/runtime_experiment.py"
+    },
+    {
+      "path": "tools/audit_evolution_delivery.py",
+      "reviewed_sha256": "7ce70cb391389dd863946702c36fbad0c7714bcd0d999e3fb72b6ad743630061",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "7ce70cb391389dd863946702c36fbad0c7714bcd0d999e3fb72b6ad743630061",
+      "replacement": "tools/package_release.py"
+    },
+    {
+      "path": "tools/audit_evolution_performance.py",
+      "reviewed_sha256": "467c4ec66c447fc82a726331653e9779d8c5f5007a63daebf71f163f05399151",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "467c4ec66c447fc82a726331653e9779d8c5f5007a63daebf71f163f05399151",
+      "replacement": "tools/runtime_experiment.py"
+    },
+    {
+      "path": "tools/audit_evolution_qualification.py",
+      "reviewed_sha256": "9a6767b8673a8d21c9aa421e478224772930e4eb7d23200ef8db5a7a90757ab1",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "9a6767b8673a8d21c9aa421e478224772930e4eb7d23200ef8db5a7a90757ab1",
+      "replacement": "tools/audit_runtime_qualification.py"
+    },
+    {
+      "path": "tools/audit_final_evolution_regression.py",
+      "reviewed_sha256": "e030ffa36007602fd678640ac8f5bd81d693df488d91cf1f78eb070f3ea7aa0c",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "e030ffa36007602fd678640ac8f5bd81d693df488d91cf1f78eb070f3ea7aa0c",
+      "replacement": "tools/qualify_runtime_matrix.py"
+    },
+    {
+      "path": "tools/audit_historical_checkpoints.py",
+      "reviewed_sha256": "51b881a70b12cd10f9f722ee4819d4495d930ef26b05561c20a72feb79421a09",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "51b881a70b12cd10f9f722ee4819d4495d930ef26b05561c20a72feb79421a09",
+      "replacement": "tools/runtime_experiment.py"
+    },
+    {
+      "path": "tools/audit_inventory.py",
+      "reviewed_sha256": "24394e98b12d3f7f0cb309536a4f494a63736fa1d4ed93d59213342ac3e01466",
+      "status": "现行正式入口",
+      "required_action": "Reconcile source AST, current public-JAR inventory and preserved migration records.",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/audit_load_samples.py",
+      "reviewed_sha256": "3b4c4e5deb38400e778f3ff8dc329759de5db9015e2c6e0f43d59fc622ecede2",
+      "status": "现行正式入口",
+      "required_action": "逐行校验压力测试原始 CSV 与报告分位数/计数，并固定所有原始文件摘要。",
+      "owner_tasks": [
+        "T18-03",
+        "T18-21",
+        "T18-22",
+        "T18-23"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/audit_ordinary_costs.py",
+      "reviewed_sha256": "1fe326c522f5e5710721626474d572608d51fc2471179f71c3b784ca42eba863",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "1fe326c522f5e5710721626474d572608d51fc2471179f71c3b784ca42eba863",
+      "replacement": "tools/runtime_experiment.py"
+    },
+    {
+      "path": "tools/audit_public_build.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "Bind clean public-cache dependency resolution to audited exact coordinates, bytes and licenses.",
+      "reviewed_sha256": "ec7cd3f86b77536933c24951c47dbcb0a2228fd2081e9cd8289d3a4fa876b6aa",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/audit_runtime_cleanup.py",
+      "reviewed_sha256": "d6a96fa100ea357befa8b6e232d1115abade19b378c4d9cde05ae15484e458f0",
+      "status": "现行正式入口",
+      "required_action": "核对统一运行时删除清单；扫描结果不替代功能、职责与恢复验收。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/audit_runtime_costs.py",
+      "reviewed_sha256": "d9105c6972d7f5c6b326c00df7b7a3fbaf4fb15b8792797665fdb23684160d9c",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "d9105c6972d7f5c6b326c00df7b7a3fbaf4fb15b8792797665fdb23684160d9c",
+      "replacement": "tools/runtime_experiment.py"
+    },
+    {
+      "path": "tools/audit_runtime_load_boundaries.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "核验突发恢复与控制公平性的全部独立JVM、原样本、容量账本及最终排空。",
+      "reviewed_sha256": "057c138ca7fe74aaf30cc578307d55e1c4f50e85e78a9bac551d2c4d6473ea31",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/audit_runtime_measurements.py",
+      "reviewed_sha256": "2cbe6db6b24a6787907e38d5ccf63f51edd645be5bb49625277723530e483602",
+      "status": "现行正式入口",
+      "required_action": "普通及动态图各三独立JVM，重算完整原始分位数、CPU/分配及资源合同；与完整矩阵绑定。",
+      "owner_tasks": [
+        "T18-03",
+        "T18-21",
+        "T18-22",
+        "T18-23"
+      ],
+      "review_scope": "职责及当前来源审查；全部证据时间门禁共用RFC3339整数UTC纳秒解析，拒绝无时区/非法日期，保持Java原时刻精度；不改Java采集器、候选或资格门槛。"
+    },
+    {
+      "path": "tools/audit_runtime_qualification.py",
+      "reviewed_sha256": "1e0acca22b4b6633a68f816600c9850742aea1d7a242dee850ca84d3763554da",
+      "status": "现行正式入口",
+      "required_action": "逐操作核四模式/持久轮换/取消、直方图及资源排空，正式3600秒/10000/2000不接受冒烟替代。",
+      "owner_tasks": [
+        "T18-03",
+        "T18-20",
+        "T18-21",
+        "T18-22",
+        "T18-23"
+      ],
+      "review_scope": "职责及当前来源审查；全部证据时间门禁共用RFC3339整数UTC纳秒解析，拒绝无时区/非法日期，保持Java原时刻精度；不改Java采集器、候选或资格门槛。"
+    },
+    {
+      "path": "tools/audit_tool_migration.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "只裁定职责清单、来源摘要和退休入口是否一致，不把来源刷新作为运行时功能验收。",
+      "reviewed_sha256": "8bbab60f970d43033d9b0505d5a2e3ecab7745fb08d859635376b5ff369eba75",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/audit_topology_cost_binding.py",
+      "reviewed_sha256": "6db49961d7d8193d827b6d99ab89d07f3d1fcacdb236071319e732ffdd958218",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "6db49961d7d8193d827b6d99ab89d07f3d1fcacdb236071319e732ffdd958218",
+      "replacement": "tools/runtime_experiment.py"
+    },
+    {
+      "path": "tools/build_analysis_inventory.py",
+      "reviewed_sha256": "dc79fc2f7f6f8cbb751d16ef46b452956be27de4026bf1ba209d9b40e312ee5b",
+      "status": "现行正式入口",
+      "required_action": "对账源码AST、实际制品反射及原能力/来源映射；旧来源的身份记录不作兼容执行入口。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/build_benchmark_candidate.py",
+      "reviewed_sha256": "a05f6e4da88b1b4c0d60bf2ba957d02825ddfbd603b551355a6bc78c5efc5b56",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "a05f6e4da88b1b4c0d60bf2ba957d02825ddfbd603b551355a6bc78c5efc5b56",
+      "replacement": "tools/runtime_experiment.py"
+    },
+    {
+      "path": "tools/capture_alternating_review.py",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "a9b1836fec44633cc87fb16b8960169365407cae913d6291aed4f6d00d850f69"
+    },
+    {
+      "path": "tools/capture_application_performance.py",
+      "reviewed_sha256": "3aa9c2e210e819176ce3b21ff8e679b72bcdefc4c4eac27f33d6d99af21cad35",
+      "status": "现行正式入口",
+      "required_action": "固定完整项目JAR和本地模型夹具，串行采集三JVM应用对照；不直接授予性能资格。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/capture_baseline.py",
+      "reviewed_sha256": "371dbe023ede2c813dc57de7cb7ee50784be4124f75fc19afd13e02a1dba9683",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "371dbe023ede2c813dc57de7cb7ee50784be4124f75fc19afd13e02a1dba9683",
+      "replacement": "tools/qualify_runtime_matrix.py"
+    },
+    {
+      "path": "tools/capture_dependency_trees.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "从正式多模块实际Maven解析结果采集每模块依赖树，保留全scope与宿主版本原件。",
+      "reviewed_sha256": "3ad0a5d5939ec6e0f03e78f15edfcf4c657b82cbd717ba2ebc22199a2e836794",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/capture_existing_coverage.py",
+      "reviewed_sha256": "1bf4308c037b8b676725f06dad004615dcade902d24f94a60af6f8d92b3e570f",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "1bf4308c037b8b676725f06dad004615dcade902d24f94a60af6f8d92b3e570f",
+      "replacement": "tools/qualify_runtime_matrix.py"
+    },
+    {
+      "path": "tools/capture_historical_checkpoints.py",
+      "reviewed_sha256": "26c948dc1be74bf3635a0576e94cee4d2043d63d98f2bcd394a3ed39450dd0dc",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "26c948dc1be74bf3635a0576e94cee4d2043d63d98f2bcd394a3ed39450dd0dc",
+      "replacement": "tools/runtime_experiment.py"
+    },
+    {
+      "path": "tools/capture_load_performance.py",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "62a9fd124e4b5b10cae47f98d7b2acb3a1dbea6816df9b02f872c285ff097232"
+    },
+    {
+      "path": "tools/capture_load_review.py",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "486b2aad43fce5f6a999420131cd6f6261e26a52a35ece89087ef630cacbe67c"
+    },
+    {
+      "path": "tools/capture_performance.py",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "8d3ee288f93d4107d7707e5220dbc1c5d1f53e9da1cd570749214bd1c4d2a046"
+    },
+    {
+      "path": "tools/capture_qualification.py",
+      "reviewed_sha256": "e4664db26130a699d2198486b995882ac91be6e8d390bd376f50dec0d74aa6b9",
+      "status": "现行正式入口",
+      "required_action": "绑定完整矩阵实际JAR、依赖及原工具，保持原15秒期限；正式成本、诊断、长稳各自单列。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/capture_runtime_load.py",
+      "reviewed_sha256": "3bf1006c404b77917943d4b81d994dd444cd72d8c5f587e5245aa9ebbdbb193e",
+      "status": "现行正式入口",
+      "required_action": "同候选六配置并发/容量/突发与协调公平性，保存生成器/迟到/拒绝/停止及全部原样本。",
+      "owner_tasks": [
+        "T18-03",
+        "T18-21",
+        "T18-22",
+        "T18-23"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/capture_task_scale.py",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "0ceddd133f99897f0e9a2e7f0da328843b57f09ef89ea8eebf14e0949120d70e"
+    },
+    {
+      "path": "tools/capture_tests.py",
+      "reviewed_sha256": "c98fe39b6164580752accbdd8a65de403964f8769799802115f8d7efc7ac7244",
+      "status": "现行正式入口",
+      "required_action": "冻结全部生产/测试/POM/执行文档输入，采集原XML/覆盖率/真实JAR及配置，不以计数推导共同能力。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "review_scope": "C28终态读取迁移、实际JAR编译或中立来源输入绑定已审查；完整场景仍由正式原件验收。"
+    },
+    {
+      "path": "tools/capture_tool_tests.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "Preserve a local tooling unittest run, including failed raw output and source digests.",
+      "reviewed_sha256": "84f34a0ff53d841b5ad8205c67fb3ada7f8a5c4033c90460518d8bb25d1ea9cb",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/check_analysis.py",
+      "reviewed_sha256": "327478a2b5bd6d0a84a8f1837fc6054925830a9f9bb0e5a0dd4f3fb7a26ba0a5",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "327478a2b5bd6d0a84a8f1837fc6054925830a9f9bb0e5a0dd4f3fb7a26ba0a5",
+      "replacement": "tools/audit_inventory.py"
+    },
+    {
+      "path": "tools/check_current_optimization.py",
+      "reviewed_sha256": "f3e1d79a7c36f73704a9406ade0e74fdd905f8f1b0b4471346b83116fec258bf",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "f3e1d79a7c36f73704a9406ade0e74fdd905f8f1b0b4471346b83116fec258bf",
+      "replacement": "tools/runtime_experiment.py"
+    },
+    {
+      "path": "tools/check_evolution_gap.py",
+      "status": "历史证据核验工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "Verify the original missing-capability red evidence; this is not runtime acceptance.",
+      "reviewed_sha256": "d16a499053068c19275cad91b3b94506ccbc95f6c332e520365bedecaedf9199",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/check_progress_network.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "验证进度服务内网监听、配置覆盖与只读路由，输出不可覆盖的真实证据。",
+      "reviewed_sha256": "39e02e47e7d70c3bf3e43124c292972d4fc85611a828654c7f80bcc69c092bb7",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/check_progress_project.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "核对本项目追踪迁移与实际任务合同，不裁定引擎功能已经完成。",
+      "reviewed_sha256": "75d491ba0df645cb44b83f69039b511177243d769e1b39b4dd1409b010e90bb2",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/check_recovery_handoff_evidence.py",
+      "reviewed_sha256": "63326c548a3bfb873484957ad91ea12d46337ab93568dae965e4b464eea9f493",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "63326c548a3bfb873484957ad91ea12d46337ab93568dae965e4b464eea9f493",
+      "replacement": "tools/runtime_experiment.py"
+    },
+    {
+      "path": "tools/check_retention_evidence.py",
+      "reviewed_sha256": "7b86d4e8c687c4e20fef677fcfc9258152ec25672a027c2d2e3200d0af853c3b",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "7b86d4e8c687c4e20fef677fcfc9258152ec25672a027c2d2e3200d0af853c3b",
+      "replacement": "tools/runtime_experiment.py"
+    },
+    {
+      "path": "tools/check_runtime_architecture.py",
+      "reviewed_sha256": "6e99b422f2a9f1ef02eb878474a52e19df08f206d0efe1ff6271d7114780c364",
+      "status": "现行正式入口",
+      "required_action": "核验正式模块依赖方向、生产类唯一性和后端边界，不替代语义回归。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/check_runtime_delivery_readiness.py",
+      "status": "通用验证与支持工具",
+      "required_action": "重验同候选完整功能、正式性能与双JDK独立交付机械门禁；拒绝原件漂移和局部资格，始终不自动关闭任务或总目标。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "review_scope": "职责及当前来源审查；全部证据时间门禁共用RFC3339整数UTC纳秒解析，拒绝无时区/非法日期，保持Java原时刻精度；不改Java采集器、候选或资格门槛。",
+      "reviewed_sha256": "e8ed9c67edff503383558d097f0ac95a049227f4961875c07bee6401ef62b1f9"
+    },
+    {
+      "path": "tools/check_test_inventory.py",
+      "reviewed_sha256": "70c8499ee7b7eeb0e1c0c9d5892fd570da324d186e03059820cb2e11d564833e",
+      "status": "现行正式入口",
+      "required_action": "逐份验证全部模块原XML和精确模块/总计数，仅将一致性模块方法用于AST映射；上游测试不能补齐缺失核心方法。",
+      "owner_tasks": [
+        "T18-20",
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/compare_compilation_costs.py",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "db34729a822421b4ad934e1f543a7ab3e4eebf4892c1bdf1489eb093d59f2fd0"
+    },
+    {
+      "path": "tools/compare_load_performance.py",
+      "reviewed_sha256": "e1972c3eae544aeded9f72c867c2ccf3de8a735d0a02aef515add1a8413c30c1",
+      "status": "现行正式入口",
+      "required_action": "核对不可变压测来源，按同负载比较全部 JVM 样本，不删除慢值。",
+      "owner_tasks": [
+        "T18-03",
+        "T18-21",
+        "T18-22",
+        "T18-23"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/compare_performance.py",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "e9f641e25c4816339542f927167b5328c749866889f7d84b218eb13408226dbe"
+    },
+    {
+      "path": "tools/compare_topology_costs.py",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "ec6ac31ee5d380533d71e7ea23964acaae6975c02dcc5baa7b798297bffcba54"
+    },
+    {
+      "path": "tools/compare_topology_runtime_costs.py",
+      "status": "历史原件已本地归档",
+      "required_action": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "3d4044906f05fbc28bdffc621a0ade9430ceaff167a3edcf4ddf26cb0249416c"
+    },
+    {
+      "path": "tools/evidence_time.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-21",
+        "T18-22",
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "唯一RFC3339带时区时刻解析为整数UTC纳秒；共享于决策、成本、长稳与最终交付的时间区间审计，保留Java纳秒精度并拒绝无时区。",
+      "reviewed_sha256": "e54b08febc03654016b0a4f4e1f224bcbf42534d92ea4f39041c9b65f6df88e6",
+      "review_scope": "已由真实失败的Z后缀及九位小数反例、带偏移同一时刻和无时区拒绝回归验证；不读取业务载荷。"
+    },
+    {
+      "path": "tools/export_runtime_dependencies.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "从成功完整核心的实际classpath导出非项目JAR，供测量器独立冻结；不代替公开来源核验。",
+      "reviewed_sha256": "5363f352f7dc1bddb0e453bf75f635411e5218146ee85bbcba5ec7bfe39250a7",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/finalize_delivery.py",
+      "reviewed_sha256": "47048bb584491c0ade76dbb8250ed1a9dbced052dd0fa4b3ed7e1f8d16f73d0b",
+      "status": "现行正式入口",
+      "required_action": "绑定正式独立重建与不可变计划保存点，重核生产/测试/POM输入，输出最终分发摘要，不自动发布。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/format_java.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "统一Java排版，保留当前源码原件，并以JDK词法器验证所有token完全一致。",
+      "reviewed_sha256": "741c40915e808ce4fedd5a3a6fa9d480bcae465f2bd94ad45c9681464784dbf6",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/load_sample_contract.py",
+      "reviewed_sha256": "3402485149ab6d3f140d99a56e96c1bb76fb424d23a3e9a8f97cbe77ca842c3a",
+      "status": "现行正式入口",
+      "required_action": "统一校验成功、全部及拒绝请求的原始到达延迟；不从总体中移除拒绝或慢值。",
+      "owner_tasks": [
+        "T18-03",
+        "T18-21",
+        "T18-22",
+        "T18-23"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/module_path_consumer.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "真实命名模块编译启动两后端及受支持执行域，校验Schema正反例、Provider模块身份和最小EXECUTOR无Akka/Scala。",
+      "reviewed_sha256": "82adbbf21ee8e66048af1a6395273177b7ff1b83e215a77726ce86a99e2ad9bb",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/package_adapters.py",
+      "reviewed_sha256": "3e48b9d10f8995c5f94e79bc4717d6efd2f5e22083807d4c556d0cd7ac93d46e",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "3e48b9d10f8995c5f94e79bc4717d6efd2f5e22083807d4c556d0cd7ac93d46e",
+      "replacement": "tools/package_release.py"
+    },
+    {
+      "path": "tools/package_novelist.py",
+      "reviewed_sha256": "2e2fbcb10379ff7bf4a20d205b2a96e8f3d8ff5309c4f604b3007cc2eb0e592c",
+      "status": "历史原件已本地归档",
+      "required_action": "不再分发现行命令；全部原件及对应旧格式测试完整保留。新候选由现行工具验收；功能、性能、长稳门槛不删减。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "archived_sha256": "2e2fbcb10379ff7bf4a20d205b2a96e8f3d8ff5309c4f604b3007cc2eb0e592c",
+      "replacement": "tools/package_release.py"
+    },
+    {
+      "path": "tools/package_release.py",
+      "reviewed_sha256": "2f80458273ed1981d4cf0b9cd33af6f7587e7e50677ffe815d16aebee9ca8edc",
+      "status": "现行正式入口",
+      "required_action": "双JDK空公共缓存重建、逐字节制品、源码/宿主/SDK/最小EXECUTOR/真实命名模块消费者；不能据打包自动关闭总任务。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "review_scope": "C28终态读取迁移、实际JAR编译或中立来源输入绑定已审查；完整场景仍由正式原件验收。"
+    },
+    {
+      "path": "tools/progress_tracker.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "权威清单同步总计划和明确登记专项计划；check检测状态/标题漂移，checkpoint保存现行计划副本，全部证据裁定规则保持。",
+      "reviewed_sha256": "a4bf98f96831ecd6419cbb5513fb4a676099f876e93ecfdd14453138020834ea",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/public_cache.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "Fetch an exact public artifact catalog over curl HTTP/2 into a fresh Maven cache.",
+      "reviewed_sha256": "8cf4d5137b74ae76d137b8e2620987a54d8fb710b6b4300a67fc6e7314198030",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/qualification_evidence.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "普通与动态图测量共用的唯一多制品、源码、JVM及原件绑定合同。",
+      "reviewed_sha256": "c84ca2ab28e30e6e03a1b382061c53b2e322482839861b58dc2393c3c007b234",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/qualify_runtime_cost_matrix.py",
+      "reviewed_sha256": "8101212ae75c3c03e810ddba21c7eeffec2e40486b5846fd5ff77dfae6da1ecf",
+      "status": "现行正式入口",
+      "required_action": "在完整功能候选上串行运行六配置、两套完整成本负载、每格三个全新JVM。",
+      "owner_tasks": [
+        "T18-03",
+        "T18-21",
+        "T18-22",
+        "T18-23"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/qualify_runtime_decisions.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "六配置轮换、两批各五新JVM、各格至少10秒；没有自动修改生产默认或发布AUTO规则。",
+      "reviewed_sha256": "21ed467be32c00017a85377868399614065cd8c717961e55a663d4bd963c4946",
+      "review_scope": "职责及当前来源审查；全部证据时间门禁共用RFC3339整数UTC纳秒解析，拒绝无时区/非法日期，保持Java原时刻精度；不改Java采集器、候选或资格门槛。"
+    },
+    {
+      "path": "tools/qualify_runtime_matrix.py",
+      "reviewed_sha256": "36fa6d4f9b29a06e289d057c1df7d373570c9f7aa920f763993f39ddc2942cac",
+      "status": "现行正式入口",
+      "required_action": "冻结唯一来源，串行执行19阶段；原XML/JDK/配置/覆盖率/制品同时核验，保留全部失败。",
+      "owner_tasks": [
+        "T18-03",
+        "T18-20",
+        "T18-21",
+        "T18-22",
+        "T18-23"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/record_adapter_evidence.py",
+      "reviewed_sha256": "cdab2e42f13db2afb98e6bef5e6ad6b29d3afa13f5a35c9c5368b80f4c8a6258",
+      "status": "历史原件已本地归档",
+      "required_action": "不再支持旧固定报告布局/旧聚合JAR或历史付费模型验收入口；使用19阶段完整矩阵、SDK全配置/本机模型浏览器及统一独立交付。",
+      "owner_tasks": [
+        "T18-19",
+        "T18-23",
+        "T18-24"
+      ]
+    },
+    {
+      "path": "tools/record_java_format_evidence.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "仅当前排版原件、词法等价和19阶段双JDK短回归合同；不读取或桥接旧报告布局。",
+      "reviewed_sha256": "54188e9ad1575b0275e6766a818eef44306cb7bf1f4070992456a3a581883ea8",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/record_novelist_evidence.py",
+      "reviewed_sha256": "ec798580d6360f05f0d99ca5e233b2c44d5ac0b2b135d61ce42a13ce39834b1b",
+      "status": "历史原件已本地归档",
+      "required_action": "不再支持旧固定报告布局/旧聚合JAR或历史付费模型验收入口；使用19阶段完整矩阵、SDK全配置/本机模型浏览器及统一独立交付。",
+      "owner_tasks": [
+        "T18-19",
+        "T18-23",
+        "T18-24"
+      ]
+    },
+    {
+      "path": "tools/replay_topology_capture.py",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "38f92196d3f2eec0d5a708fd82dcb33b1566367e851d08d515c3e84409b851b7"
+    },
+    {
+      "path": "tools/runtime_experiment.py",
+      "reviewed_sha256": "404a4f07535d75bc9857e329f2e5a3437402b93cf6cbd44f33828b96cee44a69",
+      "status": "现行正式入口",
+      "required_action": "完整运行时实验合同：多制品冻结、同功能/同资源校验与独立收益裁定。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/scan_distribution.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "Scan source paths, bytes and archive entries for caller-supplied source identifiers.",
+      "reviewed_sha256": "bf4104fba0d68f9ab8c7688a3729efc3efdd9e36a522294a00eceb5e6edbbf69",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/summarize_adapter_threads.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "Summarize all successful JVM forks without removing warmups or slow raw samples.",
+      "reviewed_sha256": "e03d647949f016b43c8e5c468068d24c61f435c8c47ab510ea4d45c1039f2c1e",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/summarize_jfr_allocation.py",
+      "status": "历史原件已本地归档",
+      "required_action": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "852687a8a27b6d1b5ae325f322ba327c467ed226b14473c2618a00e706443fd6"
+    },
+    {
+      "path": "tools/summarize_jfr_execution.py",
+      "status": "历史原件已本地归档",
+      "required_action": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "c795ea898b0f0034582f61b3bed73149fa24be19330e2a07784bc391c4b275e5"
+    },
+    {
+      "path": "tools/summarize_load_review.py",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "3ae995c9fbe97fabdbee54883780b9034919ff360e5e607f675f6f72c12df72f"
+    },
+    {
+      "path": "tools/summarize_runtime_jfr.py",
+      "reviewed_sha256": "8a2cb055be96fa9724b20c19af63ed00924232635ad1e576ca7e179c308214a0",
+      "status": "现行正式入口",
+      "required_action": "核对多制品诊断原件，汇总实际JFR执行、锁等待、分配和虚拟线程固定事件。",
+      "owner_tasks": [
+        "T18-03",
+        "T18-21",
+        "T18-22",
+        "T18-23"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/summarize_task_scale.py",
+      "reviewed_sha256": "31bdd1bc018146f2faf14ee9338f754bfd86127df59b6912ba479f7f7b611f94",
+      "status": "现行正式入口",
+      "required_action": "校验容量实验的计数、排空与来源，保留所有水位/期限边界。 当前容量控制预算合同v1已明确；原4096拒绝保留，新规模对照另批采集并由审计拒绝遗漏/任意超配。",
+      "owner_tasks": [
+        "T18-03",
+        "T18-21",
+        "T18-22",
+        "T18-23"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_application_performance_inputs.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "应用采集器必须绑定两阶段完整制品，不借用旧坐标或共享依赖中的项目副本。",
+      "reviewed_sha256": "28fc3ac4b5a6611f59ca04664c8e03780faba445688e606d7d6d2be099e9e530",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_audit_dependencies.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "test_audit_dependencies",
+      "reviewed_sha256": "243334587529bc7a3c71972aad94f6c09991e12313eba652ba0823b52bf93d9e",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_audit_evolution_acceptance.py",
+      "status": "历史原件已本地归档",
+      "required_action": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "1dbdfe5d267cbbeffa1cfe5548d8da694bd436aa6be5fd13db923f771bb5edcb"
+    },
+    {
+      "path": "tools/test_audit_evolution_costs.py",
+      "status": "历史原件已本地归档",
+      "required_action": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "7aa608514d68b9402bbe1f14d944beb1fcd090c0f611718e28029e39a752a104"
+    },
+    {
+      "path": "tools/test_audit_evolution_delivery.py",
+      "status": "历史原件已本地归档",
+      "required_action": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "6bb5b80db0efdfee11e76f0f6d77a7f8188308d159137b31d5af498653eef8c5"
+    },
+    {
+      "path": "tools/test_audit_evolution_performance.py",
+      "status": "历史原件已本地归档",
+      "required_action": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "975876f205b7eb7688417204f3633dc24984adaf6991dc948872f7714aa2c591"
+    },
+    {
+      "path": "tools/test_audit_evolution_qualification.py",
+      "status": "历史原件已本地归档",
+      "required_action": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "1e7696061c84ebc1bea504d7a85d3df14ebab713a7b90810b76386d7e165b43f"
+    },
+    {
+      "path": "tools/test_audit_final_evolution_regression.py",
+      "status": "历史原件已本地归档",
+      "required_action": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "24726d911831e319841b01fc5207bdf503ade1a9524155d25a13089288a35e86"
+    },
+    {
+      "path": "tools/test_audit_inventory.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "来源与正式模块审计不因路径存在、漏源或重复声明而误报成功。",
+      "reviewed_sha256": "bb86bbc0dd76e3edad03bcf4ac5bba49f905b77162c6141da78340ac389aaf62",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_audit_ordinary_costs.py",
+      "status": "历史原件已本地归档",
+      "required_action": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "ef038b4d89edddfe6d021fe1698ba7dae86b53547be169295a81ef0b8206a9b3"
+    },
+    {
+      "path": "tools/test_audit_runtime_measurements.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "多JVM成本审计的合成反例，不代表实际性能结果。",
+      "reviewed_sha256": "d71193f57e1b7ac62131ec04daaa939ad80400ff34c296c86701f7c83919925c",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_audit_runtime_qualification.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "临时合成数据仅测试证据审计拒绝规则，不代表真实引擎运行或长稳。",
+      "reviewed_sha256": "43776d1bf4692e3a4ff321966dc41fc11e09d9fcc2d56911f44fb0cba3fd67de",
+      "review_scope": "C28终态读取迁移、实际JAR编译或中立来源输入绑定已审查；完整场景仍由正式原件验收。"
+    },
+    {
+      "path": "tools/test_audit_topology_cost_binding.py",
+      "status": "历史原件已本地归档",
+      "required_action": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "306a7c9c4ffa628a7535e0d172e98a75c445602b0726e6cc418e5f78c59d2994"
+    },
+    {
+      "path": "tools/test_capture_baseline.py",
+      "status": "历史原件已本地归档",
+      "required_action": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "bbb31384d150305654a06cac27ef4cb5d58dc4547326afeb1e56a1fc8c3e7dfa"
+    },
+    {
+      "path": "tools/test_capture_existing_coverage.py",
+      "status": "历史原件已本地归档",
+      "required_action": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "d72a9b389259ce5055af12d4eddacdcbc4d9b2ce27de4cde5a3a0c1f180a6fc1"
+    },
+    {
+      "path": "tools/test_capture_qualification.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "限定被测类来源：依赖classpath不能偷偷提供第二份Merak或未固定目录。",
+      "reviewed_sha256": "b85776618a0c29f8ab66ff5262e25ff1e27d55ead64c128ed8638896bfa749b6",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_capture_tests.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "正式模块采集器不能把缺失选择器、旧输出或仓库classes当真实消费者证据。",
+      "reviewed_sha256": "4cea684129111c4e104d35c1219b2486e6121ea4395213d590aad0dd7dfb911d",
+      "review_scope": "C28终态读取迁移、实际JAR编译或中立来源输入绑定已审查；完整场景仍由正式原件验收。"
+    },
+    {
+      "path": "tools/test_compare_performance_recording.py",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "14bbff9d4ffda3d4bf3350e4f6c8d12bdb9827c7a74db343957326820a05e683"
+    },
+    {
+      "path": "tools/test_compare_topology_runtime_costs.py",
+      "status": "历史原件已本地归档",
+      "required_action": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "1f9f1789cf0f344ea99648cea1984a0057997c5d155c0ea8be2b36cdcc03c2e1"
+    },
+    {
+      "path": "tools/test_delivery_checkpoint.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "最终分发不能绑定后来变化的实时计划，也不能遗漏保存点来源。",
+      "reviewed_sha256": "cf9f76bd4ffa7a40a68acd7b237885ca628e168260def7a719a17441dc9257c2",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_dependency_tree_capture.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "多模块依赖树完整性与示例项目根不能被当作公共依赖。",
+      "reviewed_sha256": "1ca82542acf2e58a64bd712842f98c64c9f7bf1a175b382a3b0480015af8d270",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_distribution_inputs.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "本机元数据不能进入交付，但真实代码/夹具/构建输入不得被忽略。",
+      "reviewed_sha256": "629d8c86ff41d34bfc75ef01cf4ede2459f815803c8741a48466458d02ce6b5c",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_distribution_tools.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "test_distribution_tools",
+      "reviewed_sha256": "86b952589bd8a651b9f871944827aab5d15a733e7c968961af076c36dd906937",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_graph_warmup_capture.py",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "34f6a8880ecb98f1596cae64364b72dff9c448d016356fed187afa9cd0ff22ca"
+    },
+    {
+      "path": "tools/test_load_performance.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "验证比较器拒绝篡改、缺失 JVM、不同工具及失败数据，避免错误性能结论。",
+      "reviewed_sha256": "4331b28a76f104501d1e556ec589b0452ed69603b6218e104bfbc62ae936b332",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_load_review.py",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "7f1a32a9a751b19914382bba3435adf85f827e9f83fe415840988db998ecf6fc"
+    },
+    {
+      "path": "tools/test_load_samples.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "原始样本审计不能只相信汇总报告的 success。",
+      "reviewed_sha256": "7faa4187e86243cf4b20d819b34927acff4b5e0ab3cb326d8afb1bf4b00acaf9",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_module_path_consumer.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "拒绝模块路径消费者的类目录回退、候选漂移及意外依赖。",
+      "reviewed_sha256": "4277cab5f8797f83364f932f67b03d85e9eeb394a03d0fdb7b9956bd449cb5e8",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_package_runtime_release.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "多模块交付必须绑定完整矩阵，拒绝缺项、被改写原件和遗漏的测试来源。",
+      "reviewed_sha256": "b412be463d9cb0da5d4c9ac43c23afe700c8f481fdea100cca3da92d31af6aa2",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_performance_capture_dependencies.py",
+      "status": "历史原件已本地归档",
+      "required_action": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "88ca6ffa98f36ece2dcdfcc590c32ac9047f4084539ba66c42094853aa4bd51a"
+    },
+    {
+      "path": "tools/test_progress_document_routes.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "进度服务运行中新增或移除允许文档时，路由必须立即使用当前目录。",
+      "reviewed_sha256": "c5dea14f575dd0f01ffcb6b5a18bad880e8462cd1f6ab4c62423b370bc0d0aab",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_progress_plan_mirrors.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-24"
+      ],
+      "required_action": "验证专项计划漂移检测/正文不变同步、范围错误拒绝全部写入、无效镜像拒绝和保存点包含精确计划。",
+      "reviewed_sha256": "d737553b7ffd5a3ebd084b750fefd1988eaa0abd4ebab3c3abb078ca60de817e"
+    },
+    {
+      "path": "tools/test_qualify_runtime_matrix.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "完整矩阵不能用错误选择、失败原件或被改写的成功摘要放行。",
+      "reviewed_sha256": "ce53ec0f88f22160e8741aae5ecb4b67f668644c900309311232292557290063",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_runtime_architecture.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "架构门禁反例：依赖环、重复类和后端泄漏必须被拒绝。",
+      "reviewed_sha256": "68f3672b7913afedbdd7001ebf78d8df0a9fbc69fbb2783785452ef41e818237",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_runtime_capacity_evidence.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "容量阶梯的完整格子、真实等待、排空与进程身份门禁；全部数据为合成夹具。 当前容量控制预算合同v1已明确；原4096拒绝保留，新规模对照另批采集并由审计拒绝遗漏/任意超配。",
+      "reviewed_sha256": "c4d2038b3a5a19312a8ad3260f23ee2ec62be4c831e5e6c859742a5bb5405d27",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_runtime_cleanup.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "删除清单审计反例：遗留引用与人工审查不能被误判为已清理。",
+      "reviewed_sha256": "dc43298c2b864c5ed1ca0cd4a2ecbcd54df968e7a342c1c8a15e40b8636e46c8",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_runtime_cost_matrix.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "完整成本矩阵不能遗漏执行配置、负载或独立JVM，也不能固定同一先后顺序。",
+      "reviewed_sha256": "05e72b0cf4f0376c5a851c2fbeaba51da62451563d292797983ca2c6404153d7",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_runtime_decisions.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "验证决策窗口、原始分位数、双批次独立JVM及资源数据的拒绝路径。",
+      "reviewed_sha256": "26ccc48de4ce43dcfda747f48735418cb9e45cc530cad55b1a265fcb0e5ad7f2",
+      "review_scope": "职责及当前来源审查；全部证据时间门禁共用RFC3339整数UTC纳秒解析，拒绝无时区/非法日期，保持Java原时刻精度；不改Java采集器、候选或资格门槛。"
+    },
+    {
+      "path": "tools/test_runtime_delivery_readiness.py",
+      "status": "工具回归测试",
+      "required_action": "门禁拒绝路径：不同候选、缺失执行阶段、原件变化、非实际JAR、跳过、失败子进程、路径越界及不完整矩阵。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "review_scope": "机械门禁职责和拒绝用例审查；不授予运行时、性能或完整交付资格。",
+      "reviewed_sha256": "022c5527a8f7acf71705da610eafcec8d1ec7c9ec509e6b0059b194a79b540c7"
+    },
+    {
+      "path": "tools/test_runtime_dependencies.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "测量classpath不能夹带项目实现、classes目录或不存在的JAR。",
+      "reviewed_sha256": "d7e4faa63b5cc9bb249b543ce58422838d2e5f2686dfa95b65cfe3a7b1789098",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_runtime_experiment.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "实验裁定反例，不把自报功能、错误负载或单批好值当性能收益。",
+      "reviewed_sha256": "fa1f1a351391e339542c6b54919e87c27fc136ebce9ed6819d029e92c4a051d2",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_runtime_load_boundaries.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "拒绝把突发损失、失联低频邮箱或未清理通知当作压力验收通过。",
+      "reviewed_sha256": "eb3bab71465e2d111be7c23aded57466d0820501a7990d3124bff45abb51a3b7",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_runtime_load_capture.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "验证负载进程计划与正式前置门禁，不执行性能测量。",
+      "reviewed_sha256": "dee9eeddee363cbabeedb680ff6efdef0e45b23ad64e24ea3ecb3d691a0951f3",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_runtime_matrix_progress.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "首阶段运行中只能登记冻结来源，不能虚构通过或沿用旧矩阵结果。",
+      "reviewed_sha256": "9ca8f8da8030504f73875454b7a64e04b05e62debf6f2b4478ec454b1e458278",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_summarize_jfr_execution.py",
+      "status": "历史原件已本地归档",
+      "required_action": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "reviewed_sha256": "6b23ae2a22e5aee12950b36f46d1689cb1a4c1bab108c0294496ddc1285141a6"
+    },
+    {
+      "path": "tools/test_summarize_runtime_jfr.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "JFR纯解析和证据拒绝测试；合成事件不作为真实性能测量。",
+      "reviewed_sha256": "5a26c23bffdf39af81314ce8309ba40ee530f7edd9ce5bffa6c04f51d88f6207",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_test_inventory.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-20",
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "正式模块测试清单的防遗漏及证据篡改反例。",
+      "reviewed_sha256": "1280fa7e9ecb14b135761d29f532a9516c1f087e7694023ca8819d82b4526520",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/test_tool_migration.py",
+      "status": "工具回归测试",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "职责清单不能隐藏未审查工具、来源漂移或已退休入口重新出现。",
+      "reviewed_sha256": "353d03cc723e9b6c400fa59ce7c6ff9beeeee3e867cdf0ef0b1af0c5affdbe2e",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/update_runtime_matrix_progress.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "只登记实际完成的完整阶段及成功/失败原件；首阶段运行中为0通过，不自动晋级任务。",
+      "reviewed_sha256": "7e68e0058760621a5d60ea4cdf51d9c374d377948f52081b9fbcf36ace8a8dea",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/verify.sh",
+      "reviewed_sha256": "612e975b69bcd9f7633f312a3d05c597504ae2302d39cb8db7362d7ce565e346",
+      "status": "现行正式入口",
+      "required_action": "verify",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/verify_adapters.py",
+      "reviewed_sha256": "0b5d46963f1775c5ce3575d461ee6f08834fa3367373aa4d5481dad942ad8a89",
+      "status": "现行正式入口",
+      "required_action": "三SDK经统一采集器及实际JAR消费者验证；独立外部卸载三JVM对照不冒充完整运行时收益。",
+      "owner_tasks": [
+        "T18-02",
+        "T18-03",
+        "T18-23",
+        "T18-24"
+      ],
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/verify_java_formatting.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "短回归保留完整编译；通用工具17/专用测量工具21，显式加入小说主类/测试夹具及依赖classpath。",
+      "reviewed_sha256": "2d6839774427cdeb2415b8e99e0489acc00bd76f87656c99770fc3861ee17fff",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/verify_novelist_launch.py",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "实际启动示例，检查独立版本目录、资源来源及未配置模型时的安全启动。",
+      "reviewed_sha256": "9e4015fed6488b8c2dc8540bb1eb067c46a04f667219628850389062b932e8bf",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    },
+    {
+      "path": "tools/verify_novelist_web.cjs",
+      "status": "通用验证与支持工具",
+      "owner_tasks": [
+        "T18-23",
+        "T18-24"
+      ],
+      "required_action": "真实页面就绪、四轮设定、两轮协作、12次本机模型调用、工作稿/最终保存及脚本错误取证。",
+      "reviewed_sha256": "bd110092d541c60e7fae26bf47462ba55e504684757a4792da8e2ae1042c9f95",
+      "review_scope": "职责及当前来源审查；实际完整场景以独立成功/失败原件及任务退出条件另行裁定。"
+    }
+  ],
+  "remaining_boundaries": [
+    "实际同候选旧/新Actor测量、六组合性能、容量与两后端60分钟长稳仍必须实施。",
+    "历史强杀生成器仅重放旧候选原件；当前新格式旧输入拒绝用例继续保留。",
+    "capture_tests已直接保存原build的多模块聚合覆盖率；替代旧覆盖率重建工具时仍核类/执行数据/XML/源码摘要。",
+    "旧成本/JFR和完整验收驱动退出当前工具目录，所有对应指标、原始样本、成本归因与最终综合裁定继续由T18-21/22/23负责；不能据归档宣称完成。",
+    "新增入口已有真实本机冒烟；正式双批次决策、三JVM突发/公平性仍待完整矩阵后执行。",
+    "决策窗口、原始请求全量、失败记录、完整功能、旧Actor对照及两后端各60分钟要求均保留。"
+  ],
+  "retired_files": [
+    {
+      "path": "tools/audit_evolution_acceptance.py",
+      "sha256": "545cf8c9ceb0abb4f80706e351e62ea1c4bcef4a0bf690ae32da826c0892072e",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/audit_evolution_costs.py",
+      "sha256": "9eb92916d6eab0ef9d756b861109c382a9e1790b8b8ecf22ac0ce93d6dc6b02a",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/audit_evolution_delivery.py",
+      "sha256": "7ce70cb391389dd863946702c36fbad0c7714bcd0d999e3fb72b6ad743630061",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/audit_evolution_performance.py",
+      "sha256": "467c4ec66c447fc82a726331653e9779d8c5f5007a63daebf71f163f05399151",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/audit_evolution_qualification.py",
+      "sha256": "9a6767b8673a8d21c9aa421e478224772930e4eb7d23200ef8db5a7a90757ab1",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/audit_final_evolution_regression.py",
+      "sha256": "e030ffa36007602fd678640ac8f5bd81d693df488d91cf1f78eb070f3ea7aa0c",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/audit_historical_checkpoints.py",
+      "sha256": "51b881a70b12cd10f9f722ee4819d4495d930ef26b05561c20a72feb79421a09",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/audit_ordinary_costs.py",
+      "sha256": "1fe326c522f5e5710721626474d572608d51fc2471179f71c3b784ca42eba863",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/audit_runtime_costs.py",
+      "sha256": "d9105c6972d7f5c6b326c00df7b7a3fbaf4fb15b8792797665fdb23684160d9c",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/audit_topology_cost_binding.py",
+      "sha256": "6db49961d7d8193d827b6d99ab89d07f3d1fcacdb236071319e732ffdd958218",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/build_benchmark_candidate.py",
+      "sha256": "a05f6e4da88b1b4c0d60bf2ba957d02825ddfbd603b551355a6bc78c5efc5b56",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/capture_baseline.py",
+      "sha256": "371dbe023ede2c813dc57de7cb7ee50784be4124f75fc19afd13e02a1dba9683",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/capture_existing_coverage.py",
+      "sha256": "1bf4308c037b8b676725f06dad004615dcade902d24f94a60af6f8d92b3e570f",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/capture_historical_checkpoints.py",
+      "sha256": "26c948dc1be74bf3635a0576e94cee4d2043d63d98f2bcd394a3ed39450dd0dc",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/check_analysis.py",
+      "sha256": "327478a2b5bd6d0a84a8f1837fc6054925830a9f9bb0e5a0dd4f3fb7a26ba0a5",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/check_current_optimization.py",
+      "sha256": "f3e1d79a7c36f73704a9406ade0e74fdd905f8f1b0b4471346b83116fec258bf",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/check_recovery_handoff_evidence.py",
+      "sha256": "63326c548a3bfb873484957ad91ea12d46337ab93568dae965e4b464eea9f493",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/check_retention_evidence.py",
+      "sha256": "7b86d4e8c687c4e20fef677fcfc9258152ec25672a027c2d2e3200d0af853c3b",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/compare_topology_runtime_costs.py",
+      "sha256": "3d4044906f05fbc28bdffc621a0ade9430ceaff167a3edcf4ddf26cb0249416c",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/package_adapters.py",
+      "sha256": "3e48b9d10f8995c5f94e79bc4717d6efd2f5e22083807d4c556d0cd7ac93d46e",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/package_novelist.py",
+      "sha256": "2e2fbcb10379ff7bf4a20d205b2a96e8f3d8ff5309c4f604b3007cc2eb0e592c",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/summarize_jfr_allocation.py",
+      "sha256": "852687a8a27b6d1b5ae325f322ba327c467ed226b14473c2618a00e706443fd6",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/summarize_jfr_execution.py",
+      "sha256": "c795ea898b0f0034582f61b3bed73149fa24be19330e2a07784bc391c4b275e5",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/test_audit_evolution_acceptance.py",
+      "sha256": "1dbdfe5d267cbbeffa1cfe5548d8da694bd436aa6be5fd13db923f771bb5edcb",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/test_audit_evolution_costs.py",
+      "sha256": "7aa608514d68b9402bbe1f14d944beb1fcd090c0f611718e28029e39a752a104",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/test_audit_evolution_delivery.py",
+      "sha256": "6bb5b80db0efdfee11e76f0f6d77a7f8188308d159137b31d5af498653eef8c5",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/test_audit_evolution_performance.py",
+      "sha256": "975876f205b7eb7688417204f3633dc24984adaf6991dc948872f7714aa2c591",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/test_audit_evolution_qualification.py",
+      "sha256": "1e7696061c84ebc1bea504d7a85d3df14ebab713a7b90810b76386d7e165b43f",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/test_audit_final_evolution_regression.py",
+      "sha256": "24726d911831e319841b01fc5207bdf503ade1a9524155d25a13089288a35e86",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/test_audit_ordinary_costs.py",
+      "sha256": "ef038b4d89edddfe6d021fe1698ba7dae86b53547be169295a81ef0b8206a9b3",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/test_audit_topology_cost_binding.py",
+      "sha256": "306a7c9c4ffa628a7535e0d172e98a75c445602b0726e6cc418e5f78c59d2994",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/test_capture_baseline.py",
+      "sha256": "bbb31384d150305654a06cac27ef4cb5d58dc4547326afeb1e56a1fc8c3e7dfa",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/test_capture_existing_coverage.py",
+      "sha256": "d72a9b389259ce5055af12d4eddacdcbc4d9b2ce27de4cde5a3a0c1f180a6fc1",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/test_compare_topology_runtime_costs.py",
+      "sha256": "1f9f1789cf0f344ea99648cea1984a0057997c5d155c0ea8be2b36cdcc03c2e1",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/test_summarize_jfr_execution.py",
+      "sha256": "6b23ae2a22e5aee12950b36f46d1689cb1a4c1bab108c0294496ddc1285141a6",
+      "reason": "仅支持历史候选布局或报告格式，原件本地归档；不保留转发或双格式分支。"
+    },
+    {
+      "path": "tools/AlternatingRuntimeReview.java",
+      "sha256": "b736c542fd67064f27030ae743dfea0393c9c18765988a3092b39fb35f23f311",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/LoadReview.java",
+      "sha256": "e23a90a5e0a090624b3b91c7f2e4c7dbc34f85267e34bec4f925ebe6e31f76ea",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/PerformanceBaseline.java",
+      "sha256": "8d917517ff436babedfd17cf889801a3f6b0ba5f6d8738ea0885dfe488f5da9b",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/TopologyCosts.java",
+      "sha256": "b45d4ef3e9e6d908234d2fcdb4e78534db0d46adc17397a0ee888bd0658d8a38",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/TopologyRuntimeCosts.java",
+      "sha256": "7f5073b35049e7c4db6d0d89fe20e37f8376c47dc01dc81ba4a024533420586b",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/capture_alternating_review.py",
+      "sha256": "a9b1836fec44633cc87fb16b8960169365407cae913d6291aed4f6d00d850f69",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/capture_load_performance.py",
+      "sha256": "62a9fd124e4b5b10cae47f98d7b2acb3a1dbea6816df9b02f872c285ff097232",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/capture_load_review.py",
+      "sha256": "486b2aad43fce5f6a999420131cd6f6261e26a52a35ece89087ef630cacbe67c",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/capture_performance.py",
+      "sha256": "8d3ee288f93d4107d7707e5220dbc1c5d1f53e9da1cd570749214bd1c4d2a046",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/capture_task_scale.py",
+      "sha256": "0ceddd133f99897f0e9a2e7f0da328843b57f09ef89ea8eebf14e0949120d70e",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/compare_compilation_costs.py",
+      "sha256": "db34729a822421b4ad934e1f543a7ab3e4eebf4892c1bdf1489eb093d59f2fd0",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/compare_performance.py",
+      "sha256": "e9f641e25c4816339542f927167b5328c749866889f7d84b218eb13408226dbe",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/compare_topology_costs.py",
+      "sha256": "ec6ac31ee5d380533d71e7ea23964acaae6975c02dcc5baa7b798297bffcba54",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/replay_topology_capture.py",
+      "sha256": "38f92196d3f2eec0d5a708fd82dcb33b1566367e851d08d515c3e84409b851b7",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/summarize_load_review.py",
+      "sha256": "3ae995c9fbe97fabdbee54883780b9034919ff360e5e607f675f6f72c12df72f",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/test_compare_performance_recording.py",
+      "sha256": "14bbff9d4ffda3d4bf3350e4f6c8d12bdb9827c7a74db343957326820a05e683",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/test_graph_warmup_capture.py",
+      "sha256": "34f6a8880ecb98f1596cae64364b72dff9c448d016356fed187afa9cd0ff22ca",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/test_load_review.py",
+      "sha256": "7f1a32a9a751b19914382bba3435adf85f827e9f83fe415840988db998ecf6fc",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/test_performance_capture_dependencies.py",
+      "sha256": "88ca6ffa98f36ece2dcdfcc590c32ac9047f4084539ba66c42094853aa4bd51a",
+      "reason": "历史单JAR或旧结果合同专用，完整原件本地归档；成本/并发/容量门槛由新的多制品工具执行，不保留兼容入口。"
+    },
+    {
+      "path": "tools/record_adapter_evidence.py",
+      "sha256": "cdab2e42f13db2afb98e6bef5e6ad6b29d3afa13f5a35c9c5368b80f4c8a6258",
+      "reason": "原件已逐字节归档；新API集成、完整模型/工具场景与交付要求保留，由唯一现行工具执行。"
+    },
+    {
+      "path": "tools/record_novelist_evidence.py",
+      "sha256": "ec798580d6360f05f0d99ca5e233b2c44d5ac0b2b135d61ce42a13ce39834b1b",
+      "reason": "原件已逐字节归档；新API集成、完整模型/工具场景与交付要求保留，由唯一现行工具执行。"
+    }
+  ]
+}

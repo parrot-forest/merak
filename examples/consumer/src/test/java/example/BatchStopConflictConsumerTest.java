@@ -61,7 +61,8 @@ class BatchStopConflictConsumerTest {
                                         fresh,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 ignored -> {
                                     newCalls.incrementAndGet();
                                     return context -> fail("Rejected patch created a replacement");
@@ -139,7 +140,8 @@ class BatchStopConflictConsumerTest {
                                                 "scope",
                                                 fixture,
                                                 FanOutLimits.defaults(),
-                                                FanOutDefinition.FailurePolicy.FAIL_FAST),
+                                                FanOutDefinition.FailurePolicy.FAIL_FAST,
+                                                merak.graph.FanOutDefinition.ResultMode.AGGREGATE),
                                         () ->
                                                 context ->
                                                         context.requestFanOut(
@@ -220,7 +222,7 @@ class BatchStopConflictConsumerTest {
                             while (engine.activeJobCount() != 0
                                     || engine.runningTaskCount() != 0
                                     || engine.resourceStatistics().admittedNodes() != 0
-                                    || engine.resourceStatistics().reservedNodeActors() != 0)
+                                    || engine.resourceStatistics().reservedNodeCells() != 0)
                                 Thread.sleep(1);
                         });
                 assertEquals(2, oldCalls.get());

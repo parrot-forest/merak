@@ -1,20 +1,68 @@
 # Merak 项目总任务清单
 
-主分支归档说明：历史实施细节保留，原始成功/失败日志和检查点单独本地归档。
+历史1.0主分支归档说明：实施细节保留，原始成功/失败日志和检查点单独本地归档。
 各任务的`release-verification`引用已核验结果摘要；摘要保留每项原报告SHA256，
-不表示本次合并重新运行全部历史测试。交付材料统一在`releases/1.0.0-SNAPSHOT`。
+不表示当前候选重新运行全部历史测试。`releases/1.0.0-SNAPSHOT`仅记录历史交付；
+当前2.0的最终制品以T18-23/24及[最终验收](RUNTIME-FINAL-ACCEPTANCE.md)为准，尚未完成交付验收。
 
 本文件是唯一任务状态来源。详细实现、E01–E16 分析和 T01–T40 测试矩阵见 [执行计划](EXECUTION-PLAN.md)。来源方案和编号映射见 [迁移记录](progress/migrations/20261127/mapping.json)。
 
+2026-12-07新增T17-01至10，共179项。本轮必须使用当前候选的实际压力、回归和比较证据验收；历史已验证状态不代表本轮性能候选已经通过。
+
+
 原125项完整保留，另按2026-11-30用户要求新增P10运行时结构演进24项，共149项。旧交付结果不证明新增能力已实现；细项估算是未经校准的剩余工程量，不是日历承诺。
 
-## 当前：149项全部已验证
+## 当前：采用内联计数优化，v13完整复验继续
+
+更新日期：2026-12-09（Asia/Shanghai）。当前范围 **203项：190项已验证、9项已实现待验证、4项进行中**。
+T18共24项：01至11的v11职责已验证，12至20共9项已实现待验证，21至24共4项进行中。
+v13已采用资源计数内联优化，须重新完整验收；190项状态保留已裁定的历史候选边界，不代表v13完整资格。
+T18-21至24继续实际性能、长稳、独立交付和最终文档收口。总目标未完成。
+
+本次状态核查：实时服务已返回190/9/4，“180已完成、23进行中”为旧状态。
+正式成本第四个JVM在持久Agent准备阶段15秒超时，性能及独立交付队列已失败退出，
+没有在后台继续测量。隔离JSON子树复用双JDK各362项及28格业务诊断通过，
+三新JVM重复冻结微基准分配约125MB降至76KB/100次；不据微基准宣称整体收益或关闭任务。
+完整原始失败保留；已采用两文件优化并登记845源码AST与实际核心JAR公开API一致预检，
+v12首配置4865项已完整结束：31失败、5错误、0跳过；345类1762声明无遗漏，
+源码/制品/全部XML与日志已核验。后续18阶段及性能/交付未执行。
+八个失败类559项复查遭磁盘耗尽，缺最终报告；原v11相同用例对照未执行。
+四路径36JVM证实计数内联降低额外分配，双JDK各362项及实际核心API一致预检通过，
+已采用为v13，准备在明确1GiB测试堆下重跑完整19阶段，原四fork、全部参数与期限保持。新的专项计划同步/漂移检查/保存修正已经限定回归通过。
+
+共享业务内核、两协调后端、三执行域、四模式动态图、预算/审批/取消及双向恢复均已落地。
+正式API6为433类型/6583公开方法条目；v11的844源码及原134文件/851声明身份对账通过。
+v12新增6项边界测试，当前845源码AST已登记；核心实际JAR公开API预检一致，最终库仍须绑定v12完整制品。
+97现行工具/56归档来源已分类，210项工具回归通过，430生产类型架构检查通过。
+这些结果不替代同候选完整业务及最终收益/交付资格。
+
+v11从同一冻结来源执行19阶段。v10两阶段各4859项成功及第三阶段主动中止143原件保留；
+因SDK公开闭包修复而替换POM，不拼接旧阶段。修复默认137/宿主142项公开查询零匹配，
+生产115/120项公共来源通过；隔离SDK27项及真实消费者130项通过，正式19阶段现已全部通过，实际制品与六配置浏览器已绑定。
+
+当前真正剩余：T18-12至20逐项完整职责裁定；六配置成本/容量/公平性和两批决策；
+两后端各真实60分钟及JFR；双JDK空缓存独立交付、C10最终重建职责和不可变分发。
+C07/C08/C09/C11/C27/C28已绑定同候选完整功能原件，不再列为待收集全矩阵。
+这些门禁共享批次，不能逐项相加推算日历工期。剩余4–23工程人日是未经校准的验证/收口估计。
+
+正式用法见[统一合同](UNIFIED-RUNTIME-API.md)、[接入指南](PLUGGABLE-RUNTIME-GUIDE.md)和
+[最终逐项验收](RUNTIME-FINAL-ACCEPTANCE.md)。原历史过程保留在证据与冻结来源，
+下列“已做/待做”只表达当前事实，不再反复把已经实现的类列为待实现。
+
+## 历史阶段与范围变更
+
+以下为原交付和范围扩展记录，不代表T18当前候选已完成。
 
 运行时动态图按用户确认的四形式执行：新子图、新图段、当前未来区域原子改图和自身重写，另含QUEUED安全撤回、Agent真实返回计划与完整持久恢复。详细合同见RUNTIME-GRAPH-EVOLUTION-DESIGN。当前双JDK各4494/同build覆盖率/1509方法、两配置实际JAR各330、C03至C22需求审计、完整成本及真实10000/2000后3600.081秒长稳、独立源码构建/扫描/交付审计均已通过；原范围未缩减。唯一最终制品由最终交付清单指定，下面旧125项总结保留历史限定结论。
 
 P0至P9全部逐项退出，原122项修改及跟踪/内网/GitHub任务共125项已验证，范围未缩减。JDK17/21各1537库、59默认及59宿主消费者通过，原覆盖率门禁保持；12形状性能及旧提交前后四图无预设复查阈值触发。根32/宿主35依赖OSV复查零匹配，原漏洞/失败保留。独立10000短运行/2000取消及真实3600.23秒长稳通过，总67233运行/5605取消，GC后资源在预设容差内、关闭后Merak线程0。新目录公共空缓存构建和59+59真实消费者、513输入一致/614文件制品、来源扫描/精确法律例外、中文文档与SHA校验均完成。按积累跨模块变更才全量，小改动局部验证，不跨批次相加。最终交付清单绑定不可变计划保存点。内网127.0.0.1:8782保持，本机内网HTTP200，未外机实测；未进行远程Maven发布。
 
 T09-15已接通迁移、可靠归档接口、分批退休、永久墓碑和保留图副本。168项相关回归含8个维护强杀及原10存储强杀；71项含原35运行时强杀、Agent恢复、关闭文件备份和并发读取；最后清理页完整性116项通过。JDK21宿主前候选13项及JDK17最终实际JAR13项通过，后者生产源码摘要与当前一致；不跨批次相加。首轮2个H2并发投影错误原件不覆盖；artifact宿主引用账本与图维护窗口合同已补齐。任务保持进行中直至完整依赖退出；本批未执行全库回归。
+
+2026-12-07新增T18-01至24，共203项。T18-01仅验收本轮技术方案、收益和计划；其余实施范围不沿用历史179项验收。详细设计与执行计划见新增文档。
+
+2026-12-07修订2：用户要求直接替换不一致API及实现，取消旧ABI、旧构造器、兼容模块、旧配置映射和旧持久格式兼容要求。
+T18按唯一正式合同、全部调用方迁移及删除清单验收；历史阶段/报告保留原事实，不构成当前向后兼容约束。
 
 ## 必需任务
 
@@ -1790,3 +1838,319 @@ claim前授权候选追加：e986f205的653文件候选当前JDK21相邻359与�
 待做：无；原件单独本地归档，冻结制品和历史报告保持原样。
 验收：全部来源token一致，第二次排版零变化，依赖退出，证据固定且没有隐含语义变化。
 证据：java-formatting-final
+
+
+## P14 全面压力基准与性能优化
+
+### T17-01 固定负载协议与候选基线
+状态：已验证
+剩余人日：0-0
+依赖：无
+已做：候选JAR、原提交源码ZIP、368项来源摘要、依赖及机器参数已固定，详细公平对照协议和178项追踪合同通过。
+待做：无；压力结果由后续任务验收。
+验收：不可变基线清单、任务映射和复现方式齐备。
+证据：load-performance-protocol
+
+### T17-02 压测工具与公平线程对照
+状态：已验证
+剩余人日：0-0
+依赖：T17-01
+已做：四执行模型、七图形/任务组合、1/32/256并发及开放过载实现；三JVM共288格结果和同额度检查通过，比较器6项篡改/缺样本反例通过。
+待做：无；完整能力和持续负载结果由T17-03验收。
+验收：完整矩阵可执行，不存在仅有空循环的弱对手或不可见的无限排队。
+证据：load-performance-tools
+
+### T17-03 优化前全面压力基准
+状态：已验证
+剩余人日：0-0
+依赖：T17-02
+已做：冻结候选三JVM基础对照288格、三批完整能力和三批动态图基线均通过；真实600秒持续负载、排空与关闭通过，全部原始报告固定。
+待做：无；本机结果不外推生产容量。
+验收：当前候选在全部计划维度有实际数据；不以短自测代替正式运行。
+证据：load-performance-before
+
+### T17-04 热点定位与核心优化
+状态：已验证
+剩余人日：0-0
+依赖：T17-03
+已做：已完成JFR独立诊断，减少InputOutcome/Values/RunIdentity及空容器分配；保留首轮宽图失败，异步续跑争用队列修复及52项相邻兼容测试通过。
+待做：无；整体性能退化和新增容量假设由T17-07、T17-10单独裁定。
+验收：热点处置或不修改的理由逐项记录，不以小图改善宣称全域收益。
+证据：load-performance-core-optimization
+
+### T17-05 Agent 与小说调用链优化
+状态：已验证
+剩余人日：0-0
+依赖：T17-03
+已做：实现设定匹配复用、原生system去重、连续空计划终止、工作稿展示和有界模型元数据；双JDK各24项本地测试通过，固定模型前后三JVM首次14次不变、修订14降10次。
+待做：无；真实供应商质量与时延不在本轮付费访问范围，不作已验证声明。
+验收：功能边界与前后调用数、首稿/总耗时证据齐备；不谎报供应商提速。
+证据：load-performance-novelist
+
+### T17-06 外部调用与过载资源优化
+状态：已验证
+剩余人日：0-0
+依赖：T17-03
+已做：恢复原同步队列满立即失败合同，仅缓冲异步续跑争用；相邻52项测试覆盖取消、排队期限与资源。
+待做：无；整体性能退化和新增容量假设由T17-07、T17-10单独裁定。
+验收：瓶颈处置和边界实测，不以增加远端并发数量宣称算法收益。
+证据：load-performance-core-optimization
+
+### T17-07 优化后三 JVM 同条件对照
+状态：已验证
+剩余人日：0-0
+依赖：T17-04,T17-05,T17-06
+已做：基础前后576格/59331179条请求逐项审计、三JVM完整能力/动态图配对、长窗口与1680组相邻配对完成；全部退化、拒绝及不确定性保留。
+待做：无；原压力超时、桌面测量限制及未达到的优势结论保留，不作生产认证。
+验收：无选择性删样本、未解释退化或混算不同语义的收益。
+证据：load-performance-final
+
+### T17-08 持续负载及分层正确性回归
+状态：已验证
+剩余人日：0-0
+依赖：T17-07
+已做：核心双JDK各4504项、模块各27/36项、小说各24项通过；前后各真实600秒持续负载与排空通过，新三批动态图复验通过但原单次15秒超时根因未证实消除。
+待做：无；原压力超时、桌面测量限制及未达到的优势结论保留，不作生产认证。
+验收：实际范围、失败修复、覆盖率与剩余边界完整记录。
+证据：load-performance-final
+
+### T17-09 Actor 判断、交付与逐项验收
+状态：已验证
+剩余人日：0-0
+依赖：T17-08,T17-10
+已做：中文计划和结果、Actor速度及数量优势负面裁定、800项构建输入对账和源码解压独立重建24项通过；固定报告摘要与风险边界，完成本轮执行与分析。
+待做：无；原压力超时、桌面测量限制及未达到的优势结论保留，不作生产认证。
+验收：用户能够判断当前是否达到目标、何种负载应选 Actor、尚有哪些环境验证边界。
+证据：load-performance-final
+
+### T17-10 大规模活动任务与等待容量对照
+状态：已验证
+剩余人日：0-0
+依赖：T17-03,T17-06
+已做：前后四模式、七规模/图形组合各三JVM共168格通过；优化Actor独立等待22528触及60%堆水位，Future/虚拟32768全部等待；宽图8192通过，取消、排空和恢复均通过。
+待做：无；本机合成等待不能外推真实远端连接或理论最大容量。
+验收：至少256/2048/8192/32768任务阶梯（宽图至少8192），3个新JVM；内存水位或期限触发时如实报告接受数及终止原因，不把排队当成全部已执行或宣称最大理论容量。
+证据：load-performance-task-scale
+
+
+## P15 可替换运行时与共享完整语义
+
+阶段退出：唯一正式API、共享内核、两个完整协调后端、受限虚拟执行配置、全部调用方迁移、旧兼容层和冗余实现删除、完整回归/性能及独立交付。文档验收不代表实现完成。
+
+### T18-01 技术方案、收益和验收协议定稿
+状态：已验证
+剩余人日：0-0
+依赖：T17-09
+已做：修订2已统一为允许破坏旧API的重构原则；节点Actor/执行资源分层、正式合同、删除清单及各项验收已同步，证据仅覆盖方案。
+待做：无。本项仅验收方案修订，不代表后续实现或清理已经完成。
+验收：中文方案和执行计划统一采用不向后兼容的重构原则；203项追踪、限定设计证据及保存点齐备。
+证据：pluggable-runtime-design-v2,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-02 当前候选、统一API与删除清单冻结
+状态：已验证
+剩余人日：0-0
+依赖：T18-01
+已做：当前工作树及v11来源ZIP逐项固定；844源码、433公开类型、6583公开方法条目及122迁移身份、134文件/851声明对账通过。28项删除清单及正式API明确；11库实际JAR与API6字节一致，SDK修复POM与v11冻结输入一致。
+待做：无。本项验收候选/API和删除清单冻结；C07等最终功能及职责清理验收继续由后续任务承担，不表示总目标完成。
+验收：不以旧HEAD替代工作树；单一目标API和完整删除清单明确，不保留旧ABI、旧配置别名或旧格式兼容要求。
+证据：pluggable-runtime-engine-assembly,pluggable-runtime-shared-dispatch,pluggable-runtime-schema-rejection,pluggable-runtime-mailbox-review,pluggable-runtime-reviewed,pluggable-runtime-placeholder-and-docs,pluggable-runtime-api-inventory,pluggable-runtime-public-origin-current-v1,pluggable-runtime-metric-complete-construction,pluggable-runtime-data-complete-construction,pluggable-runtime-jpms-api-tools,pluggable-runtime-immutable-terminal-result,pluggable-runtime-result-neutral-combinations,pluggable-runtime-sdk-public-closure-v11,pluggable-runtime-freeze-and-contract-accepted,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-03 完整合同性能基准与收益门槛固化
+状态：已验证
+剩余人日：0-0
+依赖：T18-01,T18-02
+已做：多JAR来源、完整功能/资源合同、原样本审计和收益/退化/AUTO门槛已实现；实验协议206项工具回归及来源一致性核对通过，后续方法核对修复后210项整体工具回归通过，确切历史Actor4504项及637类CRC绑定保留。成本36 JVM、两批六配置各5 JVM决策协议已固定。
+待做：无。本项验收测量协议与判定门槛；实际性能采集、比较、退化调查及AUTO资格属于T18-21，尚未完成。
+验收：能独立区分架构交付与性能收益；不能用简化Future通过关闭完整后端任务。
+证据：pluggable-runtime-load-boundary-tools-v1,pluggable-runtime-historical-exact-21,pluggable-runtime-freeze-and-contract-accepted,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-04 共享核心、正式模块与聚合构建拆分
+状态：已验证
+剩余人日：0-0
+依赖：T18-02
+已做：正式父构建/BOM、共享核心、两承载及可选虚拟/适配模块均为正式坐标，无旧单JAR壳。430生产类型架构通过，C08/C27职责已绑定完整功能。完整19阶段干净输出构建及双JDK实际JAR消费者通过；11库class及package无重复或split，核心无后端依赖。JDK21精确当前JAR模块路径消费者三域实际成功且无Akka/Scala；99现行工具与56归档来源分类通过。一份公共类型与共享内核，全部POM/脚本按正式布局，调用方全部迁移，无旧坐标壳、上下文/生命周期桥接和构造转发。C10模块结构初验满足，空缓存完整重建职责仍由T18-23承担，C10整体未关闭。
+待做：无。本项仅验收自身退出条件；最终性能、长稳和独立重建仍由T18-21至24完整验收。
+验收：只有正式模块和一份公共类型实现；全部POM/脚本按新布局更新，不保留旧坐标壳或旧命令兼容路径。
+证据：pluggable-runtime-current-final,pluggable-runtime-mailbox-review,pluggable-runtime-reviewed,pluggable-runtime-checked-validation-red,pluggable-runtime-admission-lifecycle,pluggable-runtime-data-complete-construction,pluggable-runtime-jpms-consumers,pluggable-runtime-jpms-public-dependencies,pluggable-runtime-immutable-terminal-result,pluggable-runtime-result-neutral-combinations,pluggable-runtime-v11-current-dependency-api,pluggable-runtime-v11-full-functional-binding,pluggable-runtime-v11-functional-source-responsibility,pluggable-runtime-v11-module-assembly-accepted,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-05 运行时SPI、装配和统一入口
+状态：已验证
+剩余人日：0-0
+依赖：T18-04
+已做：统一引擎创建入口、不可变配置/RunOptions/ExecutionProfile，RuntimeManager通过中立Provider/cell/定时/能力SPI装配。RuntimeBackends在共享服务或Store初始化前检查允许Provider及能力。RuntimeAssemblyTest强制重复Provider、版本/JDK/能力缺失、null描述及缺失实现，在后端启动和Store副作用前拒绝；无关未允许Provider不改变正常装配。配置冻结、未知ID/旧字段和部分启动回滚在十完整组合及调用方通过。公开引擎/句柄无Actor实现类型，完成入口使用CompletionStage。删除executorType、历史setter/构造转发/别名映射及兼容旁路。JobHandle是接口，C28唯一final八字段终态、全部调用方和双JDK实际API一致，无关Provider不影响合法启动。
+待做：无。本项仅验收自身退出条件；最终性能、长稳和独立重建仍由T18-21至24完整验收。
+验收：公开API不暴露Actor/Future实现类型；删除executorType、旧构造器转发、配置映射和兼容旁路，无关Provider不影响正常启动。
+证据：pluggable-runtime-engine-assembly,pluggable-runtime-provider-preflight,pluggable-runtime-recovery-notifications,pluggable-runtime-data-complete-construction,pluggable-runtime-immutable-terminal-result,pluggable-runtime-result-neutral-combinations,pluggable-runtime-v11-current-dependency-api,pluggable-runtime-v11-full-functional-binding,pluggable-runtime-v11-functional-source-responsibility,pluggable-runtime-v11-module-assembly-accepted,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-06 单owner状态机与控制效果抽离
+状态：已验证
+剩余人日：0-0
+依赖：T18-05
+已做：Run/Attempt/Guardian、ExecutionProtocol与ExecutionCoordinator在runtime-core中唯一实现；CellController在每次消息/停止入口验证中立owner并用processing原子位拒绝并发或重入。Worker只持有尝试局部上下文和线程安全租约，通过封闭事件回到owner。已提交投影经CommittedRunView独立冻结。CellController、TopologyMessageIdentity、NodeLifecycle、ExecutionCoordinator和受控分支交错在十个完整核心配置均通过。原共享Actor差分阶段保留，新完整Actor五组及Executor五组共同回归通过；重复事件、旧owner/节点代际、在飞未受影响节点、回调重入与提交前后观察分别有直接断言。
+待做：无。本项自身依赖和完整退出条件已验收；后续性能、长稳及独立交付继续按T18-21至24分别验收。
+验收：控制状态无Akka引用，worker不能直接修改运行状态；被抽离的旧控制分支即时删除，单一身份与终态语义经过功能回归。
+证据：pluggable-runtime-current-final,pluggable-runtime-mailbox-review,pluggable-runtime-reviewed,pluggable-runtime-v11-full-functional-binding,pluggable-runtime-v11-functional-source-responsibility,pluggable-runtime-v11-shared-semantics-accepted,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-07 统一任务派发、生命周期与资源服务
+状态：已验证
+剩余人日：0-0
+依赖：T18-05,T18-06
+已做：RuntimeServices唯一持有引擎派发、编译/存储/SDK续接/取消/回调/观察及资源预算；两后端使用同一ControlCapacity。TaskLifecycle统一策略与普通流水线收尾，DispatchGate和WorkScope统一尝试领取、结束及清理。通知权在运行/子单元/SDK/存储效果前领取并随原操作传递。同步排队拒绝、调用方线程执行拒绝、异步续接拥塞/重复回调、借用执行器所有权、工厂隔离、部分启动失败、真实清理后归还均在最终全矩阵及消费者通过。SharedControlCapacity/MultiBackendRuntime直接验证混合后端共享额度及独立故障；Attempt/Storage/Run/WorkNotifications和ControlDeferred强制普通邮箱满、存储屏障与迟到结果，通知不事后抢占。
+待做：无。本项自身依赖和完整退出条件已验收；后续性能、长稳及独立交付继续按T18-21至24分别验收。
+验收：无业务代码在owner执行，已接受结果不因控制队列满丢失，多后端不能复制全局限额。
+证据：pluggable-runtime-control-close,pluggable-runtime-cell-lifecycle,pluggable-runtime-attempt-notifications,pluggable-runtime-storage-notifications,pluggable-runtime-run-admission,pluggable-runtime-stop-query-notifications,pluggable-runtime-deferred-messages,pluggable-runtime-recovery-notifications,pluggable-runtime-dispatch-pressure-red,pluggable-runtime-dispatch-pressure,pluggable-runtime-admission-lifecycle,pluggable-runtime-v11-full-functional-binding,pluggable-runtime-v11-shared-semantics-accepted,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-08 等待、取消、重试和迟到结算共享化
+状态：已验证
+剩余人日：0-0
+依赖：T18-06,T18-07
+已做：等待/审批/信号、重试、定时和取消在共享RunController/AttemptController协议内。AttemptStopProof分别记录本地worker退出、控制单元停止、SDK真实结算和写入事实；确认无效果的写入必须有明确取消回执，正常完成写事实不可被后续取消擦除。取消/领取/完成、定时取消后迟到、事件等待额度、续接排队期限、重试总预算、未知外部效果和模型迟到结算在十完整配置通过。AgentSdkSettlement直接断言取消终态不重开、原操作只调用一次、实际迟到用量归账且inFlight/uncertain归零；精确工具参数审批和撤权/过期负例也在完整Agent及跨后端回归中通过。
+待做：无。本项自身依赖和完整退出条件已验收；后续性能、长稳及独立交付继续按T18-21至24分别验收。
+验收：没有用Future.cancel或中断当停止证明，排队/作业期限不因重新派发重置。
+证据：pluggable-runtime-cell-lifecycle,pluggable-runtime-attempt-notifications,pluggable-runtime-stop-query-notifications,pluggable-runtime-deferred-messages,pluggable-runtime-own-intent-view,pluggable-runtime-recovery-notifications,pluggable-runtime-cleanup-all-domains-v1,pluggable-runtime-v11-full-functional-binding,pluggable-runtime-v11-functional-source-responsibility,pluggable-runtime-v11-shared-semantics-accepted,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-09 四模式动态图与原子撤回共享化
+状态：已验证
+剩余人日：0-0
+依赖：T18-06,T18-07,T18-08
+已做：四模式及七类patch共用RunController、RuntimeTopology、ExecutionCoordinator、EvolutionOperations/Budget/Holds。新子图/图段/自身重写可使用本次允许任务任意组合，继承原run期限和权限/资源；未来结构以候选修订和节点代际校验后原子发布。任意生成结构、嵌套新计划、Agent返回图、多次自身重写/图段、七类patch、区域导入导出/Join与分支在十完整配置通过。QueuedGraphPatch/QueuedPatchOwnerRace与140项RuntimePatchAdmissionRace强制QUEUED领取/撤回、停止/授权/取消/预算/修订冲突；候选失败保留原拓扑且撤回资源，迟到授权不能提交。
+待做：无。本项自身依赖和完整退出条件已验收；后续性能、长稳及独立交付继续按T18-21至24分别验收。
+验收：两后端将使用同一演进实现，不能用固定模板或重新构造Future静态DAG替代运行时改图。
+证据：pluggable-runtime-cleanup-all-domains-v1,pluggable-runtime-v11-full-functional-binding,pluggable-runtime-v11-shared-semantics-accepted,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-10 单一持久格式与提交屏障
+状态：已验证
+剩余人日：0-0
+依赖：T18-06,T18-08,T18-09
+已做：唯一正式codec/ExecutionDescriptor、JDBC schema2及当前各族显式版本；C07的48文件职责已绑定同候选全量回归，不保留旧reader/writer、字段推断、双读双写或自动重置。运行、图定义、动态正文、预算、操作/停止及owner状态组成正式恢复输入。新格式暂停/恢复、四方向接管、强杀、提交确认前后、存储超时/UNKNOWN_COMMIT及不确定效果查询在十配置与全部调用方通过。六种真实P9原件负例直接断言INVALID_CHECKPOINT、原StoredRun不变、零任务工厂/模型调用。JDBC先验schema/结构，错误旧版本不升级；原数据及备份独立归档。
+待做：无。本项自身依赖和完整退出条件已验收；后续性能、长稳及独立交付继续按T18-21至24分别验收。
+验收：持久格式显式标识且只有一个正式执行合同；无双读双写或降级模式，未提交状态不可见，不持久化ActorRef/线程/Future/业务闭包。
+证据：pluggable-runtime-agent-session-format,pluggable-runtime-evolution-records-format,pluggable-runtime-format-consumer-final,pluggable-runtime-frozen-format-full-failure,pluggable-runtime-history-view-fix,pluggable-runtime-deferred-messages,pluggable-runtime-notifications-frozen-full-failure,pluggable-runtime-own-intent-view,pluggable-runtime-recovery-notifications,pluggable-runtime-action-result-format,pluggable-runtime-graph-json,pluggable-runtime-disk-exhaustion,pluggable-runtime-jdbc-bootstrap-publication,pluggable-runtime-data-complete-construction,pluggable-runtime-v11-full-functional-binding,pluggable-runtime-v11-functional-source-responsibility,pluggable-runtime-v11-shared-semantics-accepted,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+本批追加：AgentAction/GraphEvolutionResult各统一正式格式3及原来源映射双JDK各642项通过；正式图JSON显式schemaVersion1各197项通过。较早NodeControls完整冻结各4714项，17为14失败1错误、21为13失败1错误，旧摘要/格式前置断言遗漏和真实初始派发竞争均保留失败原件；当前修复扩大回归中，不关闭C07/C08/G1。停止镜像最终准入各66与全调用方回归另候选已登记。
+
+### T18-11 Akka承载适配与统一节点控制
+状态：已验证
+剩余人日：0-0
+依赖：T18-06,T18-07,T18-08,T18-09,T18-10
+已做：AkkaBackend是正式独立Provider，以真实Actor承载每个控制单元；初始化信号、有限时间片、scheduler定时和PostStop/watch生命周期适配共享ControlCells/Run/Attempt/Guardian。节点控制仍是Actor，节点业务通过共同TaskDispatcher选择平台、原生异步或受限虚拟执行，不维护第二份业务消息队列。最终Java17两种、Java21三种执行域的五个Actor完整核心组合全部成功，并通过双JDK正式消费者和三SDK。CellBackendContractTest强制单owner、消息次序、父通知晚于子清理，ControlRetirement/ControlTimers验证停止、满邮箱与迟到信号；RuntimeStatistics直接断言逻辑节点与真实Actor/线程计数分离，关闭后Actor归零。借用执行器所有权、关闭排空及真实强杀恢复均在完整矩阵通过。
+待做：无。本项自身依赖和完整退出条件已验收；后续性能、长稳及独立交付继续按T18-21至24分别验收。
+验收：保留Actor承载机制和完整功能，删除旧接口/重复状态机；不因选择Actor而进入旧API或旧格式执行分支。
+证据：pluggable-runtime-shared-dispatch,pluggable-runtime-mailbox-review,pluggable-runtime-reviewed,pluggable-runtime-cell-lifecycle,pluggable-runtime-run-admission,pluggable-runtime-stop-query-notifications,pluggable-runtime-deferred-messages,pluggable-runtime-recovery-notifications,pluggable-runtime-v11-full-functional-binding,pluggable-runtime-v11-actor-carrier-accepted,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-12 Actor完整功能与新API回归
+状态：已验证
+剩余人日：0-0
+依赖：T18-11
+已做：正式API下只有共享生命周期/状态/恢复实现；原功能、来源身份、策略覆写与消费者均已迁移。v13完整19阶段绑定当前源码和实际制品。 两JDK五个Actor完整组合均零失败/错误/跳过；345类1762声明方法、生产覆盖率分母和全部调用方已核对。Actor三执行配置的并发/容量/突发及平台公平性共10批次按原条件完整采集并逐份核原样本。 当前Actor新合同候选、同来源完整回归/制品/API/消费者与10批原压力/容量证据及正式删除职责审查。
+待做：无。本项自身依赖及全部退出条件已按当前v13原件逐项验收；T18-21至24继续承担完整性能、长稳、历史超时调查、空缓存独立交付和总收口。原失败保持，不宣称历史15秒根因已消除。
+验收：正式API下全部必要功能、资源和恢复通过，无遗漏调用方/残留兼容层/未经说明的功能损失；第二后端合入前通过。
+证据：pluggable-runtime-agent-session-format,pluggable-runtime-control-frozen-full,pluggable-runtime-current-final,pluggable-runtime-mailbox-review,pluggable-runtime-reviewed,pluggable-runtime-notifications-frozen-full-failure,pluggable-runtime-own-intent-view,pluggable-runtime-recovery-notifications,pluggable-runtime-admission-lifecycle,pluggable-runtime-canonical-controls-full-failure,pluggable-runtime-canonical-contract-consumer-failure,pluggable-runtime-disk-exhaustion,pluggable-runtime-v5-akka-platform-17-full,pluggable-runtime-immutable-terminal-result,pluggable-runtime-result-neutral-combinations,pluggable-runtime-v11-ten-core-combinations,pluggable-runtime-v11-full-functional-binding,pluggable-runtime-v11-cost-durable-wait-failure,pluggable-runtime-v11-json-freeze-investigation,pluggable-runtime-v13-full-functional-binding,pluggable-runtime-v13-functional-source-responsibility,pluggable-runtime-v13-capacity-control-budget-failure,pluggable-runtime-v13-capacity-control-budget-fixture,pluggable-runtime-v13-actor-platform-loads,pluggable-runtime-v13-tasks-12-20-accepted,pluggable-runtime-v13-time-tool-cleanup-rebinding,pluggable-runtime-v13-observation-tool-cleanup-rebinding,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-13 有界执行器事件循环实现
+状态：已验证
+剩余人日：0-0
+依赖：T18-05,T18-07,T18-12
+已做：ExecutorBackend以每后端共享协调池和时钟承载ControlCells，不为每run建线程池。Carrier合并初始化/时间片，ControlPump限制在途，ControlScheduler以FIFO及有限消息时间片维护单owner和原子让出。 十配置完整原XML覆盖ControlMailbox/Pump/Scheduler/Cells、SharedControlCapacity、ExecutorBackendBoundary及公平调度/关闭/满邮箱完成/唤醒交错。双JDK真实命名模块消费者执行唯一图及Schema正反例；最小EXECUTOR依赖无Akka/Scala。 正式EXECUTOR Provider、有界事件循环/机制竞争、资源边界与双JDK最小模块实际制品证据。
+待做：无。本项自身依赖及全部退出条件已按当前v13原件逐项验收；T18-21至24继续承担完整性能、长稳、历史超时调查、空缓存独立交付和总收口。原失败保持，不宣称历史15秒根因已消除。
+验收：不为每个run建线程/线程池，不用全局锁、commonPool或无限Future链隐藏成本；Akka不在运行classpath。
+证据：pluggable-runtime-v11-full-functional-binding,pluggable-runtime-v13-full-functional-binding,pluggable-runtime-v13-functional-source-responsibility,pluggable-runtime-v13-tasks-12-20-accepted,pluggable-runtime-v13-time-tool-cleanup-rebinding,pluggable-runtime-v13-observation-tool-cleanup-rebinding,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-14 执行器完整能力接入
+状态：已验证
+剩余人日：0-0
+依赖：T18-13,T18-08,T18-09,T18-10,T18-12
+已做：EXECUTOR与AKKA使用同一Run/Attempt/Guardian、Agent、演进和RunRecovery；后端只承载中立cell，不复制Future静态DAG或业务状态机。 两JDK五个EXECUTOR完整组合均通过；统一图/公共API、全部Agent/四模式、权限预算取消、持久提交、同后端及双向接管的成功和失败路径进入全量原XML/实际JAR/消费者。 完整EXECUTOR候选、正式能力清单、同源完整功能/失败/恢复和实际模块消费者报告。
+待做：无。本项自身依赖及全部退出条件已按当前v13原件逐项验收；T18-21至24继续承担完整性能、长稳、历史超时调查、空缓存独立交付和总收口。原失败保持，不宣称历史15秒根因已消除。
+验收：公开能力矩阵无静默缺项，不以固定DAG样例通过当成可替换完整运行时。
+证据：pluggable-runtime-v11-ten-core-combinations,pluggable-runtime-v11-full-functional-binding,pluggable-runtime-v13-full-functional-binding,pluggable-runtime-v13-functional-source-responsibility,pluggable-runtime-v13-tasks-12-20-accepted,pluggable-runtime-v13-time-tool-cleanup-rebinding,pluggable-runtime-v13-observation-tool-cleanup-rebinding,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-15 Java21受限虚拟执行配置
+状态：已验证
+剩余人日：0-0
+依赖：T18-07,T18-12
+已做：统一TaskDispatcher在创建线程前取得有界总额度，真实执行包装退出才归还；Java17安全发现与Java21实现加载分离。异步发起只一次，等待后按原节点配置续跑。 Java17四配置的发现/拒绝原件、Java21两后端三执行配置及虚拟模块14项通过。当前实际四JAR双后端探针验证同步/异步/续跑均为真实虚拟线程，body/post各一次，MDC隔离，两个独立JVM各记录1个实际任务monitor pinning事件；取消后容量保持到不合作SDK真实退出的完整原例已绑定。 可选虚拟模块、双JDK完整生命周期/额度/MDC/真实退出与独立实际任务JFR pinning原件；初次筛选拒绝也保留。
+待做：无。本项自身依赖及全部退出条件已按当前v13原件逐项验收；T18-21至24继续承担完整性能、长稳、历史超时调查、空缓存独立交付和总收口。原失败保持，不宣称历史15秒根因已消除。
+验收：不双重卸载原生异步调用，不因不支持虚拟模式静默回退平台，也不宣称虚拟线程加速CPU。
+证据：pluggable-runtime-execution-profiles,pluggable-runtime-virtual-java17,pluggable-runtime-execution-profile-intermediate-failures,pluggable-runtime-bounded-task-dispatch,pluggable-runtime-virtual-provider,pluggable-runtime-execution-profile-schema-initial,pluggable-runtime-v11-ten-core-combinations,pluggable-runtime-v11-full-functional-binding,pluggable-runtime-v11-cost-durable-wait-failure,pluggable-runtime-v13-virtual-mdc-actual-jar-probe-v1,pluggable-runtime-v13-virtual-mdc-actual-jar-probe-v2,pluggable-runtime-v13-full-functional-binding,pluggable-runtime-v13-functional-source-responsibility,pluggable-runtime-v13-tasks-12-20-accepted,pluggable-runtime-v13-time-tool-cleanup-rebinding,pluggable-runtime-v13-observation-tool-cleanup-rebinding,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-16 统一选择、路由、元数据与指标
+状态：已验证
+剩余人日：0-0
+依赖：T18-05,T18-12,T18-14,T18-15
+已做：RuntimeManager统一引擎默认/显式/保守AUTO及单run固定路由；ExecutionDescriptor为正式纯数据，节点/运行配置在效果前验证。终态以中立结果/快照退休路由。 当前十配置与全部调用方覆盖AutoBackendSelection、RunOptions、ExecutionIdentity/Descriptor、HandleOwnership及真实统计/控制流量；双JDK20库自有API和JSON消费者、C09/C28职责均绑定。 唯一选择/描述/指标协议、全部调用方迁移、固定路由及有界退休的当前原件。
+待做：无。本项自身依赖及全部退出条件已按当前v13原件逐项验收；T18-21至24继续承担完整性能、长稳、历史超时调查、空缓存独立交付和总收口。原失败保持，不宣称历史15秒根因已消除。
+验收：单run协调后端固定，AUTO只用已验证规则；无旧字段别名、伪Actor统计或双套指标，终态句柄和路由不额外保留运行时。
+证据：pluggable-runtime-control-traffic,pluggable-runtime-control-api-inventory,pluggable-runtime-metric-complete-construction,pluggable-runtime-v11-full-functional-binding,pluggable-runtime-v11-functional-source-responsibility,pluggable-runtime-v13-full-functional-binding,pluggable-runtime-v13-functional-source-responsibility,pluggable-runtime-v13-tasks-12-20-accepted,pluggable-runtime-v13-time-tool-cleanup-rebinding,pluggable-runtime-v13-observation-tool-cleanup-rebinding,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-17 节点执行配置与混合后端全局额度
+状态：已验证
+剩余人日：0-0
+依赖：T18-07,T18-14,T18-15,T18-16
+已做：两后端引用同一RuntimeServices、ControlCapacity和全局运行/节点/SDK/通知资源账本；节点只引用宿主登记的有版本执行配置。模型不能提供资源实现。 MultiBackendRuntime、RuntimeResourceBudget、SharedControlCapacity、执行域压力与节点配置/所有权/操作准入在当前十配置通过；混合上限、单后端故障隔离、取消、续跑和关闭排空均保留受控断言。 节点执行配置、共享服务/全局额度实现及当前混合资源、故障与排空原XML和制品绑定。
+待做：无。本项自身依赖及全部退出条件已按当前v13原件逐项验收；T18-21至24继续承担完整性能、长稳、历史超时调查、空缓存独立交付和总收口。原失败保持，不宣称历史15秒根因已消除。
+验收：混合使用不把总额度翻倍；节点业务不依赖ActorRef或Future后端，用户模型不能选择实现。
+证据：pluggable-runtime-v11-full-functional-binding,pluggable-runtime-v13-full-functional-binding,pluggable-runtime-v13-functional-source-responsibility,pluggable-runtime-v13-tasks-12-20-accepted,pluggable-runtime-v13-time-tool-cleanup-rebinding,pluggable-runtime-v13-observation-tool-cleanup-rebinding,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-18 同后端及双向跨后端恢复
+状态：已验证
+剩余人日：0-0
+依赖：T18-10,T18-12,T18-14,T18-16,T18-17
+已做：RunRecovery先验正式格式/图/任务/执行能力及原效果账本，再claim新ownerEpoch；原身份、预算、修订、审批和期限保留。未知写效果按原操作查询，不盲目重发。 CrossBackendRecovery四方向、CrossBackendAgentEvolutionRecovery四方向乘四模式的两次接管、精确写审批/费用及旧owner/回调/信号隔离通过；文件JDBC强杀、提交屏障/UNKNOWN_COMMIT、未知远端效果与原格式拒绝均在当前完整矩阵及消费者绑定。 纯数据ExecutionDescriptor、正式同/跨后端恢复、真实JDBC/强杀/未知效果/身份预算审批原件。
+待做：无。本项自身依赖及全部退出条件已按当前v13原件逐项验收；T18-21至24继续承担完整性能、长稳、历史超时调查、空缓存独立交付和总收口。原失败保持，不宣称历史15秒根因已消除。
+验收：无双owner、重复外部效果或用量清零；统一句柄与新格式合同，不把受控恢复当热切换或旧数据兼容。
+证据：pluggable-runtime-execution-descriptor,pluggable-runtime-cross-backend-recovery,pluggable-runtime-descriptor-caller-compile-failure,pluggable-runtime-cross-agent-evolution,pluggable-runtime-cross-agent-initial,pluggable-runtime-v11-full-functional-binding,pluggable-runtime-v13-full-functional-binding,pluggable-runtime-v13-functional-source-responsibility,pluggable-runtime-v13-tasks-12-20-accepted,pluggable-runtime-v13-time-tool-cleanup-rebinding,pluggable-runtime-v13-observation-tool-cleanup-rebinding,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-19 多Agent、外部适配与小说示例接入
+状态：已验证
+剩余人日：0-0
+依赖：T18-12,T18-14,T18-15,T18-16,T18-17
+已做：Spring AI、LangChain4j和AgentScope网关只负责模型调用；工具/审批/权限/预算/结构及恢复仍在共享内核。小说只有一套业务和界面，后端/执行域通过宿主环境装配。 当前双JDKSDK消费者88/130项、小说45/61项与全部实际JAR消费者通过；六配置浏览器每组12本机模型调用、两轮协作、多角色/工具/工作稿/审批/保存和零脚本错误。8应用JAR、2夹具类、28公共依赖与novelist-21逐件同源，API和命名模块也通过。 正式三SDK和唯一小说业务、双JDK实际制品/API/模块路径与六配置真实浏览器原件。
+待做：无。本项自身依赖及全部退出条件已按当前v13原件逐项验收；T18-21至24继续承担完整性能、长稳、历史超时调查、空缓存独立交付和总收口。原失败保持，不宣称历史15秒根因已消除。
+验收：仓库只保留新API下的一套业务示例和集成实现，切后端无需再改业务图，不为旧Merak接口保留适配器。
+证据：pluggable-runtime-novelist-host-selection,pluggable-runtime-placeholder-and-docs,pluggable-runtime-sdk-all-configurations,pluggable-runtime-data-complete-construction,pluggable-runtime-novelist-browser-six,pluggable-runtime-jpms-api-tools,pluggable-runtime-jpms-novelist-browser,pluggable-runtime-formatting-driver-current,pluggable-runtime-result-neutral-combinations,pluggable-runtime-current-module-browser-archive,pluggable-runtime-delivery-gates-advisory-red,pluggable-runtime-sdk-public-closure-v11,pluggable-runtime-v11-java17-methods-and-browser,pluggable-runtime-v11-current-dependency-api,pluggable-runtime-v11-full-functional-binding,pluggable-runtime-v11-functional-source-responsibility,pluggable-runtime-v13-full-functional-binding,pluggable-runtime-v13-functional-source-responsibility,pluggable-runtime-v13-tasks-12-20-accepted,pluggable-runtime-v13-time-tool-cleanup-rebinding,pluggable-runtime-v13-observation-tool-cleanup-rebinding,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-20 六组合一致性、竞争与错误矩阵
+状态：已验证
+剩余人日：0-0
+依赖：T18-12,T18-14,T18-15,T18-17,T18-18,T18-19
+已做：完整同候选19阶段保留所有原用例/参数/期限、四fork及明确验证堆，Java17四核心配置、Java21六配置、所有消费者/适配器/小说及虚拟模块。没有生产legacy模式或临时兼容路径。 Java17核心每组4865、Java21每组4881均零失败/错误/跳过；345类1762声明方法与全部XML/来源/实际JAR/生产覆盖率分母核对。全部API/命名模块/SDK/浏览器原件同制品，C07/C08/C09/C11/C27/C28职责绑定当前来源。 当前完整一致性候选及19阶段/全方法/覆盖率/实际制品/正式调用方/职责审查的逐项固定报告。
+待做：无。本项自身依赖及全部退出条件已按当前v13原件逐项验收；T18-21至24继续承担完整性能、长稳、历史超时调查、空缓存独立交付和总收口。原失败保持，不宣称历史15秒根因已消除。
+验收：全部必要能力和失败路径有证据，无重复API/状态机、弃用转发、legacy开关和遗漏调用方；不靠减少测试/覆盖率分母通过。
+证据：pluggable-runtime-four-fork-contract,pluggable-runtime-shared-business-initial,pluggable-runtime-matrix-v3-failure,pluggable-runtime-placeholder-and-docs,pluggable-runtime-sdk-source-audit,pluggable-runtime-coverage-module-failure,pluggable-runtime-coverage-profile-review,pluggable-runtime-source-change-rejection,pluggable-runtime-v5-akka-platform-17-full,pluggable-runtime-matrix-v5-core-17-executor-platform,pluggable-runtime-matrix-v5-core-17-akka-native_async,pluggable-runtime-cleanup-all-domains-v1,pluggable-runtime-matrix-v6-core-17-akka-platform,pluggable-runtime-matrix-v6-core-17-executor-platform,pluggable-runtime-matrix-v6-core-17-akka-native_async,pluggable-runtime-matrix-v6-core-17-executor-native_async,pluggable-runtime-jdbc-bootstrap-publication,pluggable-runtime-matrix-v7-core-17-akka-platform,pluggable-runtime-metric-complete-construction,pluggable-runtime-data-complete-construction,pluggable-runtime-matrix-v8-core-17-akka-platform,pluggable-runtime-novelist-browser-six,pluggable-runtime-matrix-v8-core-17-executor-platform,pluggable-runtime-matrix-v8-core-17-akka-native_async,pluggable-runtime-matrix-v8-core-17-executor-native_async,pluggable-runtime-jpms-consumers,pluggable-runtime-jpms-novelist-browser,pluggable-runtime-matrix-v9-core-17-akka-platform,pluggable-runtime-matrix-v9-core-17-executor-platform,pluggable-runtime-immutable-terminal-result,pluggable-runtime-result-neutral-combinations,pluggable-runtime-matrix-v10-core-17-akka-platform,pluggable-runtime-matrix-v10-core-17-executor-platform,pluggable-runtime-sdk-public-closure-v11,pluggable-runtime-matrix-v11-core-17-akka-platform,pluggable-runtime-matrix-v11-core-17-executor-platform,pluggable-runtime-matrix-v11-core-17-akka-native_async,pluggable-runtime-matrix-v11-core-17-executor-native_async,pluggable-runtime-v11-java17-methods-and-browser,pluggable-runtime-matrix-v11-core-21-akka-platform,pluggable-runtime-v11-module-method-audit,pluggable-runtime-matrix-v11-core-21-akka-native_async,pluggable-runtime-matrix-v11-core-21-akka-virtual,pluggable-runtime-v11-seven-methods,pluggable-runtime-matrix-v11-core-21-executor-platform,pluggable-runtime-v11-coverage-scope,pluggable-runtime-matrix-v11-core-21-executor-native_async,pluggable-runtime-matrix-v11-core-21-executor-virtual,pluggable-runtime-v11-ten-core-combinations,pluggable-runtime-matrix-v11-consumer-17,pluggable-runtime-matrix-v11-adapters-17,pluggable-runtime-matrix-v11-adapter-consumer-17,pluggable-runtime-matrix-v11-novelist-17,pluggable-runtime-matrix-v11-consumer-21,pluggable-runtime-matrix-v11-adapters-21,pluggable-runtime-matrix-v11-adapter-consumer-21,pluggable-runtime-matrix-v11-novelist-21,pluggable-runtime-matrix-v11-virtual-dispatch-21,pluggable-runtime-v11-full-functional-binding,pluggable-runtime-v11-cost-durable-wait-failure,pluggable-runtime-matrix-v12-core-17-akka-platform,pluggable-runtime-matrix-v13-core-17-akka-platform,pluggable-runtime-matrix-v13-core-17-executor-platform,pluggable-runtime-matrix-v13-core-17-akka-native_async,pluggable-runtime-matrix-v13-core-17-executor-native_async,pluggable-runtime-v13-evidence-storage-preservation,pluggable-runtime-matrix-v13-core-21-akka-platform,pluggable-runtime-v13-virtual-mdc-actual-jar-probe-v1,pluggable-runtime-v13-virtual-mdc-actual-jar-probe-v2,pluggable-runtime-matrix-v13-core-21-akka-native_async,pluggable-runtime-matrix-v13-core-21-akka-virtual,pluggable-runtime-matrix-v13-core-21-executor-platform,pluggable-runtime-matrix-v13-core-21-executor-native_async,pluggable-runtime-matrix-v13-core-21-executor-virtual,pluggable-runtime-matrix-v13-consumer-17,pluggable-runtime-matrix-v13-adapters-17,pluggable-runtime-matrix-v13-adapter-consumer-17,pluggable-runtime-matrix-v13-novelist-17,pluggable-runtime-matrix-v13-consumer-21,pluggable-runtime-matrix-v13-adapters-21,pluggable-runtime-matrix-v13-adapter-consumer-21,pluggable-runtime-matrix-v13-novelist-21,pluggable-runtime-matrix-v13-virtual-dispatch-21,pluggable-runtime-v13-full-functional-binding,pluggable-runtime-v13-functional-source-responsibility,pluggable-runtime-v13-capacity-control-budget-failure,pluggable-runtime-v13-capacity-control-budget-fixture,pluggable-runtime-v13-tasks-12-20-accepted,pluggable-runtime-v13-time-tool-cleanup-rebinding,pluggable-runtime-v13-observation-tool-cleanup-rebinding,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-21 同功能性能、容量及AUTO推广裁定
+状态：已验证
+剩余人日：0-0
+依赖：T18-03,T18-20
+已做：20组负载/114 JVM、新口径36当前/6精确历史JVM、两批60决策JVM/360样本均绑定当前v13实际JAR；事件/持久停放、通知/结果内存、公平/容量全部保留。；三JVM完整成本、五JVM两批决策及原延迟审计全部成功；89个阈值格逐条保留原样本、指标、独立JFR上下文和不利方向。；18格全部未达推广，保持AKKA默认和conservative-auto-1；参考Future只单列，历史池算法差异不进入当前严格AUTO。；中文性能报告、完整测量JSON、逐格退化JSON与原成功/失败摘要。
+待做：无
+验收：每条优势可定位同合同样本，未达收益也明确报告并保持Actor默认，不能挪用简化Future速度。
+证据：pluggable-runtime-tooling-current,pluggable-runtime-qualification-tool-inputs,pluggable-runtime-load-boundary-tools-v1,pluggable-runtime-historical-exact-21,pluggable-runtime-v11-cost-durable-wait-failure,pluggable-runtime-v11-json-freeze-investigation,pluggable-runtime-v13-capacity-control-budget-failure,pluggable-runtime-v13-capacity-control-budget-fixture,pluggable-runtime-v13-actor-platform-loads,pluggable-runtime-v13-full-load-comparison,pluggable-runtime-v13-full-cost-comparison,pluggable-runtime-v13-closed-cost-storage-preservation,pluggable-runtime-v13-decision-time-audit-failure,pluggable-runtime-v13-evidence-time-audit-fix,pluggable-runtime-v13-decision-two-batches,pluggable-runtime-v13-time-tool-cleanup-rebinding,pluggable-runtime-v13-soak-observation-retention-failure,pluggable-runtime-v13-observation-retention-fix,pluggable-runtime-v13-observation-tool-cleanup-rebinding,pluggable-runtime-v13-cost-recapture-matrix,pluggable-runtime-v13-historical-cost-recapture,pluggable-runtime-v13-akka-platform-hour-v4,pluggable-runtime-v13-performance-captures-v4,pluggable-runtime-v13-executor-virtual-hour-v4,pluggable-runtime-v13-executor-disk-partial-window-failure,pluggable-runtime-v13-executor-full-disk-hour,pluggable-runtime-v13-full-cost-comparison-v3,pluggable-runtime-v13-performance-soak-semantic-review,pluggable-runtime-v13-closed-soak-store-metadata,pluggable-runtime-v13-tasks-21-22-accepted,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-22 双后端长稳、强杀与超时调查
+状态：已验证
+剩余人日：0-0
+依赖：T18-20
+已做：AKKA/PLATFORM实际3600.855097秒，EXECUTOR/VIRTUAL实际3600.110321917秒完整磁盘窗口；另一个3600.311567458秒原成功小时保留，119行观察失败不冒充完整。；84423/5543与87384/5684运行/取消，四模式持续JDBC轮换、最终线程0、固定metadata/堆门槛，125及126次磁盘观察覆盖；当前十配置40份真实文件强杀套件XML成功，和内存H2双次审批恢复分开绑定。；资源排空、只读闭合活动表0及退休墓碑对账成立；六配置独立JFR与540样本最长293.48325ms均不证明历史15秒原因消除。历史原因仍未知，限制性能宣传及推广，原15秒期限和12秒诊断保持。；双后端逐操作/直方图/资源/磁盘原件及审计、独立JFR归属、数据库只读核对、超时调查和全部失败原件。
+待做：无
+验收：资源排空和故障处理有真实证据；原超时若仍不明，作为明确剩余风险，不能只靠重跑通过宣布修复。
+证据：pluggable-runtime-tooling-current,pluggable-runtime-qualification-tool-inputs,pluggable-runtime-timeout-diagnostics-v2,pluggable-runtime-v11-cost-durable-wait-failure,pluggable-runtime-v11-json-freeze-investigation,pluggable-runtime-v13-evidence-storage-preservation,pluggable-runtime-v13-capacity-control-budget-failure,pluggable-runtime-v13-capacity-control-budget-fixture,pluggable-runtime-v13-closed-cost-storage-preservation,pluggable-runtime-v13-decision-time-audit-failure,pluggable-runtime-v13-evidence-time-audit-fix,pluggable-runtime-v13-decision-two-batches,pluggable-runtime-v13-time-tool-cleanup-rebinding,pluggable-runtime-v13-soak-observation-retention-failure,pluggable-runtime-v13-observation-retention-fix,pluggable-runtime-v13-observation-tool-cleanup-rebinding,pluggable-runtime-v13-cost-recapture-matrix,pluggable-runtime-v13-historical-cost-recapture,pluggable-runtime-v13-akka-platform-hour-v4,pluggable-runtime-v13-disk-observer-closeout-failure,pluggable-runtime-v13-actor-disk-observation-reaudit,pluggable-runtime-v13-performance-captures-v4,pluggable-runtime-v13-executor-virtual-hour-v4,pluggable-runtime-v13-executor-disk-partial-window-failure,pluggable-runtime-v13-executor-full-disk-hour,pluggable-runtime-v13-full-cost-comparison-v3,pluggable-runtime-v13-performance-soak-semantic-review,pluggable-runtime-v13-closed-soak-store-metadata,pluggable-runtime-v13-tasks-21-22-accepted,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-23 独立制品、依赖与干净实现验收
+状态：已验证
+剩余人日：0-0
+依赖：T18-04,T18-20,T18-21,T18-22
+已做：正式父POM/BOM、核心、两协调后端及可选虚拟/SDK模块形成唯一2.0公共坐标；Java17/21新目录、空公共缓存解压重建，未远程发布。；双JDK七阶段全部成功，binary/sources/Javadoc逐件等于对应完整矩阵资格JAR。默认/宿主消费者各331，SDK分别88/130；最小EXECUTOR无Akka/Scala且全部受支持域实际执行，两后端命名模块无classpath回退。公共生产来源与137/142全scope许可/原通告绑定当前缓存字节；完整下载缓存插件来源及许可元数据另列。；28清理项待删为0，C07/C08/C09/C10/C11/C27/C28职责绑定当前源码及真实报告；无旧坐标壳、兼容转发、重复实现/类型或内部依赖。两份附加构建工具缺失许可声明单列，不属于宿主闭包且不进入分发，不将其伪装为完整POM声明。；双JDK正式多模块制品与源码ZIP、全部消费者、实际依赖/公开许可/通告摘要、两份递归安全扫描和10项机械门禁；最终状态/离线页/封套由T18-24验收。
+待做：无
+验收：制品只有正式API和唯一核心实现，无旧坐标壳、冗余兼容代码或仓库内部依赖；不要求旧预编译消费者工作。
+证据：pluggable-runtime-tooling-current,pluggable-runtime-executor-minimal,pluggable-runtime-control-api-inventory,pluggable-runtime-tooling-v4,pluggable-runtime-public-origin-current-v1,pluggable-runtime-jdbc-bootstrap-publication,pluggable-runtime-data-complete-construction,pluggable-runtime-jpms-consumers,pluggable-runtime-jpms-public-dependencies,pluggable-runtime-jpms-api-tools,pluggable-runtime-tool-responsibility-inventory,pluggable-runtime-formatting-driver-current,pluggable-runtime-public-rebuild-preflight-17,pluggable-runtime-immutable-terminal-result,pluggable-runtime-result-neutral-combinations,pluggable-runtime-current-module-browser-archive,pluggable-runtime-delivery-gates-advisory-red,pluggable-runtime-sdk-public-closure-v11,pluggable-runtime-v11-java17-methods-and-browser,pluggable-runtime-v11-module-method-audit,pluggable-runtime-v11-current-dependency-api,pluggable-runtime-v11-functional-source-responsibility,pluggable-runtime-v11-cost-durable-wait-failure,pluggable-runtime-v13-full-functional-binding,pluggable-runtime-v13-functional-source-responsibility,pluggable-runtime-v13-public-origin-license-binding,pluggable-runtime-v13-capacity-control-budget-failure,pluggable-runtime-v13-capacity-control-budget-fixture,pluggable-runtime-v13-closed-cost-storage-preservation,pluggable-runtime-v13-decision-time-audit-failure,pluggable-runtime-v13-evidence-time-audit-fix,pluggable-runtime-v13-decision-two-batches,pluggable-runtime-v13-time-tool-cleanup-rebinding,pluggable-runtime-v13-soak-observation-retention-failure,pluggable-runtime-v13-observation-retention-fix,pluggable-runtime-v13-observation-tool-cleanup-rebinding,pluggable-runtime-v13-checkpoint-mirror-binding,pluggable-runtime-v13-safety-token-boundary-failure,pluggable-runtime-v13-safety-token-boundary-review,pluggable-runtime-v13-guidance-semantic-review,pluggable-runtime-v13-build-plugin-license-source,pluggable-runtime-v13-independent-release-17,pluggable-runtime-v13-independent-release-21,pluggable-runtime-v13-independent-public-dependencies,pluggable-runtime-v13-independent-safety-17,pluggable-runtime-v13-independent-safety-21,pluggable-runtime-v13-final-cleanup,pluggable-runtime-v13-mechanical-delivery-readiness,pluggable-runtime-v13-task-23-accepted,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-all-24-accepted-v2
+
+### T18-24 中文接入、破坏性发布与清理收口
+状态：已验证
+剩余人日：0-0
+依赖：T18-18,T18-19,T18-21,T18-22,T18-23
+已做：当前中文接入、配置/路由/停止/恢复/SDK/性能/依赖/破坏性发布只有正式2.0合同；旧API/配置/codec/坐标壳和专用兼容包装退出，历史原件单独保留。；全24项要求逐条重绑定当前生产/测试/POM及实际JAR，28删除项和7职责退出；README/指南代码围栏与冻结来源一致，旧库文件及独立还原副本拒绝后保持，四模式双向两次接管审批/预算不退款不重放写效果，和真文件强杀分别绑定。93份实际分发Markdown（含全部ADR/历史索引）逐文件审计通过，源API与当前用法核对；原缺口和文档原文归档。新双JDK修订文档预封装及计划ZIP递归扫描通过，15工具回归、99工具来源及56退休原件核对。；全部必需功能、调用方、性能/AUTO裁定、长稳/故障、独立交付和删除项退出；保留89退化格、18格AUTO不推广、历史15秒原因未知、物理文件不自动缩小及附加构建工具缺失许可声明的事实。无旧数据/二进制兼容承诺，不调用付费模型。；两JDK不可变预封装源码/binary/sources/Javadoc/POM/BOM、正式计划保存点、成功失败原件摘要、中文收益/迁移/回退及离线页均已实证；最终状态封套再独立绑定制品与完成保存点，语义报告本身不冒充封装结果。
+待做：无。本任务退出条件及预封装已验收，完成状态的最终外层封套另外绑定，不通过自引用SHA证明自身。
+验收：全部必要功能和删除项退出；当前文档与代码只有一套正式用法，历史证据单独保留，性能未达如实报告，不承诺旧二进制/数据兼容。
+证据：pluggable-runtime-placeholder-and-docs,pluggable-runtime-data-complete-construction,pluggable-runtime-novelist-browser-six,pluggable-runtime-jpms-consumers,pluggable-runtime-jpms-api-tools,pluggable-runtime-jpms-novelist-browser,pluggable-runtime-tool-responsibility-inventory,pluggable-runtime-formatting-driver-current,pluggable-runtime-immutable-terminal-result,pluggable-runtime-result-neutral-combinations,pluggable-runtime-current-module-browser-archive,pluggable-runtime-delivery-gates-advisory-red,pluggable-runtime-sdk-public-closure-v11,pluggable-runtime-v11-module-method-audit,pluggable-runtime-current-kernel-document,pluggable-runtime-document-contract-alignment,pluggable-runtime-current-guidance-alignment,pluggable-runtime-acceptance-order-scope,pluggable-runtime-v13-full-functional-binding,pluggable-runtime-v13-functional-source-responsibility,pluggable-runtime-v13-public-origin-license-binding,pluggable-runtime-v13-closed-cost-storage-preservation,pluggable-runtime-v13-decision-time-audit-failure,pluggable-runtime-v13-evidence-time-audit-fix,pluggable-runtime-v13-decision-two-batches,pluggable-runtime-v13-time-tool-cleanup-rebinding,pluggable-runtime-v13-soak-observation-retention-failure,pluggable-runtime-v13-observation-retention-fix,pluggable-runtime-v13-observation-tool-cleanup-rebinding,pluggable-runtime-v13-cost-recapture-matrix,pluggable-runtime-v13-historical-cost-recapture,pluggable-runtime-v13-akka-platform-hour-v4,pluggable-runtime-v13-disk-observer-closeout-failure,pluggable-runtime-v13-actor-disk-observation-reaudit,pluggable-runtime-v13-performance-captures-v4,pluggable-runtime-v13-executor-virtual-hour-v4,pluggable-runtime-v13-executor-disk-partial-window-failure,pluggable-runtime-v13-executor-full-disk-hour,pluggable-runtime-v13-full-cost-comparison-v3,pluggable-runtime-v13-checkpoint-mirror-binding,pluggable-runtime-v13-safety-token-boundary-failure,pluggable-runtime-v13-safety-token-boundary-review,pluggable-runtime-v13-guidance-semantic-review,pluggable-runtime-v13-build-plugin-license-source,pluggable-runtime-v13-independent-release-17,pluggable-runtime-v13-independent-release-21,pluggable-runtime-v13-independent-public-dependencies,pluggable-runtime-v13-independent-safety-17,pluggable-runtime-v13-independent-safety-21,pluggable-runtime-v13-final-cleanup,pluggable-runtime-v13-mechanical-delivery-readiness,pluggable-runtime-v13-all-24-accepted,pluggable-runtime-v13-final-document-review-gap,pluggable-runtime-v13-document-contract-migration,pluggable-runtime-v13-document-role-alignment,pluggable-runtime-v13-document-adr-alignment,pluggable-runtime-v13-all-document-audit-failure,pluggable-runtime-v13-all-document-audit,pluggable-runtime-v13-document-guard-regression,pluggable-runtime-v13-post-document-source-binding,pluggable-runtime-v13-all-24-accepted-v2

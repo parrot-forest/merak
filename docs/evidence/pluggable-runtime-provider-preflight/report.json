@@ -1,0 +1,59 @@
+{
+  "success": true,
+  "scope": "Provider不可变声明及资源/存储前装配预检，独立冻结候选的双JDK相邻验证。",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "provider-preflight-17",
+      "success": true,
+      "tests": {
+        "tests": 74,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "3cf242cf1c539e08f175acd1edbe0bcc3f6eba9b0a631c3d0a232dcbede5a534",
+      "source_inputs_sha256": "166dafad197b052b21a0b0b810f2a8304a6c89deb854f04af7041de6812ea032",
+      "source_snapshot_sha256": "e7fe00135265eedb4702113390c8ba511f1beed2b9774dc9d4e59f9fff5e09c7",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "dd0955b4623bb5dbdd85be1c05333881f6d02fd4e593819fafcc22cc96d003e8",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "1194881f851b488421254db8df724a454fedfb0291058bf56e87e22b8e38b166",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "4b066ecb2e4f1b02353238c6b44f18c4e6c8713c892dddc7a537eeb2d032434e",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "4abec6fa8d843f81e21b76fadf464f2701d37795b139aa4d3c088545ac5a0543",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "b7d9ff22f0e364164070e4fd5280afd3ad5e0b6cbf64e7e3640830ee2cf37e11",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "42c1f83527d3c32170ab201b0b7dddd54f2a5f7858d625777d5e65cf04fa86dd",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "3414da2bdb48749434d0f00568f6f1473084db839b50d1d2fafb06ef6df3b35f"
+      }
+    },
+    {
+      "batch": "provider-preflight-21",
+      "success": true,
+      "tests": {
+        "tests": 74,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "fecd20f08ce6ed6e5da5c6d3b1ef03a4d2de77c11746b8795650f91698089d1b",
+      "source_inputs_sha256": "166dafad197b052b21a0b0b810f2a8304a6c89deb854f04af7041de6812ea032",
+      "source_snapshot_sha256": "e7fe00135265eedb4702113390c8ba511f1beed2b9774dc9d4e59f9fff5e09c7",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "b0faa5f0fc6a2d1aadb9fa4171117ee733dd3115550d3f18a49b16210bb05a67",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "afa47e109682ee0be7105f89fc394a680e4216473f21b5de35efc96b02064cf2",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "4cca57477ada336a35486adbabd8a8b56119d114f5edc4a18d47900d90347699",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "5604c870e9f367c2be8b2e921170771d6e79a6d5c846599522f3ca678019bd6e",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "43ab18294f3254a9d560cf9c06a5c93090e9946b53ff3eb61bd5ffa0f1b0c96e",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "42c1f83527d3c32170ab201b0b7dddd54f2a5f7858d625777d5e65cf04fa86dd",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "52e267a18eb69df34b237573a191cb0d08e341ddfdeb5e26d1c89e2a646e687d"
+      }
+    }
+  ],
+  "limits": [
+    "各JDK74项，不相加或代替完整Actor回归。",
+    "声明只涵盖承载合同，不据此获得完整业务/恢复/性能资格。",
+    "后续TaskDispatcher修改不属于本批冻结源码。",
+    "EXECUTOR、可靠邮箱预留及完整路由仍未实现。"
+  ]
+}

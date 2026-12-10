@@ -1,7 +1,7 @@
 # 终态业务状态对账
 
 `engine.terminalTaskState(runId, ownerEpoch)`返回显式的`TaskStateAccess`，用于已持久终态
-运行的业务记账。它复用原引擎的有界存储、完成及回调执行面；不创建JobActor、图工厂、
+运行的业务记账。它复用原引擎的有界存储、完成及回调执行面；不创建RunController、图工厂、
 节点、重试或额外调度器。宿主可以在新引擎中使用它，无须重新发布已经结束的图。
 
 普通attempt的`context.state()`仍在任务停止后封闭，普通`RunStore.commit`和`claim`仍

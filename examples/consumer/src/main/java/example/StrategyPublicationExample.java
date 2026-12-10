@@ -31,7 +31,7 @@ public final class StrategyPublicationExample {
         }
 
         @Override
-        public void merakStrategyStartExecute(MerakTaskContext context) {
+        public void execute(MerakTaskContext context) {
             context.setOutputInteger("number", value);
         }
     }
@@ -57,7 +57,8 @@ public final class StrategyPublicationExample {
                                 new StrategyTaskDeclaration(
                                         Begin.class,
                                         TaskDescriptor.inMemory("begin", "1"),
-                                        Values.of("value", 21))));
+                                        Values.of("value", 21))),
+                        merak.graph.NodeControls.defaults());
         var endDeclaration =
                 new StrategyNodeDeclaration(
                         "nodes-1",
@@ -65,7 +66,8 @@ public final class StrategyPublicationExample {
                                 new StrategyTaskDeclaration(
                                         StrategyDagExample.End.class,
                                         TaskDescriptor.inMemory("end", "1"),
-                                        Values.empty())));
+                                        Values.empty())),
+                        merak.graph.NodeControls.defaults());
         var dag =
                 new Dag()
                         .addDeclaredTaskNode(
@@ -101,7 +103,7 @@ public final class StrategyPublicationExample {
                             "strategy_publication", registry.selectAlias("strategy", "stable"));
             for (int i = 0; i < 2; i++) {
                 var handle = engine.submit(job);
-                if (handle.await().getInteger("answer").get() != 42
+                if (handle.await().result().get("answer", Integer.class).get() != 42
                         || !handle.graphReference().orElseThrow().equals(publication.reference()))
                     throw new IllegalStateException("Wrong strategy publication result");
             }
@@ -119,7 +121,7 @@ public final class StrategyPublicationExample {
             if (projected.graphReference().isPresent())
                 throw new IllegalStateException(
                         "Projection must prepare a new publication identity");
-            var result = engine.runJob(MerakJob.of("projected_strategy", projected));
+            var result = engine.submit(MerakJob.of("projected_strategy", projected)).await();
             if (!result.isSucceed()
                     || !result.result().asMap().equals(java.util.Map.of("selected", 42))
                     || factories.get() != 6)

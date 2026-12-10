@@ -1,24 +1,25 @@
 # 节点执行预算与有界重试
 
-节点策略属于唯一 ActorAgentGraph / MerakEngine / ActorRuntime。本记录保存同步任务
+节点策略属于唯一 ActorAgentGraph / MerakEngine / RuntimeManager共享内核。本记录保存同步任务
 流水线的尝试超时、尝试排队预算、有界退避重试和效果准入证据；后续已接入
 CompletionStage核心路径和独立续跑排队预算，见[异步任务合同](ASYNC-TASKS.md)。
-当前另有工具类别在途配额、累计尝试记录和标准旧策略内部异步适配；各自证据见异步合同，
+当前另有工具类别在途配额、累计尝试记录和标准策略内部异步流水线；各自证据见异步合同，
 不能将本记录的历史同步批次解释为之后实现或整个P4已完成。
 
 ## 定义与入口
 
-`NodeExecutionPolicy(attemptTimeout, queueTimeout, retry)` 是不可变声明，0 时长表示
+`NodeExecutionPolicy(attemptTimeout, queueTimeout, retry, executionProfile)` 是不可变声明，0 时长表示
 该项无限。全部 Duration 均检查非负及可表示的纳秒范围，溢出不会饱和成别的值。
 默认 `NodeExecutionPolicy.defaults()` 为两项无限、最大一次尝试、不自动重试。
-旧 `node` / `boundNode` 及 Node 构造器继续使用这个默认值。
+`node` / `boundNode`的builder入口使用默认策略；直接构造Node时显式提供完整策略。
+executionProfile为null时继承运行默认，否则引用宿主登记的有版本执行域。
 
 ```java
 var retry = new RetryPolicy(3, Duration.ofMillis(10), Duration.ofMillis(200),
         2, 0.2, Duration.ofSeconds(5), Set.of(RetryPolicy.FailureKind.TRANSIENT));
-var policy = new NodeExecutionPolicy(Duration.ofSeconds(1), Duration.ofMillis(500), retry);
+var policy = new NodeExecutionPolicy(Duration.ofSeconds(1), Duration.ofMillis(500), retry, null);
 var graph = ActorAgentGraph.builder()
-        .policyNode("read", List.of(), policy, registry.resolve("read", "1", Values.empty()))
+        .policyNode("read", List.of(), policy, registry.bind(new TaskReference("read", "1"), Values.empty()))
         .build();
 ```
 
@@ -28,8 +29,8 @@ var graph = ActorAgentGraph.builder()
 
 ## 时间与状态
 
-- 尝试排队预算从协调器发出该尝试开始，包括节点 Actor 物化及工作池排队。
-  编译、初次等待 Actor 额度和之前的图依赖等待不属于这一次尝试的排队时间，
+- 尝试排队预算从协调器发出该尝试开始，包括节点控制单元 物化及工作池排队。
+  编译、初次等待控制单元额度和之前的图依赖等待不属于这一次尝试的排队时间，
   仍受原作业总 deadline 约束。
 - 每次异步完成触发续跑后，用同一queueTimeout配置建立独立的排队预算，覆盖等待
   进入worker池和已入队等待worker两种情况，到worker通过开始门槛冻结。等待网络完成
@@ -37,24 +38,24 @@ var graph = ActorAgentGraph.builder()
 - 尝试执行预算从 worker 实际开始，到该次整个流水线及 post 完成，包含工厂、
   pre、execute、post 和输出合同检查。不会为每个 Task 重置。
 - `retry.maxElapsed` 从该节点第一次尝试排队开始，覆盖这次执行、全部后续排队、
-  退避及重试后等待 Actor 额度。它也约束第一次尝试，0 表示无限。
+  退避及重试后等待控制单元额度。它也约束第一次尝试，0 表示无限。
 - 总作业 deadline 沿用接收时的同一预算，优先裁定作业 TIMED_OUT；重试不重置它。
   节点局部预算耗尽且没有后续尝试时，作业 FAILED，cause 说明局部超时。
 - 计时使用单调差值。worker 开始/完成与 owner 的超时判断使用同一个 AttemptDeadline，
-  已在限时内完成的工作不会因 Actor 收信延迟被改判超时。负 nanoTime 基点及 long
+  已在限时内完成的工作不会因 owner处理消息延迟被改判超时。负 nanoTime 基点及 long
   边界跨越有确定性时钟测试。
 
-队列超时会在业务工厂前失败。执行超时请求停止旧 Actor、取消该尝试动作并中断
+队列超时会在业务工厂前失败。执行超时请求停止旧尝试控制单元、取消该尝试动作并中断
 worker，但不声称已停止忽略中断的业务代码或外部请求。新尝试使用新的上下文、
 Task 实例及 AttemptIdentity；旧尝试即使迟到成功，也不能覆盖已接纳的新结果。
-在飞尝试、节点 Actor 和等待运行继续使用原有共享配额，不新增绕过配额的执行池。
+在飞尝试、节点控制单元 和等待运行继续使用原有共享配额，不新增绕过配额的执行池。
 
 ## 重试合同
 
 `RetryPolicy` 包含最大尝试数、初始/最大退避、倍率、抖动、节点总预算及失败类别。
 最大尝试数在 1–1000 内，包含第一次执行。退避随失败尝试号增长，加入抖动后仍
 不超过 maxBackoff；倍率必须有限且至少 1，抖动有限且位于 0–1。
-退避和截止时间用 Actor 单次定时器，长时间分段复核；不使用 worker sleep。
+退避和截止时间用 中立控制定时器，长时间分段复核；不使用 worker sleep。
 
 | retryOn | 来源 |
 |---|---|
@@ -90,7 +91,8 @@ WRITE + RECONCILE 当前也不能直接自动重试，后续需要实际效果�
 
 ## JSON 与计划身份
 
-JSON 需显式 `schemaVersion: 1`；旧无版本节点格式继续拒绝新增字段，不能静默忽略。
+图JSON必须显式给出 `schemaVersion: 1`；无版本文档及未知字段在解析时直接拒绝，
+不保留旧节点文档读取分支，也不静默忽略字段。
 
 ```json
 {
@@ -119,19 +121,14 @@ JSON 需显式 `schemaVersion: 1`；旧无版本节点格式继续拒绝新增�
 脚本、无效或重复失败类别、错误 JSON 类型、非有限数字和越界次数。
 配置只引用 TaskRegistry 已登记类型，不引入按配置反射加载任意类的入口。
 
-GraphPlan 导出升级为 **formatVersion=6**，NodePlan 含纳秒级 executionPolicy 和
-完整 retry 声明。equals 与 definitionHash 包含策略，sameStructure 仍只比较拓扑
-与流水线结构，不用于判断行为等价。单条摘要缓存的边界没有扩大。
+GraphPlan 统一导出 **formatVersion=17**，NodePlan 包含纳秒级 executionPolicy、完整 retry 声明及可选执行域引用。
+执行域为 null 时继承运行默认，具名域必须由宿主登记；动态图还要满足能力白名单。
+equals 和 definitionHash 包含这些正式声明，sameStructure 只比较拓扑和流水线结构，不能判断行为等价。
+默认停止合同、扇出结果模式和节点控制均显式进入计划身份，不根据是否使用某个能力输出不同格式。
 
-以上记录执行策略当时的格式6迁移；条件控制升级格式7包含NodeControls，当前格式8再增加旧扩展适配声明，
-默认控制也会改变hash。需重新准备发布引用，历史格式5/6摘要均保留实测夹具，见
-[分支与汇合](BRANCHES-AND-JOINS.md)。
-
-这是显式的声明身份格式升级：即使采用默认策略，新计划的 hash 也会不同于格式 5。
-宿主更新时应重新编译、准备和发布图，不能把旧 definitionHash 填入新 GraphReference
-冒充同一声明。原代码/JSON 输入仍可使用；schemaVersion 仍为 1，计划导出格式与
-输入 schemaVersion 是两种不同版本。固定的旧格式 5 摘要夹具保留，测试剥离新增策略
-字段后与原制品完全一致，并另核对格式 6 当前完整声明和并发缓存。
+宿主更换声明或实现版本后重新编译、准备和发布图，不能填入旧 definitionHash 冒充相同声明。
+图输入 schemaVersion=1 与计划导出格式17是不同的版本域。历史摘要夹具只在测试中投影比对或作为拒绝输入，
+生产没有旧计划 reader、字段省略器或降级分支。完整选择与执行资源合同见[接入指南](PLUGGABLE-RUNTIME-GUIDE.md)。
 
 ## 验证边界
 

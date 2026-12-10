@@ -1,5 +1,7 @@
 # 外部调用与模型框架适配设计
 
+> 历史说明：本页只记录相应旧候选、日期和批次；旧类型、构造器、命令及当时未完成状态均不属于2.0现行用法。当前接入见[运行时指南](PLUGGABLE-RUNTIME-GUIDE.md)，当前资格见[最终验收](RUNTIME-FINAL-ACCEPTANCE.md)。
+
 本轮核心仍为Java17的单一MerakEngine，Actor fork-join dispatcher保持不变。
 适配器独立构建，核心不反向依赖Spring、Reactor、LangChain4j或AgentScope。
 
@@ -10,7 +12,7 @@
 
 | 框架/固定首期版本 | 低层接口 | 等待方式 | 额外执行层与职责边界 |
 |---|---|---|---|
-| Spring AI 1.1.2 | ChatModel.call(Prompt)，另有StreamingChatModel.stream | 同步ChatResponse或Flux | 不创建ChatClient advisor链、记忆或工具执行管理器；请求明确internalToolExecutionEnabled=false |
+| Spring AI 1.1.8 | ChatModel.call(Prompt)，另有StreamingChatModel.stream | 同步ChatResponse或Flux | 不创建ChatClient advisor链、记忆或工具执行管理器；请求明确internalToolExecutionEnabled=false |
 | LangChain4j 1.1.0 | ChatModel.chat(ChatRequest) | 同步ChatResponse | 不使用AiServices、Agent循环和工具执行器；新版本的异步API不能冒称1.1.0已有 |
 | AgentScope Java 1.0.0 | Model.stream(List<Msg>,List<ToolSchema>,GenerateOptions) | Flux<ChatResponse> | 不创建ReActAgent或toolkit；无可执行工具传入，GenerateOptions显式单次尝试 |
 

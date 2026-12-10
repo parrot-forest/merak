@@ -17,6 +17,90 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @Timeout(10)
 class TransportTest {
+    @Test
+    void nativeSystemInstructionsAreSentOnceAndArtifactSourcesRemain() throws Exception {
+        var received = new CompletableFuture<com.fasterxml.jackson.databind.JsonNode>();
+        var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext(
+                "/v1/chat/completions",
+                exchange -> {
+                    received.complete(Json.parse(exchange.getRequestBody().readAllBytes()));
+                    var reply = Json.object();
+                    reply.putArray("choices")
+                            .addObject()
+                            .putObject("message")
+                            .put(
+                                    "content",
+                                    AgentActionCodec.toJson(
+                                            new AgentAction.Finish(Values.of("ok", true))));
+                    reply.putObject("usage").put("prompt_tokens", 2).put("completion_tokens", 1);
+                    byte[] bytes = Json.bytes(reply);
+                    exchange.sendResponseHeaders(200, bytes.length);
+                    try (var body = exchange.getResponseBody()) {
+                        body.write(bytes);
+                    }
+                });
+        server.start();
+        try {
+            var settings =
+                    new ModelSettings(
+                            URI.create("http://127.0.0.1:" + server.getAddress().getPort() + "/v1"),
+                            "contract-model",
+                            "");
+            var gateway = new ChatGateway(HttpClient.newHttpClient(), () -> settings, event -> {});
+            var request =
+                    new ModelRequest(
+                            new TaskReference("model", "1"),
+                            Values.empty(),
+                            "goal",
+                            List.of(
+                                    new AgentMessage(
+                                            AgentMessage.Source.SYSTEM,
+                                            Values.of("instructions", "fixed-only-once")),
+                                    new AgentMessage(
+                                            AgentMessage.Source.ARTIFACT,
+                                            Values.of("fact", "kept")),
+                                    new AgentMessage(
+                                            AgentMessage.Source.ASSISTANT,
+                                            Values.of("plan", "已经发布计划"))),
+                            List.of(),
+                            100,
+                            0,
+                            merak.graph.ConfigurationSchema.anyObject(),
+                            new merak.agent.AgentUsage(
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    false),
+                            0,
+                            0,
+                            merak.api.Values.empty());
+            gateway.execute(request, CallOptions.within(Duration.ofSeconds(5)))
+                    .completion()
+                    .toCompletableFuture()
+                    .get(5, TimeUnit.SECONDS);
+            var payload = received.get(5, TimeUnit.SECONDS);
+            assertEquals(1, payload.toString().split("fixed-only-once", -1).length - 1);
+            assertTrue(
+                    payload.path("messages").get(2).path("content").asText().contains("公开计划已经发布"));
+            var envelope =
+                    Json.parse(
+                            payload.path("messages")
+                                    .get(3)
+                                    .path("content")
+                                    .asText()
+                                    .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            assertEquals("ARTIFACT", envelope.path("messages").get(0).path("source").asText());
+        } finally {
+            server.stop(0);
+        }
+    }
+
     static ModelRequest request() {
         return new ModelRequest(
                 new TaskReference("model", "1"),
@@ -25,7 +109,21 @@ class TransportTest {
                 List.of(),
                 List.of(),
                 100,
-                0);
+                0,
+                merak.graph.ConfigurationSchema.anyObject(),
+                new merak.agent.AgentUsage(
+                        0,
+                        0,
+                        0,
+                        0,
+                        java.math.BigInteger.ZERO,
+                        java.math.BigInteger.ZERO,
+                        java.math.BigInteger.ZERO,
+                        java.math.BigInteger.ZERO,
+                        false),
+                0,
+                0,
+                merak.api.Values.empty());
     }
 
     @ParameterizedTest

@@ -1,0 +1,209 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "created_at": "2026-12-09T23:17:37.803800+00:00",
+  "scope": "当前分发全部源码、实际二进制/sources/Javadoc/项目/计划ZIP及附加离线文件逐条递归；无目录跳过，无匹配正文输出。",
+  "files_and_archive_entries": 4900,
+  "archives": [
+    {
+      "path": "artifacts/merak-2.0.0-SNAPSHOT-project.zip",
+      "sha256": "3daca7e7eb3220e7c9fbca98b18c3c636426eed90514a3e337f31021c7841190",
+      "entries": 1110
+    },
+    {
+      "path": "artifacts/merak-agentscope-2.0.0-SNAPSHOT-javadoc.jar",
+      "sha256": "1734247185d8ab856bb5fc610cbe67582ff479e0c85e517623896ddd56d7b661",
+      "entries": 47
+    },
+    {
+      "path": "artifacts/merak-agentscope-2.0.0-SNAPSHOT-sources.jar",
+      "sha256": "86b694c62465aec3ee2c810b59d397a67a8b70f8f64488274acec6f583eaea5a",
+      "entries": 11
+    },
+    {
+      "path": "artifacts/merak-agentscope-2.0.0-SNAPSHOT.jar",
+      "sha256": "f8166c647b1602a2b5513262f510828885f8c8d9bb18041adaef9173fb5de22e",
+      "entries": 14
+    },
+    {
+      "path": "artifacts/merak-dispatch-virtual-2.0.0-SNAPSHOT-javadoc.jar",
+      "sha256": "2e663be308a3235fefb3ca440d0c329cf24e1d946d7f4263389b4061c982b2df",
+      "entries": 49
+    },
+    {
+      "path": "artifacts/merak-dispatch-virtual-2.0.0-SNAPSHOT-sources.jar",
+      "sha256": "461b53860bdf8afaf94b6c57ee8c34149fcd9528ca2c8e0b7f98c6fba1a7c9b8",
+      "entries": 14
+    },
+    {
+      "path": "artifacts/merak-dispatch-virtual-2.0.0-SNAPSHOT.jar",
+      "sha256": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+      "entries": 14
+    },
+    {
+      "path": "artifacts/merak-external-api-2.0.0-SNAPSHOT-javadoc.jar",
+      "sha256": "cd2361051e474b8c7b8cd0a8589fc945b82086a00a75d585de3aabcee4a6fa20",
+      "entries": 56
+    },
+    {
+      "path": "artifacts/merak-external-api-2.0.0-SNAPSHOT-sources.jar",
+      "sha256": "085a351462815a54ecfce4b6ee9666aa87aafc34a95297f5483957a9f5306c9d",
+      "entries": 15
+    },
+    {
+      "path": "artifacts/merak-external-api-2.0.0-SNAPSHOT.jar",
+      "sha256": "45d42f4c27febe99944db0ee9f7b985b257b2b91a0a919c82426e33b07a6ea7a",
+      "entries": 15
+    },
+    {
+      "path": "artifacts/merak-external-executor-2.0.0-SNAPSHOT-javadoc.jar",
+      "sha256": "1fcdb103c6d163678b5f8cfdc2d1abac90012f8a416c43eec4257321e0e2d7a8",
+      "entries": 51
+    },
+    {
+      "path": "artifacts/merak-external-executor-2.0.0-SNAPSHOT-sources.jar",
+      "sha256": "87903e764ff96417d19eb531f10a9fed11b1cda88ba97a11026b82c3046ec013",
+      "entries": 12
+    },
+    {
+      "path": "artifacts/merak-external-executor-2.0.0-SNAPSHOT-tests.jar",
+      "sha256": "77f5f31871546b12ac2c4d5c45f968627f1d7d689e18b9d3d666ea072448c85b",
+      "entries": 12
+    },
+    {
+      "path": "artifacts/merak-external-executor-2.0.0-SNAPSHOT.jar",
+      "sha256": "994beef8f70c35060ae7d2f23c28058ec234890e719c95c9128626bc1d115380",
+      "entries": 14
+    },
+    {
+      "path": "artifacts/merak-external-virtual-2.0.0-SNAPSHOT-javadoc.jar",
+      "sha256": "dfcf2f368f337e76dbd7ba6e549f4cd9525b2687aa913f4f63ce9937305d28e3",
+      "entries": 47
+    },
+    {
+      "path": "artifacts/merak-external-virtual-2.0.0-SNAPSHOT-sources.jar",
+      "sha256": "705a7de8f6b97f7cc4df0bb45dd23a53649640805f9399d99fa53d52468b7825",
+      "entries": 11
+    },
+    {
+      "path": "artifacts/merak-external-virtual-2.0.0-SNAPSHOT.jar",
+      "sha256": "a0d08a2aff067571f0a9624955695f04c449a8d148f3accd73e4aab201497e35",
+      "entries": 11
+    },
+    {
+      "path": "artifacts/merak-langchain4j-2.0.0-SNAPSHOT-javadoc.jar",
+      "sha256": "eeb61bc726365bdbfc7e9f20d2e2e7c155b9f63aa0e4fe21adefc3292f52a1cd",
+      "entries": 47
+    },
+    {
+      "path": "artifacts/merak-langchain4j-2.0.0-SNAPSHOT-sources.jar",
+      "sha256": "8ec71f77246939a50a9349e90fd2a0fc5df6e4205008eea563396ddfff85471d",
+      "entries": 11
+    },
+    {
+      "path": "artifacts/merak-langchain4j-2.0.0-SNAPSHOT.jar",
+      "sha256": "9a36cbb5f2fda4599b55c1da4df9b5de03708597bb0b05ff6109bfe662b77f59",
+      "entries": 12
+    },
+    {
+      "path": "artifacts/merak-model-api-2.0.0-SNAPSHOT-javadoc.jar",
+      "sha256": "da50c0a266286fa3a6a0e1483365621afb049cabae40515cfce3ddc738cdfcfe",
+      "entries": 62
+    },
+    {
+      "path": "artifacts/merak-model-api-2.0.0-SNAPSHOT-sources.jar",
+      "sha256": "c571b485d7d147de41b577f1c1c09c58c74725fce0e0ca1ad9964bbee63a9394",
+      "entries": 17
+    },
+    {
+      "path": "artifacts/merak-model-api-2.0.0-SNAPSHOT.jar",
+      "sha256": "f077fbcef0d50275a4f30956c52327a568ddfb8a130e046796e299c1c48f8562",
+      "entries": 18
+    },
+    {
+      "path": "artifacts/merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar",
+      "sha256": "4cb7af3a6f00de5e632373b8046903f840633c4b251fee31b8822c3bdd8d3999",
+      "entries": 47
+    },
+    {
+      "path": "artifacts/merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar",
+      "sha256": "9227013eba0282749aac57224a824fa1c0049133bf82eeeedf7ae06cef3f42ae",
+      "entries": 13
+    },
+    {
+      "path": "artifacts/merak-runtime-akka-2.0.0-SNAPSHOT.jar",
+      "sha256": "d7137fd8e1905be91f85d2014a94be48342bb640eb3c416546cf2ab4f8ef233c",
+      "entries": 18
+    },
+    {
+      "path": "artifacts/merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar",
+      "sha256": "914b725caec2bf26f81e98f2b57d633a1003b64a6e89a05c459174d9fefd0cdd",
+      "entries": 945
+    },
+    {
+      "path": "artifacts/merak-runtime-core-2.0.0-SNAPSHOT-sources.jar",
+      "sha256": "9bf9041bf5bbe6d8728d8e1a05f0754de7b9e29a1da68e1ca567a1f300e1ef3b",
+      "entries": 395
+    },
+    {
+      "path": "artifacts/merak-runtime-core-2.0.0-SNAPSHOT.jar",
+      "sha256": "53401a21abd67843187cda84cb694cb4b70b0fe2e96978da8ffe4413112cc9d1",
+      "entries": 779
+    },
+    {
+      "path": "artifacts/merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar",
+      "sha256": "bb2240101907b516d8559755f0644e76279dede55224562eaab9648f108c4ee6",
+      "entries": 47
+    },
+    {
+      "path": "artifacts/merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar",
+      "sha256": "b10a631ee22881ab76ad19c8a1762bb7918e61dfc6a96ad5e1d2d2ef206ea136",
+      "entries": 13
+    },
+    {
+      "path": "artifacts/merak-runtime-executor-2.0.0-SNAPSHOT.jar",
+      "sha256": "d5f4205fde5fafad257485cabcd1021790ca59fc5502982d2b402f613f1d8d45",
+      "entries": 17
+    },
+    {
+      "path": "artifacts/merak-spring-ai-2.0.0-SNAPSHOT-javadoc.jar",
+      "sha256": "1ace9c55a28e0266c1c0284bd48442c9a4ec94be7940d54b775eb789b71cda9d",
+      "entries": 47
+    },
+    {
+      "path": "artifacts/merak-spring-ai-2.0.0-SNAPSHOT-sources.jar",
+      "sha256": "908aa77785a97116462e7e3d10957a96df908f501b8cddb98c6276a0c09c06fa",
+      "entries": 11
+    },
+    {
+      "path": "artifacts/merak-spring-ai-2.0.0-SNAPSHOT.jar",
+      "sha256": "2d010e6a6ab3a64d40d1d289a099d1e227cc6429d5775ac0843a42139e94c31b",
+      "entries": 12
+    },
+    {
+      "path": "artifacts/novelist-2.0.0-SNAPSHOT-javadoc.jar",
+      "sha256": "4cd4d9004fa79e36a239e1289b0c55f40be99b1f13a64bab1630b3c1f7d3a99b",
+      "entries": 51
+    },
+    {
+      "path": "artifacts/novelist-2.0.0-SNAPSHOT-sources.jar",
+      "sha256": "e95a8e3200890c0b88ec14f0a8e6d3a547eb7d5d867f1fa7ee475383817adf35",
+      "entries": 32
+    },
+    {
+      "path": "artifacts/novelist-2.0.0-SNAPSHOT.jar",
+      "sha256": "6f6c478929bf3d5f0e86293daa4569f6363b962a9c9ad17b3fd175ae4640b2fe",
+      "entries": 37
+    }
+  ],
+  "findings": [],
+  "manifest_sha256": "7f330644be5e48cf083365ff7a2e3e87482bf4fad5ea445d65208ea6c3166dea",
+  "scanner_sha256": "f6a81a78d4d5e7ebbd5d6b813372d8a220dc2f70be95a94e9c140d1bf6aec54a",
+  "limits": [
+    "静态模式检查不是未知密钥或任意组织命名空间的完备数学证明；固定当前实际分发字节和全部条目，保留原始扫描报告。",
+    "开发署名使用完整词及署名短语；Lucide CodeXml合法图标名不会误判为署名，公共资源精确字节保留。"
+  ],
+  "finished_at": "2026-12-09T23:17:53.461690+00:00",
+  "raw_report_sha256": "f06c9fbe7d16157e10dcb224802a3408dfd975faa268fd522aec3c0cfdca83c5"
+}

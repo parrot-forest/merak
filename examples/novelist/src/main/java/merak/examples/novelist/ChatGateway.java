@@ -49,7 +49,7 @@ final class ChatGateway implements ModelGateway {
                     .put(
                             "content",
                             protocol.instructions()
-                                    + "\nRespond in Chinese. Only emit one top-level JSON action, without Markdown fences or an action wrapper. Required examples: {\"formatVersion\":1,\"type\":\"continue\",\"context\":{\"plan\":\"公开执行计划\"}}; {\"formatVersion\":1,\"type\":\"finish\",\"output\":{...fields matching outputSchema...}}; {\"formatVersion\":1,\"type\":\"callTools\",\"calls\":[{\"id\":\"call.1\",\"tool\":{\"type\":\"story.inspect\",\"version\":\"1\"},\"arguments\":{}}]}. Never omit formatVersion or invent fields. Do not return hidden reasoning.");
+                                    + "\nRespond in Chinese. Only emit one top-level JSON action, without Markdown fences or an action wrapper. Required examples: {\"formatVersion\":3,\"type\":\"continue\",\"context\":{\"plan\":\"公开执行计划\"}}; {\"formatVersion\":3,\"type\":\"finish\",\"output\":{...fields matching outputSchema...}}; {\"formatVersion\":3,\"type\":\"callTools\",\"calls\":[{\"id\":\"call.1\",\"tool\":{\"type\":\"story.inspect\",\"version\":\"1\"},\"arguments\":{}}]}. Never omit formatVersion or invent fields. Do not return hidden reasoning.");
             for (var message : request.context())
                 if (message.source() == AgentMessage.Source.SYSTEM)
                     messages.addObject()
@@ -57,7 +57,20 @@ final class ChatGateway implements ModelGateway {
                             .put(
                                     "content",
                                     message.content().require("instructions", String.class));
-            messages.addObject().put("role", "user").put("content", protocol.prompt(request));
+            if (!request.context().isEmpty()) {
+                var previous = request.context().get(request.context().size() - 1);
+                if (previous.source() == AgentMessage.Source.ASSISTANT
+                        && previous.content().get("plan").isPresent()) {
+                    messages.addObject()
+                            .put("role", "system")
+                            .put(
+                                    "content",
+                                    "公开计划已经发布。本轮必须执行必要工具或finish完成，禁止再次返回纯计划continue；无法继续时按actionSchema返回fail。");
+                }
+            }
+            messages.addObject()
+                    .put("role", "user")
+                    .put("content", protocol.prompt(request, false));
             byte[] payload = Json.bytes(body);
             if (payload.length > 524288) throw new IllegalArgumentException("模型上下文过大");
             var builder =
@@ -180,7 +193,7 @@ final class ChatGateway implements ModelGateway {
                                                                                 (truncated
                                                                                                 ? "Your previous output was truncated. Return a much shorter complete response. "
                                                                                                 : "")
-                                                                                        + "Return one top-level JSON object with integer formatVersion=1 and type=finish, continue or callTools. Tools use calls:[{id,tool:{type,version},arguments}]. Finish uses output matching outputSchema. Reviewers must only return score, issues, revisionBrief and plan; never repeat the manuscript. Do not use action, function, name, result or tools wrapper fields.")));
+                                                                                        + "Return one top-level JSON object with integer formatVersion=3 and type=finish, continue or callTools. Tools use calls:[{id,tool:{type,version},arguments}]. Finish uses output matching outputSchema. Reviewers must only return score, issues, revisionBrief and plan; never repeat the manuscript. Do not use action, function, name, result or tools wrapper fields.")));
                                         decoded = new ModelResponse(action, actualUsage);
                                     }
                                     result.complete(decoded);

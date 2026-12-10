@@ -1,0 +1,98 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "证据时间审计修正及同60 JVM/360原样本完整重审；不改变运行时候选、Java采集器、资源或资格门槛，不授予长稳/独立交付完成。",
+  "created_at": "2026-12-09T16:20:26.793683+00:00",
+  "matrix_report_sha256": "0acee1fbc6c61d10e5f90a20b649c1cb9f5a07f6979fcf3d5c02937859e118e9",
+  "source_zip_sha256": "becb43e41139c7c0ec2ce3a5a1243407bc90e48caaa4526efd8b7acd5d1ab713",
+  "production_and_test_build_inputs_unchanged": true,
+  "documentation_changes": [
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "original_sha256": "29104a2a74e2504e8d783118c84ef458b31f69c9534fa4bd5fc2691b78216e01",
+      "final_sha256": "cb329ea6b58a6005d36ea0d47ef9351d38d8385da9c726a9adbc6fb142a76e02",
+      "code_blocks_sha256": "1a740ac6fdb7550aa42d9b7401d47ee0393ca9a8fbc900b382d3443751ba4e1f"
+    }
+  ],
+  "before_manifest_sha256": "fd747d7e7f245a63af2d8d82baf30eedda0237b2472904389953017b9c6098a9",
+  "inline_nanosecond_source_manifest_sha256": "86555d83a6fd7bd749c80a3f560225042ab5b7cf3ec193730019b4c676588306",
+  "after_tool_sources": {
+    "tools/evidence_time.py": "e54b08febc03654016b0a4f4e1f224bcbf42534d92ea4f39041c9b65f6df88e6",
+    "tools/qualify_runtime_decisions.py": "21ed467be32c00017a85377868399614065cd8c717961e55a663d4bd963c4946",
+    "tools/check_runtime_delivery_readiness.py": "e8ed9c67edff503383558d097f0ac95a049227f4961875c07bee6401ef62b1f9",
+    "tools/test_runtime_decisions.py": "26ccc48de4ce43dcfda747f48735418cb9e45cc530cad55b1a265fcb0e5ad7f2",
+    "tools/audit_runtime_qualification.py": "1e0acca22b4b6633a68f816600c9850742aea1d7a242dee850ca84d3763554da",
+    "tools/audit_runtime_measurements.py": "2cbe6db6b24a6787907e38d5ccf63f51edd645be5bb49625277723530e483602"
+  },
+  "reports": [
+    {
+      "path": "runtime-v13-performance-campaign-v2/report.json",
+      "sha256": "c84d3c965607e03aa2a7e2f8926c74395af15ed9585e7f3234cdce2eb0f2d270",
+      "success": false
+    },
+    {
+      "path": "runtime-v13-performance-campaign-v2/decision-matrix/report.json",
+      "sha256": "cfca43b6f9748b1a2d659532d9b2032b724e97725fd4691bb068baba93a68809",
+      "success": false
+    },
+    {
+      "path": "v13-decision-timestamp-audit-fix-v1/z-only-probe/report.json",
+      "sha256": "06ed294158d95d84e2e3bf5ca51ead3398a09c506997223e422248194971a13a",
+      "success": false
+    },
+    {
+      "path": "v13-decision-timestamp-audit-fix-v1/tool-tests-v1/report.json",
+      "sha256": "f6287f396cdfde05e6a7c2b40c6bcdda325a9c7fa950b0825b8ad635c9edd883",
+      "success": true
+    },
+    {
+      "path": "v13-decision-timestamp-audit-fix-v1/tool-tests-v2/report.json",
+      "sha256": "e748104dc33d92d461d4475414e134f034a1cdeba2df76c59b0bdb80cebee780",
+      "success": false
+    },
+    {
+      "path": "v13-decision-timestamp-audit-fix-v1/tool-tests-v3/report.json",
+      "sha256": "df506bc18c525fa7b4ce68b5c9713a794ecc92839a94772892049ac818149b1b",
+      "success": true
+    },
+    {
+      "path": "v13-decision-timestamp-audit-fix-v1/tool-migration-v2.json",
+      "sha256": "4231ef54c4fdf6e5bde139d53c0f05d3c95402d5900e6355d29e61624d439db6",
+      "success": true
+    },
+    {
+      "path": "v13-decision-timestamp-audit-fix-v1/analysis-report-v2.json",
+      "sha256": "6ea243bcd5b74bd48ff46a669188d8b2ba6f36101b041c37a558ebd8624eef37",
+      "success": true
+    },
+    {
+      "path": "runtime-v13-performance-campaign-v3/decision-matrix/report.json",
+      "sha256": "fa1836b344b400c6c450d065c8df6be4d3a3a711df5d87a23bba8b8ffacf821d",
+      "success": true
+    },
+    {
+      "path": "v13-decision-shared-time-readiness-v1/report.json",
+      "sha256": "0988f8a42956eb8044da8a47572db6f47b0cd6964a66e12d7d93fa3339bae501",
+      "success": true
+    }
+  ],
+  "reused_decision_jvms": 60,
+  "new_decision_jvms": 0,
+  "samples": 360,
+  "tool_tests": 84,
+  "current_tools": 99,
+  "retired_tools": 56,
+  "findings": [
+    "Python3.9不能直接读取Java Z后缀；只替换Z仍拒绝九位纳秒，新增反例先保留失败。",
+    "独立工具模块将带时区RFC3339精确转为UTC整数纳秒；决策、成本、长稳及最终门禁共用，不截断纳秒或接受无时区。",
+    "原60 JVM均成功，v2父审计失败报告保持；新v3目录只读复用闭合子批次，逐文件摘要、JVM身份/区间、360原始样本及决策重新验证。",
+    "原内联纳秒修正已完成重审并固定源码；共享模块归并后，最终门禁再次核同60 JVM/360样本成功。",
+    "运行时/测试/POM/Java测量器和资格JAR未变；全部未执行长稳、JFR及双JDK独立交付仍按原门槛真实执行。"
+  ],
+  "limits": [
+    "未把重审计数加为120 JVM或720样本；没有按工具错误重写运行时成功/失败或修改原始请求。",
+    "第一次共享模块回归的explicit timezone错误消息不匹配原契约，失败原件保持；修正消息后84项零失败/错误/跳过。"
+  ],
+  "raw_report_sha256": "61353c2d24f13d308f747ae8c48ec647d8135c3bb05aa3b8e07cf8c233804f22"
+}

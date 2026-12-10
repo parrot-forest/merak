@@ -30,7 +30,8 @@ class EvolutionUsageConsumerTest {
                                         unit,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 ignored -> context -> context.setResult("answer", 42));
         var child =
                 ActorAgentGraph.builder()
@@ -51,7 +52,8 @@ class EvolutionUsageConsumerTest {
                         exposed,
                         ConfigurationSchema.anyObject(),
                         TaskDescriptor.Effect.PURE,
-                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                        merak.graph.TaskDescriptor.StopContract.NONE),
                 body,
                 ignored ->
                         context ->
@@ -80,7 +82,11 @@ class EvolutionUsageConsumerTest {
                                                         1,
                                                         "nodes",
                                                         List.of(node)))),
-                                Values.empty());
+                                Values.empty(),
+                                null,
+                                null,
+                                merak.api.GraphEvolutionRequest.FailurePolicy.FAIL_NODE,
+                                null);
         var policy =
                 GraphEvolutionPolicy.builder(tasks, "host.1")
                         .allowTask(exposed)

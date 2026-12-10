@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project_name": "Merak（ActorAgentGraph）",
-  "scope": "现有能力完整分析与优化、统一运行时、动态图、Agent、持久恢复及独立交付",
+  "scope": "现有能力完整分析与优化、单一正式API与兼容冗余清理、可替换运行时、动态图、Agent、持久恢复及独立交付",
   "port": 8782,
   "host": "127.0.0.1",
   "repositories": {
@@ -24,7 +24,9 @@
     "T12": "GitHub 提交",
     "T14": "P11 外部调用及模型框架适配",
     "T15": "P12 小说协作示例",
-    "T16": "P13 全项目Java排版"
+    "T16": "P13 全项目Java排版",
+    "T17": "P14 全面压力基准与性能优化",
+    "T18": "P15 可替换运行时与共享完整语义"
   },
   "documents": {
     "java-formatting": {
@@ -421,6 +423,132 @@
       "name": "外部模块分层回归及独立交付验收",
       "repository": "main",
       "path": "docs/EXTERNAL-ADAPTERS-VERIFICATION.md"
+    },
+    "load-performance-plan": {
+      "name": "全面负载、优化与Actor对照计划",
+      "repository": "main",
+      "path": "docs/LOAD-PERFORMANCE-EXECUTION-PLAN.md"
+    },
+    "novelist-performance": {
+      "name": "小说生成耗时分析",
+      "repository": "main",
+      "path": "docs/NOVELIST-PERFORMANCE-ANALYSIS.md"
+    },
+    "load-performance-results": {
+      "name": "压力、任务容量与优化实测结果",
+      "repository": "main",
+      "path": "docs/LOAD-PERFORMANCE-RESULTS.md"
+    },
+    "pluggable-runtime-design": {
+      "name": "可替换运行时技术方案与收益",
+      "repository": "main",
+      "path": "docs/PLUGGABLE-RUNTIME-DESIGN.md"
+    },
+    "pluggable-runtime-plan": {
+      "name": "可替换运行时详细执行计划",
+      "repository": "main",
+      "path": "docs/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md"
+    },
+    "unified-runtime-api": {
+      "name": "统一运行时正式API与删除合同",
+      "repository": "main",
+      "path": "docs/UNIFIED-RUNTIME-API.md"
+    },
+    "runtime-cleanup-contract": {
+      "name": "运行时变更与删除清单",
+      "repository": "main",
+      "path": "docs/RUNTIME-CLEANUP-CONTRACT.json"
+    },
+    "runtime-experiment-protocol": {
+      "name": "完整运行时实验协议",
+      "repository": "main",
+      "path": "docs/RUNTIME-EXPERIMENT-PROTOCOL.md"
+    },
+    "control-message-reservations": {
+      "name": "控制消息容量与可靠通知预留",
+      "repository": "main",
+      "path": "docs/CONTROL-MESSAGE-RESERVATIONS.md"
+    },
+    "strategy-task-migration": {
+      "name": "唯一策略生命周期与节点控制迁移",
+      "repository": "main",
+      "path": "docs/STRATEGY-TASK-MIGRATION.md"
+    },
+    "runtime-kernel-review": {
+      "name": "共享业务内核与正式格式职责审查",
+      "repository": "main",
+      "path": "docs/RUNTIME-KERNEL-REVIEW.md"
+    },
+    "execution-profiles": {
+      "name": "协调后端与节点执行资源",
+      "repository": "main",
+      "path": "docs/EXECUTION-PROFILES.md"
+    },
+    "runtime-guide": {
+      "repository": "main",
+      "path": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "name": "可替换运行时中文接入"
+    },
+    "runtime-timeout-investigation": {
+      "repository": "main",
+      "path": "docs/RUNTIME-TIMEOUT-INVESTIGATION.md",
+      "name": "原15秒改图超时调查"
+    },
+    "runtime-final-acceptance": {
+      "name": "可替换运行时最终逐项验收",
+      "repository": "main",
+      "path": "docs/RUNTIME-FINAL-ACCEPTANCE.md"
+    },
+    "module-path": {
+      "name": "Java模块路径接入",
+      "repository": "main",
+      "path": "docs/MODULE-PATH.md"
+    },
+    "runtime-performance-results": {
+      "name": "可替换运行时真实测量报告",
+      "repository": "main",
+      "path": "docs/PLUGGABLE-RUNTIME-PERFORMANCE-REPORT.md"
+    },
+    "runtime-delivery-results": {
+      "name": "当前双JDK独立交付与实际制品摘要",
+      "repository": "main",
+      "path": "docs/RUNTIME-DELIVERY-RESULTS.json"
+    },
+    "runtime-acceptance-results": {
+      "name": "当前24项逐项验收与源码/原件绑定",
+      "repository": "main",
+      "path": "docs/RUNTIME-ACCEPTANCE-RESULTS.json"
     }
-  }
+  },
+  "plan_status_mirrors": [
+    {
+      "document": "pluggable-runtime-plan",
+      "task_ids": [
+        "T18-01",
+        "T18-02",
+        "T18-03",
+        "T18-04",
+        "T18-05",
+        "T18-06",
+        "T18-07",
+        "T18-08",
+        "T18-09",
+        "T18-10",
+        "T18-11",
+        "T18-12",
+        "T18-13",
+        "T18-14",
+        "T18-15",
+        "T18-16",
+        "T18-17",
+        "T18-18",
+        "T18-19",
+        "T18-20",
+        "T18-21",
+        "T18-22",
+        "T18-23",
+        "T18-24"
+      ]
+    }
+  ]
 }

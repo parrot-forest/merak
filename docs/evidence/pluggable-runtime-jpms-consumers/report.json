@@ -1,0 +1,43 @@
+{
+  "success": true,
+  "scope": "真实模块路径编译启动两后端、JSON Schema正反例和全部受支持执行域；正式POM删除YAML排除，184项工具通过。原模块加载失败保留；仅限定验证，完整v9和独立缓存仍待。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "module-path-qualification-v4/report.json",
+      "sha256": "35a4babf66ce28e9c24727867aac8fbae609c91c44799cb40c21d341749c051c",
+      "success": true
+    },
+    {
+      "batch": "module-path-tool-tests-v1/report.json",
+      "sha256": "fe28f90af90c7a0ba1c6f9cb96b20d3716b5a4515d71c1dba10dd4c19eb13806",
+      "success": true,
+      "tests": {
+        "tests": 184,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "failed_attempts": [
+    {
+      "batch": "module-path-qualification-v1/report.json",
+      "sha256": "400f53394232857bcbd6cf21d42a48a8fa2ba12fc14ed80f712c837e2da8e4db",
+      "success": false
+    },
+    {
+      "batch": "module-path-qualification-v2/report.json",
+      "sha256": "b8d8b37c49cba1b4fee7a5a7963da9495a7c62e782013dfdda1e93bf67e8e0f7",
+      "success": false
+    },
+    {
+      "batch": "module-path-qualification-v3/report.json",
+      "sha256": "28aa7b0bda596043ef596d37bad472c93d9d8eaa1564c86af9a8344b871aeb95",
+      "success": false
+    }
+  ],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "scope": "C07/C08/C09/C11/C27/C28逐文件职责和最终19阶段功能原件绑定；430生产类型架构通过。C10空缓存独立交付仍待验，不授予总目标完成。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "v11-functional-source-responsibility-v1/report.json",
+      "sha256": "dafc68a817fb06253ba137346c1ff97800ee293b0f92ecdb9dcc3df1fbf33418",
+      "success": true
+    },
+    {
+      "batch": "v11-functional-source-responsibility-v1/cleanup-audit.json",
+      "sha256": "13e91adc8104336c2cbc5f8c2c1df8a2a754bbab0c7e699b1ce6355f9a367d2e",
+      "success": true,
+      "candidate_sha256": "d35821f934c75c493f67eaddf552fd523d4117dee9da8f2363d9906316241f24"
+    },
+    {
+      "batch": "v11-functional-source-responsibility-v1/architecture.json",
+      "sha256": "6123240d08793c4445a49d021243c75d8ff991d8e1e7054ea84552d0bed9d4fc",
+      "success": true
+    }
+  ],
+  "failed_attempts": [],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

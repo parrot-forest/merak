@@ -14,7 +14,7 @@ class StopRecoveryContractConsumerTest {
         var id = UUID.randomUUID();
         var attempt =
                 new AttemptIdentity(
-                        new NodeIdentity(id, "/", "sdk", 0), 1, UUID.randomUUID(), 0, 1);
+                        new NodeIdentity(id, "/", "sdk", 0, 0), 1, UUID.randomUUID(), 0, 1);
         var state = new TaskStateSnapshot(1, Values.of("operationId", attempt.id().toString()));
         return new StopRecoveryRequest(
                 attempt,
@@ -28,7 +28,9 @@ class StopRecoveryContractConsumerTest {
                         Values.empty(),
                         Map.of("sdk.intent", state),
                         Map.of(),
-                        Map.of()));
+                        Map.of(),
+                        java.util.Map.of()),
+                java.util.Optional.empty());
     }
 
     @Test
@@ -116,7 +118,8 @@ class StopRecoveryContractConsumerTest {
                         Values.from(parameters),
                         Map.of(),
                         Map.of(),
-                        Map.of("/", Values.from(parameters)));
+                        Map.of("/", Values.from(parameters)),
+                        java.util.Map.of());
         defaults.add("later");
         named.put("integer", 4);
         assertEquals(List.of("original"), view.parameters().defaultValue());

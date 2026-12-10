@@ -1,96 +1,154 @@
-# 统一引擎测试说明
+# 测试与验收
 
-所有测试使用同一个 `merak.MerakEngine` 和同一套任务模型。旧 ActorExecutor 的直接测试已迁移为统一入口的行为回归，没有保留第二个运行时来通过旧测试。
+当前代码采用共享内核、AKKA/EXECUTOR 两种协调后端，以及平台、原生异步、受限虚拟三种执行域。
+功能、性能、长稳和独立交付分别验收。完整任务及实际状态以 `docs/TASKS.md` 为准；
+本说明中的可执行命令不表示对应最终批次已经通过。
 
-当前v7 C22完整功能门禁：双JDK各4494库测试、默认/宿主各330真实JAR消费者，
-同build覆盖率行均96.37%、分支JDK17为80.14%/JDK21为80.10%，305类1509JUnit方法无漏跑。
-完整串联Agent12及混合组合8进入全部消费者。`audit_final_evolution_regression.py`
-核当前生产/库测试、原class/exec/XML、sources逐Java字节及原85%/75%门槛；
-`audit_evolution_acceptance.py`另核逐需求语义映射。两层不能互相替代。
-当前同候选正式成本及真实10000/2000后另计时3600.081秒长稳已通过C23，
-独立源码clean构建及默认/宿主各330和C24交付审计均通过，149项全部已验证。
-唯一最终制品与原始证据见最终交付清单；下面较早测试数是历史限定证据。
+## 日常回归
 
-| 领域 | 覆盖内容 |
-|---|---|
-| 融合行为 | 普通 Task 与策略子类在一个图和一个流水线中混用，JSON 工厂返回策略子类 |
-| 策略执行 | 原 11 节点多分支流水线经统一工作线程池执行，类型化输入、默认槽、祖先结果和结束节点结果 |
-| 自定义扩展 | DSL、调度器、TaskNode 只负责构图，编译失败、未知依赖和不支持的动态扩展明确报错 |
-| 任务生命周期 | 同一策略经代码图与策略 Dag 提交，验证、pre / execute / post、跳过及各阶段异常、suppressed 原因完全一致 |
-| 图校验 | 空图、循环、未知/重复依赖、稀疏标识、多根多终点、深图 |
-| 数据契约 | 参数提交快照、命名及默认槽、输出与结果分离、流水线共享、确定性合并 |
-| 并发 | 250 次参数化并发，四调用线程各提交 100 次的多轮运行，任务实例与引擎隔离 |
-| 超时取消 | 普通任务和策略节点共用中断机制，运行/排队/立即取消、取消竞态、2000 次立即取消 |
-| 工作登记 | 登记和取消互斥，迟到任务拒绝，取消 Future 时从队列移除 |
-| 生命周期 | 关闭取消、重复关闭、回调关闭、调用线程中断、工作线程释放、队列及 Job 上限；同一 Job 通过三种等待方式连续复用 300 次 |
-| 独立接入 | 单独 Maven 工程只引用产出 JAR，运行混合 JSON 图和策略 Dag |
-| 文档示例 | 直接提取README全部五个Java围栏，使用JDK编译器编译并运行；不维护第二份示例字符串 |
-| 诊断指标 | 实际四终态及编译失败计数、排队/执行/编译时间、回调异常、MDC全量恢复、日志32条预算及payload不渲染 |
-| 优化资源 | 2000后继的延迟Actor物化、取消归零、100根宽图公平性、启动部分失败、executor入队后Error及关闭交接 |
-| 宿主共存 | JDK17/21分别运行默认依赖和host-versions的Jackson/SLF4J/Guava/commons组合，保留实际依赖树 |
-| 持久运行 | 公开submitDurable/suspend/resume、已提交视图/派发/事件栅栏、准备close/迟到回调、claim前后失败及正常关闭落盘 |
-| 任务事务状态 | 原owner共享CAS、提交确认/查询隔离、动态子项并发及跨run隔离、暂停恢复、旧owner/取消/暂停拒绝、坏帧先于claim；Agent预算显式预留/未知/实际超报JDBC往返 |
-| 真实强杀 | 原引擎28种JDBC事务前后子JVM强杀及5次嵌套重复；首次原子提交、动态树、接管/取消/期限和未知写不重放，详见docs/DURABLE-CRASH-TESTS.md |
-| 运行时结构 | 四模式未知任务组合、未来七操作/区域/输入原子变更、自身重写、代际/owner围栏、hold/region、claim/revoke竞争及SDK真实停止证明 |
-| Agent新计划 | 实际搜索结果再生成验证子图、未来区域替换、反馈模型再新尾段；逐实际工具授权/审批、共享预算、取消/暂停/真正强杀及归档退休 |
-| 架构约束 | 重复引擎、重复 API 包和旧 Actor 调度器不可加载；消费者直接检查 JAR 条目；迁移清单覆盖保留及合并项 |
-
-## 运行
-
-要求 Maven 本身使用 JDK 17 或以上。执行：
+Java 17 是正式公共 API 的最低版本；虚拟执行实现及其测试使用 Java 21。
+聚合构建和独立消费者可以使用：
 
 ```sh
-mvn -s .mvn/settings.xml clean verify
-MERAK_MAVEN_REPOSITORY=/tmp/merak-m2 bash tools/verify.sh
-MERAK_MAVEN_REPOSITORY=/tmp/merak-m2 bash tools/verify.sh --offline
-MERAK_MAVEN_REPOSITORY=/tmp/merak-m2 bash tools/verify.sh --offline --host-versions
+bash tools/verify.sh --host-versions
 ```
 
-脚本先执行库的 clean install，再在独立消费者 POM 中执行 clean verify。依赖与插件只从 Maven Central 获取。测试由 JUnit 5 自动发现，无手工套件过滤和跳过项。覆盖率门槛保持行 85%、分支 75%，未通过排除旧源码来掩盖融合后的覆盖变化。
+本命令执行正式模块、普通消费者及三框架 SDK 消费者。适配消费者在 Java 17 覆盖两后端的
+平台/原生异步，在 Java 21 增加受限虚拟执行；全部框架均使用本地 SDK 替身，不调用付费模型。
+外部同步 SDK 通过独立的有界卸载器执行，不能将其阻塞时间视为协调后端的等待线程。
 
-报告位置：
+需要可审计原件时使用 `capture_tests.py`。输出必须位于仓库外的新目录，禁止复用旧输出：
 
-- `target/surefire-reports`：库测试 XML、文本与预期失败场景日志。
-- `target/site/jacoco/index.html`：完整覆盖率报告。
-- `examples/consumer/target/surefire-reports`：独立 JAR 接入测试。
-- [VERIFICATION.md](VERIFICATION.md)：本轮实测记录。
+```sh
+python3 tools/capture_tests.py --jdk "$JDK17" --output "$EVIDENCE/core" \
+  --module conformance --full --test-backend AKKA --test-execution PLATFORM --forks 4 --timeout 5400
+python3 tools/capture_tests.py --jdk "$JDK21" --output "$EVIDENCE/sdk" \
+  --module adapter-consumer --full --timeout 1800
+```
 
-测试验证功能、并发和生命周期，不是吞吐基准或形式化并发证明。忽略中断的用户代码仍可能继续执行，取消不撤销已经发生的业务副作用。
+定向回归使用 `--test 'ClassName,OtherTest#method'`。不存在的类或方法、零测试、失败、错误、
+跳过、源码变化、缺失/损坏/串写 XML 均判失败。每批独立构建目录和临时目录，强杀子 JVM
+继承相同的后端和执行域。消费者必须实际加载该批构建的确切 JAR，不能使用仓库 classes 替代。
+定向回归显式跳过完整覆盖率门禁，因此不能据此授予完整核心资格。
 
-CLI回归脚本和证据采集器使用`target/merak-verification`中的批次/JDK独立目录，避免编辑器Java自动编译覆盖共享`target/classes`。`merak.build.directory`只覆盖当前Maven调用，不更改用户编辑器配置；普通Maven默认仍为target。`coordinator-extraction-full`保留真实class ID不匹配失败，隔离输出后的v2覆盖率门槛与全部回归通过。隔离构建的具体产物路径写入各批summary.json。
+## 冻结完整矩阵
 
-`tools/capture_tests.py`先清理旧构建XML，再运行本次选择；全部请求的测试必须实际出现于原始报告，缺少任何一项、零测试、失败/错误/跳过均判为不成功，即使Maven返回0。`test-selection-negative`保留“请求不存在测试但Maven成功”的真实反例，本脚本按合同返回失败。`capture_baseline.py`执行双JDK、完整覆盖率、sources/Javadoc及独立消费者，并可加`--consumer-profile host-versions`记录第二组宿主验证。
+```sh
+JAVA_TOOL_OPTIONS="-Xms128m -Xmx1024m" python3 tools/qualify_runtime_matrix.py --jdk17 "$JDK17" --jdk21 "$JDK21" \
+  --output "$EVIDENCE/runtime-matrix" --forks 4 --timeout 5400
+```
 
-不将历史各批测试数相加。默认全量没有排除目录或降低覆盖率，源码/制品/原始报告摘要与每个批次绑定；有意的反例批次和修复途中失败均保留。最新有效候选由`docs/TASKS.md`的明确任务裁定记录确定。
+该入口冻结完整源码，串行运行 19 阶段：10 个完整核心配置、两 JDK 各自的普通消费者、
+公共适配模块、独立 SDK 消费者、小说示例，以及 Java 21 虚拟派发模块。
+共同业务来源切换后端和执行域；借入平台池、物理队列和线程局部量等平台资源机制测试
+明确保留平台执行。它们不能用来声称已经验证同一机制的虚拟实现。
 
-## 分层回归与最终资格验证
+核心完整测试保留真实强杀、竞争、持久存储错误和全部用例期限，逐次保存 JaCoCo 执行数据
+及聚合 XML；行覆盖率至少 85%、分支至少 75%。同 JDK 阶段的实际 binary/sources/Javadoc
+摘要必须一致。阶段失败后保留所有原件；修复后冻结新候选，不覆盖或拼接失败阶段。
 
-局部修复先运行所涉类和相关合同，通过后再集成；纯文档/跟踪修改运行对应工具校验。
-运行时所有权、跨模块API、公共依赖升级或积累较大改动后，执行一次完整库回归、原覆盖率
-门禁、默认/宿主两组实际JAR消费者及双JDK。失败后先定向修复和复验，再按实际影响决定
-是否重做整轮；不为每个小改动重复全量。
+## 性能及长稳
 
-`tools/RuntimeQualification.java`从固定真实JAR独立运行，包含noop、blocking、async、
-deep128、wide64、diamond、strategy、generated、FanOut、Loop、Agent与真实JDBC恢复。
-benchmark保留逐次延迟及p50/p95/p99、串行/并发吞吐和分配量；它是本机参考，不是生产容量。
-`capture_performance.py`及`compare_performance.py`保留旧四形状的多新JVM前后对照，
-复查阈值为吞吐下降25%、p95上升35%或分配量上升10%，不得删除最差样本。
+测量前须通过同来源的完整功能合同。`docs/RUNTIME-EXPERIMENT-PROTOCOL.md` 固定负载、
+资源公平性、原始延迟和收益门槛。`runtime_experiment.py` 审计多 JAR 候选、同功能比较和
+原始样本关联；简单 Future DAG 只是参考对象，不具备完整 Agent/动态图/持久恢复合同。
 
-soak模式先预热，独立计量10000短运行及2000取消，再执行真实3600秒持续负载。
-同一持久等待每分钟暂停/恢复、旧句柄围栏、outbox ACK/清理贯穿测试。
-每批及每5分钟保存同进程GC直方图；静默队列/许可/外部登记回到明确基线，保留一个
-有意存活的持久等待。预先容差为GC后堆增长32MiB、Future256、ActorCell64、句柄16、
-元数据1024；关闭后Merak线程必须为0。参数不足的5秒烟测只能证明工具可运行。
+```sh
+python3 tools/capture_qualification.py --candidate-build "$FULL_CORE_BATCH" \
+  --classpath "$PUBLIC_CLASSPATH" --jdk "$JDK21" --backend EXECUTOR --execution VIRTUAL \
+  --runner evolution --mode soak --seconds 3600 --short-runs 10000 --cancellations 2000 \
+  --output "$EVIDENCE/executor-soak"
+python3 tools/audit_runtime_qualification.py --batch "$EVIDENCE/executor-soak" \
+  --matrix "$EVIDENCE/runtime-matrix" --output "$EVIDENCE/executor-soak-audit"
+```
 
-`capture_qualification.py --help`列出固定候选、源码摘要、依赖classpath和JDK参数。
-候选与当前生产源码及两份POM不一致即拒绝，报告保留编译/运行原件和所有摘要。
-生产代码后续改变时需重新固定候选并评估相关证据，不能沿用旧JAR冒称新实现已验。
+成本、并发和容量采集使用同一完整矩阵的实际模块 JAR。先导出公共 classpath，避免混入旧项目 JAR：
 
-可观测性口径与专项边界见[OBSERVABILITY](docs/OBSERVABILITY.md)，依赖审查说明见
-[DEPENDENCIES](DEPENDENCIES.md)。最终长稳/性能结果以TASKS中实际报告为准。
+```sh
+python3 tools/export_runtime_dependencies.py --batch "$FULL_CORE_BATCH" \
+  --output "$EVIDENCE/public-classpath.txt"
+python3 tools/qualify_runtime_cost_matrix.py --matrix "$EVIDENCE/runtime-matrix" \
+  --jdk "$JDK21" --classpath "$EVIDENCE/public-classpath.txt" --output "$EVIDENCE/cost-matrix"
+python3 tools/capture_runtime_load.py --candidate-build "$FULL_CORE_BATCH" \
+  --matrix "$EVIDENCE/runtime-matrix" --classpath "$EVIDENCE/public-classpath.txt" \
+  --jdk "$JDK21" --backend EXECUTOR --execution PLATFORM --workload concurrency \
+  --forks 3 --output "$EVIDENCE/executor-concurrency"
+python3 tools/capture_runtime_load.py --candidate-build "$FULL_CORE_BATCH" \
+  --matrix "$EVIDENCE/runtime-matrix" --classpath "$EVIDENCE/public-classpath.txt" \
+  --jdk "$JDK21" --backend EXECUTOR --execution PLATFORM --workload capacity \
+  --forks 3 --output "$EVIDENCE/executor-capacity"
+python3 tools/audit_load_samples.py "$EVIDENCE/executor-concurrency" \
+  --output "$EVIDENCE/executor-concurrency-audit.json"
+```
 
-动态子图专项包括FanOutIntegrationTest、FanOutCompositionTest、LoopIntegrationTest、
-LoopStateTest和LoopContractTest。loop-runtime-full-v2双JDK各716库+26默认消费者+
-26宿主消费者零失败/错误/跳过，包含真正0/1/N轮、carry隔离、单worker单Actor、
-并发窗口、父取消/超时/旧轮次、跨重试单调预算、精确历史字节和组合图；独立JAR
-代码/JSON各执行0/1/9轮。该批验证当前候选，不代替Agent、持久恢复或最终长稳。
+正式限定决策与突发/公平性入口：
+
+```sh
+python3 tools/qualify_runtime_decisions.py --matrix "$EVIDENCE/runtime-matrix" \
+  --jdk "$JDK21" --classpath "$EVIDENCE/public-classpath.txt" --output "$EVIDENCE/runtime-decisions"
+python3 tools/capture_runtime_load.py --candidate-build "$FULL_CORE_BATCH" \
+  --matrix "$EVIDENCE/runtime-matrix" --classpath "$EVIDENCE/public-classpath.txt" \
+  --jdk "$JDK21" --backend EXECUTOR --execution PLATFORM --workload burst \
+  --forks 3 --output "$EVIDENCE/executor-burst"
+python3 tools/capture_runtime_load.py --candidate-build "$FULL_CORE_BATCH" \
+  --matrix "$EVIDENCE/runtime-matrix" --classpath "$EVIDENCE/public-classpath.txt" \
+  --jdk "$JDK21" --backend EXECUTOR --execution PLATFORM --workload fairness \
+  --duration-millis 10000 --forks 3 --output "$EVIDENCE/executor-fairness"
+python3 tools/audit_runtime_load_boundaries.py "$EVIDENCE/executor-fairness" \
+  --output "$EVIDENCE/executor-fairness-audit.json"
+```
+
+限定决策覆盖两批 × 六配置 × 五个新 JVM，共 60 阶段；每 JVM 六类负载各真实至少10秒。
+保留全部慢值，逐件检查原始分位数与资源，再调用同合同裁定器，绝不据结果自动改变默认后端。
+公平性单独隔离协调承载，不能将它用于证明某种业务执行域更快。
+
+成本矩阵串行运行六配置 × 两负载 × 三个新 JVM，共 36 阶段及 12 格审计。
+并发负载每 JVM 包含闭环及开放到达，容量按独立任务和宽图分别测量。
+普通 Future、平台阻塞池及虚拟阻塞实现是简化参考，不具有完整 Agent/恢复合同。
+`--smoke`、JFR 或高频控制流采样仅授予诊断范围，不能替代正式吞吐结果。
+AUTO 决策仍要求两个批次，每批每决策格至少五个新 JVM、每格至少 10 秒；
+上面的三 JVM 完整矩阵不等于 AUTO 推广资格。
+
+两后端分别真实运行至少 60 分钟，持续覆盖普通任务、Agent、四模式图演进、审批、取消和
+持久接管；不得只在预热包含这些场景。审计核对运行数量、原始操作日志、各模式接管、
+对象直方图、存活堆、控制单元和执行器载体、最终排空及关闭线程。
+`--allow-incomplete` 只能审计冒烟，绝不授予正式长稳资格。
+
+性能、诊断、长稳串行执行，避免争用机器。15 秒原期限保持；第 12 秒保存待完成操作的线程堆栈，
+再次通过不能代替历史超时的根因证明。若未达到预定收益，应保留 Actor 默认及保守 AUTO，按实测报告。
+
+## 独立交付
+
+```sh
+python3 tools/package_release.py --matrix "$EVIDENCE/runtime-matrix" --jdk "$JDK17" \
+  --output "$EVIDENCE/release-17"
+python3 tools/package_release.py --matrix "$EVIDENCE/runtime-matrix" --jdk "$JDK21" \
+  --output "$EVIDENCE/release-21"
+python3 tools/finalize_delivery.py --qualified-build "$EVIDENCE/release-21" \
+  --checkpoint "$ACCEPTANCE_CHECKPOINT" --output "$EVIDENCE/final-delivery-21"
+```
+
+正式制品包含公共父 POM、BOM、各模块 POM、binary/sources/Javadoc 及项目源码 ZIP。
+打包器要求完整矩阵成功，再使用空公共依赖仓库解压重建，比较确切制品摘要，并运行普通、
+宿主依赖版本、SDK 三类独立消费者。另生成最小 EXECUTOR 宿主，扫描其实际 classpath
+无 Akka/Scala 类，真实启动两种或三种执行域并核对业务结果。独立重建不等于远程发布。
+
+## 工具与删除审计
+
+```sh
+python3 -m unittest discover -s tools -p 'test_*.py'
+python3 tools/check_runtime_architecture.py --output "$EVIDENCE/architecture.json"
+python3 tools/progress_tracker.py --root . check
+```
+
+`docs/RUNTIME-CLEANUP-CONTRACT.json` 逐项列出被直接替换的接口、配置与持久格式。
+人工职责审查须绑定当前源码和成功报告；字符串无命中不能代替行为验收。
+
+旧单 JAR、旧源码目录和旧持久格式的专用采集/审计脚本及其测试已连同 SHA256 原件本地归档，
+替代入口和未完成边界记录在 `docs/RUNTIME-TOOL-MIGRATION.json`。归档不减少正式功能、
+成本、原始样本、超时调查或交付门槛；历史文档中的原命令仅用于解释历史报告。
+
+
+完整矩阵的测试JVM显式限制为初始128MiB、最大1GiB，父Maven与强杀子JVM继承同一设置；
+四fork、全部参数及各用例原期限不变。该设置不改变生产运行时配置。
+原未固定堆的v12失败、磁盘耗尽及不完整诊断原件保留，不据局部通过恢复完整资格。

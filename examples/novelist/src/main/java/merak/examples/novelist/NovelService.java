@@ -67,7 +67,7 @@ final class NovelService implements AutoCloseable {
 
     ObjectNode action(String id, ObjectNode action) throws Exception {
         var project = store.get(id);
-        String kind = Json.text(action, "kind", 20);
+        String requestedKind = Json.text(action, "kind", 20);
         String text = action.path("text").asText("").strip();
         if (text.length() > 6000) throw new IllegalArgumentException("消息超过6000字");
         synchronized (project) {
@@ -89,10 +89,11 @@ final class NovelService implements AutoCloseable {
                         }
                     };
             if (!settings.get().configured()) throw new IllegalStateException("请先配置模型连接");
+            int stage = project.data.path("stage").asInt();
+            String kind = resolveAction(requestedKind, text, stage);
             boolean write = kind.equals("write") || kind.equals("revise");
             if (!write && !Set.of("answer", "discuss").contains(kind))
                 throw new IllegalArgumentException("未知操作");
-            int stage = project.data.path("stage").asInt();
             if (write && stage < 4) throw new IllegalArgumentException("请先完成主题、章节、角色和性格设定");
             if (!write && text.isBlank()) throw new IllegalArgumentException("请输入你的想法");
             int chapter =
@@ -102,6 +103,10 @@ final class NovelService implements AutoCloseable {
             var story = story(project, chapter);
             story.put("request", text);
             story.put("mode", kind);
+            if (action.has("refreshDesign") && !action.path("refreshDesign").isBoolean()) {
+                throw new IllegalArgumentException("重新设计开关必须为布尔值");
+            }
+            story.put("refreshDesign", action.path("refreshDesign").asBoolean());
             story.put("currentField", stage < 4 ? ProjectStore.FIELDS.get(stage) : "ready");
             int next = kind.equals("answer") ? Math.min(4, stage + 1) : stage;
             story.put("nextField", next < 4 ? ProjectStore.FIELDS.get(next) : "ready");
@@ -151,12 +156,24 @@ final class NovelService implements AutoCloseable {
         return view(id);
     }
 
+    static String resolveAction(String kind, String text, int stage) {
+        if (stage >= 4
+                && kind.equals("discuss")
+                && Set.of("开始写", "开始写吧", "开始创作", "开始创作吧").contains(text)) {
+            return "write";
+        }
+        return kind;
+    }
+
     private ObjectNode story(ProjectStore.Project project, int chapter) {
         var data = project.data;
         var story = Json.object();
         story.set("brief", data.path("brief").deepCopy());
         story.set("outline", data.path("outline").deepCopy());
         story.set("cast", data.path("cast").deepCopy());
+        if (data.path("designBasis").isObject()) {
+            story.set("designBasis", data.path("designBasis").deepCopy());
+        }
         story.put("chapter", chapter);
         story.set("toolPermissions", data.path("tools").deepCopy());
         var manuscript = data.path("chapters").path(Integer.toString(chapter));
@@ -210,6 +227,7 @@ final class NovelService implements AutoCloseable {
                                 "team.partial");
                         project.data.set("outline", draft.path("outline").deepCopy());
                         project.data.set("cast", draft.path("cast").deepCopy());
+                        StoryDesign.remember(project.data, (ObjectNode) draft);
                         project.message("editor", "本次审校未完成，已保留最后一份实际稿件。你可以继续编辑或重新发起修订。");
                     }
                 } else if (kind.equals("write") || kind.equals("revise")) {
@@ -223,6 +241,7 @@ final class NovelService implements AutoCloseable {
                             "team");
                     project.data.set("outline", generated.path("outline").deepCopy());
                     project.data.set("cast", generated.path("cast").deepCopy());
+                    StoryDesign.remember(project.data, generated);
                     project.data.set("review", critique.deepCopy());
                     project.data.put("rounds", result.result().require("rounds", Integer.class));
                     project.data.put("status", "idle");
@@ -405,6 +424,9 @@ final class NovelService implements AutoCloseable {
         if (error == null) return "协作未完成";
         while (error.getCause() != null && error.getCause() != error) error = error.getCause();
         var message = String.valueOf(error.getMessage());
+        if (message.equals("MODEL_REPEATED_PLAN")) {
+            return "模型连续两次只返回计划，未产生实际进展，已停止以避免继续消耗用量。请调整要求后重试。";
+        }
         String key = settings.get().apiKey();
         if (!key.isBlank()) message = message.replace(key, "[已隐藏]");
         return message.substring(0, Math.min(240, message.length()));

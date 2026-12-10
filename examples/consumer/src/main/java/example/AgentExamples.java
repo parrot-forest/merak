@@ -53,7 +53,9 @@ public final class AgentExamples {
                 allowed,
                 Set.of("read", "write"),
                 ANY,
-                AgentLimits.defaults());
+                AgentLimits.defaults(),
+                merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                java.util.Optional.empty());
     }
 
     private static AgentResult result(JobHandle handle) throws Exception {

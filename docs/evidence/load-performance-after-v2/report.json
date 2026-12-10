@@ -1,0 +1,135 @@
+{
+  "success": false,
+  "scope": "Original optimized-v2 full capture; one evolution fork timed out. Successful sub-scopes do not validate the whole capture.",
+  "candidateSha256": "733665798694bb1e47206be75176312d362443514465df1ec737eee4d8631e50",
+  "captureSha256": "57cda260116fc2eb89c9f9c6f51f2fb4b3f1df36d5d81b90ca4bf3db6556e4fd",
+  "stages": [
+    {
+      "name": "compile",
+      "success": true,
+      "exit_code": 0,
+      "elapsed_seconds": 1.3526979589951225
+    },
+    {
+      "name": "concurrency-0",
+      "success": true,
+      "exit_code": 0,
+      "elapsed_seconds": 105.4073414580198,
+      "report": "concurrency-0/report.json",
+      "report_sha256": "173e705ad2c5440d91d00b1624eda9fe2aa6f3c1df0e1e794ea243e0d76c9341"
+    },
+    {
+      "name": "concurrency-1",
+      "success": true,
+      "exit_code": 0,
+      "elapsed_seconds": 105.16284850001102,
+      "report": "concurrency-1/report.json",
+      "report_sha256": "bfc94871235babda2270ca019d5ac723e324668954e28bda00a5bbe3655a664e"
+    },
+    {
+      "name": "concurrency-2",
+      "success": true,
+      "exit_code": 0,
+      "elapsed_seconds": 105.35327970900107,
+      "report": "concurrency-2/report.json",
+      "report_sha256": "24997994ab7eb85fe305fa9b72e9a4bcf3932c3c16e247a9805a4c49eef2f6d6"
+    },
+    {
+      "name": "capabilities-0",
+      "success": true,
+      "exit_code": 0,
+      "elapsed_seconds": 63.92437295796117,
+      "report": "capabilities-0/report.json",
+      "report_sha256": "d035a90eeaf66974ca896db0436a5a4dfa78ace9002a4d76abf2fad92186da46"
+    },
+    {
+      "name": "evolution-0",
+      "success": true,
+      "exit_code": 0,
+      "elapsed_seconds": 151.32597708300455,
+      "report": "evolution-0/report.json",
+      "report_sha256": "986253ee4f57dac56ba5e3cfffaf64b3ef06f1dccfc16b00bad0d2ad101643e0"
+    },
+    {
+      "name": "capabilities-1",
+      "success": true,
+      "exit_code": 0,
+      "elapsed_seconds": 89.92668774997583,
+      "report": "capabilities-1/report.json",
+      "report_sha256": "441e8f5d2c850397ba3f00b602f529ecd4de33ef870612f021647f7ad17fa3b2"
+    },
+    {
+      "name": "evolution-1",
+      "success": false,
+      "exit_code": 1,
+      "elapsed_seconds": 100.0473147080047,
+      "report": "evolution-1/report.json",
+      "report_sha256": "ee6a88b5bc7b06308087f47a7ba4321cfcdd362dff32b1c2b0d9a1bc0cac3107"
+    },
+    {
+      "name": "capabilities-2",
+      "success": true,
+      "exit_code": 0,
+      "elapsed_seconds": 87.19765187497251,
+      "report": "capabilities-2/report.json",
+      "report_sha256": "d6d6887e052b4290d53a20460ecd74fb85b4a7dd2f6d4dd23154dbb21cb63cbe"
+    },
+    {
+      "name": "evolution-2",
+      "success": true,
+      "exit_code": 0,
+      "elapsed_seconds": 88.14595266699325,
+      "report": "evolution-2/report.json",
+      "report_sha256": "5c07078f28df4f9272296ab91d49f7c3dbf84873fdcb2dc37c956ebc9a87f0c3"
+    },
+    {
+      "name": "soak",
+      "success": true,
+      "exit_code": 0,
+      "elapsed_seconds": 611.5643001669669,
+      "report": "soak/report.json",
+      "report_sha256": "c444e376c330053b6c0bdf50e6c1cf099ca510354825342e3b54d0ce44bd81b5"
+    }
+  ],
+  "failedStages": [
+    {
+      "name": "evolution-1",
+      "success": false,
+      "exit_code": 1,
+      "elapsed_seconds": 100.0473147080047,
+      "report": "evolution-1/report.json",
+      "report_sha256": "ee6a88b5bc7b06308087f47a7ba4321cfcdd362dff32b1c2b0d9a1bc0cac3107"
+    }
+  ],
+  "soak": {
+    "success": true,
+    "started_at": "2026-12-07T08:05:20.106442Z",
+    "pid": 89472,
+    "jdk": "21",
+    "max_heap_bytes": 805306368,
+    "tolerances": {
+      "heap_growth_bytes": 33554432,
+      "actor_cells": 64,
+      "futures": 256,
+      "handles": 16,
+      "metadata": 1024
+    },
+    "limits": [
+      "Local qualification, not a production throughput guarantee",
+      "JVM histograms include the harness and public dependencies",
+      "One live durable wait is an explicit baseline, not a leaked run",
+      "Soak duration is elapsed wall-clock time and is never simulated",
+      "Caller timeout bounds every benchmark operation"
+    ],
+    "mode": "soak",
+    "short_runs_measured": 1000,
+    "cancellations_measured": 200,
+    "soak_elapsed_seconds": 600.793440625,
+    "acceptance_complete": false,
+    "total_runs": 10585,
+    "total_cancellations": 827,
+    "closed_merak_threads": 0,
+    "finished_at": "2026-12-07T08:15:28.481920Z"
+  },
+  "verified_task_ids": []
+}

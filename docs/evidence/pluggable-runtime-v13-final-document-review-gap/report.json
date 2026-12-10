@@ -1,0 +1,30 @@
+{
+  "success": false,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "created_at": "2026-12-09T23:36:14.456105+00:00",
+  "scope": "最终全现行文档复查发现此前T18-24文档语义验收覆盖不足；运行时/完整功能/性能/独立重建均保持资格，T18-24恢复进行中，旧成功/预封装及原始文档保留。",
+  "findings": [
+    {
+      "path": "docs/ASYNC-TASKS.md",
+      "line": 3,
+      "issue": "当前合同仍引用已删除的ActorRuntime"
+    },
+    {
+      "path": "docs/ASYNC-TASKS.md",
+      "line": 20,
+      "issue": "正式AsyncTask继承合同错误描述为接口兼容保留"
+    },
+    {
+      "path": "README.md",
+      "issue": "旧策略内部适配剩余范围描述已定位并修正文案，还须全现行文档复核"
+    }
+  ],
+  "original_document_sha256": {
+    "README.md": "a3c3c44c4a66606bbf7cd512b01813a76c345df657be39fcf2a9faa89ab3933b",
+    "docs/ASYNC-TASKS.md": "73f0ca0c1ff19eb387b4cc6d44a5097fc91f00cff1d6c3b7aef9433180d02f40",
+    "docs/NODE-EXECUTION-POLICY.md": "3d3416c3cdbe911ee66abb9bb3e72afa2aa7ef7679026230eb5cd4108d05d7c9",
+    "docs/STRATEGY-METADATA.md": "8deb5ef9e8b4c51f5ed4ade7513926175df6d45277ea9f9b4170095445d6abff"
+  },
+  "superseded_task24_acceptance_report_sha256": "f98f4114c98628947f384d497d2f3e51664425aca53f28b82479b91c8b5d4fd3"
+}

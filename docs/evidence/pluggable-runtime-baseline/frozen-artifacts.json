@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "scope": "冻结源码独立Java17/21 package（跳过测试）；Java17产物classes与完整基线回归使用的classes逐文件一致。",
+  "class_count": 676,
+  "tested_classes_identical": true,
+  "artifacts": {
+    "jdk17/merak-1.0.0-SNAPSHOT-sources.jar": "3fc79e2af5ab354139db5e24f90e33c8df6375b14caa04180903588c42bbce2e",
+    "jdk17/merak-1.0.0-SNAPSHOT-javadoc.jar": "ce859499c13f4db6d7da8f3a4e750aed9846559dd160b95b0ba259fd65d68494",
+    "jdk17/merak-1.0.0-SNAPSHOT.jar": "921ae789a7b3d02ad17634080a8fd05f78a5b548fe0798945cf59f28da95a1a1",
+    "jdk21/merak-1.0.0-SNAPSHOT-sources.jar": "08d142caac669e7fe9b0a70d428d7b72dc739976af290ca32c817a406b637192",
+    "jdk21/merak-1.0.0-SNAPSHOT-javadoc.jar": "7c599c43fbc19bfd5ec33bb81a5d641d74adc493729d747aa3af3947e8178803",
+    "jdk21/merak-1.0.0-SNAPSHOT.jar": "301bc0fcb249b45d27370437176b6e1a0d07fc7531833ca8beb4779a506fcb03"
+  },
+  "classes_sha256": "c3c6205d7643ae580a67d015bc692dc27d8087cd671eb4d09b55d9da94c66f10"
+}

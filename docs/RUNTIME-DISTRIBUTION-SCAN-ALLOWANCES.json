@@ -1,0 +1,58 @@
+{
+  "examples/novelist/src/main/resources/web/lucide.min.js": {
+    "sha256": "3411692820cb8d47543f69496aa25fd603a358f4498046f41c508a5a3342210e",
+    "reason": "公共Lucide原始脚本的代码标记图标名发生子串碰撞；保留上游精确字节及许可，不是开发工具署名。"
+  },
+  "artifacts/merak-2.0.0-SNAPSHOT-project.zip!/merak/examples/novelist/src/main/resources/web/lucide.min.js": {
+    "sha256": "3411692820cb8d47543f69496aa25fd603a358f4498046f41c508a5a3342210e",
+    "reason": "公共Lucide原始脚本的代码标记图标名发生子串碰撞；保留上游精确字节及许可，不是开发工具署名。"
+  },
+  "artifacts/merak-dispatch-virtual-2.0.0-SNAPSHOT-javadoc.jar!/legal/ADDITIONAL_LICENSE_INFO": {
+    "sha256": "a69bce275ba7a3570af6579cb0f55682cd75fedfcd49e0e8e9022270c447c916",
+    "reason": "JDK生成文档附带的标准法律文本包含普通英文建议用词，字节与既有法律审查一致；保留原始法律声明，无原业务路径或开发工具署名。"
+  },
+  "artifacts/merak-dispatch-virtual-2.0.0-SNAPSHOT-javadoc.jar!/legal/jquery.md": {
+    "sha256": "0716943682c624fd2f49b3a718a2ed4d6386e872fe741f1c759573ae24509d3e",
+    "reason": "JDK生成文档附带的标准法律文本包含普通英文建议用词，字节与既有法律审查一致；保留原始法律声明，无原业务路径或开发工具署名。"
+  },
+  "artifacts/merak-dispatch-virtual-2.0.0-SNAPSHOT-javadoc.jar!/legal/jqueryUI.md": {
+    "sha256": "bb0a0e89ebd824df714516bf64b9101c62081e4b376f00f929a58c09555bf111",
+    "reason": "JDK生成文档附带的标准法律文本包含普通英文建议用词，字节与既有法律审查一致；保留原始法律声明，无原业务路径或开发工具署名。"
+  },
+  "artifacts/merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar!/legal/ADDITIONAL_LICENSE_INFO": {
+    "sha256": "a69bce275ba7a3570af6579cb0f55682cd75fedfcd49e0e8e9022270c447c916",
+    "reason": "JDK生成文档附带的标准法律文本包含普通英文建议用词，字节与既有法律审查一致；保留原始法律声明，无原业务路径或开发工具署名。"
+  },
+  "artifacts/merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar!/legal/jquery.md": {
+    "sha256": "0716943682c624fd2f49b3a718a2ed4d6386e872fe741f1c759573ae24509d3e",
+    "reason": "JDK生成文档附带的标准法律文本包含普通英文建议用词，字节与既有法律审查一致；保留原始法律声明，无原业务路径或开发工具署名。"
+  },
+  "artifacts/merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar!/legal/jqueryUI.md": {
+    "sha256": "bb0a0e89ebd824df714516bf64b9101c62081e4b376f00f929a58c09555bf111",
+    "reason": "JDK生成文档附带的标准法律文本包含普通英文建议用词，字节与既有法律审查一致；保留原始法律声明，无原业务路径或开发工具署名。"
+  },
+  "artifacts/merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar!/legal/ADDITIONAL_LICENSE_INFO": {
+    "sha256": "a69bce275ba7a3570af6579cb0f55682cd75fedfcd49e0e8e9022270c447c916",
+    "reason": "JDK生成文档附带的标准法律文本包含普通英文建议用词，字节与既有法律审查一致；保留原始法律声明，无原业务路径或开发工具署名。"
+  },
+  "artifacts/merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar!/legal/jquery.md": {
+    "sha256": "0716943682c624fd2f49b3a718a2ed4d6386e872fe741f1c759573ae24509d3e",
+    "reason": "JDK生成文档附带的标准法律文本包含普通英文建议用词，字节与既有法律审查一致；保留原始法律声明，无原业务路径或开发工具署名。"
+  },
+  "artifacts/merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar!/legal/jqueryUI.md": {
+    "sha256": "bb0a0e89ebd824df714516bf64b9101c62081e4b376f00f929a58c09555bf111",
+    "reason": "JDK生成文档附带的标准法律文本包含普通英文建议用词，字节与既有法律审查一致；保留原始法律声明，无原业务路径或开发工具署名。"
+  },
+  "artifacts/merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar!/legal/ADDITIONAL_LICENSE_INFO": {
+    "sha256": "a69bce275ba7a3570af6579cb0f55682cd75fedfcd49e0e8e9022270c447c916",
+    "reason": "JDK生成文档附带的标准法律文本包含普通英文建议用词，字节与既有法律审查一致；保留原始法律声明，无原业务路径或开发工具署名。"
+  },
+  "artifacts/merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar!/legal/jquery.md": {
+    "sha256": "0716943682c624fd2f49b3a718a2ed4d6386e872fe741f1c759573ae24509d3e",
+    "reason": "JDK生成文档附带的标准法律文本包含普通英文建议用词，字节与既有法律审查一致；保留原始法律声明，无原业务路径或开发工具署名。"
+  },
+  "artifacts/merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar!/legal/jqueryUI.md": {
+    "sha256": "bb0a0e89ebd824df714516bf64b9101c62081e4b376f00f929a58c09555bf111",
+    "reason": "JDK生成文档附带的标准法律文本包含普通英文建议用词，字节与既有法律审查一致；保留原始法律声明，无原业务路径或开发工具署名。"
+  }
+}

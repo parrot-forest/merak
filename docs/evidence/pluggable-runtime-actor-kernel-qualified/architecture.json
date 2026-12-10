@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "errors": [],
+  "production_types": 414,
+  "packages": 33,
+  "backend_files": [
+    "modules/runtime-akka/src/main/java/merak/runtime/akka/AkkaBackend.java"
+  ],
+  "projects": {
+    "merak-parent": {
+      "path": "pom.xml",
+      "dependencies": [],
+      "sha256": "98eb3e64a838e7c7ee8346e341629580a561de449d906e533225212e10baf2bc"
+    },
+    "merak-bom": {
+      "path": "modules/bom/pom.xml",
+      "dependencies": [],
+      "sha256": "97019550fb26157f3c307d173f4faef9f04cd66e89137b0f7e49b24e5d727dd1"
+    },
+    "merak-runtime-akka": {
+      "path": "modules/runtime-akka/pom.xml",
+      "dependencies": [
+        "merak-runtime-core",
+        "akka-actor-typed_2.13",
+        "scala-library"
+      ],
+      "sha256": "fdc19247b4df9df42e42f0ecdf908c6485006d48faa033b9b20b9e5aa6a40914"
+    },
+    "merak-runtime-conformance": {
+      "path": "modules/runtime-conformance/pom.xml",
+      "dependencies": [
+        "merak-runtime-core",
+        "merak-runtime-akka"
+      ],
+      "sha256": "2126f8043e8b7a5163c86bca6b882a1055d0cf64ba6fbe908696d2fb8ac57f86"
+    },
+    "merak-runtime-core": {
+      "path": "modules/runtime-core/pom.xml",
+      "dependencies": [
+        "vavr",
+        "reflections",
+        "slf4j-api",
+        "jackson-databind",
+        "json-schema-validator"
+      ],
+      "sha256": "d61c4804d08292d97148714a87798a7b021e236e35fe4be18bdd884987304816"
+    },
+    "merak-agentscope": {
+      "path": "adapters/agentscope/pom.xml",
+      "dependencies": [
+        "merak-model-api",
+        "agentscope-core"
+      ],
+      "sha256": "95200d85e54406d4faa4df860c4edf8ea3050fa40e4b44310f1b1676638ee27a"
+    },
+    "merak-adapter-consumer": {
+      "path": "adapters/consumer/pom.xml",
+      "dependencies": [
+        "merak-spring-ai",
+        "merak-langchain4j",
+        "merak-agentscope",
+        "merak-external-executor"
+      ],
+      "sha256": "018f2a53fdb233f612bbd02eb3ddb21ffda434318a30992dcad4d5e666c6fe35"
+    },
+    "merak-external-api": {
+      "path": "adapters/external-api/pom.xml",
+      "dependencies": [],
+      "sha256": "c30488d1fd37fe26ea33d5d2c5ac506ed4dff6cba22e154f9828613c65b9d734"
+    },
+    "merak-external-executor": {
+      "path": "adapters/external-executor/pom.xml",
+      "dependencies": [
+        "merak-external-api"
+      ],
+      "sha256": "2eb4971c9d0717a53cd7f5ca9b17bf2e8c18151bc29de225d68c28ae9f97eeb0"
+    },
+    "merak-external-virtual": {
+      "path": "adapters/external-virtual/pom.xml",
+      "dependencies": [
+        "merak-external-executor"
+      ],
+      "sha256": "fe1f269a7c2e88c27c0435c26a93ee843e969ef9aad5e0a18e40cf4d63beba8c"
+    },
+    "merak-langchain4j": {
+      "path": "adapters/langchain4j/pom.xml",
+      "dependencies": [
+        "merak-model-api",
+        "langchain4j-core"
+      ],
+      "sha256": "f294272a27876fbc54ca8f7a579e91a853cbe28365297b1f7159e3f6537ea3c3"
+    },
+    "merak-model-api": {
+      "path": "adapters/model-api/pom.xml",
+      "dependencies": [
+        "merak-runtime-core",
+        "merak-external-api"
+      ],
+      "sha256": "af5d2432458404dfb7da8bd39b3ba9c3e6fe2686de9996b3d5678ae04baacfd9"
+    },
+    "merak-adapters": {
+      "path": "adapters/pom.xml",
+      "dependencies": [],
+      "sha256": "c498e623edb4157ca82ec2ffa83e7d7a2b668dc4982df68ce9622e1757130cdf"
+    },
+    "merak-spring-ai": {
+      "path": "adapters/spring-ai/pom.xml",
+      "dependencies": [
+        "merak-model-api",
+        "spring-ai-model"
+      ],
+      "sha256": "12f483b4e5fd6f9c83d4ab7b85ce74000e55e1a04eac8824436567be542704c9"
+    },
+    "merak-thread-benchmark": {
+      "path": "adapters/thread-benchmark/pom.xml",
+      "dependencies": [
+        "merak-model-api",
+        "merak-external-executor",
+        "merak-external-virtual"
+      ],
+      "sha256": "7e0727a50ee6a500f49444018d57435c3a5e13cc8fb200844eb41f8fed1f0b02"
+    },
+    "merak-consumer": {
+      "path": "examples/consumer/pom.xml",
+      "dependencies": [
+        "merak-runtime-core",
+        "merak-runtime-akka"
+      ],
+      "sha256": "0c3502c4b1964b0d6c9c4c360f92cb1e28f9154eca65e371b8da9e658c583ab5"
+    },
+    "novelist": {
+      "path": "examples/novelist/pom.xml",
+      "dependencies": [
+        "merak-model-api",
+        "merak-external-executor",
+        "slf4j-simple",
+        "merak-runtime-akka"
+      ],
+      "sha256": "86914d927ca00b73953188a1c78e4449e06b1cd968a750b7f1598691c9cc0469"
+    }
+  },
+  "scope": "Source/POM architecture checks; resolved dependencies and actual JAR consumers need separate qualification."
+}

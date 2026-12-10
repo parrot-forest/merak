@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "停止恢复只读视图格式3、父关系完整性及既有owner恢复限定回归。",
+  "changes": [
+    "统一只读写格式3，scopeParents始终保存，根视图显式空map；拒绝旧1/2及缺失字段。",
+    "按原档案核验父attempt及定义，所有参数、节点和父关系引用的作用域必须具有完整祖先链。",
+    "修复实时停止视图生成端未保存effectScopes父关系，保留生成子图已退出SDK的原视图和恢复语义。",
+    "新增嵌套、仅节点引用及仅父关系引用反例；真实owner流程删除父关系字段或清空所需父链，在资源准入前拒绝且可正常再次恢复。"
+  ],
+  "validations": [
+    {
+      "batch": "view-format-v2-17",
+      "success": true,
+      "tests": {
+        "tests": 334,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "c45717feacbcc009bd9efd9abd9231c8175e0f9401802560b0ef58f3de40d44d",
+      "source_inputs_sha256": "862f6a65389ce8d511090e61c4ac64a9efecec7f6e1d696b66ba34911e7eaa1a",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "c0c335982b2952d8fc8c11f96833afc3ebcc22d906182d5813e8033f58e35ce4",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "f719f2d0ecc44742a9cd06b6bcb5ed1656c6d73b5a3f6a9e978405e42ccc519f",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "56f200d4df9bcfa0c20b239184d593de28bf3a854f3b8e10e68948071d193944",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "af7f762e1848e61de000da6c4b5320a32085f031d439204a08243c862dff9549",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "3ca8425b3f3d967584c2f222f920e288951e035d7d817102a5665abf2cd1131d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "11d232beb598d94dd5fab78b5c18825ec8d43c0256f64dde471b08d3eed73d5b",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "8477b9efc0c947ad7d2aa10504682e317567ac4748a7bcc8c189472bcdd88b96"
+      }
+    },
+    {
+      "batch": "view-format-v2-21",
+      "success": true,
+      "tests": {
+        "tests": 334,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "b685de9955e9d1f4789ccd80d253abe428d3d0c85cc92ca7b4e7697907025f12",
+      "source_inputs_sha256": "862f6a65389ce8d511090e61c4ac64a9efecec7f6e1d696b66ba34911e7eaa1a",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "310545bdc8d264e1ad5cebe1db7de6d0f379fd6db03c7c8f0f045629e28b6eea",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "f719f2d0ecc44742a9cd06b6bcb5ed1656c6d73b5a3f6a9e978405e42ccc519f",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "5f009dbab317b120d7975e01edef351902e070d536e7e39ac3d889b5105fefa4",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "00f8bb6dc111c090c5b5c032ca0b08ababd548c2f48588f38d0e1ef0558b1517",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "8158131195382ce48bf70d17526937146e3c29c3a369ba50723e96cf42c914d0",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "11d232beb598d94dd5fab78b5c18825ec8d43c0256f64dde471b08d3eed73d5b",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "59712881e60f02d67372ea5107f8c9e20907d4b664c2ab2086c8f255bbea7c91"
+      }
+    }
+  ],
+  "earlier_failure": "docs/evidence/pluggable-runtime-stop-view-initial/report.json",
+  "limits": [
+    "本轮各334项包含owner307项，不与653专项或冻结4592全量相加为完成度。",
+    "冻结全量和前一实际JAR消费者不覆盖本轮视图修改；仍需最终同候选完整验收。",
+    "其余停止记录、owner、hold、Agent会话及演进账本格式仍待清理；可靠容量尚未接真实后端，不关闭T18。"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "scope": "旧聚合拒绝ZIP时间元数据导致的JAR SHA差异，随后确切JAR消费者已另批通过",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "original_report": "<local-workspace>/merak-archives/control-mailbox-20261208/actor-kernel-qualified-exact-jar-rejection/rejection.json",
+      "report_sha256": "8e457c508ebf39011186e7d8ac5f3e1b246b38e3d9ef30e058972ffc83d38c6e",
+      "success": false,
+      "tests": null,
+      "test_backend": null,
+      "source_changed": null,
+      "source_inputs_sha256": null,
+      "artifacts": null,
+      "error": null
+    }
+  ],
+  "findings": [
+    "所有条目逐字节相同但ZIP元数据不同；未用内容等价绕过门禁，使用完整核心批次的原始JAR重新编译并跑双JDK两类消费者。"
+  ],
+  "limits": [
+    "只裁定绑定候选和限定范围，不授予完整任务、全部中立用例、六组合、持久双向恢复、性能长稳或独立交付资格。",
+    "不同候选和测试配置分别记录，不把跨批次测试数累计为完成度。"
+  ]
+}

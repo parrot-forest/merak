@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "verified_task_ids": [],
+  "scope": "策略TaskDescriptor到TaskPlan的完整合同",
+  "validations": [
+    {
+      "batch": "strategy-stop-contract-red-17",
+      "success": false,
+      "tests": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "8310908ddb4605939a8358c22e99b5351868d829429e53631d668ff328905bce",
+      "log_sha256": "ea48a628410c1e0aed9d62471b5fc701b40a08f7f4cbde6419317fb05a5e1e98",
+      "source_inputs_sha256": "9db4628eb498986f0e8c5a9ac7a6900d985fdcdcafeee2a1a8a2ca69411e3705",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "22f563064dfcbfdfcf9a33c4d0f9b852b556709e9633a9141638451440e30d7b",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "066a1a5a518973e9f35facde41f1c59fc36855a8a244f3b9b08f6bb546609bf8",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "c2255a92b0bec7419fd52d8c6705402d5b2d8fe023c0374fb6ddf8a958a43809",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "7494628db5e7f0b65836984080b5effbaa4d4e3fb5fb5a939ff778d314d3ef7c",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "11439925fd83a8c1b8f125b4b589e74a5cffcf5724f8b79dc3682349a95e0bf3",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "a2df8730c31011e7f4e50a6f50856c161abc0feaec359fe1a21892bf17175022"
+      },
+      "actual_consumer_jar": null
+    }
+  ],
+  "findings": [
+    "原直接TaskBinding保留停止合同，策略入口生成TaskPlan遗漏stopContract，不能认为两个入口已经一致。"
+  ],
+  "limits": [
+    "限定候选不代替同候选完整Actor、全部职责审查和G1；不关闭总目标。",
+    "不同候选/测试范围不累计测试数，全部原始成功与失败均本地保留。"
+  ]
+}

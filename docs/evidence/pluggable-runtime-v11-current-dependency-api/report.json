@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "scope": "当前修复后SDK依赖下双JDK共20个库API采集通过；430/433公开类型，Merak自声明全部相同，仅Object.wait的JDK继承修饰符差异。尚待最终矩阵全部制品绑定。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "v11-current-dependency-api-dual-jdk-v2/report.json",
+      "sha256": "0c68d975e6e11bfc3c7dcecd193902c35269aece49e380cd01be7498b8544ece",
+      "success": true
+    },
+    {
+      "batch": "v11-current-dependency-api-binding-v2.json",
+      "sha256": "a50b1afb3e2dde034a99ca97559543ed100e763e0cfc130c421915a9282f317e",
+      "success": true
+    }
+  ],
+  "failed_attempts": [
+    {
+      "batch": "v11-current-dependency-api-dual-jdk-v1/report.json",
+      "sha256": "81a0242316c97add96c2a21383296a52b6541419cfdf70d5780212b7b7a45a10",
+      "success": false
+    }
+  ],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

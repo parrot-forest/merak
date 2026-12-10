@@ -1,0 +1,219 @@
+{
+  "success": false,
+  "scope": "Preserved unsuccessful captures and diagnostic configurations; no task is verified by this report.",
+  "captures": [
+    {
+      "capture": "after-v2",
+      "reportSha256": "57cda260116fc2eb89c9f9c6f51f2fb4b3f1df36d5d81b90ca4bf3db6556e4fd",
+      "sourceSuccess": false,
+      "failedStages": [
+        {
+          "name": "evolution-1",
+          "success": false,
+          "exit_code": 1,
+          "elapsed_seconds": 100.0473147080047,
+          "report": "evolution-1/report.json",
+          "report_sha256": "ee6a88b5bc7b06308087f47a7ba4321cfcdd362dff32b1c2b0d9a1bc0cac3107"
+        }
+      ],
+      "reason": "One unchanged 15-second runtime-evolution deadline; later paired forks passed but root cause not proved fixed."
+    },
+    {
+      "capture": "scale-quick",
+      "reportSha256": "dc424e7ea3b812bea5bc8dee01cc8b0027a02cfe6c2f617daa79b328a8302577",
+      "sourceSuccess": false,
+      "failedStages": [
+        {
+          "name": "before-merak_async-0",
+          "success": false,
+          "exitCode": 1,
+          "elapsedSeconds": 3.2964854579768144,
+          "report": "before/merak_async-0/report.json",
+          "reportSha256": "cf5f9b83de95693d5bdb62d6464d8827d532ff2ac00453e762f1bc8d4b3d31c4"
+        },
+        {
+          "name": "after-merak_async-0",
+          "success": false,
+          "exitCode": 1,
+          "elapsedSeconds": 3.8238939170259982,
+          "report": "after/merak_async-0/report.json",
+          "reportSha256": "43f1395fe6b958435c2075d4180e4f39d1a00c2bd6d83cd47d26baea421505ed"
+        }
+      ],
+      "reason": "Harness placed final result in result channel but omitted dependency output; corrected before formal capacity acceptance."
+    },
+    {
+      "capture": "scale",
+      "reportSha256": "7b6277dda1e4ae720f2b435148451b58e1c455ce495cd1af1379440221e228d4",
+      "sourceSuccess": false,
+      "failedStages": [
+        {
+          "name": "before-merak_async-0",
+          "success": false,
+          "exitCode": 1,
+          "elapsedSeconds": 15.386017957993317,
+          "report": "before/merak_async-0/report.json",
+          "reportSha256": "6521805818f8d6ce99cc14d9fda3a92dba35fb6c2a87778807e32042bd675556"
+        },
+        {
+          "name": "after-merak_async-0",
+          "success": false,
+          "exitCode": 1,
+          "elapsedSeconds": 15.0595519579947,
+          "report": "after/merak_async-0/report.json",
+          "reportSha256": "ece44fde2b194e55f499c909b00b2646c42498d81bb6473c1bb75d97eb566c87"
+        },
+        {
+          "name": "after-virtual_blocking-0",
+          "success": false
+        }
+      ],
+      "reason": "Capacity diagnosis: completion/callback observation reservation remained at default 4096."
+    },
+    {
+      "capture": "scale-v2",
+      "reportSha256": "7d24ce0a80733799bf56dae36a3aeaab891661021f7880ce55bb5220a00e7c55",
+      "sourceSuccess": false,
+      "failedStages": [
+        {
+          "name": "before-merak_async-0",
+          "success": false,
+          "exitCode": 1,
+          "elapsedSeconds": 22.43865874997573,
+          "report": "before/merak_async-0/report.json",
+          "reportSha256": "44fd0026d9891e0a94c8a75994fd1a5eae62867a57f9e4d7ea1adca803b1dc58"
+        },
+        {
+          "name": "after-merak_async-0",
+          "success": false,
+          "exitCode": 1,
+          "elapsedSeconds": 15.642443625023589,
+          "report": "after/merak_async-0/report.json",
+          "reportSha256": "76060e2e6601ad1442bdfcefd5963622ba6e15952e5426b12123b51545114b88"
+        },
+        {
+          "name": "after-platform_pool_blocking-0",
+          "success": false
+        }
+      ],
+      "reason": "Capacity diagnosis: callback observation reservation remained at default 4096; corrected explicit configuration in scale-v3."
+    },
+    {
+      "capture": "paired-review",
+      "reportSha256": "3f092c099bc5fcdc61168879aed0f859e5ebb4a40d335571ec108bd404b56b56",
+      "sourceSuccess": false,
+      "failedStages": [
+        {
+          "name": "before-review-0",
+          "success": false,
+          "hostLoadAverageBefore": [
+            5.201171875,
+            5.7431640625,
+            5.94091796875
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 11.04153387498809,
+          "hostLoadAverageAfter": [
+            6.91552734375,
+            6.095703125,
+            6.0634765625
+          ],
+          "report": "before/review-0/report.json",
+          "reportSha256": "bad9b72d82ce5c625dfc7bea7af512b75a0e631fce029da577dab3968a32dd05"
+        },
+        {
+          "name": "after-review-0",
+          "success": false,
+          "hostLoadAverageBefore": [
+            6.91552734375,
+            6.095703125,
+            6.0634765625
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 12.464043917017989,
+          "hostLoadAverageAfter": [
+            7.1240234375,
+            6.17333984375,
+            6.09130859375
+          ],
+          "report": "after/review-0/report.json",
+          "reportSha256": "87da9788bcfd5d46e82538baa37f9d5fbe569a91db2f4dd63a4af5481159b6f5"
+        },
+        {
+          "name": "after-review-1",
+          "success": false,
+          "hostLoadAverageBefore": [
+            6.3017578125,
+            8.0400390625,
+            7.17138671875
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 4.560611957975198,
+          "hostLoadAverageAfter": [
+            8.279296875,
+            8.4208984375,
+            7.310546875
+          ],
+          "report": "after/review-1/report.json",
+          "reportSha256": "06182468e02d88d1d16c391132256ee126b43cb3fb367f7aee258e9bba8ac8e6"
+        },
+        {
+          "name": "before-review-1",
+          "success": false,
+          "hostLoadAverageBefore": [
+            8.279296875,
+            8.4208984375,
+            7.310546875
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 10.407656292023603,
+          "hostLoadAverageAfter": [
+            12.15966796875,
+            9.24609375,
+            7.6162109375
+          ],
+          "report": "before/review-1/report.json",
+          "reportSha256": "994c7866f7e97d453a7e7d7d35af775be03c2009f2b78728051ca349c8d427f5"
+        },
+        {
+          "name": "before-review-2",
+          "success": false,
+          "hostLoadAverageBefore": [
+            7.10595703125,
+            7.69921875,
+            7.35693359375
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 29.157610624970403,
+          "hostLoadAverageAfter": [
+            7.74072265625,
+            7.75341796875,
+            7.384765625
+          ],
+          "report": "before/review-2/report.json",
+          "reportSha256": "9525bce6454464e816078f82cbb925b4cfbc4a70f626264f9639f7c0508788fc"
+        },
+        {
+          "name": "after-review-2",
+          "success": false,
+          "hostLoadAverageBefore": [
+            7.74072265625,
+            7.75341796875,
+            7.384765625
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 29.21456125000259,
+          "hostLoadAverageAfter": [
+            10.38427734375,
+            8.33203125,
+            7.603515625
+          ],
+          "report": "after/review-2/report.json",
+          "reportSha256": "a8743491cd46d0a37afe7d6f726c66e7d8118bb6017b36d8be93078b1323bcfc"
+        }
+      ],
+      "reason": "Cold wide-graph prewarm assumed zero dispatch rejection. Both candidates rejected under the preserved bounded synchronous queue contract; those review stages are not accepted as speedups."
+    }
+  ],
+  "verified_task_ids": []
+}

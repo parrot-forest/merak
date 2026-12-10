@@ -260,7 +260,9 @@ class ServiceContractTest {
                             Set.of(NovelTools.VERIFY),
                             Set.of("novel.tools"),
                             merak.graph.ConfigurationSchema.anyObject(),
-                            AgentLimits.defaults());
+                            AgentLimits.defaults(),
+                            merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                            java.util.Optional.empty());
             var handle =
                     engine.submit(AgentJobs.job("approval", definition, AgentInput.goal("check")));
             long until = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
@@ -317,7 +319,8 @@ class ServiceContractTest {
                         URI.create("https://provider.example/v1"),
                         "deepseek-v4-flash-v2",
                         "test-private-key");
-        try (var server = new NovelServer(0, temporary, settings)) {
+        try (var server =
+                new NovelServer(0, temporary, settings, NovelRuntime.configuration(Map.of()))) {
             server.start();
             var client = HttpClient.newHttpClient();
             String base = "http://127.0.0.1:" + server.port();

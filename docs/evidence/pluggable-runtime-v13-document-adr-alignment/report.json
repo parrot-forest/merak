@@ -1,0 +1,515 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "created_at": "2026-12-09T23:52:20.933415+00:00",
+  "scope": "全部93份实际分发Markdown入口、合同、ADR、设计/计划及历史说明完整登记；原文单独保存，当前只保留唯一2.0合同。",
+  "documents": [
+    {
+      "path": "DEPENDENCIES.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "3b7f87cbd0ef96c07039bb1c6e8571b2a06df921c6b1d054f016c50fcd4c1245"
+    },
+    {
+      "path": "EXECUTION-PLAN.md",
+      "role": "tracking_or_execution_plan",
+      "sha256": "eba1ecc59c1db972a4bbfdf98951542b6ff584512f3d85561d1c3ba8adfdbb3c"
+    },
+    {
+      "path": "MIGRATION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "6ab455901c1e5173941f270f9c43d8b3b913957774b50f98935c9153d6946b84"
+    },
+    {
+      "path": "README.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "f5ca684a89aa5d6485000c707774888150d08d5c961c6d1cb837f2860304f90c"
+    },
+    {
+      "path": "RELEASE-NOTES.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "a238e1abc645b04f1dda2ce9afd1e034420a80ebb2f1ab28d361aed26b6ac144"
+    },
+    {
+      "path": "TESTING.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "a30d6833da85613fc7e9fa0cb0a75f3c35f6f0475e279679dcabbfc2a2ddb071"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "role": "historical_evidence",
+      "sha256": "05019ce91206ba9558efac2a67e4b11e1e4eeb7389df6d8de7418bb8099bd0a9"
+    },
+    {
+      "path": "adapters/README.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "045ce90debdf947988c8387b3459923a200ad73194ab88a2aa627cbc73ce89db"
+    },
+    {
+      "path": "docs/AGENT-GRAPH-TOOLS.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "f3f93fb886d0968aeeb3355fc447954179c87bcec7b0a068af99bca141e45b8c"
+    },
+    {
+      "path": "docs/AGENT-RUNTIME-DESIGN.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "54b7fd1d6d28c7c73e60de30178be5ddfe9678738269eaeb65bf30a3ef63cfcc"
+    },
+    {
+      "path": "docs/API-CONTRACT.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "1f5f09d3f94740e07e3f4d8462ff6c654c323900b38ad837a3e68964ad1ff5ca"
+    },
+    {
+      "path": "docs/ASYNC-TASKS.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "59334a622f468a7586eb0c511d83d1c52b58fb1c4ec2f2ee093383fec629b9f9"
+    },
+    {
+      "path": "docs/BRANCHES-AND-JOINS.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "b70585ad382ed8a8c8e70653cc0a2845e95bd9cfb116b174077435e5cee88105"
+    },
+    {
+      "path": "docs/CHECKPOINTS.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "256510e5e93bc209043b760578fe753cd4b5e5f375017b2f1480a7c10a560381"
+    },
+    {
+      "path": "docs/COMPILATION-COSTS.md",
+      "role": "historical_evidence",
+      "sha256": "166eddd5634f089b9a9e5184fa1d1727830d5d85f0c32444e8ceef531eb7f10b"
+    },
+    {
+      "path": "docs/CONTROL-MESSAGE-RESERVATIONS.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "8c394705c01c6f5703952aa8ab6adfcc8201ef0a8dab6befa4ec52f07387ae03"
+    },
+    {
+      "path": "docs/CURRENT-ARCHITECTURE.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "cab614e9a51bc3f31000e10ad8338b5026b6e53763601152a84205482b9fe101"
+    },
+    {
+      "path": "docs/CURRENT-CAPABILITIES.md",
+      "role": "historical_evidence",
+      "sha256": "17b64cedfef280ef54d3e113f66567c148377789dd0e26c226d765dc61b72e0f"
+    },
+    {
+      "path": "docs/CURRENT-OPTIMIZATION-REPORT.md",
+      "role": "historical_evidence",
+      "sha256": "8d8df3d9316c8b75e44f7f7e8955a31b8480787d86de37ba6b30518df263f752"
+    },
+    {
+      "path": "docs/DELIVERY.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "73589dcd29c2d5ba7f69747e998d9fc04fbb334f528935680185bc947f41aad0"
+    },
+    {
+      "path": "docs/DURABLE-CRASH-TESTS.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "1f19e060c17559fb3bfdf3ae8be6ebada5ce4c6d3fd1c545908aece170cedb8c"
+    },
+    {
+      "path": "docs/DURABLE-RUNTIME.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "4fa42e3694e3ae4d03ced8509fca4dd0ff11c9dde6891560d1c2e5032648d49f"
+    },
+    {
+      "path": "docs/EXECUTION-PLAN.md",
+      "role": "tracking_or_execution_plan",
+      "sha256": "c602ec4376b4f8a2e81a93f412b015ae1576a8b5fb659b21b3d4ac071dc48571"
+    },
+    {
+      "path": "docs/EXECUTION-PROFILES.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "525ecf594f3f47228711ac47e752d4e350036db0cdb4eeaaeb7e927ebe095296"
+    },
+    {
+      "path": "docs/EXECUTION-STOP-FENCING-DESIGN.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "0b8cf8673223765f9a3ab7c690d95dcfef54d3e3a511f777ae485b6b5306e0a7"
+    },
+    {
+      "path": "docs/EXTENSION-REGISTRY.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "7f25f3df2f836f027b4d82625e6c9ea99302edef9f542d955deb2b91da804805"
+    },
+    {
+      "path": "docs/EXTERNAL-ADAPTERS-DESIGN.md",
+      "role": "historical_evidence",
+      "sha256": "668369337e59b48833b08a9a26a03aea43da3256ea8c1b62f15e71eac21427db"
+    },
+    {
+      "path": "docs/EXTERNAL-ADAPTERS-EXECUTION-PLAN.md",
+      "role": "historical_evidence",
+      "sha256": "d8cd0382358efe470c38004a3e0699e754bbbf76ed0fdaf48940ba8c9a1a856c"
+    },
+    {
+      "path": "docs/EXTERNAL-ADAPTERS-VERIFICATION.md",
+      "role": "historical_evidence",
+      "sha256": "1f7572636b2ffd75d4ed49b94199d758348ecd615010b1647728a26c846c6d12"
+    },
+    {
+      "path": "docs/EXTERNAL-THREAD-COMPARISON.md",
+      "role": "historical_evidence",
+      "sha256": "17fdcc2e0ff2f5a7d6f41b6a8a08a5e117899f5a40117ec2fea559e5e604b319"
+    },
+    {
+      "path": "docs/FAN-OUT.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "b9fcf62b8cbc58f5a16ee432cef647c56fe2895a66b5583f1c6bcfb8582dcb0b"
+    },
+    {
+      "path": "docs/GRAPH-BINDINGS.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "c946eb4ab017ce3717e041c446b7e128c45f9c1a922345a978516aefba5ad14b"
+    },
+    {
+      "path": "docs/GRAPH-EVOLUTION-BUDGET.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "a6fea9a5267df1a588f9a83a23a93489ecb7e74d4eab01969ab98b39329d502b"
+    },
+    {
+      "path": "docs/GRAPH-EVOLUTION-CONTINUATION.md",
+      "role": "historical_evidence",
+      "sha256": "8e8e5b74c8bf0fda1f9077853a72c56b8d5c6e3e4dc2e001199697d505f8b13a"
+    },
+    {
+      "path": "docs/GRAPH-EVOLUTION-OBSERVABILITY.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "3679b1640c1a122bdb609e42dc890ce055e6db452095c4bfb7b3711874a3ef4c"
+    },
+    {
+      "path": "docs/GRAPH-PLAN.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "01b5a32984df5d5d0d24386f04a792e83258dde85b22125e19f09c227471359c"
+    },
+    {
+      "path": "docs/GRAPH-PUBLICATION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "28035594c2ec77c4318253c1fd71e50b2a03139e9ee30eec6db1c1988437e064"
+    },
+    {
+      "path": "docs/JAVA-FORMATTING-PLAN.md",
+      "role": "historical_evidence",
+      "sha256": "a884875b1a51b950638c862057572545c23b915c24ea32d47197cf9012b67c32"
+    },
+    {
+      "path": "docs/JAVA-FORMATTING-VERIFICATION.md",
+      "role": "historical_evidence",
+      "sha256": "411785f08f1b6038f2b1ac78f53bc4b426c5c390a4a412622b7fa805e6442048"
+    },
+    {
+      "path": "docs/LOAD-PERFORMANCE-EXECUTION-PLAN.md",
+      "role": "historical_evidence",
+      "sha256": "db5afe67dd1cc264f1c8ef9c04bcb90ee11496fa1184fdb10c241b5d8e6b61f0"
+    },
+    {
+      "path": "docs/LOAD-PERFORMANCE-RESULTS.md",
+      "role": "historical_evidence",
+      "sha256": "9f1bf049abfc797bdaa1383b9780abadd6c31dcf65e8470813f69993962912d9"
+    },
+    {
+      "path": "docs/LOOPS.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "1dd3d29256f18e7539f591cddc13476fbf69b95882cee6e7b449d98f034c84c9"
+    },
+    {
+      "path": "docs/LOW-LEVEL-MIGRATION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "e419f45f0284dd6e991d0e58a2d9a2b2b7c5bc7443bf2a6f227cb3cfe73ed194"
+    },
+    {
+      "path": "docs/MODULE-PATH.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "2e581df1eef438ad835e141649a926ace1b13180c751fa36ede14fce2d358811"
+    },
+    {
+      "path": "docs/NODE-EXECUTION-POLICY.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "724cda06a76b8b11d7a4590987789c8cb8eb1da19a9b73909095e107de3313ef"
+    },
+    {
+      "path": "docs/NOVELIST-EXECUTION-PLAN.md",
+      "role": "historical_evidence",
+      "sha256": "5092123ad4f2fd9f3eebecd799ca4b42e4b4464668c48bddccdff295c06456f1"
+    },
+    {
+      "path": "docs/NOVELIST-PERFORMANCE-ANALYSIS.md",
+      "role": "historical_evidence",
+      "sha256": "b8c8fdc376119e2ab793977796d9c5e020441a78ccf91593ab4e947ae348aaa3"
+    },
+    {
+      "path": "docs/NOVELIST-VERIFICATION.md",
+      "role": "historical_evidence",
+      "sha256": "359d6d92ac45831acb3df985bd13e54e5bcb4e2afcfd8fe6b32794f9084c4862"
+    },
+    {
+      "path": "docs/OBSERVABILITY.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "67380f9369637d6b0c621da4500ad1e6e62597f2717accfce514afba06a37a6b"
+    },
+    {
+      "path": "docs/OBSERVATION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "c82546eb19b250c188e90df83679e3c716491e6ce27effabdb504ded4d460364"
+    },
+    {
+      "path": "docs/PERFORMANCE-BASELINE.md",
+      "role": "historical_evidence",
+      "sha256": "8f9d97fa14e8b6b9f63dd76a9e59e03dea1146a5041fec5c89ff0e407928d0e4"
+    },
+    {
+      "path": "docs/PHASE-EXIT-AUDIT.md",
+      "role": "historical_evidence",
+      "sha256": "42d9f41cc6c7726e08676ffe65a7c05e8fe5c8a0eb67a420e7682ad05c99fe98"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-DESIGN.md",
+      "role": "frozen_design_reference",
+      "sha256": "6a395334a606928d222e5aeb40f9ed3448d051e051b782a672233ae60d1f2d04"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md",
+      "role": "tracking_or_execution_plan",
+      "sha256": "fb0c7a6457158ca06ab48fa6053379144183cce2649b5394b41e0df073d458e8"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-GUIDE.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "e3de89912e61bd67616a3f78549fc2b15fe35ccfa56b56992d6176069ff5d75e"
+    },
+    {
+      "path": "docs/PLUGGABLE-RUNTIME-PERFORMANCE-REPORT.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "0c7b1ef31ec1095980fbd0c5f84b3dcb740110f7952601445bc95ee75585237d"
+    },
+    {
+      "path": "docs/RUN-RETENTION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "ddb7d605ee59f83afb6f4c80fdcfb5aa58389e0269873c50422c58300811d8eb"
+    },
+    {
+      "path": "docs/RUN-STORE.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "8943323f92b805ef5f2065657fa9f17ff8955b66e91764a839fb0a68d758998f"
+    },
+    {
+      "path": "docs/RUNTIME-COORDINATION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "e925efd231ddec6850ecaa6a995dcb88b118dfcb26481b9926df8063699226dc"
+    },
+    {
+      "path": "docs/RUNTIME-EXPERIMENT-PROTOCOL.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "06d9e39181588ba87212380e0d6bfa8bd65c0b53084b701e51efbb58f6f328b1"
+    },
+    {
+      "path": "docs/RUNTIME-FINAL-ACCEPTANCE.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "4c68550d96b3fa233dbea8e80d75d44582ea4d12c611eb7d68b1a85b94b5feb0"
+    },
+    {
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-ACCEPTANCE.md",
+      "role": "historical_evidence",
+      "sha256": "daef58fffc0c6331c7e8e6e79d777abac41a81f600459e4476f714affc31ebc7"
+    },
+    {
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-DESIGN.md",
+      "role": "frozen_design_reference",
+      "sha256": "1b4d63a9a021275df878a2bb3e2aec70f7993643f8d9f674a1258c63ab1d5ce3"
+    },
+    {
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-IMPLEMENTATION.md",
+      "role": "historical_evidence",
+      "sha256": "2bc40b42ea052d70bc365f7106ee0e253004431ee435e099f556a37a7de54013"
+    },
+    {
+      "path": "docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "978d986c2e2db67705b6143f6d0955821213c90a62ffcaff76ff10b75ea92123"
+    },
+    {
+      "path": "docs/RUNTIME-KERNEL-REVIEW.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "c04f0222846e443f71efeeca8ba7a06ea29da506c3d4c29e21fd6ea3fac425ec"
+    },
+    {
+      "path": "docs/RUNTIME-QUALIFICATION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "7c912b55f2213e5ae568312c8e391c19f3785a01d0be62b6870d627959548590"
+    },
+    {
+      "path": "docs/RUNTIME-TIMEOUT-INVESTIGATION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "c969ffc23d2715be21faeebb9803265bbb434b0a9e72d91d3e344ab52c8c3163"
+    },
+    {
+      "path": "docs/SDK-STOP-RECOVERY.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "4446af1c469aa1fb317d0b90471c4dff99c02d0cd3d57806baf42455a9c2b4fc"
+    },
+    {
+      "path": "docs/SOURCE-EXIT-AUDIT.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "6d04215432896d3e78d252ced3ffc861af10fc4adc3f1b77c5ad884cab6cc0bc"
+    },
+    {
+      "path": "docs/STRATEGY-METADATA.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "7d9e6a0aa2bb89c639cb2cf54285961ac30b6ba63cd651c04530d819ac4103b3"
+    },
+    {
+      "path": "docs/STRATEGY-TASK-MIGRATION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "1b1bb8ca8c2bf53571578c314bdb021bcfb60ef0fcfce851cf51e429a7c3810c"
+    },
+    {
+      "path": "docs/TASK-COMPOSITION.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "00b751218c04a34883d44d56a28889c73071d750554a0975b0968183fc91464a"
+    },
+    {
+      "path": "docs/TASK-REGISTRY.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "7142f8d8b27a9822f0d1a7155a60c83d92edbcf370dc1525f778428519f9148b"
+    },
+    {
+      "path": "docs/TASK-STATE.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "79aa8ebd6c9620881be3fe8c4519a078718ea6d38772866bf7258a3c11cdd5b4"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "role": "tracking_or_execution_plan",
+      "sha256": "f849b8fa42e6b2573d11971c26c2d301838275f67173d27d6f79ad0a13d2946f"
+    },
+    {
+      "path": "docs/TERMINAL-TASK-STATE.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "2af10637ae0a9643d61b335ae12e65b36a344c2f9a07b34e27b220e111df0d4d"
+    },
+    {
+      "path": "docs/TODO-MASTER.md",
+      "role": "tracking_or_execution_plan",
+      "sha256": "4d34e946ada32166d695f58869afabdab2ad26bddf0e8461e4502adeddaa6321"
+    },
+    {
+      "path": "docs/TOPOLOGY-CPU-INVESTIGATION.md",
+      "role": "historical_evidence",
+      "sha256": "92ee6d8a18fb0f46588187d3cd8911985f849db777e4b2b700ad5687f6790cda"
+    },
+    {
+      "path": "docs/TRACKING-VERIFICATION.md",
+      "role": "historical_evidence",
+      "sha256": "8c241a4d71028935722d461f76b1c367d65f1fe63a76c6f48fd011bcb6e9642f"
+    },
+    {
+      "path": "docs/UNIFIED-RUNTIME-API.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "10fecbd1e78a3290bc449cd5660c2ce0b7434af7860d2e2527b3f014ae8609a5"
+    },
+    {
+      "path": "docs/VERIFICATION-CORRECTIONS.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "dc57d1b66b124ab695369061656ff6d151689d95a90a20303164558a5e8a98c4"
+    },
+    {
+      "path": "docs/adr/001-unified-runtime-contracts.md",
+      "role": "current_architecture_decision",
+      "sha256": "1c05f12c47e6493b4595c1e07718b9e06f26f7dd19f42aea38880b3da5e4a3b5"
+    },
+    {
+      "path": "docs/adr/002-terminal-result.md",
+      "role": "current_architecture_decision",
+      "sha256": "9b78e1d0d7efa8d40d8e759b7c5eb3494ebe37f974550bfeac99319a61380aa7"
+    },
+    {
+      "path": "docs/adr/003-graph-plan-and-generation.md",
+      "role": "current_architecture_decision",
+      "sha256": "a05eb8a93a8f691361a35d95d269db45ac5694b3d67ecd500c49545f43304baa"
+    },
+    {
+      "path": "docs/adr/004-versioned-task-contracts.md",
+      "role": "current_architecture_decision",
+      "sha256": "a820676c4867085ba84c278118051b229ce44508fff212ca7d8c042d3fab8045"
+    },
+    {
+      "path": "docs/adr/005-graph-value-bindings.md",
+      "role": "current_architecture_decision",
+      "sha256": "2062e33b16349694ddf1c3bf4c1a50e647ab40396a5e76e9c87cf4ec12773553"
+    },
+    {
+      "path": "docs/adr/006-instance-compilation-extensions.md",
+      "role": "current_architecture_decision",
+      "sha256": "5536c829462930a37105dc9fd2cf8e479fbe7d3e998dd8682dbc94daada1aa98"
+    },
+    {
+      "path": "docs/adr/007-published-graph-identity.md",
+      "role": "current_architecture_decision",
+      "sha256": "54c8ee050fde2b58038f05ed496cb39c4be6b74b76417626b8fd15b423bef312"
+    },
+    {
+      "path": "docs/adr/008-strategy-pipeline-declarations.md",
+      "role": "current_architecture_decision",
+      "sha256": "2ef97b40f4ab3a07ecd0d4135598354102a40bd148c9c99f44a4175cead5d251"
+    },
+    {
+      "path": "docs/adr/009-optional-jdbc-run-store.md",
+      "role": "current_architecture_decision",
+      "sha256": "413034d63d8a6a1b62f43b88c8a084c6dbb1102e386122c7b088179b663ac9ca"
+    },
+    {
+      "path": "docs/analysis/RUNTIME-GRAPH-EVOLUTION-INDEX.md",
+      "role": "historical_evidence",
+      "sha256": "b9dcd28df7cb1d9563585464f8446a515a003d42547aa55525c414f9ddc08729"
+    },
+    {
+      "path": "examples/novelist/README.md",
+      "role": "current_contract_or_evidence",
+      "sha256": "7974aaef3d4675a847491b5cff772144f171ab96f961ff6561e9e37603e593a7"
+    }
+  ],
+  "changed_documents": {
+    "docs/adr/001-unified-runtime-contracts.md": {
+      "before": "c5ddee33cf00b2783cc082d3165cabf51df68afa1eb0653ec254125963e18803",
+      "after": "1c05f12c47e6493b4595c1e07718b9e06f26f7dd19f42aea38880b3da5e4a3b5"
+    },
+    "docs/adr/003-graph-plan-and-generation.md": {
+      "before": "329e1d0e02f2c7eefae67e61c68414304a3756fdc78e233105e15ee3d159f647",
+      "after": "a05eb8a93a8f691361a35d95d269db45ac5694b3d67ecd500c49545f43304baa"
+    },
+    "docs/adr/004-versioned-task-contracts.md": {
+      "before": "cf003f82830744da6c9f42b4d6dd11ac180f2e0bcc9556e9fc7822ecd52eddab",
+      "after": "a820676c4867085ba84c278118051b229ce44508fff212ca7d8c042d3fab8045"
+    },
+    "docs/adr/005-graph-value-bindings.md": {
+      "before": "6693c8d2e5efc2c048804046652ae3974094b7818d46cdf7353c2d93dd661f03",
+      "after": "2062e33b16349694ddf1c3bf4c1a50e647ab40396a5e76e9c87cf4ec12773553"
+    },
+    "docs/adr/006-instance-compilation-extensions.md": {
+      "before": "2edddb72dc709be37b1ccb35b512e6247f8f95dc8e746cc4a3c8f2c0ec5b505e",
+      "after": "5536c829462930a37105dc9fd2cf8e479fbe7d3e998dd8682dbc94daada1aa98"
+    },
+    "docs/adr/007-published-graph-identity.md": {
+      "before": "9e575037e0bc38b37166aae35f7185e73bb40e38cd5376641c0258dd9700a902",
+      "after": "54c8ee050fde2b58038f05ed496cb39c4be6b74b76417626b8fd15b423bef312"
+    },
+    "docs/adr/008-strategy-pipeline-declarations.md": {
+      "before": "57200226a3464b69bb8ebc194bf92e93798b155a0d35960d71031bea96ac654b",
+      "after": "2ef97b40f4ab3a07ecd0d4135598354102a40bd148c9c99f44a4175cead5d251"
+    },
+    "docs/adr/009-optional-jdbc-run-store.md": {
+      "before": "0f1a8bf3064bf09163cc4832738a003580bfefbf2bdae8f721376f20ae014280",
+      "after": "413034d63d8a6a1b62f43b88c8a084c6dbb1102e386122c7b088179b663ac9ca"
+    },
+    "docs/analysis/RUNTIME-GRAPH-EVOLUTION-INDEX.md": {
+      "before": "ad568ca77eb199dbfba2df7fdb09fefa15234f55b18c7dc50a13ef02be13ed5e",
+      "after": "b9dcd28df7cb1d9563585464f8446a515a003d42547aa55525c414f9ddc08729"
+    }
+  },
+  "scope_manifest_sha256": "eff007dcb4ce92f0e5eb8d993399d151da56d489be753fcc04199fbe948583b3",
+  "production_test_pom_jar_changes": false,
+  "raw_report_sha256": "796f8687fae069a913948b066918ad95cdb8a7689013a2dd6face593875c90ae"
+}

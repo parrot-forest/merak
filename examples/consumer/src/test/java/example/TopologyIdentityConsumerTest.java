@@ -24,7 +24,8 @@ class TopologyIdentityConsumerTest {
                 reference,
                 ConfigurationSchema.anyObject(),
                 TaskDescriptor.Effect.PURE,
-                TaskDescriptor.Recovery.REPLAY_SAFE);
+                TaskDescriptor.Recovery.REPLAY_SAFE,
+                merak.graph.TaskDescriptor.StopContract.NONE);
     }
 
     private static WaitSnapshot waiting(JobHandle handle) {
@@ -65,7 +66,8 @@ class TopologyIdentityConsumerTest {
                                         reference,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 (ResumableTaskFactory)
                                         ignored ->
                                                 context -> {
@@ -100,9 +102,10 @@ class TopologyIdentityConsumerTest {
             WaitSnapshot saved;
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle =
                         engine.submitDurable(
                                         MerakJob.of("jar.topology", graph)
@@ -117,9 +120,10 @@ class TopologyIdentityConsumerTest {
             for (int turn = 0; turn < 2; turn++)
                 try (var engine =
                         MerakEngine.createAndStart(
-                                config,
-                                new ExtensionRegistry(),
-                                DurabilityOptions.using(store, graphs))) {
+                                config.toBuilder()
+                                        .extensions(new ExtensionRegistry())
+                                        .durability(DurabilityOptions.using(store, graphs))
+                                        .build())) {
                     var handle = engine.resume(id).toCompletableFuture().get(7, TimeUnit.SECONDS);
                     var wait = waiting(handle);
                     var topology = handle.topologySnapshots().get("/");
@@ -152,7 +156,7 @@ class TopologyIdentityConsumerTest {
                         var result =
                                 handle.completion().toCompletableFuture().get(7, TimeUnit.SECONDS);
                         assertTrue(result.isSucceed());
-                        assertEquals(42, result.getInteger("answer").get());
+                        assertEquals(42, result.result().get("answer", Integer.class).get());
                         assertEquals(RunState.SUCCEEDED, store.load(id).orElseThrow().state());
                     }
                 }
@@ -193,7 +197,7 @@ class TopologyIdentityConsumerTest {
 
     @ParameterizedTest
     @MethodSource("fixedCases")
-    void installedJarKeepsClosedFixedScopeTopologiesWithoutEvolutionAuthority(
+    void installedJarPreservesCurrentTopologiesAndRejectsHistoricalFormats(
             String mode, boolean legacy) throws Exception {
         assertTrue(
                 ScopeTopologySnapshot.class
@@ -242,7 +246,9 @@ class TopologyIdentityConsumerTest {
                                                         context.requestLoop(
                                                                 new LoopRequest(
                                                                         "rounds",
-                                                                        Values.of("n", 0)));
+                                                                        Values.of("n", 0),
+                                                                        java.util.Optional
+                                                                                .empty()));
                                                     else
                                                         context.requestFanOut(
                                                                 new FanOutRequest(
@@ -289,7 +295,8 @@ class TopologyIdentityConsumerTest {
                             "items",
                             body,
                             FanOutLimits.defaults(),
-                            FanOutDefinition.FailurePolicy.COLLECT_ALL),
+                            FanOutDefinition.FailurePolicy.COLLECT_ALL,
+                            merak.graph.FanOutDefinition.ResultMode.AGGREGATE),
                     tasks.bind(sourceRef, Values.empty()));
         builder.node("wait", List.of("source"), tasks.bind(waitRef, Values.empty()));
         var graphs = new GraphRegistry();
@@ -304,9 +311,10 @@ class TopologyIdentityConsumerTest {
             Map<String, ScopeTopologySnapshot> original;
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle =
                         engine.submitDurable(
                                         MerakJob.of("jar.topology.fixed", graph)
@@ -337,19 +345,38 @@ class TopologyIdentityConsumerTest {
                         RunStore.WriteResult.APPLIED,
                         store.commit(new StoreCommit(saved.revision(), next, List.of(), Set.of())));
             }
-            for (int turn = 0; turn < (legacy ? 2 : 1); turn++)
+            var savedBeforeRecovery = store.load(id).orElseThrow();
+            for (int turn = 0; turn < 2; turn++)
                 try (var engine =
                         MerakEngine.createAndStart(
-                                config,
-                                new ExtensionRegistry(),
-                                DurabilityOptions.using(store, graphs))) {
+                                config.toBuilder()
+                                        .extensions(new ExtensionRegistry())
+                                        .durability(DurabilityOptions.using(store, graphs))
+                                        .build())) {
+                    if (legacy) {
+                        var failure =
+                                assertThrows(
+                                        java.util.concurrent.ExecutionException.class,
+                                        () ->
+                                                engine.resume(id)
+                                                        .toCompletableFuture()
+                                                        .get(7, TimeUnit.SECONDS));
+                        assertEquals(
+                                DurabilityException.Reason.INVALID_CHECKPOINT,
+                                assertInstanceOf(DurabilityException.class, failure.getCause())
+                                        .reason());
+                        assertEquals(savedBeforeRecovery, store.load(id).orElseThrow());
+                        assertEquals(2, calls.get());
+                        assertEquals(0, engine.activeJobCount());
+                        assertEquals(0, engine.resourceStatistics().admittedNodes());
+                        return;
+                    }
                     var handle = engine.resume(id).toCompletableFuture().get(7, TimeUnit.SECONDS);
                     var wait = waiting(handle);
                     var restored = handle.topologySnapshots();
                     assertEquals(original.keySet(), restored.keySet());
                     assertEquals(2, calls.get());
                     assertTrue(handle.graphEvolutionUsage().isEmpty());
-                    boolean preserveIdentity = !legacy || turn > 0;
                     original.forEach(
                             (path, scope) -> {
                                 var current = restored.get(path);
@@ -359,10 +386,8 @@ class TopologyIdentityConsumerTest {
                                         .forEach(
                                                 (nodeId, node) -> {
                                                     var next = current.active().get(nodeId);
-                                                    if (preserveIdentity)
-                                                        assertEquals(
-                                                                node.instanceId(),
-                                                                next.instanceId());
+                                                    assertEquals(
+                                                            node.instanceId(), next.instanceId());
                                                     assertEquals(
                                                             node.declarationIndex(),
                                                             next.declarationIndex());
@@ -375,7 +400,7 @@ class TopologyIdentityConsumerTest {
                                                 });
                             });
                     original = restored;
-                    if (legacy && turn == 0)
+                    if (turn == 0)
                         engine.suspend(id).toCompletableFuture().get(7, TimeUnit.SECONDS);
                     else {
                         assertEquals(

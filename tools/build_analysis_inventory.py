@@ -9,20 +9,21 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def write(name, value):
-    (ROOT / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+def write(name, value, compact=False):
+    options = {"separators": (",", ":")} if compact else {"indent": 2}
+    (ROOT / name).write_text(json.dumps(value, ensure_ascii=False, **options) + "\n")
 
 
 def domain(path):
     name = Path(path).name
     if "/test/" in path or name.endswith("Test.java"): return "E14"
-    exact = {"MerakEngine.java":"E01", "MerakConfigurator.java":"E02", "MerakJob.java":"E02", "MerakBaseJob.java":"E02",
-             "MerakJobResult.java":"E08", "JobHandle.java":"E01", "ActorRuntime.java":"E10", "ExecutionActors.java":"E09",
+    exact = {"MerakEngine.java":"E01", "MerakConfigurator.java":"E02", "MerakJob.java":"E02",
+             "MerakJobResult.java":"E08", "JobHandle.java":"E01", "RuntimeManager.java":"E10", "ExecutionProtocol.java":"E09", "RunController.java":"E09", "AttemptController.java":"E06", "GuardianController.java":"E10", "RunRecovery.java":"E10",
              "WorkScope.java":"E11", "TaskGraphCompiler.java":"E06", "JsonGraphParser.java":"E04", "TaskRegistry.java":"E05",
-             "AnnotationProcesser.java":"E05", "TaskFactory.java":"E05", "DSLParserCreate.java":"E05", "DAGSchedulerCreate.java":"E05",
+             "AnnotationProcesser.java":"E05", "ExtensionRegistry.java":"E05",
              "ValueMap.java":"E07", "Values.java":"E07", "MerakValue.java":"E07", "TaskContext.java":"E07",
              "MerakTaskContext.java":"E07", "JobContext.java":"E07", "JobParameter.java":"E07", "JobResult.java":"E08",
-             "JobManager.java":"E12", "MerakStatusInfo.java":"E13", "TimeUtil.java":"E11",
+             "JobManager.java":"E12", "ResourceStatistics.java":"E13", "TimeUtil.java":"E11",
              "TaskMetadata.java":"E05", "GraphTopology.java":"E03", "StrategyGraphValidation.java":"E03",
              "InputAliases.java":"E07", "StrategyNodeTemplate.java":"E06", "Durations.java":"E02",
              "DiagnosticScope.java":"E13", "DiagnosticLog.java":"E13", "Metrics.java":"E13"}
@@ -45,8 +46,8 @@ def current(source_path="docs/analysis/current-source-inventory.xml", api_path="
                           types=[dict(item.attrib) for item in file.iter("type")],
                           methods=[dict(item.attrib, analysis_status="结构登记，行为结论按领域报告，未自动裁定通过") for item in file.iter("method")]))
     assets = [dict(path=str(p.relative_to(ROOT)), sha256=hashlib.sha256(p.read_bytes()).hexdigest())
-              for base in ("src/main/resources", "examples/consumer", ".github", ".mvn") for p in (ROOT / base).rglob("*")
-              if p.is_file() and "target" not in p.parts]
+              for base in ("modules/runtime-core/src/main/resources", "examples/consumer", ".github", ".mvn") for p in (ROOT / base).rglob("*")
+              if p.is_file() and not any(part == "target" or part.startswith("target-") for part in p.parts)]
     assets += [dict(path=str(p.relative_to(ROOT)), sha256=hashlib.sha256(p.read_bytes()).hexdigest())
                for p in list(ROOT.glob("*.md")) + list((ROOT / "docs").glob("*.md"))
                + list((ROOT / "docs/adr").glob("*.md")) + list((ROOT / "tools").glob("*.py"))
@@ -56,7 +57,8 @@ def current(source_path="docs/analysis/current-source-inventory.xml", api_path="
                   public_visible_method_entries=len(list(api.iter("method"))),
                   generated_inherited_api=str(api_path), domain_review="docs/analysis/domain-review.json")
     if output != "current-analysis-inventory.json" and (ROOT / output).exists(): raise FileExistsError(output)
-    write(output, result)
+    # 完整结构清单保持全部字段，使用紧凑JSON使进度页和离线导出保持在既定读取上限内。
+    write(output, result, compact=True)
     if not update_backlog: return result
     reviews = json.loads((ROOT / "docs/analysis/domain-review.json").read_text())["domains"]
     write("optimization-backlog.json", dict(schema_version=1, meaning="所有分析领域均有处置；各修改任务状态以TASKS.md为准",
@@ -82,7 +84,7 @@ def origin(archive):
                 record.update(disposition=previous["disposition"], targets=previous.get("replacements", [previous["target"]]))
             else:
                 record.update(disposition="适配迁移" if project == "adapter" else "接入场景提炼",
-                              targets=["src/test/java/merak/UnifiedExecutionTest.java", "examples/consumer/src/test/java/example/ConsumerTest.java"])
+                              targets=["modules/runtime-conformance/src/test/java/merak/UnifiedExecutionTest.java", "examples/consumer/src/test/java/example/ConsumerTest.java"])
             if project == "adapter": record["contract"] = "提炼固定阶段串并行、汇合与参数/结果绑定；业务类型和私有服务不进入通用库"
             elif project == "integration": record["contract"] = "宿主生命周期与请求/结果映射由独立消费者承接"
             elif project == "tests" and not source.startswith("merak/"):
@@ -115,7 +117,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     result = current(args.source_inventory, args.api_inventory, args.current_output, not args.skip_backlog)
     if args.report:
-        actual = {str(path.relative_to(ROOT)) for base in ("src/main/java", "src/test/java", "examples/consumer/src") for path in (ROOT / base).rglob("*.java")}
+        actual = {str(path.relative_to(ROOT)) for base in ("modules", "adapters", "examples") for path in (ROOT / base).glob("*/src/*/java/**/*.java") if not any(part == "target" or part.startswith("target-") for part in path.parts)}
         checks = dict(all_source_files=actual == {file["path"] for file in result["files"]},
                       all_source_hashes=all(hashlib.sha256((ROOT / file["path"]).read_bytes()).hexdigest() == file["sha256"] for file in result["files"]),
                       all_domains=all(file["primary_domain"] in {"E%02d" % i for i in range(1, 17)} for file in result["files"]),

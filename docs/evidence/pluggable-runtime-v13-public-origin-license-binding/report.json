@@ -1,0 +1,87 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "v13冻结POM与既有确切公共POM/JAR来源及许可原件绑定，并逐件核当前完整矩阵真实消费者classpath；不是新的漏洞查询或最终空缓存重建。",
+  "reports": {
+    "dependency-remediation-preflight-v2/dependency-trees/report.json": "da1e7773688a42654f4f52a3ddd32f6577ce3edf64455bbfffe686428b3197b7",
+    "v11-public-origin-default-v1.json": "dca1d45a15f0d49cd20aa51a229a540a2e027ad7f70b97fd1ebfb6d9e1f3c2c3",
+    "dependency-remediation-preflight-v2/public-advisory-remediated-v1/report.json": "a4acd352535f9e1e2eda1fd82c3f6f306003a82768a75d6284d0252a66e79d2a",
+    "dependency-remediation-preflight-v2/dependency-trees-host/report.json": "2438c7927802435d828c299fc045c4fa92eda9c6cc44c1d83851a03c689cd609",
+    "v11-public-origin-host-v1.json": "7c640b939a33178338bbf6faa2bd9d22277a6ae7613276b58a17c593d6fa1249",
+    "dependency-remediation-preflight-v2/public-advisory-host-remediated-v1/report.json": "da14cf0161eb356f487d0e0c38b2d2cee1aa75466702c895c70e87406f7ee8c4"
+  },
+  "profiles": [
+    {
+      "host_versions": false,
+      "module_poms": 17,
+      "public_production_dependencies": 115,
+      "licensed_all_scope_dependencies": 137
+    },
+    {
+      "host_versions": true,
+      "module_poms": 17,
+      "public_production_dependencies": 120,
+      "licensed_all_scope_dependencies": 142
+    }
+  ],
+  "matrix_report_sha256": "0acee1fbc6c61d10e5f90a20b649c1cb9f5a07f6979fcf3d5c02937859e118e9",
+  "source_zip_sha256": "becb43e41139c7c0ec2ce3a5a1243407bc90e48caaa4526efd8b7acd5d1ab713",
+  "limits": [
+    "复用的是已核同一POM和依赖字节的来源/许可原件，不将旧运行时代码或旧功能测试并入当前候选。",
+    "原公共声明包括父POM许可；所列声明不取代分发时保留所需许可证/NOTICE。",
+    "最终双JDK空缓存重建及实际重建依赖仍须绑定；本报告不关闭T18-23。"
+  ],
+  "created_at": "2026-12-09T13:29:44.738988+00:00",
+  "actual_classpath_stages": [
+    {
+      "stage": "consumer-17",
+      "source_report_sha256": "950e1a8e80325a69241c20c87390424f7e332c8b86692c06c4f7c7e05d5d851f",
+      "xml_sha256": "b86357f5dd2b96d8eef52fc15f1940039806d354135e1ef6d48b8174072f2b0b",
+      "dependencies": 29
+    },
+    {
+      "stage": "adapters-17",
+      "source_report_sha256": "a509613e6955486b30db571a487364fe8f30b63b37a5f1da81fbd1b42dd66129",
+      "xml_sha256": "d2cb1c947ceb5c1b077f60ddeda79dcf307f84d876fe0d43db5269754fb90603",
+      "dependencies": 93
+    },
+    {
+      "stage": "adapter-consumer-17",
+      "source_report_sha256": "e9a8ea46208f523736494ef7731bb375ed33a5594b276a2c8eb23aabc6037186",
+      "xml_sha256": "ceeea29c5eb0f999b6bff5285941d205c4d8662d51b74fb7c6ceea61195dc6b1",
+      "dependencies": 115
+    },
+    {
+      "stage": "novelist-17",
+      "source_report_sha256": "e2b38de636dc6a3cee53ea7bfc29493a8e7612a33691a611230c55562d89aa36",
+      "xml_sha256": "40cb10bee33ac0a2f475ca6a0d8e40710a14ba0787a260a466a63ec4e18bddbd",
+      "dependencies": 27
+    },
+    {
+      "stage": "consumer-21",
+      "source_report_sha256": "1788840bc0816070b8653df04bbee266c67c6a03cfd85c09e379492c98e4555f",
+      "xml_sha256": "23a3c5d825177bc0214918a62efeff27ffde614463be785e8fa50ffc5b4e2f84",
+      "dependencies": 29
+    },
+    {
+      "stage": "adapters-21",
+      "source_report_sha256": "2188f49bd9ebd9461285fc16d28a30d813926fd2227ddebce2c4d6e37961a608",
+      "xml_sha256": "c9ee420ef7db86c39523b3116729089c126b43b0fe106b064f9015560be9028c",
+      "dependencies": 93
+    },
+    {
+      "stage": "adapter-consumer-21",
+      "source_report_sha256": "e16c0bff5d8b244eaf9918c043fa3c8e46ad04491b2d51c834db3904b3d999ce",
+      "xml_sha256": "984d79fa1975f810740b24d8459ffb10a0844fcd77de94dd8d99ba287fbd8b51",
+      "dependencies": 115
+    },
+    {
+      "stage": "novelist-21",
+      "source_report_sha256": "02cfa3dbcd7041573271a9ba9828ce748fbaa1392c1356096b0cd9926e69d656",
+      "xml_sha256": "e9d3b1f3d8e6285be00410478882d07b2d680eadd5ce84e8898219d0ea94d68a",
+      "dependencies": 27
+    }
+  ],
+  "raw_report_sha256": "670de3c19a59d69c84338b5c9a9487747d9d12cf4399bcb2d1ba22f345c4f4c2"
+}

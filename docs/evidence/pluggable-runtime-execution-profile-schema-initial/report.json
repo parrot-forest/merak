@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "scope": "执行配置首轮81项中1个旧格式断言失败",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "execution-profiles-v1-core-17",
+      "report_sha256": "f77dfad0d9f8d141738f18c6ff644484bdb4ae98ca9d789991b5565cea1ec517",
+      "success": false,
+      "tests": {
+        "tests": 81,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "backend": "AKKA",
+      "source_changed": false,
+      "source_inputs_sha256": "7dbc9c3786ca38b4d0459fafaa93344fed72decb9a9b9f4ba91dd080b8a5a8f2",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "bd6fc39a1a2844f57db0a6dc927727e2325554773e6bd3d0895506a93d0f2ffb",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "368bb4355b1ccd2f669f99ed7e9a4668592ef39304a5c25707fb30b3dfa4b12c",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "cdc802e2b5f2245643e211620cbc828f232cd2fd5cd191494d77f67bbda0c310",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      }
+    }
+  ],
+  "findings": [
+    "GraphPlan统一格式从15变为16，旧测试仍断言15；其余80项通过，失败原件保留，不裁定为完整成功。",
+    "NodeExecutionPolicy一次迁移为带执行配置引用的正式四字段合同，全部Java调用方直接迁移，不保留旧构造器。"
+  ],
+  "limits": [
+    "仅覆盖各自绑定候选与所列范围，不累计不同候选测试数，不授予完整T18任务验收。",
+    "源码ZIP、原始XML、成功与失败日志保存在对应本地归档；摘要不能替代原件。"
+  ]
+}

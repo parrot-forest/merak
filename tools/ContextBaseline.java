@@ -3,7 +3,6 @@ import com.sun.management.ThreadMXBean;
 import merak.api.MerakStrategyTask;
 import merak.api.MerakTaskContext;
 import merak.api.Values;
-import merak.core.task.TaskContext;
 import java.lang.management.ManagementFactory;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -39,24 +38,30 @@ public class ContextBaseline {
         bean.setThreadAllocatedMemoryEnabled(true);
         var inherited = new LinkedHashMap<String, Object>();
         for (int i = 0; i < 128; i++) inherited.put("key" + i, i);
-        TaskContext context = new TaskContext(null, null) {};
-        context.initializeInheritedValues(Values.copyOf(inherited));
+        MerakTaskContext context =
+                new MerakTaskContext(
+                        java.util.UUID.randomUUID(),
+                        "context.baseline",
+                        Values.empty(),
+                        Map.of(),
+                        () -> false);
+        context.initializeInheritedResult(Values.copyOf(inherited));
         context.setResultInteger("local", 999);
         MerakStrategyTask task =
                 new MerakStrategyTask() {
                     @Override
-                    public boolean preMerakStrategyExecute(MerakTaskContext ctx) {
+                    public boolean preExecute(MerakTaskContext ctx) {
                         sink = ctx;
                         return true;
                     }
 
                     @Override
-                    public void merakStrategyExecute(MerakTaskContext ctx) {
+                    public void execute(MerakTaskContext ctx) {
                         sink = ctx;
                     }
 
                     @Override
-                    public void postMerakStrategyExecute(MerakTaskContext ctx) {
+                    public void postExecute(MerakTaskContext ctx) {
                         sink = ctx;
                     }
                 };
@@ -68,9 +73,9 @@ public class ContextBaseline {
                         switch (mode) {
                             case "hooks" ->
                                     () -> {
-                                        task.preStrategyExecute(context);
-                                        task.strategyExecute(context);
-                                        task.postStrategyExecute(context);
+                                        task.preExecute(context);
+                                        task.execute(context);
+                                        task.postExecute(context);
                                     };
                             case "inherited-read" ->
                                     () -> {

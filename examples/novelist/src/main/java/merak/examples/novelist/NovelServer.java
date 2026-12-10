@@ -32,37 +32,61 @@ public final class NovelServer implements AutoCloseable {
                         return t;
                     });
     private final BoundedBlockingDispatcher tools = BoundedBlockingDispatcher.platform(2, 8);
-    private final MerakEngine engine =
-            MerakEngine.createAndStart(
-                    MerakConfigurator.builder()
-                            .workerThreads(4)
-                            .maxActiveJobs(16)
-                            .maxMaterializedNodes(64)
-                            .build());
+    private final MerakEngine engine;
     private final AtomicReference<ModelSettings> settings;
     private final ChatGateway gateway;
     private final NovelService service;
     private final String token = UUID.randomUUID().toString();
 
-    public NovelServer(int port, Path data, ModelSettings settings) throws Exception {
-        this.settings = new AtomicReference<>(settings);
-        var http =
-                HttpClient.newBuilder()
-                        .connectTimeout(Duration.ofSeconds(10))
-                        .followRedirects(HttpClient.Redirect.NEVER)
-                        .build();
-        gateway = new ChatGateway(http, this.settings::get, event -> {});
-        var store = new ProjectStore(data);
-        service =
-                new NovelService(
-                        store,
-                        engine,
-                        gateway,
-                        new NovelTools(http, tools, data.resolve("runtime")),
-                        this.settings::get);
-        server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 64);
-        server.setExecutor(requests);
-        server.createContext("/", this::handle);
+    public NovelServer(int port, Path data, ModelSettings settings, MerakConfigurator configuration)
+            throws Exception {
+        this.engine = MerakEngine.createAndStart(configuration);
+        HttpServer createdServer = null;
+        NovelService createdService = null;
+        try {
+            this.settings = new AtomicReference<>(settings);
+            var http =
+                    HttpClient.newBuilder()
+                            .connectTimeout(Duration.ofSeconds(10))
+                            .followRedirects(HttpClient.Redirect.NEVER)
+                            .build();
+            gateway = new ChatGateway(http, this.settings::get, event -> {});
+            var store = new ProjectStore(data);
+            service =
+                    new NovelService(
+                            store,
+                            engine,
+                            gateway,
+                            new NovelTools(http, tools, data.resolve("runtime")),
+                            this.settings::get);
+            createdService = service;
+            createdServer = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 64);
+            createdServer.setExecutor(requests);
+            createdServer.createContext("/", this::handle);
+            server = createdServer;
+        } catch (Exception | Error failure) {
+            if (createdServer != null) {
+                try {
+                    createdServer.stop(0);
+                } catch (RuntimeException | Error cleanup) {
+                    failure.addSuppressed(cleanup);
+                }
+            }
+            closeAfterConstructionFailure(createdService, failure);
+            closeAfterConstructionFailure(engine, failure);
+            closeAfterConstructionFailure(tools, failure);
+            requests.shutdownNow();
+            throw failure;
+        }
+    }
+
+    private static void closeAfterConstructionFailure(AutoCloseable resource, Throwable failure) {
+        if (resource == null) return;
+        try {
+            resource.close();
+        } catch (Exception | Error cleanup) {
+            if (cleanup != failure) failure.addSuppressed(cleanup);
+        }
     }
 
     public void start() {
@@ -155,7 +179,21 @@ public final class NovelServer implements AutoCloseable {
                                 List.of(),
                                 List.of(),
                                 128,
-                                0);
+                                0,
+                                merak.graph.ConfigurationSchema.anyObject(),
+                                new merak.agent.AgentUsage(
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        java.math.BigInteger.ZERO,
+                                        java.math.BigInteger.ZERO,
+                                        java.math.BigInteger.ZERO,
+                                        java.math.BigInteger.ZERO,
+                                        false),
+                                0,
+                                0,
+                                merak.api.Values.empty());
                 var response =
                         gateway.execute(request, CallOptions.within(Duration.ofSeconds(95)))
                                 .completion()
@@ -336,9 +374,18 @@ public final class NovelServer implements AutoCloseable {
 
     public void close() {
         server.stop(0);
-        service.close();
-        engine.close();
-        tools.close();
-        requests.shutdownNow();
+        try {
+            service.close();
+        } finally {
+            try {
+                engine.close();
+            } finally {
+                try {
+                    tools.close();
+                } finally {
+                    requests.shutdownNow();
+                }
+            }
+        }
     }
 }

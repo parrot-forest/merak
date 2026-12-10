@@ -1,0 +1,56 @@
+{
+  "success": true,
+  "scope": "双批次六配置五JVM决策入口、真实突发恢复与两后端控制公平性冒烟，保留全部原件；不授予正式性能资格",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "burst-smoke-v1/report.json",
+      "success": true,
+      "sha256": "b27527140d7fb36a687224e7106d7694e16023f0fad19421fae074c135e0cf0a"
+    },
+    {
+      "batch": "burst-smoke-v1-audit.json",
+      "success": true,
+      "sha256": "aa4bf38a87f82b10edbb7bf0d84aae0d5d01f95f91dadae936afb9e01a0989c1"
+    },
+    {
+      "batch": "burst-akka-smoke-v1/report.json",
+      "success": true,
+      "sha256": "21c16337ce3047f0ca4c1c237413ea2e5f3482e9d8376b43c68002aa539e7692"
+    },
+    {
+      "batch": "burst-akka-smoke-v1-audit.json",
+      "success": true,
+      "sha256": "ded366362fbdc1c2623b6ecefa46f5e976416e97b4350705b34c6f0de4feef23"
+    },
+    {
+      "batch": "fairness-smoke-v2/report.json",
+      "success": true,
+      "sha256": "7618ef941922e876529f77cbe6fc71093f9fba3471b05ad0c839d103c1a3215b"
+    },
+    {
+      "batch": "fairness-smoke-v2-audit.json",
+      "success": true,
+      "sha256": "866b296904d3030bd8fcf53a87a997f4697f70c932e832752d6aaaaa85fd3164"
+    },
+    {
+      "batch": "fairness-executor-smoke-v1/report.json",
+      "success": true,
+      "sha256": "4c4cdd24712a8f1afb7398e98d5b37fef53e4d1c6c35a5f682aa53691116c4af"
+    },
+    {
+      "batch": "fairness-executor-smoke-v1-audit.json",
+      "success": true,
+      "sha256": "84548e0ed85c522171529b29169d726e986188261fff51d895f5bc11a9e317ec"
+    },
+    {
+      "batch": "decision-smoke-v2/report.json",
+      "success": true,
+      "sha256": "5c751a848bc6bd5513a2f4585a179be20cc73f4a235ba470882be6cde62e88e9"
+    }
+  ],
+  "limits": [
+    "冒烟早于最终工具冻结；正式负载、成本、两个决策批次及旧Actor对照仍待。",
+    "CLI参数顺序已修正并真实跑通；容量、并发及决策门槛没有减少。"
+  ]
+}

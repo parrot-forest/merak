@@ -22,7 +22,7 @@ SINGLE_CHILD只在唯一孩子成功后，将该子图显式`outputMapping`生�
 节点的局部result，并合入父output，再执行父NodeBindings输出映射及schema校验。
 父原先暂存的局部result被这个明确的导出结果替代；内部各节点私有result不会自动
 穿透。父已暂存output仍按原合并规则保留，工具适配器应只暂存允许公开的数据。
-默认AGGREGATE仍输出原FanOutResult包装并保留父result，旧构造器行为不变。
+默认AGGREGATE输出FanOutResult包装并保留父result；直接构造FanOutDefinition时显式指定结果模式。
 
 空孩子、多个孩子、孩子失败、取消、输出超限或输出schema不符均失败，不发布父
 暂存贡献。原输入/结果行/最终输出包装字节上限继续计量；SINGLE_CHILD不绕过这些

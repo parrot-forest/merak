@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "共享生命周期、派发/取消和当前正式图合同",
+  "validations": [
+    {
+      "batch": "actor-admission-lifecycle-final-17",
+      "success": true,
+      "tests": {
+        "tests": 196,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "84ae7e903680c7257822ca21956ad15156985dc51baa38bed728e0e27f54d7f6",
+      "log_sha256": "55486d8d771f67671d7d9decfcc7371087db9951e47884515c19b579a7f1d173",
+      "source_inputs_sha256": "c6fb081a0ac5063d3a10c87699f11089e94cee3eb1a78a93020fb9d5b401bba7",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1fd584950bf9951ac20d85317229cdcb7fa5a5dd35ec4f322cec5e70e7208879",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "2bbe5bcb1a515e9bc486e866e453a2db09adea0e81ebcef880b1d3c573cc3ef2",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "a802735b95f34f7dfad4af613dfeb1fa06b4a13057f9cefaed7f9f14d6aaab0e",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "4fbad5444cbb983545ecad3cc6c71f68d1d5897c5027eb485e8f1e9481ad2857",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "953671ec923e84fdc7cdb4bc8e6e86b02e0173d489590052775915cf0a4772ed",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "eaa623583a3d5bfe4c7b7617a081ba0efec31ed419c0064fc197a06f4c06fcf3",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "e63fd7babbb0c0a2df635a6693df62ca509100db68dd01d22c854fe380282033"
+      },
+      "actual_consumer_jar": null,
+      "report_integrity_problems": []
+    },
+    {
+      "batch": "actor-admission-lifecycle-final-21",
+      "success": true,
+      "tests": {
+        "tests": 196,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "3534d7f0f6feafd583cac768a9b0ab968ce11b9af5a0fd0384cbac12005d86ef",
+      "log_sha256": "f1c13e8f96e2b27dd4783df648e5b4b3911f97c1969fcb141ee5efefbd3fef3f",
+      "source_inputs_sha256": "c6fb081a0ac5063d3a10c87699f11089e94cee3eb1a78a93020fb9d5b401bba7",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "f8ac9507442d7702d286c6dd008e3997a0ea494cbed38b484fba6597bacd2919",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "2bbe5bcb1a515e9bc486e866e453a2db09adea0e81ebcef880b1d3c573cc3ef2",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "fbdc5ce866b7e34dd134d0d5d6b65cedd6469076f773f60542445cdfeb3e7dc7",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "472d4695cd3ac22729d2979e5584a3772b7b73b736e5681a531a42607ef0dca0",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "10e5f8a90fa7639bc1b5c848b6228f2aeae1396023b26af4ca0c9040bf1cfc19",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "9a249633adc4b3fc0519550227889f24db7820e513a3473c95bdf91c68e4f3f9",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "6daaa2cfdb490f49ab4d96eab8d2fdffa2e522328deb787691bebf4a6de43a0a"
+      },
+      "actual_consumer_jar": null,
+      "report_integrity_problems": []
+    }
+  ],
+  "findings": [
+    "前置验证、输入或pre任意失败由finally释放实例占用，原Throwable向调用方保留，不执行未进入的post。",
+    "NodeExecutionPolicy缺schemaVersion负例恢复原输入语义，不把正式schema1中的空策略误判成无效。",
+    "Maven/测试JVM/强杀子进程已使用各批次专属临时根，报告记录实际路径；该批没有报告完整性问题。"
+  ],
+  "limits": [
+    "限定证据不关闭G1或总目标；不同候选的测试数不累计。",
+    "全部原始失败、日志、XML、源码ZIP与实际制品保留本地归档。"
+  ]
+}

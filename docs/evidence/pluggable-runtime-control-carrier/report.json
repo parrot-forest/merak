@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "共享地址、有限在途派发泵、定时预留和真实停止后的通知退休组件；尚未接入实际Akka。",
+  "changes": [
+    "ControlPump按全局FIFO领取，在途时间片不超过协调并行度；后端只接时间片，不复制业务消息。",
+    "合并唤醒，重复执行不多退额度，处理异常仍归还份额；跨cell并行处理不持全局调度锁。",
+    "ControlAddress绑定唯一邮箱和运行时身份；ControlTimers在登记前预留通知，零延时同步回调、替换失败、取消已入队及旧代际迟到均受同一账本约束。",
+    "退休仅用于真实cell停止清理后；处理中帧与原生在途时间片保持额度直到实际结束，未发布和排队通知失效，不伪造worker或SDK退出。"
+  ],
+  "validations": [
+    {
+      "batch": "control-pump-17",
+      "success": true,
+      "tests": {
+        "tests": 47,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "20ee92be1b230a3a7eeb4b408c9ec8cc349357e58a04e4529eaaec91f29530db",
+      "source_inputs_sha256": "11188646410a2335ed58d05536af8cc771ee6bdc1f5130dbaad93e6d98a07ab3",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "0dd04c008df966b11967128f52fa1cc38cabea9f49a1753f56813e103cbc19dd",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "c319fc744261c072a1016235aa8e7d7aa968d60bc8c3f6c0dba36cdaa04de259",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "a4a7c4005a87ccc443f7eaacb4bb5f46c076a8ecd31b17be2c393ff6fe973583",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "1c7b11f69f809f80f9a6da3148c8887f28a407db63dd3464a453ca2de780947d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "30c3217f9cbb8a94b48c5b45fec2fc1439b4ea1b4fb1e3505ca2faa683513d3a",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "7fd27ba6cceb6e0fda894c41d019981e296b6b1a4115bc4b9a3e2f2d39519b28",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "c3f424a7042e3430030a11091377f0eb6da8ce33b4e2de540a6394ecd5521c52"
+      }
+    },
+    {
+      "batch": "control-pump-21",
+      "success": true,
+      "tests": {
+        "tests": 47,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "a5917bebc8c9d2041b5e4413f202f98283aa5f8363f87e68d8b631966b53e29d",
+      "source_inputs_sha256": "11188646410a2335ed58d05536af8cc771ee6bdc1f5130dbaad93e6d98a07ab3",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "f38bc1eac8664ac60ec1d10381b2a15af51204263a7e736d99e4846a3266d4f3",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "c319fc744261c072a1016235aa8e7d7aa968d60bc8c3f6c0dba36cdaa04de259",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "d4fe2238523b69b215dc88798ef32106094e9a6c24693c14c5e20575ce64dc42",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "2e05dce56b9b4cd662e8c073a8be7cff63a5ab7ac7bbca11ec8cf54100682678",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "5ff92722c5d20f6133be96e81bb4096decf0552754e9eccdbfbf85907837a653",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "7fd27ba6cceb6e0fda894c41d019981e296b6b1a4115bc4b9a3e2f2d39519b28",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "96c18db5bf20e6f569bdbee59c9b05a1d94fa727517b557987a92f5162cea4b9"
+      }
+    },
+    {
+      "batch": "control-timers-17",
+      "success": true,
+      "tests": {
+        "tests": 57,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "e520fc8dd3b6b8810e05ad02a39508d8f1c49d0fe829b093f353a5c6ba33a866",
+      "source_inputs_sha256": "84df97ebb833c6c012393e90212de07dfd14dee029634f68dfc42851529f96a8",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "ba58d637798db8d5305d28f6f0db2004e13da690e560c718b645cffb9eebe00c",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "fc4264e3e72cc0a2678274329630d8c0673c388501923fe5f3810ad005a6ab9f",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "5183e1ea0e821fa8b9cd268d4d6dbbd9b513665862f727a8d0b3daba6d38ab0b",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "a8f1abde2f5fb3789781b2e9f8ae7c0a6c62e0706c4d17ea502da700e6a00db3",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "aeaec371ffabe0e2008a8f961b97a28c8c2cd554004d834fd625da3245b29cd3",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "a74f0d0b39a079e42c75689f03379502d7dd3b3365b0cd75341475279e960229",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "fe85fdb52111f0e35a613245f211d2259a2dbfd027af7cf52cbf5b472664ba19"
+      }
+    },
+    {
+      "batch": "control-timers-21",
+      "success": true,
+      "tests": {
+        "tests": 57,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "38a6969d075cc5f349ed8037c2f440153af737dc6fdc1794286b9c42fd255584",
+      "source_inputs_sha256": "84df97ebb833c6c012393e90212de07dfd14dee029634f68dfc42851529f96a8",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "b14fb93bf5ad19b3a0dac82bcad161bd0690e966590c5b96e853c19c90cb6ade",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "04e6a0d680589d271cecdedec01e6b5c416fd563eca0c2d56820ee7fc4b27d73",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "8236c1684b7712f01b6faa9ccde2f4b940b0e26e66ebb2f74442ba7f7711ce8a",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "a54ad9d0d2f7cbdf56fd6f13c1416190f5778d2f0519793e1420f9685e9e1b63",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "5347b93dca2c6788db8a379f5069e264bb4a0cf8f9e583d788faf3efd4dcb170",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "a74f0d0b39a079e42c75689f03379502d7dd3b3365b0cd75341475279e960229",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "3ab1c96d272e4d8d6c41d8b393843e29455712eae02396f343bf4bc4ce8e6086"
+      }
+    },
+    {
+      "batch": "control-retirement-17",
+      "success": true,
+      "tests": {
+        "tests": 62,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "deed311269324f8d375d1e75141cb33042c372009ed6f954fec83e3d7dfe6df7",
+      "source_inputs_sha256": "eea91043f812fa4a0e11b8f9c79eefa66359d1e4c5849c1f48a255359d98d5a1",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1b36ea02f730df7aa6f71978d9d14121a009e6886f2286eed9fd8838dae103ba",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "0573c0c44b4787ae2bbc8eadd2a562964bb35bd160da1a2f525d2f281fee6a8d",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "741ef023b2c476cac1810a77e03da05bb38bd8d91528f4b62f48bb791c78e175",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "4ed5b1330dc54ae1f94158faa67a6fe51fa72b1e5f063965b3aa1e4e0e306520",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "306625f4e5b212525c9df55556ba0a37a0c323fe622dd5b668e76c36d665bf09",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "5d8427bce8e7abb5e05cfca56ff536538ed29ce4ec110681e1e1b716e8864577",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "613e55d653cfdaeae0bcb59739bdd5b1d2174168dbb6fea59ef87494752c23c3"
+      }
+    },
+    {
+      "batch": "control-retirement-21",
+      "success": true,
+      "tests": {
+        "tests": 62,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "5c6e7a27229bd8e183e60ffff5acb1129b1805b4ee7108aa9848deb9c83cedde",
+      "source_inputs_sha256": "eea91043f812fa4a0e11b8f9c79eefa66359d1e4c5849c1f48a255359d98d5a1",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "8cfb1fd3381a6c8474ccc80b8aef8f214d1113a54832884f1f6d0a4419b0bc5b",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "0573c0c44b4787ae2bbc8eadd2a562964bb35bd160da1a2f525d2f281fee6a8d",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "83f42c693c40400a7a2916446994d72b36a9e45bfc8d3dcd92f862173fcf26d9",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "ee79ff5885ef1c5d7e9f21c44f9d1106be3b44d61649f7736424db652b35ab42",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "07fe25860d7c65d18ab1587d63813751e0a86abafcf4ca559c67e7b15968133d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "5d8427bce8e7abb5e05cfca56ff536538ed29ce4ec110681e1e1b716e8864577",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "273d1c03ebec8167bd7b7aa08e0a4d17680d1b36b2b5fb5c4a1f90709df4d002"
+      }
+    }
+  ],
+  "limits": [
+    "最终两批各62项已包含此前47/57项，不累加测试数量。",
+    "当前Akka仍使用原承载接口，公开mailbox及ready容量未接线；组件测试不能验收完整后端或业务结果通知。",
+    "冻结格式完整核心不包含这些后续组件修改；各来源候选与制品分别留证。"
+  ]
+}

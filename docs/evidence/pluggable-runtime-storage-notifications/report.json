@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "存储结果通知、关闭信用及节点步骤容量的限定相邻验证",
+  "changes": [
+    "存储写入、任务状态终结及事件去重回执在存储操作入队前取得通知，迟到结果无需竞争邮箱。",
+    "引擎启动前保留Shutdown通知信用，不在关闭时争抢普通邮箱；启动失败仍终止已经创建的后端。",
+    "新增真实账本反例覆盖步骤批量失败无部分预留、满邮箱完整六信号、未使用进度归还和连续20步骤。",
+    "新增存储反例覆盖容量拒绝前零写入、已接受读取/提交结果跨封闭准入交付及存储拒绝回滚。"
+  ],
+  "validations": [
+    {
+      "batch": "storage-notifications-17",
+      "success": true,
+      "tests": {
+        "tests": 199,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "5ceaa404a4a00ee63d6b0c95a7b45a96c3644482d30311dfd1301646e4c55e50",
+      "source_inputs_sha256": "5bbc7985a7da65cbde89db4e1c735660e00a154662449950c80a42c71594c43c",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "17b96e6a59292967ff464ed197c6e9c2a95cd2db9b354eb1185b485e9c3416aa",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "aa382802d2ae07ab66a8b4d60cf9699ac6e37ba7d4f286b58c4d139b6e8c2d75",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "14d964d08a252e07988fcc944b43704fa2d28616eb440d90c5324633535ca39c",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "997c4cf9e53d4fa9c800d3c68ac2f82c76e229d62194082af4925cd87fdb78e5",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "85e1226e53dc7f07a5815cf102ff143ec60e4fc5901e0500403213028e5eab5f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "a8b7fd196bd349a18ed94eaa62e0056f76e8a39d80f3bf0a11df3534848b0f75",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "fc2186a5a10d2246a793252e0a7f1d5ed86415c7bfdef2dee61a3cf4fd7ec591"
+      }
+    },
+    {
+      "batch": "storage-notifications-21",
+      "success": true,
+      "tests": {
+        "tests": 199,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "e343519cea6a085dcfc79fb455ccbbef942304cdb30209fb03c4d05d9eead1c9",
+      "source_inputs_sha256": "5bbc7985a7da65cbde89db4e1c735660e00a154662449950c80a42c71594c43c",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "d2000d44a1b70330d46cf031d08c0bb1bb22413c982987fe782cf35b7bdda2c2",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "2e0160d74cbe2a6a5e4900d22056a7849100837c4f264cce2c4cfa82bc03935e",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "662c8d6361d71cb1ce06fa1e524a214e6764d511fcb6bc718a20fe3b38283f65",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "59117081ee6635470655737ce348966e3f915a99ba5b3a79c981e2db2aadd988",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "243278b0850d38b1040a8508b04eaf153edb3c83e3a4ad4f083bbafabf00e616",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "a8b7fd196bd349a18ed94eaa62e0056f76e8a39d80f3bf0a11df3534848b0f75",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "e872bc312e50726d66dc81daf3312285e919359b17b873168d446e1799904ec7"
+      }
+    }
+  ],
+  "limits": [
+    "同来源双JDK各199项，不与177/83项累加为完整验收。",
+    "资源等待迁移、宿主两级转发、外部通道及恢复重投仍待；本批不关闭T18。",
+    "冻结旧持久格式完整核心与当前承载候选分别留证。"
+  ]
+}

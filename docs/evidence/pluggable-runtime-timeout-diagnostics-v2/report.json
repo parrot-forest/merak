@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "scope": "真实15秒超时的纯线程栈、运行状态、节点/尝试ASYNC_WAIT、资源计数和SDK结算后正常完成；历史超时原因仍未确定",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "qualification-deadline-expired-v1/report.json",
+      "success": true,
+      "sha256": "9080cf9a7a78c19a6afc2757f39898b019f52d595229781dccff8d4a788e424a"
+    },
+    {
+      "batch": "qualification-deadline-run-state-v2/report.json",
+      "success": true,
+      "sha256": "5e35a5821b8eb453d933c251cf9ace3c0b13975befe90eaa3ce49ff41533bf7e"
+    }
+  ],
+  "limits": [
+    "原失败、首轮探针错误预期RUNNING及修正后ASYNC_WAIT原件均保留。",
+    "诊断能力不等于历史根因已消除；正式两后端60分钟仍待。"
+  ]
+}

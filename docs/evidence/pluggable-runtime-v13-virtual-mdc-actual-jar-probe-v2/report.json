@@ -1,0 +1,62 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "同v13实际JAR的双后端虚拟同步/异步/MDC生命周期补充验证；不是性能或全部资格。",
+  "raw_report_sha256": "4b0349a05bf2000e7020bfd3e22b01af699632e9a80802f51afb995edd1098c0",
+  "candidate_report_sha256": "f2f1bef988b9b4fb997a9d86d0c406fe92aa96c7591d5e0dfcb41bb997952bf5",
+  "source_inputs_sha256": "8e5a8f5f10edb5743ea863065bf37da39aa93e8859d383cce59b0ba5434d16f5",
+  "matrix_source_sha256": "becb43e41139c7c0ec2ce3a5a1243407bc90e48caaa4526efd8b7acd5d1ab713",
+  "error": null,
+  "candidate_artifacts": {
+    "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+    "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "d7137fd8e1905be91f85d2014a94be48342bb640eb3c416546cf2ab4f8ef233c",
+    "merak-runtime-core-2.0.0-SNAPSHOT.jar": "53401a21abd67843187cda84cb694cb4b70b0fe2e96978da8ffe4413112cc9d1",
+    "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "d5f4205fde5fafad257485cabcd1021790ca59fc5502982d2b402f613f1d8d45"
+  },
+  "probe_source_sha256": "b20d95744f88f46e986bae9676213cf0f394d7eb27006cab99bcb0fe981b398e",
+  "results": [
+    {
+      "async_body_calls": 1,
+      "success": true,
+      "async_virtual": true,
+      "backend": "AKKA",
+      "pinned_events": 1,
+      "loaded_project_jars": {
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "d7137fd8e1905be91f85d2014a94be48342bb640eb3c416546cf2ab4f8ef233c",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "53401a21abd67843187cda84cb694cb4b70b0fe2e96978da8ffe4413112cc9d1",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "d5f4205fde5fafad257485cabcd1021790ca59fc5502982d2b402f613f1d8d45"
+      },
+      "sync_virtual": true,
+      "continuation_virtual": true,
+      "mdc_isolated": true,
+      "post_calls": 1
+    },
+    {
+      "post_calls": 1,
+      "mdc_isolated": true,
+      "continuation_virtual": true,
+      "sync_virtual": true,
+      "loaded_project_jars": {
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "d7137fd8e1905be91f85d2014a94be48342bb640eb3c416546cf2ab4f8ef233c",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "53401a21abd67843187cda84cb694cb4b70b0fe2e96978da8ffe4413112cc9d1",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "d5f4205fde5fafad257485cabcd1021790ca59fc5502982d2b402f613f1d8d45"
+      },
+      "pinned_events": 1,
+      "backend": "EXECUTOR",
+      "async_virtual": true,
+      "success": true,
+      "async_body_calls": 1
+    }
+  ],
+  "jfr_sha256": {
+    "akka.jfr": "41256148f26ebdd57176b42e2daa9cf7e98211a753cc4da5b8fd764945a17472",
+    "executor.jfr": "e284b4a884eeae0071e97148b45b5b391a8060da175af618971aec7389890053"
+  },
+  "limits": [
+    "同v13实际JAR限定补验；不替代完整矩阵、资源/取消原件、正式成本、长稳及交付。",
+    "JFR pinning来自明确设置的同步monitor反例；不是应用吞吐或容量测量。"
+  ]
+}

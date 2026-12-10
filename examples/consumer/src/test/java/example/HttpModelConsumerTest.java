@@ -35,7 +35,8 @@ class HttpModelConsumerTest {
                                         reference,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 ignored ->
                                         context -> {
                                             taskCalls.incrementAndGet();
@@ -146,7 +147,9 @@ class HttpModelConsumerTest {
                 Set.of(),
                 Set.of(),
                 ConfigurationSchema.anyObject(),
-                AgentLimits.defaults());
+                AgentLimits.defaults(),
+                merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                java.util.Optional.empty());
     }
 
     @Test

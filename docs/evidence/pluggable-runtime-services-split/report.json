@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "RuntimeManager/RuntimeServices拆分同来源双JDK各102项通过，旧ManagedRuntime删除",
+  "validations": [
+    {
+      "original_report": "<local-workspace>/merak-archives/control-mailbox-20261208/runtime-services-split-adjacent-17/report.json",
+      "report_sha256": "0515d39b3ff9aca610abd6d741f1ce14b9a8a4f7c9fc30f38b0c2981b018dc9c",
+      "success": true,
+      "tests": {
+        "tests": 102,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "dae07f44d484499cac0c3daf328aedf80001d8194b2ddd72e06c51afcca40cd5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "6b9b4a41e47a47f69f39593f4df2bffaff70c7592279f8ae5f20b79714cb1808",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "5954056f1ce2e454a2dcd23f4c80765e6b24b1d1b6eabe8a1afe4cb8b03595ab",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "2d7ffe6b6d544292ee22686a19e174b7e81bc6c3c469582e238d0bdfac207dbc",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "11a339a113032ef20d97e066cc53b74917b21454bac3be082d2f199437cd9847",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "5f683907e586990c56a5d9a8e1e17e92563dfe3aa94e6a639498179cec46dd1c",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "4b8096d3e67378a7988a852ca180e62d304930ee2d3062bcce8148118a8c2cc3"
+      }
+    },
+    {
+      "original_report": "<local-workspace>/merak-archives/control-mailbox-20261208/runtime-services-split-adjacent-21/report.json",
+      "report_sha256": "51492dae1b75e63b3289e2bf42e00b73a5fa0b196e60298059c65d90395a0022",
+      "success": true,
+      "tests": {
+        "tests": 102,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "c32ccb016fa3c8fe8b32a95aaeec26d50ff26d5ad35bc99a21cf594a09842be0",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "6b9b4a41e47a47f69f39593f4df2bffaff70c7592279f8ae5f20b79714cb1808",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7b187073d0d4fa2cb94bbdffe4549b2a80d220e44f7046df494afb2690c1df74",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "bdba3b49a7f2ef9f56476ce3cbead0484fd26feb120f4be194a29ffa6d57101e",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "e8d27dacf4dc03246fdba802b6538da3f6b57264c582cb4f07c9ef2f05494d6a",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "5f683907e586990c56a5d9a8e1e17e92563dfe3aa94e6a639498179cec46dd1c",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "7cac4be2727827c5c4a1e9650adf82c28bdfc86b4ca6d3c280667588b8f0895e"
+      }
+    }
+  ],
+  "findings": [
+    "执行、编译、异步、取消、存储、终态状态、观测和预算只由RuntimeServices持有；RuntimeManager保留全局准入、准备、句柄和关闭协调。",
+    "启动失败关闭已启动资源，借用worker保持可用，真实退出/异步续接/排队撤回与关闭期限均回归。共享服务关闭单次领取。",
+    "该冻结来源不包含随后SPI2和全局ControlCapacity。根构建固定归档时间已设置；实际重复JAR字节验证仍待做。"
+  ],
+  "limits": [
+    "限定切片不代表完整新候选、六组合、性能或交付已经通过；原件成功和失败均保留。"
+  ]
+}

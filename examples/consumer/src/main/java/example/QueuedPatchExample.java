@@ -47,7 +47,8 @@ public final class QueuedPatchExample {
                                         replacement,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 ignored -> context -> context.setResult("answer", 42));
         var capability =
                 GraphEvolutionPolicy.builder(tasks, "example.1")
@@ -154,7 +155,7 @@ public final class QueuedPatchExample {
                 var result = handle.completion().toCompletableFuture().get(5, TimeUnit.SECONDS);
                 if (!result.isSucceed())
                     throw new IllegalStateException("Queued patch failed", result.cause());
-                return result.getInteger("answer").get();
+                return result.result().get("answer", Integer.class).get();
             } finally {
                 workerRelease.countDown();
             }

@@ -13,8 +13,8 @@ public final class GraphBindingsExample {
     public static int run() throws InterruptedException {
         var registry =
                 new TaskRegistry()
-                        .register(
-                                "source",
+                        .registerVersion(
+                                merak.graph.TaskDescriptor.inMemory("source", "1"),
                                 config ->
                                         context -> {
                                             context.setOutput(
@@ -23,8 +23,8 @@ public final class GraphBindingsExample {
                                                             .require("seed", Integer.class));
                                             context.setResult("private", 99);
                                         })
-                        .register(
-                                "double",
+                        .registerVersion(
+                                merak.graph.TaskDescriptor.inMemory("double", "1"),
                                 config ->
                                         context -> {
                                             context.setOutput(
@@ -40,9 +40,9 @@ public final class GraphBindingsExample {
                 {"schemaVersion":1,
                  "inputSchema":{"type":"object","required":["seed"],"properties":{"seed":{"type":"integer"}}},
                  "nodes":[
-                  {"id":"source","tasks":[{"type":"source"}],
+                  {"id":"source","tasks":[{"type":"source","version":"1"}],
                    "inputBindings":{"seed":{"from":"parameter","key":"seed"}}},
-                  {"id":"double","tasks":[{"type":"double"}],
+                  {"id":"double","tasks":[{"type":"double","version":"1"}],
                    "inputBindings":{"value":{"from":"output","node":"source","key":"raw"}},
                    "outputMapping":{"answer":{"from":"localOutput","key":"computed"}},
                    "outputSchema":{"type":"object","required":["answer"],"properties":{"answer":{"type":"integer"}}}}
@@ -62,7 +62,7 @@ public final class GraphBindingsExample {
                             .dependencies()
                             .equals(java.util.List.of("source"))
                     || !plan.projectsOutput()
-                    || !plan.toJson().contains("\"formatVersion\":10"))
+                    || !plan.toJson().contains("\"formatVersion\":17"))
                 throw new IllegalStateException("Wrong binding plan");
             if (!result.result().equals(Values.of("answer", 42))
                     || result.outputs().get("double").get("computed").isPresent())

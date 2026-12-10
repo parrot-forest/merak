@@ -75,7 +75,7 @@ public final class EventWaitExample {
             if (handle.signal(event).toCompletableFuture().get(5, TimeUnit.SECONDS).status()
                     != EventReceipt.Status.DUPLICATE)
                 throw new IllegalStateException("Repeated event was not deduplicated");
-            return result.getInteger("answer").get();
+            return result.result().get("answer", Integer.class).get();
         }
     }
 }

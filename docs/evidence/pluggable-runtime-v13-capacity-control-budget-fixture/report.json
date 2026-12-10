@@ -1,0 +1,116 @@
+{
+  "success": true,
+  "verified_task_ids": [],
+  "full_objective_complete": false,
+  "scope": "容量控制预算迁移修正及六配置限定验证",
+  "raw_report_sha256": "49cf31142a4ab0eaa83343e060f944ede3d9cd585427ee3fe4323a379eda5a02",
+  "candidate_source_sha256": "becb43e41139c7c0ec2ce3a5a1243407bc90e48caaa4526efd8b7acd5d1ab713",
+  "matrix_report_sha256": "0acee1fbc6c61d10e5f90a20b649c1cb9f5a07f6979fcf3d5c02937859e118e9",
+  "error": null,
+  "details": {
+    "success": true,
+    "verified_task_ids": [],
+    "full_objective_complete": false,
+    "scope": "v13容量夹具控制预算遗漏的诊断及修正；只改测量工具/审计/反例，生产与测试构建输入和JAR保持。正式六配置三JVM容量仍须新批次。",
+    "matrix_report_sha256": "0acee1fbc6c61d10e5f90a20b649c1cb9f5a07f6979fcf3d5c02937859e118e9",
+    "candidate_source_sha256": "becb43e41139c7c0ec2ce3a5a1243407bc90e48caaa4526efd8b7acd5d1ab713",
+    "production_and_test_build_inputs_unchanged": true,
+    "changed_sources": {
+      "tools/TaskScaleBaseline.java": {
+        "before": "45f55841c8498f112004777034d9003d187bb2c77866e0535ebf6bed6df0a9b1",
+        "after": "91d508b60662a708ae722205f01867246693bf13327b095d19b34bdcd200559d"
+      },
+      "tools/summarize_task_scale.py": {
+        "before": "14e24ff14f6fa86803e793d381c15cfb00f8dedea022709e6f291d37aecb92a6",
+        "after": "31bdd1bc018146f2faf14ee9338f754bfd86127df59b6912ba479f7f7b611f94"
+      },
+      "tools/test_runtime_capacity_evidence.py": {
+        "before": "be782a1a73b52e6f6bd0a5505101c43a4ca0b5bf42b9782956b27da842a75eaa",
+        "after": "c4d2038b3a5a19312a8ad3260f23ee2ec62be4c831e5e6c859742a5bb5405d27"
+      },
+      "docs/RUNTIME-TOOL-MIGRATION.json": {
+        "before": "c4702e1a1be4ca83e44012fd6859905eae9485a8877c6c0636776ffc6b22600a",
+        "after": "5eb0e4e187a9a60f62586e675250257e88d1746fd7f41cca81c209f7f6b58960"
+      }
+    },
+    "failed_original_sha256": "4b73eee9e6a0adbfde0f99bc0897fc26fc9690af30a5333dc66effc5bd6a2411",
+    "default_boundary_rows": [
+      {
+        "shape": "independent",
+        "requested": 256,
+        "accepted": 256,
+        "success": true,
+        "error": null
+      },
+      {
+        "shape": "independent",
+        "requested": 2048,
+        "accepted": 1984,
+        "success": false,
+        "error": "java.util.concurrent.RejectedExecutionException: Control mailbox capacity unavailable"
+      },
+      {
+        "shape": "independent",
+        "requested": 8192,
+        "accepted": 1984,
+        "success": false,
+        "error": "java.util.concurrent.RejectedExecutionException: Control mailbox capacity unavailable"
+      },
+      {
+        "shape": "independent",
+        "requested": 32768,
+        "accepted": 1984,
+        "success": false,
+        "error": "java.util.concurrent.RejectedExecutionException: Control mailbox capacity unavailable"
+      },
+      {
+        "shape": "wide",
+        "requested": 256,
+        "accepted": 256,
+        "success": true,
+        "error": null
+      },
+      {
+        "shape": "wide",
+        "requested": 2048,
+        "accepted": 2048,
+        "success": false,
+        "error": "java.util.concurrent.CompletionException: java.lang.IllegalStateException: FAILED: java.util.concurrent.RejectedExecutionException: Control mailbox capacity unavailable"
+      },
+      {
+        "shape": "wide",
+        "requested": 8192,
+        "accepted": 8192,
+        "success": false,
+        "error": "java.util.concurrent.CompletionException: java.lang.IllegalStateException: FAILED: java.util.concurrent.RejectedExecutionException: Control mailbox capacity unavailable"
+      }
+    ],
+    "default_boundary_closed_merak_threads": 0,
+    "probe_report_sha256": "c07ca7e57eab8bffb3a6584de13823d05cc5eaa68ba741ba648c7aa9cb0324c4",
+    "tool_tests_report_sha256": "861e189831bf04d3217372c9f95417df739bd7fc91950ab5eb91c824400258d9",
+    "tool_tests": {
+      "tests": 216,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "analysis_report_sha256": "d6567e4babeddcd148f3b6252dbad1d75559940506a3fbe4649a31a32ee8477d",
+    "tool_migration_report_sha256": "b5aafbfaa87d7a9faeda690ab0f7b80bcb1f3e987601baf29e1b4fd1e4d70281",
+    "fixed_contract": {
+      "version": 1,
+      "control_cells": "3*N+32",
+      "mailbox_messages": "max(4096,8*(N+16)+64)",
+      "business_workers": 4,
+      "events_per_turn": 64,
+      "heap_max_mib": 768,
+      "deadline_seconds": 90,
+      "heap_watermark": 0.6
+    },
+    "limits": [
+      "原失败、4096默认拒绝及首轮成功并发原件不改写。",
+      "修正后的配额在所有后端/执行域相同；另起正式测量实验，不将其当生产优化或默认容量收益。",
+      "不能据六配置2048诊断/216工具用例宣布全容量、长稳或总目标完成。"
+    ],
+    "created_at": "2026-12-09T12:43:42.572382+00:00"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "自身intent修复冻结候选实际JAR消费者",
+  "validations": [
+    {
+      "batch": "intent-view-fixed-frozen-consumer-17",
+      "success": true,
+      "tests": {
+        "tests": 331,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_consumer_jar": true,
+      "source_changed": false,
+      "report_sha256": "a3ffa2d6dfa9f1e7841b977757ea72b01bea1d3b0001116b69b8bead1a86d1e2",
+      "source_inputs_sha256": "0f00d0409f887dd0dc15d84fb97220b159787cbca3254bc937310df509c1dbea",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "ee5d9e16d4fee0b2dc2c4779cfdb2f06c5cf36a7df1f3a45621e487c7ff0ddf1",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "d9ac48f2ca41a95e06fd1f65be2b76ea022840fbb5608ee3b9ee05a192d7060b",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "def23730c236f779bd4b0de99ec2cee7d8bc2c3a0504a8e9caed4bdb2bb16899",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "cc3f03dcde60d63809960ffd2b41ae47c5feb39f26568a5d8508d9e725511e5f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "52ace4aa64fd01b211a45e516875bc84f4a1f04dc1647ee297bd8b94113e091b",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "b4dedfecfec4129c35e1b585ed8931c8bf86c7d6ba7902a3b90cc171f59a9ae3",
+        "merak-consumer-2.0.0-SNAPSHOT-javadoc.jar": "0c92bbc654dece7c716c3c413285e335e5dfd4513d8cf10ac9eaddaa39bc1d28",
+        "merak-consumer-2.0.0-SNAPSHOT-sources.jar": "32469c7762aa6b3a512796a5948470144a89aea792e45e775b2e3cc7bed5a487",
+        "merak-consumer-2.0.0-SNAPSHOT.jar": "8f7e213340e4d69f6276a405f038db1ca3c212e2c601faf57bcff70f69b6abbf"
+      }
+    },
+    {
+      "batch": "intent-view-fixed-frozen-consumer-21",
+      "success": true,
+      "tests": {
+        "tests": 331,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_consumer_jar": true,
+      "source_changed": false,
+      "report_sha256": "8e4a47fc70b1694eae34641727be8fb05068beb37d731e569b05a9a516d24d59",
+      "source_inputs_sha256": "0f00d0409f887dd0dc15d84fb97220b159787cbca3254bc937310df509c1dbea",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "13eb12997e0ab7c901cc7750532d0ab6cceb4d4e948100d33eb5ad74b73f934f",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "b6e4bead281d62f7d6e7742d12eacf03102947debbdacbb6352da4e299f95082",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "547bd97e6a1737bf4874cc39f37596b4256a7f50ebc8e34dd1220c1a0be6f75f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "be8c69a4822991ddca7bb7db136a513c2b7c08c9fc1859fd62fe0fbc6dbdf1f8",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "1c24bae3f616820edd67b5e9a8108974440dd3643cdc706b2d4021a7e5dada9d",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "834f7c6f5a49f6b89a3ebe32ca376ae6f86ff223e38bf57edc93f229234cd96f",
+        "merak-consumer-2.0.0-SNAPSHOT-javadoc.jar": "e7dbabe92617dbef09215921068b8c1069ebaaa86e3352fb3a048d8473e7dd35",
+        "merak-consumer-2.0.0-SNAPSHOT-sources.jar": "95d8172411ea3fbd8ebd794d1c6aba192e05ea663c7dc86a1d0448181309dba1",
+        "merak-consumer-2.0.0-SNAPSHOT.jar": "608c4d3cf521ea0c557fc44a7cd7ac48a7d4fcd6aa0890fdbd30d241adb9d440"
+      }
+    }
+  ],
+  "source_zip_sha256": "d0322fb4fbf80000d3720560e566f74b566b27f1e3305af122b38b3c30d75d24",
+  "limits": [
+    "仅该冻结来源；不包含随后RunNotifications、预付定时与恢复初始化通知池。",
+    "完整核心仍待结果；不能用JAR消费者通过替代核心或G1。"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "scope": "八个完整核心阶段的覆盖率生产模块及实际JAR类范围核对，85%行/75%分支门槛保持，未排除普通生产类。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "v11-eight-stage-coverage-scope-v1.json",
+      "sha256": "53980da44ef1e25a7ef9a8068f28d6d9dc7ea5bab85df7a62a5196bff590cbf7",
+      "success": true
+    },
+    {
+      "batch": "v11-eight-stage-coverage-binding-v1.json",
+      "sha256": "6a10fc05f9fbf1cfb43a47e28b8c8dbd499b5d60749387396d5ac29928d8c400",
+      "success": true
+    }
+  ],
+  "failed_attempts": [],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

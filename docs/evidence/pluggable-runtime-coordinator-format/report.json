@@ -1,0 +1,57 @@
+{
+  "success": true,
+  "scope": "双JDK各419项；协调器固定formatVersion=5并总是保存拓扑、分支、hold、stopping字段，旧版本/缺字段拒绝，实例身份和动态图恢复通过。",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "batch": "coordinator-v5-complete-17",
+      "success": true,
+      "tests": {
+        "tests": 419,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "module_tests": {
+        "modules/runtime-conformance": {
+          "tests": 419,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "f1e794432cace79138e78bd048044e10b5bd94a05f0a591e52c7adba577bb913",
+      "source_snapshot_sha256": "3d97658957989edd4c368d113f7c24c5b2810a0b7941e6d9b238ad3058ac0a8d",
+      "source_inputs_sha256": "f46ae251629a02d50672fda822d9200db9f5b2dcbaa286c244f0533fa6300b66"
+    },
+    {
+      "batch": "coordinator-v5-complete-21",
+      "success": true,
+      "tests": {
+        "tests": 419,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "module_tests": {
+        "modules/runtime-conformance": {
+          "tests": 419,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "f58345ef5e01d32ba1bf0a6f5c9482f0c694e4e00c2b089bb3f4c90757b6e8fd",
+      "source_snapshot_sha256": "3d97658957989edd4c368d113f7c24c5b2810a0b7941e6d9b238ad3058ac0a8d",
+      "source_inputs_sha256": "f46ae251629a02d50672fda822d9200db9f5b2dcbaa286c244f0533fa6300b66"
+    }
+  ],
+  "limits": [
+    "限定组件回归不关闭完整运行时任务；当前完整双JDK核心/适配器/消费者证据另见pluggable-runtime-current-final。",
+    "EXECUTOR、虚拟资源、多后端路由、统一ready队列和长期负载仍未实现/验收。"
+  ]
+}

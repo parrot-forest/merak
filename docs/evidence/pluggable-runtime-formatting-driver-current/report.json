@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "scope": "文档中的唯一排版验证驱动已完成双JDK19阶段，包括核心/SDK/实际消费者/小说短回归、所有适用Java工具及Java21线程模块编译；通用工具15/Java21全部17按明确JDK边界。首轮将专用工具按Java17编译的真实失败保留，未更改生产/测试/POM输入。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "jpms-formatting-driver-v2/report.json",
+      "sha256": "fca1b8e1a0bf472a4f12aa6bdcd770f659cff874364c5d13e578e781d0e8b59b",
+      "success": true
+    }
+  ],
+  "failed_attempts": [
+    {
+      "batch": "jpms-formatting-driver-v1/report.json",
+      "sha256": "61f6ea838a758b03f2a1d903a9f8f4b0a31e69b96dca2873e717a10e7c23af85",
+      "success": false
+    }
+  ],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

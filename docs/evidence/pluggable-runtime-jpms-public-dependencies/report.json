@@ -1,0 +1,52 @@
+{
+  "success": true,
+  "scope": "17模块新依赖树，默认115/宿主122项生产依赖的公共POM与JAR校验值一致，全scope137项有POM或父POM许可声明；仅补取2个尚未下载的公共对象，非空缓存独立重建。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "jpms-dependency-trees-v1/report.json",
+      "sha256": "3eefbcc86d22ee70f560c1ac4c987e0ccfd6369f668052dd1131abd9b4609026",
+      "success": true
+    },
+    {
+      "batch": "jpms-dependency-trees-host-v1/report.json",
+      "sha256": "57853d316e769945ca6da9d973c4912634103e83abba592b2f64302364628e4c",
+      "success": true
+    },
+    {
+      "batch": "jpms-public-missing-objects-v1/report.json",
+      "sha256": "2d370f4e9cbd422526447b05acf11094c089766ab16cb3b571a0eedc74571e9c",
+      "success": true
+    },
+    {
+      "batch": "jpms-public-origin-v2.json",
+      "sha256": "7dc30f3cfa44cedd28d2b58a47d2865f93fddb51e97522a49b0229b2e3052dd2",
+      "success": true
+    },
+    {
+      "batch": "jpms-public-host-origin-v1.json",
+      "sha256": "da54eb8340bebc5b9ad7ea9eba44214b4e8d1fa1f344644d70ed475451a1d240",
+      "success": true
+    },
+    {
+      "batch": "jpms-license-inventory-v1.json",
+      "sha256": "c86420874cb167622052794f94627a12ba2d20a209a0d31b8fbdb536b9a04093",
+      "success": true
+    },
+    {
+      "batch": "runtime-architecture-jpms-v1.json",
+      "sha256": "7e08c72dd0b6f31d301322a5f9d6be96da06fff0a337f04ab07eca095d8254f8",
+      "success": true
+    }
+  ],
+  "failed_attempts": [
+    {
+      "batch": "jpms-public-origin-v1.json",
+      "sha256": "25724a6f29962da90d42140a02f382ce2e531630d60d04ef2d3bbbe5ae16203e",
+      "success": false
+    }
+  ],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

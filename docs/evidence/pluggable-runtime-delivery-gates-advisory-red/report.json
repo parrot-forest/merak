@@ -1,0 +1,43 @@
+{
+  "success": true,
+  "scope": "同POM输入绑定和206项工具回归通过；完整交付门禁诚实拒绝尚缺的矩阵/性能/长稳/正式重建。公开全scope137/144坐标各命中13条未撤回通告，原件保留，正在隔离候选修复，不宣称当前依赖零漏洞或完整交付。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "current-tooling-readiness-v2/report.json",
+      "sha256": "441f878b37cc9cde63f99061fd4fa519db4d344af4f2a554376ca9d7426dd04a",
+      "success": true,
+      "tests": {
+        "tests": 206,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "batch": "delivery-readiness-tool-classification-v2.json",
+      "sha256": "ae241dedcb60f5fa1d1a79705677ec010382bd728b87822da628b0950148047a",
+      "success": true
+    },
+    {
+      "batch": "v10-dependency-input-binding-v1.json",
+      "sha256": "d49c69faeeeb8adb0d9f1b8a7c3de484220703041ed7df24d3822da4821087ba",
+      "success": true
+    }
+  ],
+  "failed_attempts": [
+    {
+      "batch": "v10-public-advisory-default-v1/report.json",
+      "sha256": "2d37613be9f3f81c028dc1942f7a506f9afa613dd40b216c940d27c161f802fa",
+      "success": false
+    },
+    {
+      "batch": "v10-public-advisory-host-v1/report.json",
+      "sha256": "8533e4360f79df382b8b1a91cc7287178a9da337ca3143747427b80667f474f8",
+      "success": false
+    }
+  ],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

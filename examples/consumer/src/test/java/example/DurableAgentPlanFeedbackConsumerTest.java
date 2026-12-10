@@ -61,7 +61,11 @@ class DurableAgentPlanFeedbackConsumerTest {
                         0,
                         GraphDocument.of(
                                 Values.copyOf(Map.of("schemaVersion", 1, "nodes", List.of(node)))),
-                        Values.empty());
+                        Values.empty(),
+                        null,
+                        null,
+                        merak.api.GraphEvolutionRequest.FailurePolicy.FAIL_NODE,
+                        null);
     }
 
     private static Values feedback(ModelRequest request) {
@@ -101,7 +105,8 @@ class DurableAgentPlanFeedbackConsumerTest {
                                         UNIT,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 (ResumableTaskFactory)
                                         ignored ->
                                                 context -> {
@@ -176,8 +181,16 @@ class DurableAgentPlanFeedbackConsumerTest {
                                 Set.of(),
                                 Set.of(),
                                 ConfigurationSchema.anyObject(),
-                                AgentLimits.defaults())
-                        .withGraphPolicy(new AgentGraphPolicy(policy, 65536, 1));
+                                AgentLimits.defaults(),
+                                merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                                java.util.Optional.empty())
+                        .withGraphPolicy(
+                                new AgentGraphPolicy(
+                                        policy,
+                                        65536,
+                                        1,
+                                        java.util.Optional.empty(),
+                                        java.util.Map.of()));
         var graphs = new GraphRegistry();
         var graph =
                 graphs.publish(
@@ -199,9 +212,10 @@ class DurableAgentPlanFeedbackConsumerTest {
             Optional<java.time.Instant> deadline;
             try (var engine =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle =
                         await(
                                 engine.submitDurable(
@@ -222,9 +236,10 @@ class DurableAgentPlanFeedbackConsumerTest {
             for (int takeover = 0; takeover < 2; takeover++)
                 try (var engine =
                         MerakEngine.createAndStart(
-                                config,
-                                new ExtensionRegistry(),
-                                DurabilityOptions.using(store, graphs))) {
+                                config.toBuilder()
+                                        .extensions(new ExtensionRegistry())
+                                        .durability(DurabilityOptions.using(store, graphs))
+                                        .build())) {
                     var handle = await(engine.resume(id));
                     var wait = waiting(handle);
                     assertEquals(original.waitId(), wait.waitId());

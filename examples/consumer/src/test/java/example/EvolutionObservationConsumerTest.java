@@ -28,7 +28,8 @@ class EvolutionObservationConsumerTest {
                                         ref,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 config ->
                                         context ->
                                                 context.setResult(
@@ -68,7 +69,11 @@ class EvolutionObservationConsumerTest {
                                                         1,
                                                         "nodes",
                                                         List.of(body)))),
-                                Values.of("secret", "private-parameter-marker"));
+                                Values.of("secret", "private-parameter-marker"),
+                                null,
+                                null,
+                                merak.api.GraphEvolutionRequest.FailurePolicy.FAIL_NODE,
+                                null);
         var graph =
                 ActorAgentGraph.builder()
                         .evolvingNode(

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "删除应用占位类型及中文指南真实代码双JDK回归",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "archive": "application-placeholder-v3-docs-17",
+      "report_sha256": "f7ca2cbbed6e1c64622f3077e19bdff4c64cfb4c56dae5744b5a10328cd1b8ed",
+      "success": true,
+      "tests": {
+        "tests": 100,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "source_inputs_sha256": "da8e92621dd9337da90b6e6f2883e281187537321de8cd407f7d31de720f5571",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "408c348ac239198a7a588ed99637781f41acd8040a771be900e09d212fff7898",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "70d5fc741f0ea75509ba3b08736710fe69acaef9577604e60c73b390d36b6532",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "883c4306d986d9cbc3b8fcb2f58fda91d98ea8c0621a4482393a34463b4d361a",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "838fa9a395b63c78270697a0c4e99fc7291e7dec576b3004d0ee43851d0d2147",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      },
+      "error": null
+    },
+    {
+      "archive": "application-placeholder-v3-docs-21",
+      "report_sha256": "24cb37b89575502e59de01c35132604aec4a65061156e61f767815c51cd75f78",
+      "success": true,
+      "tests": {
+        "tests": 100,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "source_inputs_sha256": "dfc6d3e99d1d73b5d35059a05d5f4f7130bccb52d5fa62d3d6454f9b7cc9e306",
+      "artifacts": {
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-javadoc.jar": "2e663be308a3235fefb3ca440d0c329cf24e1d946d7f4263389b4061c982b2df",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-sources.jar": "461b53860bdf8afaf94b6c57ee8c34149fcd9528ca2c8e0b7f98c6fba1a7c9b8",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "4cb7af3a6f00de5e632373b8046903f840633c4b251fee31b8822c3bdd8d3999",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ffb6f35643eeb678224f3852e118f89b1f8b41979a460a55d50b9ce64e4e136e",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "b91a7e080479245c77134d66a1a5ac9831c8ae25978ebdd4bb48ae3f4d161f5f",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "bbbe0f42521617e6c8a2517317bbb3b12589422a8c502d8102439e67bed10f14",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "883c4306d986d9cbc3b8fcb2f58fda91d98ea8c0621a4482393a34463b4d361a",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "66c8e312b76f830df764a47c9df7d3b5a6ef6913db211945b0054632af3c2cc7",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "bb2240101907b516d8559755f0644e76279dede55224562eaab9648f108c4ee6",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "f45a2a4577251c9681909c40627ef87cfcbd4a30569f580eddf4bc9ebc4da9be"
+      },
+      "error": null
+    }
+  ],
+  "findings": [
+    "同来源Java17与Java21 EXECUTOR+VIRTUAL各100项通过；包含24项跨后端Agent综合恢复。",
+    "C25删除ApplicationInfo与JobContext.appInfo，正式指南2例和README6例真实编译运行。"
+  ],
+  "limits": [
+    "仅验收列出的候选和限定范围，不授予完整T18资格；原始成功、失败、源码与制品本地保留。"
+  ]
+}

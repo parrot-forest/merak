@@ -1,6 +1,8 @@
-# 运行时动态图源码及API索引
+# T13历史动态图源码及API索引
 
-本索引对应当前冻结候选。新生成的[源码AST](runtime-graph-evolution-source.xml.gz)覆盖
+> 本页对应T13原候选及原语法树/反射清单，不是2.0当前源码或兼容基线。当前源码见[实时结构清单](current-source-inventory.xml)，当前正式用法与资格见[指南](../PLUGGABLE-RUNTIME-GUIDE.md)和[最终验收](../RUNTIME-FINAL-ACCEPTANCE.md)。
+
+本索引对应T13原冻结候选。新生成的[源码AST](runtime-graph-evolution-source.xml.gz)覆盖
 710个Java文件，含生产、库测试和独立消费者；[实际JAR可见API](runtime-graph-evolution-public-api.xml)
 登记366个public类型、6565条可见方法项。方法项包括继承、Lombok和桥接方法，不等于
 6565个独立业务功能，也不代表所有测试或最终资格已通过。

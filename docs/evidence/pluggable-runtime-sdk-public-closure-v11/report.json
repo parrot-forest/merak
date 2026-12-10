@@ -1,0 +1,140 @@
+{
+  "success": true,
+  "scope": "Spring AI及SDK闭包统一公开修复版本；Java17 SDK27项、Java21实际JAR消费者130项通过；默认137/宿主142项全scope公开查询零匹配，生产115/120项POM及JAR公共来源通过。全部模块POM绑定v11、11库JAR与API6字节一致。第一组修复带入Jackson3.0.3的20条通告与v10主动停止报告保留；未授予完整矩阵、性能/长稳和空缓存独立交付资格。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "dependency-remediation-preflight-v2/adapters-remediated-17/report.json",
+      "sha256": "891f58f3b7cd0be06f0256ea02e3f13d1e21add7524260d82a8fe913fb21acb3",
+      "success": true,
+      "tests": {
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_inputs_sha256": "1041519f0117d3374e17b82cc91e2d103a2c5a08d7157e0c72d504d38b46b94b",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "9227013eba0282749aac57224a824fa1c0049133bf82eeeedf7ae06cef3f42ae",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "fb3eba09dc63a10bb413dc1f7643cffbcf238fcfd90e2cb30e207a8299069fe4",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "9c0870c11f083cdbc29e882ba5bcb94260133d8b7dbcc3f6a9eeca71875e880d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "8fceb74042d6a823a415ba18cdd32dba34b7b37ad50113fcf4b16ee0014fef92",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "39d010fa53521196fd37b4ea642e95d38d90d700e21a2501fad4b148bfb6ac5b",
+        "merak-agentscope-2.0.0-SNAPSHOT-javadoc.jar": "64156b2052cae6eea5482424ffc779160f6ee7fe573653803707f9ea8d5ad553",
+        "merak-agentscope-2.0.0-SNAPSHOT-sources.jar": "86b694c62465aec3ee2c810b59d397a67a8b70f8f64488274acec6f583eaea5a",
+        "merak-agentscope-2.0.0-SNAPSHOT.jar": "b16bba4263ffcc59ca5cd7f21126110cefc60f113830428c2d8bb4a9583d202b",
+        "merak-external-api-2.0.0-SNAPSHOT-javadoc.jar": "761c5542aa53ed8e849883ea319bc6042e34cb9253b2bb0f82029d6b66be47a1",
+        "merak-external-api-2.0.0-SNAPSHOT-sources.jar": "085a351462815a54ecfce4b6ee9666aa87aafc34a95297f5483957a9f5306c9d",
+        "merak-external-api-2.0.0-SNAPSHOT.jar": "457763a01262e3c3f4baf0b70f2020b39446f75f20cd771aadd0e0fd0fcee164",
+        "merak-external-executor-2.0.0-SNAPSHOT-javadoc.jar": "b3687b01b8c3de81a1163b9e1fb4306ddaeb398086b7dcbffa61cfefcc791b2b",
+        "merak-external-executor-2.0.0-SNAPSHOT-sources.jar": "87903e764ff96417d19eb531f10a9fed11b1cda88ba97a11026b82c3046ec013",
+        "merak-external-executor-2.0.0-SNAPSHOT-tests.jar": "15aac5addddccb2513db1b3c9e0ef33525343c01830b074a6617514d39ea6b11",
+        "merak-external-executor-2.0.0-SNAPSHOT.jar": "6f8e742190df6f92653c1e942098417d2758d0a9a6d806d47f944048691116cd",
+        "merak-langchain4j-2.0.0-SNAPSHOT-javadoc.jar": "460b7dcfffccc7ebcf24b76ef4320cbec06c09d06e64e4c28d723400dc5bdc24",
+        "merak-langchain4j-2.0.0-SNAPSHOT-sources.jar": "8ec71f77246939a50a9349e90fd2a0fc5df6e4205008eea563396ddfff85471d",
+        "merak-langchain4j-2.0.0-SNAPSHOT.jar": "d8f0c6b2d489ed69fa4ff11515b9dcc1946df3903957e7428b3e70200d33cdda",
+        "merak-model-api-2.0.0-SNAPSHOT-javadoc.jar": "92d22e6d29d008a9a8c0e51c22c6ef2489961297e878e546f4532f606590ef11",
+        "merak-model-api-2.0.0-SNAPSHOT-sources.jar": "c571b485d7d147de41b577f1c1c09c58c74725fce0e0ca1ad9964bbee63a9394",
+        "merak-model-api-2.0.0-SNAPSHOT.jar": "2105146613a31878f398e617eed991d3338cc48f551917ce111f0306f618dd7a",
+        "merak-spring-ai-2.0.0-SNAPSHOT-javadoc.jar": "5050d9248bb515aee9b5724ee6ed28c341218afb527bc56a3d6954a5e970c6ee",
+        "merak-spring-ai-2.0.0-SNAPSHOT-sources.jar": "908aa77785a97116462e7e3d10957a96df908f501b8cddb98c6276a0c09c06fa",
+        "merak-spring-ai-2.0.0-SNAPSHOT.jar": "53ffd9a64acccff85a086c66edd72a95b44bc55e8e5480bf061a0df1b254f404"
+      }
+    },
+    {
+      "batch": "dependency-remediation-preflight-v2/adapter-consumer-21/report.json",
+      "sha256": "51546c86189d110e81f18371bddbb69b30a98e21ac1deda8437bd4a1612b20ef",
+      "success": true,
+      "tests": {
+        "tests": 130,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_inputs_sha256": "fd312ed550add06b56a97398d07123935070b0f9d27d0ccc5fd7a5bab3eea579",
+      "artifacts": {
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-javadoc.jar": "2e663be308a3235fefb3ca440d0c329cf24e1d946d7f4263389b4061c982b2df",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT-sources.jar": "461b53860bdf8afaf94b6c57ee8c34149fcd9528ca2c8e0b7f98c6fba1a7c9b8",
+        "merak-dispatch-virtual-2.0.0-SNAPSHOT.jar": "7939017366f6154c42c6d108d2e947f7692fdd36d724e5e5128fde0f3ab973d5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "4cb7af3a6f00de5e632373b8046903f840633c4b251fee31b8822c3bdd8d3999",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "9227013eba0282749aac57224a824fa1c0049133bf82eeeedf7ae06cef3f42ae",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "d7137fd8e1905be91f85d2014a94be48342bb640eb3c416546cf2ab4f8ef233c",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "914b725caec2bf26f81e98f2b57d633a1003b64a6e89a05c459174d9fefd0cdd",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "8fceb74042d6a823a415ba18cdd32dba34b7b37ad50113fcf4b16ee0014fef92",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "11d55fd9e51d0c3077ab269aab7cd6e9a713fe97c57bf89ae2100c6aefa29301",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "bb2240101907b516d8559755f0644e76279dede55224562eaab9648f108c4ee6",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "b10a631ee22881ab76ad19c8a1762bb7918e61dfc6a96ad5e1d2d2ef206ea136",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "d5f4205fde5fafad257485cabcd1021790ca59fc5502982d2b402f613f1d8d45",
+        "merak-agentscope-2.0.0-SNAPSHOT-javadoc.jar": "1734247185d8ab856bb5fc610cbe67582ff479e0c85e517623896ddd56d7b661",
+        "merak-agentscope-2.0.0-SNAPSHOT-sources.jar": "86b694c62465aec3ee2c810b59d397a67a8b70f8f64488274acec6f583eaea5a",
+        "merak-agentscope-2.0.0-SNAPSHOT.jar": "f8166c647b1602a2b5513262f510828885f8c8d9bb18041adaef9173fb5de22e",
+        "merak-adapter-consumer-2.0.0-SNAPSHOT.jar": "0e7bfe9b9635571453233cb01462431ca7f4ddfbf4ee7a4aecf3e25b6438090a",
+        "merak-external-api-2.0.0-SNAPSHOT-javadoc.jar": "cd2361051e474b8c7b8cd0a8589fc945b82086a00a75d585de3aabcee4a6fa20",
+        "merak-external-api-2.0.0-SNAPSHOT-sources.jar": "085a351462815a54ecfce4b6ee9666aa87aafc34a95297f5483957a9f5306c9d",
+        "merak-external-api-2.0.0-SNAPSHOT.jar": "45d42f4c27febe99944db0ee9f7b985b257b2b91a0a919c82426e33b07a6ea7a",
+        "merak-external-executor-2.0.0-SNAPSHOT-javadoc.jar": "1fcdb103c6d163678b5f8cfdc2d1abac90012f8a416c43eec4257321e0e2d7a8",
+        "merak-external-executor-2.0.0-SNAPSHOT-sources.jar": "87903e764ff96417d19eb531f10a9fed11b1cda88ba97a11026b82c3046ec013",
+        "merak-external-executor-2.0.0-SNAPSHOT-tests.jar": "77f5f31871546b12ac2c4d5c45f968627f1d7d689e18b9d3d666ea072448c85b",
+        "merak-external-executor-2.0.0-SNAPSHOT.jar": "994beef8f70c35060ae7d2f23c28058ec234890e719c95c9128626bc1d115380",
+        "merak-external-virtual-2.0.0-SNAPSHOT-javadoc.jar": "dfcf2f368f337e76dbd7ba6e549f4cd9525b2687aa913f4f63ce9937305d28e3",
+        "merak-external-virtual-2.0.0-SNAPSHOT-sources.jar": "705a7de8f6b97f7cc4df0bb45dd23a53649640805f9399d99fa53d52468b7825",
+        "merak-external-virtual-2.0.0-SNAPSHOT.jar": "a0d08a2aff067571f0a9624955695f04c449a8d148f3accd73e4aab201497e35",
+        "merak-langchain4j-2.0.0-SNAPSHOT-javadoc.jar": "eeb61bc726365bdbfc7e9f20d2e2e7c155b9f63aa0e4fe21adefc3292f52a1cd",
+        "merak-langchain4j-2.0.0-SNAPSHOT-sources.jar": "8ec71f77246939a50a9349e90fd2a0fc5df6e4205008eea563396ddfff85471d",
+        "merak-langchain4j-2.0.0-SNAPSHOT.jar": "9a36cbb5f2fda4599b55c1da4df9b5de03708597bb0b05ff6109bfe662b77f59",
+        "merak-model-api-2.0.0-SNAPSHOT-javadoc.jar": "da50c0a266286fa3a6a0e1483365621afb049cabae40515cfce3ddc738cdfcfe",
+        "merak-model-api-2.0.0-SNAPSHOT-sources.jar": "c571b485d7d147de41b577f1c1c09c58c74725fce0e0ca1ad9964bbee63a9394",
+        "merak-model-api-2.0.0-SNAPSHOT.jar": "f077fbcef0d50275a4f30956c52327a568ddfb8a130e046796e299c1c48f8562",
+        "merak-spring-ai-2.0.0-SNAPSHOT-javadoc.jar": "1ace9c55a28e0266c1c0284bd48442c9a4ec94be7940d54b775eb789b71cda9d",
+        "merak-spring-ai-2.0.0-SNAPSHOT-sources.jar": "908aa77785a97116462e7e3d10957a96df908f501b8cddb98c6276a0c09c06fa",
+        "merak-spring-ai-2.0.0-SNAPSHOT.jar": "2d010e6a6ab3a64d40d1d289a099d1e227cc6429d5775ac0843a42139e94c31b"
+      }
+    },
+    {
+      "batch": "dependency-remediation-preflight-v2/public-advisory-remediated-v1/report.json",
+      "sha256": "a4acd352535f9e1e2eda1fd82c3f6f306003a82768a75d6284d0252a66e79d2a",
+      "success": true
+    },
+    {
+      "batch": "dependency-remediation-preflight-v2/public-advisory-host-remediated-v1/report.json",
+      "sha256": "da14cf0161eb356f487d0e0c38b2d2cee1aa75466702c895c70e87406f7ee8c4",
+      "success": true
+    },
+    {
+      "batch": "v11-public-origin-default-v1.json",
+      "sha256": "dca1d45a15f0d49cd20aa51a229a540a2e027ad7f70b97fd1ebfb6d9e1f3c2c3",
+      "success": true
+    },
+    {
+      "batch": "v11-public-origin-host-v1.json",
+      "sha256": "7c640b939a33178338bbf6faa2bd9d22277a6ae7613276b58a17c593d6fa1249",
+      "success": true
+    },
+    {
+      "batch": "v11-sdk-dependency-and-api-binding-v1.json",
+      "sha256": "4ec6221e26ac6005487238034d7d03598261541c389ee954cde0cfc8eebb600e",
+      "success": true
+    },
+    {
+      "batch": "dependency-remediation-preflight-input-review-v1.json",
+      "sha256": "5d6993ee8f3e941e3c6730212ef038c1c242a2174a124277faebddef0b799239",
+      "success": true
+    }
+  ],
+  "failed_attempts": [
+    {
+      "batch": "dependency-remediation-preflight-v1/public-advisory-remediated-v1/report.json",
+      "sha256": "28650ba9e80599bf2cf3705a6534e5085330c61914c6503fcfdd8877a1ed1f1c",
+      "success": false
+    },
+    {
+      "batch": "runtime-matrix-v10/report.json",
+      "sha256": "5d79acff85690a469bc8e61e7d8f33f9d33c26a922108aa081cd0fd53b5d89ff",
+      "success": false
+    }
+  ],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

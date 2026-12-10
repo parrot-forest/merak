@@ -7,6 +7,8 @@ import merak.graph.*;
 import merak.external.*;
 import merak.external.executor.*;
 import merak.model.*;
+import merak.runtime.*;
+import java.util.stream.Stream;
 import merak.adapter.spring.SpringModelGateway;
 import merak.adapter.langchain.LangChainModelGateway;
 import merak.adapter.agentscope.AgentScopeModelGateway;
@@ -25,6 +27,63 @@ import static org.junit.jupiter.api.Assertions.*;
 class AdapterConsumerTest {
     static final TaskReference TOOL = new TaskReference("lookup", "1");
     static final CallOptions OPTIONS = CallOptions.within(Duration.ofSeconds(5));
+
+    /** 同一业务场景覆盖全部可用协调后端与执行域，不调用远端模型。 */
+    record RuntimeSelection(BackendId backend, ExecutionMode execution) {
+        MerakConfigurator.MerakConfiguratorBuilder configuration() {
+            var defaults = RuntimeConfiguration.defaults();
+            return MerakConfigurator.builder()
+                    .runtime(
+                            new RuntimeConfiguration(
+                                    backend,
+                                    Set.of(backend),
+                                    defaults.coordinationThreads(),
+                                    defaults.mailboxCapacity(),
+                                    defaults.controlCellCapacity(),
+                                    defaults.eventsPerTurn()))
+                    .executionProfiles(
+                            List.of(new ExecutionProfile("sdk-consumer", 1, execution, 1, 8)))
+                    .defaultExecutionProfile("sdk-consumer");
+        }
+    }
+
+    static Stream<Arguments> frameworkRuntimes() {
+        return Arrays.stream(BackendId.values())
+                .flatMap(
+                        backend ->
+                                Arrays.stream(ExecutionMode.values())
+                                        .filter(
+                                                mode ->
+                                                        mode != ExecutionMode.VIRTUAL
+                                                                || Runtime.version().feature()
+                                                                        >= 21)
+                                        .flatMap(
+                                                mode ->
+                                                        Stream.of(
+                                                                        "spring",
+                                                                        "langchain",
+                                                                        "agentscope")
+                                                                .map(
+                                                                        framework ->
+                                                                                Arguments.of(
+                                                                                        framework,
+                                                                                        new RuntimeSelection(
+                                                                                                backend,
+                                                                                                mode)))));
+    }
+
+    static Stream<Arguments> graphRuntimes() {
+        return frameworkRuntimes()
+                .flatMap(
+                        arguments ->
+                                Arrays.stream(GraphEvolutionMode.values())
+                                        .map(
+                                                mode ->
+                                                        Arguments.of(
+                                                                arguments.get()[0],
+                                                                mode.name(),
+                                                                arguments.get()[1])));
+    }
 
     static ModelGateway gateway(
             String framework, BlockingDispatcher dispatcher, Function<String, String> invoke) {
@@ -148,7 +207,9 @@ class AdapterConsumerTest {
                 allowed,
                 permissions,
                 ConfigurationSchema.anyObject(),
-                limits);
+                limits,
+                merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                java.util.Optional.empty());
     }
 
     static String json(AgentAction action) {
@@ -196,15 +257,15 @@ class AdapterConsumerTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"spring", "langchain", "agentscope"})
-    void exactToolArgumentsRequireHostApprovalAndOriginalLoopResumes(String framework)
-            throws Exception {
+    @MethodSource("frameworkRuntimes")
+    void exactToolArgumentsRequireHostApprovalAndOriginalLoopResumes(
+            String framework, RuntimeSelection selection) throws Exception {
         var turns = new AtomicInteger();
         var toolsCalled = new AtomicInteger();
         try (var dispatcher = BoundedBlockingDispatcher.platform(2, 8);
                 var engine =
                         MerakEngine.createAndStart(
-                                MerakConfigurator.builder().workerThreads(1).build())) {
+                                selection.configuration().workerThreads(1).build())) {
             var gateway =
                     gateway(
                             framework,
@@ -279,11 +340,12 @@ class AdapterConsumerTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"spring", "langchain", "agentscope"})
-    void permissionDenialNeverInvokesTool(String framework) throws Exception {
+    @MethodSource("frameworkRuntimes")
+    void permissionDenialNeverInvokesTool(String framework, RuntimeSelection selection)
+            throws Exception {
         var toolsCalled = new AtomicInteger();
         try (var dispatcher = BoundedBlockingDispatcher.platform(1, 2);
-                var engine = MerakEngine.createAndStart()) {
+                var engine = MerakEngine.createAndStart(selection.configuration().build())) {
             var gateway =
                     gateway(
                             framework,
@@ -322,22 +384,9 @@ class AdapterConsumerTest {
     }
 
     @ParameterizedTest
-    @CsvSource({
-        "spring,EXECUTE_SUBGRAPH",
-        "langchain,EXECUTE_SUBGRAPH",
-        "agentscope,EXECUTE_SUBGRAPH",
-        "spring,CONTINUE_WITH_GRAPH",
-        "langchain,CONTINUE_WITH_GRAPH",
-        "agentscope,CONTINUE_WITH_GRAPH",
-        "spring,REWRITE_SELF",
-        "langchain,REWRITE_SELF",
-        "agentscope,REWRITE_SELF",
-        "spring,PATCH_SCOPE",
-        "langchain,PATCH_SCOPE",
-        "agentscope,PATCH_SCOPE"
-    })
-    void frameworkGeneratedGraphExecutesAndReturnsFeedback(String framework, String modeName)
-            throws Exception {
+    @MethodSource("graphRuntimes")
+    void frameworkGeneratedGraphExecutesAndReturnsFeedback(
+            String framework, String modeName, RuntimeSelection selection) throws Exception {
         var mode = GraphEvolutionMode.valueOf(modeName);
         var ref = new TaskReference("calculate", "1");
         var turns = new AtomicInteger();
@@ -349,7 +398,8 @@ class AdapterConsumerTest {
                                         ref,
                                         ConfigurationSchema.anyObject(),
                                         TaskDescriptor.Effect.PURE,
-                                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                                        merak.graph.TaskDescriptor.StopContract.NONE),
                                 config ->
                                         ctx -> {
                                             executed.incrementAndGet();
@@ -363,7 +413,8 @@ class AdapterConsumerTest {
         try (var dispatcher = BoundedBlockingDispatcher.platform(1, 2);
                 var engine =
                         MerakEngine.createAndStart(
-                                MerakConfigurator.builder()
+                                selection
+                                        .configuration()
                                         .workerThreads(1)
                                         .maxMaterializedNodes(1)
                                         .build())) {
@@ -407,7 +458,12 @@ class AdapterConsumerTest {
                                                                                     List.of(
                                                                                             node
                                                                                                     .asMap())))),
-                                                            Values.empty());
+                                                            Values.empty(),
+                                                            null,
+                                                            null,
+                                                            merak.api.GraphEvolutionRequest
+                                                                    .FailurePolicy.FAIL_NODE,
+                                                            null);
                                     return json(new AgentAction.EvolveGraph(plan));
                                 }
                                 assertTrue(prompt.contains("COMPLETED"));
@@ -432,13 +488,13 @@ class AdapterConsumerTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"spring", "langchain", "agentscope"})
-    void runtimeTimeoutPublishesTerminalButRetainsLateUsageAndQuota(String framework)
-            throws Exception {
+    @MethodSource("frameworkRuntimes")
+    void runtimeTimeoutPublishesTerminalButRetainsLateUsageAndQuota(
+            String framework, RuntimeSelection selection) throws Exception {
         var entered = new CountDownLatch(1);
         var release = new CountDownLatch(1);
         try (var dispatcher = BoundedBlockingDispatcher.platform(1, 0);
-                var engine = MerakEngine.createAndStart()) {
+                var engine = MerakEngine.createAndStart(selection.configuration().build())) {
             var gateway =
                     gateway(
                             framework,
@@ -542,7 +598,21 @@ class AdapterConsumerTest {
                             List.of(),
                             List.of(),
                             100,
-                            100);
+                            100,
+                            merak.graph.ConfigurationSchema.anyObject(),
+                            new merak.agent.AgentUsage(
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    java.math.BigInteger.ZERO,
+                                    false),
+                            0,
+                            0,
+                            merak.api.Values.empty());
             assertThrows(
                     ExecutionException.class,
                     () ->

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "Agent动作及动态图回执唯一正式格式3",
+  "validations": [
+    {
+      "batch": "canonical-action-result-v2-17",
+      "success": true,
+      "tests": {
+        "tests": 642,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "6c83e872fb9fe8b11941ea989bac746fb294d5c7854e2ac74ce693070c2bbcac",
+      "source_inputs_sha256": "50c30154b2d7dab52941c6e1b0845ecf3b25032be7958e9cdeb4820735b334bf",
+      "log_sha256": "1abc5b032765a23599487ec1d0d99843461cba8d4381988e46a20aab2d29d4a3",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "3a7b435fe15bfd52a86896d849b2ff56396f28d15e1e7532f7a3f2d1afeb2cd7",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "4513986d1aeb6110d383180d40e3d84e553727bfb045e42d327ee657e1259906",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "ae04c4abc5d24af0ea2004cdf1213cdf0b4bed1eccfa397b33cc902d59faae61",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "986948be10914352216ddf1140943eedbff9235a506bc58a03bfd34d939bf983",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "9670c42d9892887add2984b090849d4af33a6408a6bf39933fa59cb1b5d5de74",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "b5aa6dc6e2d37c8e03af9e975acdb2ef281e84789b9f1b06e250bf66131e4185",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "8c973e41a6a5dd77eadf6e090467d9a211253bceb6487ce179c0e1a7665de0a5"
+      }
+    },
+    {
+      "batch": "canonical-action-result-v2-21",
+      "success": true,
+      "tests": {
+        "tests": 642,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "2e0881c4cd2ae90a70e79458187e05b87dea3b06ec439d39b83a42b8ced5e4c1",
+      "source_inputs_sha256": "50c30154b2d7dab52941c6e1b0845ecf3b25032be7958e9cdeb4820735b334bf",
+      "log_sha256": "6266977a3cd4b2ec0a7feeda9ec0d8459a741d34af9d171e39cd2c90f1267b4e",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "b98d933a414b4bf4da3285b80873189b6a08013825963d8845552cf29aacd274",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "4560e0c3d4cb1168d172eeb7b49d31364c236de929983b0bd254d28cd2d21e2d",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "71cc138a48909eb627c4a9cca7b2805a91a4180310d143038f01d1bd69046ec8",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "79b2bd7b5c26ea1fff0fe541d14e541259e6da842af1b3f1a20d360f7ef2a8f5",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "bdd15fd6a4b8c0fd68119f7dda01b87a47c54d485d23590dfa0c94edc1165a4e",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "9e406ca90a8d21421c722fe1b6db6198c8fd0af9da0761d87f233e9d4e9ae043",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "cbaa18e4cf679f45e1770345dafc9d658649e685d513eb2b5400948be2cfb849"
+      }
+    }
+  ],
+  "findings": [
+    "全部AgentAction只接受3，type选择动作；默认与动态图能力schema均使用版本3，宿主仍限制可用能力。",
+    "GraphEvolutionResult成功/拒绝/执行失败均固定版本3和同一必填字段集；status显式，failureReason为0/1元素列表，旧1/2直接拒绝。",
+    "模型协议自动携带正式schema，小说固定系统提示改为动作3；测试没有调用付费模型。",
+    "六个已删除的策略/上下文/检测器类型映射到正式源实现和行为case，原122条目与originalSha256不变，旧交付类必须不存在。"
+  ],
+  "limits": [
+    "后续正式图JSON的schemaVersion统一另批，不据此关闭C07/G1。",
+    "历史格式、来源SHA和原始失败保留，不继续提供历史版本reader或身份兼容。"
+  ]
+}

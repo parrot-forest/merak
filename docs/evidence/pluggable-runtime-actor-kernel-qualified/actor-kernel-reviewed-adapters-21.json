@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "full-adapters",
+  "requested_tests": [
+    "*"
+  ],
+  "missing_tests": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "tests": {
+    "tests": 36,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "module_tests": {
+    "adapters/agentscope": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "adapters/external-api": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "adapters/external-executor": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "adapters/external-virtual": {
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "adapters/langchain4j": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "adapters/model-api": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "adapters/spring-ai": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "reports": [
+    {
+      "path": "reports/adapters/agentscope/target-verification-b252b7b36dd74345/surefire-reports/TEST-merak.adapter.agentscope.AgentScopeGatewayTest.xml",
+      "sha256": "c10a350a92141c92304bad613a0e9f8eb90ea49c31911eec106912f2ec1b4a1e",
+      "module": "adapters/agentscope",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/adapters/external-api/target-verification-b252b7b36dd74345/surefire-reports/TEST-merak.external.CallOptionsTest.xml",
+      "sha256": "7069b2c6ffe4e6d735ef4616d1b400557a4b9c2a28d603451c4d8e9aca9ebc38",
+      "module": "adapters/external-api",
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/adapters/external-executor/target-verification-b252b7b36dd74345/surefire-reports/TEST-merak.external.executor.DispatcherTest.xml",
+      "sha256": "723d16962954e4ec63c543a6bd9eae0d9edeb395f5f8f046146174c8e817ec94",
+      "module": "adapters/external-executor",
+      "tests": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/adapters/external-virtual/target-verification-b252b7b36dd74345/surefire-reports/TEST-merak.external.virtual.VirtualDispatcherTest.xml",
+      "sha256": "c1d8d47b78420f59faf7775ed34314503c40121c2812e8558448dc5094f95215",
+      "module": "adapters/external-virtual",
+      "tests": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/adapters/langchain4j/target-verification-b252b7b36dd74345/surefire-reports/TEST-merak.adapter.langchain.LangChainGatewayTest.xml",
+      "sha256": "baf8abbcbd9545cbe3cb754fc70a717a56fbd399677bda96b06ac4fd536a6a07",
+      "module": "adapters/langchain4j",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/adapters/model-api/target-verification-b252b7b36dd74345/surefire-reports/TEST-merak.model.GatewayBridgeTest.xml",
+      "sha256": "248ebaee4022bf85d4b026cd1232ab3a56dd3d833f3a9055b5c264f573c0d5b8",
+      "module": "adapters/model-api",
+      "tests": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/adapters/model-api/target-verification-b252b7b36dd74345/surefire-reports/TEST-merak.model.ProtocolTest.xml",
+      "sha256": "24c5dd82f8fcb62852cecefcac0fe4bee41a9a660dedc0d7358a8d767fd795f4",
+      "module": "adapters/model-api",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    },
+    {
+      "path": "reports/adapters/spring-ai/target-verification-b252b7b36dd74345/surefire-reports/TEST-merak.adapter.spring.SpringGatewayTest.xml",
+      "sha256": "0f01dcb53f16e3856b9120546af4fdd9cdd5a4882bbe824f7e9143471aed06c3",
+      "module": "adapters/spring-ai",
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "unexpected_suite": false
+    }
+  ],
+  "report_integrity_problems": [],
+  "temporary_directory": "<local-workspace>/merak-archives/control-mailbox-20261208/actor-kernel-reviewed-adapters-21/temporary",
+  "coverage": {},
+  "missing_coverage": [],
+  "source_changed": false,
+  "actual_consumer_jar": null,
+  "artifacts": {
+    "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "d3a2b66791458cd9196cbf1009916b85f82e38cfaa89ae6147e291d28e595844",
+    "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "ced52dc55b3ac723cf3abbe2c0b48c6c6dbb859f05059fb1a2d2f6b3a446539f",
+    "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "39f39bab520dc41a2bff0651335e0fd459243c1d0c041a9811ec744c2beb2d15",
+    "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "e483d3dca7c65235eed114aa0a04d5031ae9a6ba36894b0688b61151b715d4d2",
+    "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "f944b6afcc6fc43dcdea5a6739c59740ab7463f75ab82e84260d9dfde4bf05f0",
+    "merak-runtime-core-2.0.0-SNAPSHOT.jar": "38715cf0de63408785455aae2d03fff46ae73de977323f73b177d963d6009a3d",
+    "merak-agentscope-2.0.0-SNAPSHOT-javadoc.jar": "13aa823369bf374423cb077bad922b3db6582e304b371036c26118f7cac5cf51",
+    "merak-agentscope-2.0.0-SNAPSHOT-sources.jar": "bf78805fde2b9d9cc2c8c4225759cfc6b1462d16cd128a3bf7d56bebda8051a5",
+    "merak-agentscope-2.0.0-SNAPSHOT.jar": "14619445bd52b7f057dd595b368dfdc65a748dea5f765e70c5ffa15970af262a",
+    "merak-external-api-2.0.0-SNAPSHOT-javadoc.jar": "de818435abb3d8799b7dd904c386fe5e66e19d790162c8b08e255a41ad0bbbcc",
+    "merak-external-api-2.0.0-SNAPSHOT-sources.jar": "e0a79468c592c2e33c1bd90fc1f8fd57d9bd438c6798fb4e17b5f2a69b37d2ae",
+    "merak-external-api-2.0.0-SNAPSHOT.jar": "5130c0aaab0ae1fa253d0e61dc645646fde6e9e4dbf7ab2826c43fc1527adddf",
+    "merak-external-executor-2.0.0-SNAPSHOT-javadoc.jar": "302c4bf6aab964321257bf152fd34f5d11f11ce408f7a026f734eb185db42c40",
+    "merak-external-executor-2.0.0-SNAPSHOT-sources.jar": "0ece16ecb0f9571ff720e03c7a63cafee855e26219e8cdf2a794debac906a703",
+    "merak-external-executor-2.0.0-SNAPSHOT-tests.jar": "c2c3ac3b90970ae8a46a4f3833184d326827b4f25e2845b36984bfd51844fd98",
+    "merak-external-executor-2.0.0-SNAPSHOT.jar": "7ac3bfeb76cdcff65b5f2f4c937c3c3e79b1faa4404cea86eab153eba5c40c55",
+    "merak-external-virtual-2.0.0-SNAPSHOT-javadoc.jar": "2e7fb9141644c8db0ba0fede98214aada577bbc944337605b1f5c4c18a0615c2",
+    "merak-external-virtual-2.0.0-SNAPSHOT-sources.jar": "b6d32b94d7ac568cb208d05a2907ffb11d5e404d8b28f2b2573b6db5b8e064e3",
+    "merak-external-virtual-2.0.0-SNAPSHOT.jar": "a9f0ffc318118e766c5e524cfe90f14c8ed7f9151c954d485e206b749d33d8d3",
+    "merak-langchain4j-2.0.0-SNAPSHOT-javadoc.jar": "4da7adc82f222f2e8a914f322e53a62297aceaa9c182adadc5c289b1b5e6f786",
+    "merak-langchain4j-2.0.0-SNAPSHOT-sources.jar": "99ac33cc555bac42c099e490892cdc027bd6c7577d0c44545c840cc33f7d09cf",
+    "merak-langchain4j-2.0.0-SNAPSHOT.jar": "a450274a192e45063cf0c63c82df461ea3a0fb4634584476000859b2629e88fc",
+    "merak-model-api-2.0.0-SNAPSHOT-javadoc.jar": "af544583be6c41f5e109fe2da82996504f2be678fce2c70fabc5c6218d21e117",
+    "merak-model-api-2.0.0-SNAPSHOT-sources.jar": "3ed5d305fe48c32bde70089713734ac7adef7cd25bd5ddb121fcf9bfaf39c57b",
+    "merak-model-api-2.0.0-SNAPSHOT.jar": "029b3166e7274317d6931dc685ba02a15d641640b83822e2a35a7e2231001e25",
+    "merak-spring-ai-2.0.0-SNAPSHOT-javadoc.jar": "43109b7f76960753fc805c49b042bbf05a90168db116b96893551b4e181e4754",
+    "merak-spring-ai-2.0.0-SNAPSHOT-sources.jar": "7d982dadb9291378b718967ca15399c0b6cb3c25fb488e2fee8e4ff7a86a5ed0",
+    "merak-spring-ai-2.0.0-SNAPSHOT.jar": "e777a605a2acc64e7621984831e3e6627766ea1bc21801aae6659dd3df83f76c"
+  },
+  "build_output": "target-verification-b252b7b36dd74345",
+  "source_inputs_sha256": "e0a8f5a6ee683df5f472db2a2d00e6362ab3ae5b404ffe05b3c22d0c678582b6",
+  "log_sha256": "c940413f97281c88fa5b402b3fb99a8000f44a99a71ecb6a41983d83d53422f2",
+  "limitations": [
+    "A single module/JDK run does not qualify all runtime combinations.",
+    "Dependencies and sources must be bound again for final delivery."
+  ]
+}

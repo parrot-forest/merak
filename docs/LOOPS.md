@@ -1,14 +1,14 @@
 # 显式有界循环
 
-循环通过同一MerakJob、JobActor、WorkScope及资源账本执行。它为每轮创建有限子图，
-不向静态DAG添加回边，不创建第二个引擎或线程池。当前提供内存循环；Agent、外部
-事件等待及跨进程恢复仍是后续必需工作。
+循环通过同一MerakJob、共享RunController、WorkScope及资源账本执行。每轮创建有限子图，
+不向静态DAG添加回边，不创建第二个引擎或线程池。循环可组合Agent、事件等待和持久恢复；
+实际验收范围与跨后端组合状态以总执行计划及原始报告为准。
 
 ## 定义、请求与轮次
 
 宿主使用LoopDefinition(name, graph, limits)固定轮次模板，节点通过loopNode或
 dynamicNode登记白名单。同步任务调用context.requestLoop(new LoopRequest(name,
-initialState))；异步任务返回TaskOutcome.looping(output, result, request)。请求只含
+initialState, Optional.empty()))；异步任务返回TaskOutcome.looping(output, result, request)。请求只含
 声明名称和初态，不含工厂、执行器、任意类名或用户终止谓词。
 
 初始终止条件已满足时，使用LoopRequest.finished(name, state, output)明确零轮完成。
@@ -16,7 +16,7 @@ initialState))；异步任务返回TaskOutcome.looping(output, result, request)�
 scope、节点或Task工厂，也不花费轮数。已有累计消耗仍保留，不因零轮结束而重置。
 
 每次节点尝试只允许一个动态控制动作，fan-out和loop互斥。请求必须是节点流水线
-的最后一个执行任务产生的控制动作；随后仍完成该任务及兼容序列的post钩子。
+的最后一个执行任务产生的控制动作；随后仍完成该任务及策略流水线的post钩子。
 如果后面还有任务、声明不存在、再次请求或post失败，不启动任何轮次。父output
 的loop键保留给最终聚合，提前写入此键会被拒绝。
 
@@ -48,7 +48,7 @@ var body = ActorAgentGraph.builder()
 var limits = new LoopLimits(9, 100, 4, 1_048_576, 2, 1_048_576, 1_048_576);
 var graph = ActorAgentGraph.builder()
     .loopNode("loop", List.of(), new LoopDefinition("rounds", body, limits),
-        () -> context -> context.requestLoop(new LoopRequest("rounds", Values.of("n", 0))))
+        () -> context -> context.requestLoop(new LoopRequest("rounds", Values.of("n", 0), Optional.empty())))
     .node("answer", List.of("loop"), () -> context -> {
         var result = LoopResult.from(context.input("loop"));
         context.setResult("answer", result.output().require("answer", Integer.class));
@@ -92,7 +92,7 @@ consumedIterations/admittedNodes显示同一节点实例跨重试的累计消耗
 
 ## 调度、失败与快照
 
-父节点进入CHILD_WAIT，停止父NodeActor并等待PostStop归还许可。各轮子图通过原
+父节点进入CHILD_WAIT，停止父节点控制单元并等待真实停止/清理回执归还许可。各轮子图通过原
 有界worker窗口及全局Actor许可执行；单worker、maxMaterializedNodes=1也可完成
 循环、循环内扇出和扇出内循环。轮次之间不阻塞线程等待子Job，也不重置主运行
 deadline、父attempt预算或重试总预算。

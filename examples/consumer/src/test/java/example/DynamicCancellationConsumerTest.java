@@ -60,7 +60,8 @@ class DynamicCancellationConsumerTest {
                                         "items",
                                         leaf,
                                         FanOutLimits.defaults(),
-                                        FanOutDefinition.FailurePolicy.FAIL_FAST),
+                                        FanOutDefinition.FailurePolicy.FAIL_FAST,
+                                        merak.graph.FanOutDefinition.ResultMode.AGGREGATE),
                                 () ->
                                         context ->
                                                 context.requestFanOut(
@@ -91,7 +92,10 @@ class DynamicCancellationConsumerTest {
                                 () ->
                                         context ->
                                                 context.requestLoop(
-                                                        new LoopRequest("rounds", Values.empty())))
+                                                        new LoopRequest(
+                                                                "rounds",
+                                                                Values.empty(),
+                                                                java.util.Optional.empty())))
                         .build();
         try (var engine =
                 MerakEngine.createAndStart(
@@ -121,8 +125,8 @@ class DynamicCancellationConsumerTest {
             var resources = engine.resourceStatistics();
             assertEquals(0, resources.admittedNodes());
             assertEquals(0, resources.retainedAttemptRecords());
-            assertEquals(0, resources.reservedNodeActors());
-            assertEquals(0, resources.materializedNodeActors());
+            assertEquals(0, resources.reservedNodeCells());
+            assertEquals(0, resources.materializedNodeCells());
             assertEquals(0, resources.waitingRuns());
             assertEquals(resources.materializationGrants(), resources.materializationReleases());
             assertEquals(0, tails.get());
@@ -144,7 +148,7 @@ class DynamicCancellationConsumerTest {
             assertEquals(loops, handle.loopSnapshots());
             assertEquals(batches, handle.fanOutSnapshots());
             assertEquals(events, handle.events());
-            assertTrue(result.getObject("late").isEmpty());
+            assertTrue(result.result().get("late").isEmpty());
             assertFalse(handle.cancel());
             assertEquals(1, posts.get());
             engine.close();

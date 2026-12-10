@@ -1,0 +1,47 @@
+{
+  "success": true,
+  "scope": "逐项验收正式模块/消费者初验和统一SPI装配入口，不授予其它任务或最终交付完成。",
+  "verified_task_ids": [
+    "T18-04",
+    "T18-05"
+  ],
+  "full_objective_complete": false,
+  "requirements": {
+    "T18-04": {
+      "实现": "建立统一父构建/BOM、runtime-core和后端模块；按职责重组必要公共类型及包，删除历史桥接、兼容聚合模块、重复类和仅服务旧接口的实现。",
+      "验证": "干净构建、依赖无环、无split package/重复类/内部类型泄漏；全部适配器依赖新核心，最小EXECUTOR依赖树无Akka/Scala。",
+      "退出": "只有正式模块和一份公共类型实现；全部POM/脚本按新布局更新，不保留旧坐标壳或旧命令兼容路径。",
+      "交付物": "正式模块/POM/BOM、依赖图和新API消费者初验。"
+    },
+    "T18-05": {
+      "实现": "实现RuntimeManager及Provider/cell/定时/能力SPI，统一不可变引擎配置、提交RunOptions和ExecutionProfile；直接替换原配置及构造入口。",
+      "验证": "新配置冻结、重复Provider、未知ID/版本/JDK/旧字段、缺依赖和部分启动失败均有确定行为；全部调用方改用正式入口。",
+      "退出": "公开API不暴露Actor/Future实现类型；删除executorType、旧构造器转发、配置映射和兼容旁路，无关Provider不影响正常启动。",
+      "交付物": "唯一SPI与配置入口、装配生命周期和错误合同。"
+    }
+  },
+  "findings": {
+    "T18-04": {
+      "实现": "正式父构建/BOM、共享核心、两承载及可选虚拟/适配模块均为正式坐标，无旧单JAR壳。430生产类型架构通过，C08/C27职责已绑定完整功能。",
+      "验证": "完整19阶段干净输出构建及双JDK实际JAR消费者通过；11库class及package无重复或split，核心无后端依赖。JDK21精确当前JAR模块路径消费者三域实际成功且无Akka/Scala；97现行工具与56归档来源分类通过。",
+      "退出": "一份公共类型与共享内核，全部POM/脚本按正式布局，调用方全部迁移，无旧坐标壳、上下文/生命周期桥接和构造转发。C10模块结构初验满足，空缓存完整重建职责仍由T18-23承担，C10整体未关闭。",
+      "交付物": "正式父POM/BOM/各模块、源码依赖图与架构原件、双JDK正式消费者初验及实际库API。"
+    },
+    "T18-05": {
+      "实现": "统一引擎创建入口、不可变配置/RunOptions/ExecutionProfile，RuntimeManager通过中立Provider/cell/定时/能力SPI装配。RuntimeBackends在共享服务或Store初始化前检查允许Provider及能力。",
+      "验证": "RuntimeAssemblyTest强制重复Provider、版本/JDK/能力缺失、null描述及缺失实现，在后端启动和Store副作用前拒绝；无关未允许Provider不改变正常装配。配置冻结、未知ID/旧字段和部分启动回滚在十完整组合及调用方通过。公开引擎/句柄无Actor实现类型，完成入口使用CompletionStage。",
+      "退出": "删除executorType、历史setter/构造转发/别名映射及兼容旁路。JobHandle是接口，C28唯一final八字段终态、全部调用方和双JDK实际API一致，无关Provider不影响合法启动。",
+      "交付物": "唯一中立SPI与配置入口，装配生命周期及确定错误/回滚合同，完整XML与实际JAR消费者。"
+    }
+  },
+  "raw_report_sha256": "87008110f38cc60f535820f1e2811e4a7941290f8d8e091daa71a295db441e7c",
+  "matrix_report_sha256": "01da5f57690f19fdc586db54cf568b5a3fdb747dda233fa73a094e5e9ae8d8d0",
+  "source_zip_sha256": "6e540509a975111ac59b6cfdc98bce2b7651003fa260990b6414d29d593ae7f5",
+  "source_review_report_sha256": "dafc68a817fb06253ba137346c1ff97800ee293b0f92ecdb9dcc3df1fbf33418",
+  "library_classes": 785,
+  "library_packages": 33,
+  "limits": [
+    "最终公共闭包/许可、双JDK空缓存重建和C10整体留在T18-23；限定模块路径不能代替最终交付。",
+    "代表套件是职责索引，完整19阶段、全方法、覆盖率与全部制品单独完整绑定，不缩小测试范围。"
+  ]
+}

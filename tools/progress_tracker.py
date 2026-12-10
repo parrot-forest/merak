@@ -143,6 +143,39 @@ def task_ids(value, available, label):
     return value
 
 
+def plan_sources(root, available, config, documents):
+    """只同步明确登记的现行计划；专项计划必须声明完整的任务子集。"""
+    primary = within(root, "docs/EXECUTION-PLAN.md")
+    result = [(primary, set(available))]
+    mirrors = config.get("plan_status_mirrors", [])
+    if not isinstance(mirrors, list):
+        raise ValueError("计划状态镜像必须为数组")
+    paths = {primary}
+    for mirror in mirrors:
+        if not isinstance(mirror, dict) or set(mirror) != {"document", "task_ids"}:
+            raise ValueError("计划状态镜像须明确文档入口和任务范围")
+        document = mirror["document"]
+        if not isinstance(document, str) or document not in documents:
+            raise ValueError("计划状态镜像文档未登记")
+        path = documents[document]
+        if not path.is_relative_to(root) or path in paths:
+            raise ValueError("计划状态镜像必须位于当前仓库且不能重复")
+        expected = task_ids(mirror["task_ids"], set(available), "计划状态镜像")
+        if not expected:
+            raise ValueError("计划状态镜像任务不能为空")
+        paths.add(path)
+        result.append((path, set(expected)))
+    return result
+
+
+def plan_sections(path, expected):
+    text = read_text(path)
+    parts = sections(text)
+    if len(parts) != len(expected) or {part[0] for part in parts} != expected:
+        raise ValueError("先按真实范围补齐计划章节；同步不会删除或创造计划：" + path.name)
+    return text, parts
+
+
 def load_state(root):
     root = Path(root).resolve()
     config, repositories, documents = settings(root)
@@ -163,13 +196,12 @@ def load_state(root):
     removed_ids = [t["id"] for t in removed]
     if len(set(removed_ids)) != len(removed_ids) or set(active).intersection(removed_ids):
         raise ValueError("已移除任务重复或仍在执行范围")
-    plan = sections(read_text(within(root, "docs/EXECUTION-PLAN.md")))
-    if len(plan) != len(tasks) or {part[0] for part in plan} != set(by_id):
-        raise ValueError("执行计划与总任务范围不一致")
-    for identity, title, body in plan:
-        mirrors = re.findall(r"^状态：([^\n]+)$", body, re.M)
-        if mirrors != [by_id[identity]["status"]] or title != by_id[identity]["title"]:
-            raise ValueError(identity + " 计划状态或标题不同，请执行 sync-plan")
+    for path, expected in plan_sources(root, by_id, config, documents):
+        _, plan = plan_sections(path, expected)
+        for identity, title, body in plan:
+            mirrors = re.findall(r"^状态：([^\n]+)$", body, re.M)
+            if mirrors != [by_id[identity]["status"]] or title != by_id[identity]["title"]:
+                raise ValueError(identity + " 计划状态或标题不同，请执行 sync-plan：" + path.name)
     if any(task["id"][:3] not in config["phases"] for task in tasks):
         raise ValueError("任务阶段未配置")
     for _, target in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", text):
@@ -261,11 +293,7 @@ def load_state(root):
 def sync_plan(root):
     root = Path(root).resolve()
     tasks = {t["id"]: t for t in parse_tasks(read_text(within(root, "docs/TASKS.md")))}
-    path = within(root, "docs/EXECUTION-PLAN.md")
-    text = read_text(path)
-    parts = sections(text)
-    if len(parts) != len(tasks) or {p[0] for p in parts} != set(tasks):
-        raise ValueError("先按真实范围补齐计划章节；同步不会删除或创造计划")
+    config, _, documents = settings(root)
     def replace(match):
         identity = match[1]
         body = match[3]
@@ -273,8 +301,14 @@ def sync_plan(root):
             raise ValueError(identity + " 计划须有唯一状态镜像")
         body = re.sub(r"^状态：[^\n]+$", "状态：" + tasks[identity]["status"], body, flags=re.M)
         return "### " + identity + " " + tasks[identity]["title"] + body
-    updated = re.sub(r"^### (T\d{2}-\d{2}) ([^\n]+)(.*?)(?=^### T\d{2}-\d{2} |\Z)", replace, text, flags=re.M | re.S)
-    if updated != text:
+    updates = []
+    for path, expected in plan_sources(root, tasks, config, documents):
+        text, _ = plan_sections(path, expected)
+        updated = re.sub(r"^### (T\d{2}-\d{2}) ([^\n]+)(.*?)(?=^### T\d{2}-\d{2} |\Z)", replace, text, flags=re.M | re.S)
+        if updated != text:
+            updates.append((path, updated))
+    # 全部计划先验证再写入；后面的专项范围错误不能造成前面计划部分更新。
+    for path, updated in updates:
         temporary = path.with_name(path.name + "." + uuid.uuid4().hex + ".tmp")
         try:
             temporary.write_text(updated, encoding="utf-8")
@@ -293,7 +327,10 @@ def checkpoint(root, note):
     destination.mkdir(parents=True, exist_ok=False)
     manifest = dict(schema_version=1, created_at=state["generated_at"], note=note, source_backup=False,
                     files={}, evidence=[])
-    for name in TRACKING_FILES:
+    config, _, documents = settings(root)
+    mirrors = plan_sources(root, {task["id"] for task in state["tasks"]}, config, documents)
+    names = list(dict.fromkeys((*TRACKING_FILES, *(str(path.relative_to(root)) for path, _ in mirrors))))
+    for name in names:
         original = within(root, name)
         target = destination / name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -327,7 +364,7 @@ def export(root, output):
 
 def make_server(root, port=None, strict_port=False, host=None):
     root = Path(root).resolve()
-    config, _, documents = settings(root)
+    config, _, _ = settings(root)
     host = config.get("host", "127.0.0.1") if host is None else host
     address = ipaddress.ip_address(host)
     networks = ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8")
@@ -351,9 +388,13 @@ def make_server(root, port=None, strict_port=False, host=None):
                 elif route == "/api/status":
                     body = json.dumps(load_state(root), ensure_ascii=False).encode("utf-8")
                     kind = "application/json; charset=utf-8"
-                elif route.startswith("/documents/") and route[11:] in documents:
+                elif route.startswith("/documents/"):
                     _, _, live_documents = settings(root)
-                    body = read_text(live_documents[route[11:]]).encode("utf-8")
+                    document_id = route[11:]
+                    if document_id not in live_documents:
+                        self.send_error(404)
+                        return
+                    body = read_text(live_documents[document_id]).encode("utf-8")
                     kind = "text/plain; charset=utf-8"
                 else:
                     self.send_error(404)

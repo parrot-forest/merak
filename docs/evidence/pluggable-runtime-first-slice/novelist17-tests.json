@@ -1,0 +1,35 @@
+{
+  "success": true,
+  "counts": {
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reports": [
+    {
+      "name": "merak.examples.novelist.ReferenceToolTest",
+      "sha256": "47d4cd52e1630f8317bbdee0106f19691db26c7c782ed78da3f6a0f35e9228e5"
+    },
+    {
+      "name": "merak.examples.novelist.ServiceContractTest",
+      "sha256": "38d79528f625add4184ec0eecf9317bbab98e592e7bc1779a75f48530f5c73c3"
+    },
+    {
+      "name": "merak.examples.novelist.ToolAndStoreTest",
+      "sha256": "b9bf8d2769b64982660f47eeadc893b34f1b3069ab3bb5bf6acd89925c7246a3"
+    },
+    {
+      "name": "merak.examples.novelist.TransportTest",
+      "sha256": "9e8ab76e467ab7ba066c6853c26738a39219a22c415f00fea357eaf3ec4b4128"
+    },
+    {
+      "name": "merak.examples.novelist.WorkflowPerformanceTest",
+      "sha256": "8e11af8f7671494d45007d526bb1487e2e45d7d56a6cda4d6edc5c3981146996"
+    },
+    {
+      "name": "merak.examples.novelist.WorkflowTest",
+      "sha256": "51ff317db47beff96b1f860680bd7194b226210fc6f98294a764e0a67b63f155"
+    }
+  ]
+}

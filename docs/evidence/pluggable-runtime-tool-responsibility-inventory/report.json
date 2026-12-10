@@ -1,0 +1,38 @@
+{
+  "success": true,
+  "scope": "全部现行工具均有当前职责、任务归属及来源摘要；56个归档入口不存在且保留原SHA。新增拒绝未分类/摘要漂移/归档入口重现的门禁及5个反例，191项工具回归通过。仅为职责及来源对账，不替代工具正式场景、原归档字节或运行时总验收。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "tool-responsibility-review-v1/review-notes.json",
+      "sha256": "0389b3ecdd7c4a1563febdbb1e979e57c8746d9a8655b27a24bb626b40d6daa8",
+      "success": true
+    },
+    {
+      "batch": "tool-classification-v2.json",
+      "sha256": "f83555ddaf7bc9d926831fc9f1ad6e2362f1555fba2fca24feb9e83a77c0dd90",
+      "success": true
+    },
+    {
+      "batch": "current-tooling-jpms-v3/report.json",
+      "sha256": "26ca6a4f68730ced3378e53162f424e6be93774778042b62f6b18e4a322c288c",
+      "success": true,
+      "tests": {
+        "tests": 191,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "failed_attempts": [
+    {
+      "batch": "tool-classification-red-v1.json",
+      "sha256": "fc0bea738f0a8a46e4fb4d0261932e243b77b5681f474a9c883b9a248c281b52",
+      "success": false
+    }
+  ],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

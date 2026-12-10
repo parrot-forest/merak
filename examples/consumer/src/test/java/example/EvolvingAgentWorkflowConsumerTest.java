@@ -246,7 +246,8 @@ public class EvolvingAgentWorkflowConsumerTest {
                         STEP,
                         ConfigurationSchema.anyObject(),
                         TaskDescriptor.Effect.PURE,
-                        TaskDescriptor.Recovery.REPLAY_SAFE),
+                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                        merak.graph.TaskDescriptor.StopContract.NONE),
                 (ResumableTaskFactory)
                         config ->
                                 context -> {
@@ -346,7 +347,8 @@ public class EvolvingAgentWorkflowConsumerTest {
                                         1,
                                         3,
                                         Set.of("search"),
-                                        false),
+                                        false,
+                                        merak.agent.CancellationCapability.REQUEST_ONLY),
                                 (call, context) -> {
                                     int rank = call.arguments().require("rank", Integer.class);
                                     facts.add(
@@ -447,7 +449,9 @@ public class EvolvingAgentWorkflowConsumerTest {
                                 ConfigurationSchema.anyObject(),
                                 AgentLimits.defaults().toBuilder()
                                         .deadline(Duration.ofSeconds(120))
-                                        .build())
+                                        .build(),
+                                merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                                java.util.Optional.empty())
                         .withGraphPolicy(AgentGraphPolicy.of(policy, Map.of(EXPOSED, SEARCH)));
         var graphs = new GraphRegistry();
         var graph =
@@ -522,9 +526,10 @@ public class EvolvingAgentWorkflowConsumerTest {
         Owner(JdbcRunStore store, Fixture fixture, UUID id) throws Exception {
             engine =
                     MerakEngine.createAndStart(
-                            CONFIG,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, fixture.graphs()));
+                            CONFIG.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, fixture.graphs()))
+                                    .build());
             handle =
                     id == null
                             ? await(engine.submitDurable(fixture.job()))

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "verified_task_ids": [],
+  "scope": "Agent会话格式6首轮扩大回归",
+  "validations": [
+    {
+      "batch": "agent-format-17",
+      "tests": {
+        "tests": 1123,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "a49a3756c6db7f18cc38cd8d24cb766425986947c4461d32faf4ecb86cd56779",
+      "source_inputs_sha256": "c49f745f56b2592fe40d8eb4b086e232ef113d2e8845857b81e5ed4169c00a9b"
+    },
+    {
+      "batch": "agent-format-21",
+      "tests": {
+        "tests": 1123,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "389744337c4b852b2cee14504672bc738622c3c28e6e0d40600ed95edeee7dd7",
+      "source_inputs_sha256": "c49f745f56b2592fe40d8eb4b086e232ef113d2e8845857b81e5ed4169c00a9b"
+    }
+  ],
+  "diagnosis": "双JDK各1123项中1失败：允许空反馈列表的新格式无法区分未使用与反馈记录被清空。补充持久反馈数与修复次数核对，保留运行时单一记录来源；修正后另批复验。"
+}

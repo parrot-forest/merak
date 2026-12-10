@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "verified_task_ids": [],
+  "scope": "owner/hold/停止与效果记录单格式首轮限定回归",
+  "validations": [
+    {
+      "batch": "owner-hold-format-17",
+      "tests": {
+        "tests": 562,
+        "failures": 10,
+        "errors": 2,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "source_inputs_sha256": "200a7aad6c5262c20f2552d87a35b017cf7155ed0d49f994751096e3dbfae313",
+      "report_sha256": "9ed7a676b99984bd2fe866ae744670fe649679b27aebc33d3406a5edf00d58bf"
+    },
+    {
+      "batch": "owner-hold-format-21",
+      "tests": {
+        "tests": 562,
+        "failures": 10,
+        "errors": 2,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "source_inputs_sha256": "200a7aad6c5262c20f2552d87a35b017cf7155ed0d49f994751096e3dbfae313",
+      "report_sha256": "c3fa289d5154f0e037ca8e6de05fecd084a23c63d35a7b8db68ae06c21ebb000"
+    }
+  ],
+  "diagnosis": "各562项，10失败2错误：旧7/8 hold成功期待、旧owner2无效果历史成功期待及旧格式号断言；当前真实owner合同的其它流程通过。旧版本明确拒绝，当前格式恢复语义保留后复验。"
+}

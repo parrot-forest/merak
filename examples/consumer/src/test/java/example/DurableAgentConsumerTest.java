@@ -60,7 +60,9 @@ class DurableAgentConsumerTest {
                         Set.of(),
                         Set.of(),
                         ConfigurationSchema.anyObject(),
-                        AgentLimits.defaults());
+                        AgentLimits.defaults(),
+                        merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                        java.util.Optional.empty());
         var graphs = new GraphRegistry();
         var published =
                 graphs.publish("waiting", "1", "handlers.1", AgentJobs.graph(definition), null);
@@ -71,9 +73,10 @@ class DurableAgentConsumerTest {
         try (var store = new JdbcRunStore(data)) {
             try (var first =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle =
                         first.submitDurable(
                                         AgentJobs.job(
@@ -90,9 +93,10 @@ class DurableAgentConsumerTest {
             }
             try (var resumed =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle = resumed.resume(id).toCompletableFuture().get(7, TimeUnit.SECONDS);
                 assertTimeoutPreemptively(
                         Duration.ofSeconds(6),
@@ -200,7 +204,9 @@ class DurableAgentConsumerTest {
                         Set.of(),
                         Set.of(),
                         ConfigurationSchema.anyObject(),
-                        limits);
+                        limits,
+                        merak.agent.ToolAuthorizationPolicy.declaredScopes(),
+                        java.util.Optional.empty());
         var graphs = new GraphRegistry();
         var published =
                 graphs.publish("agent", "1", "handlers.1", AgentJobs.graph(definition), null);
@@ -216,9 +222,10 @@ class DurableAgentConsumerTest {
         try (var store = new JdbcRunStore(data)) {
             try (var first =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle =
                         first.submitDurable(
                                         AgentJobs.job(
@@ -231,9 +238,10 @@ class DurableAgentConsumerTest {
             }
             try (var resumed =
                     MerakEngine.createAndStart(
-                            config,
-                            new ExtensionRegistry(),
-                            DurabilityOptions.using(store, graphs))) {
+                            config.toBuilder()
+                                    .extensions(new ExtensionRegistry())
+                                    .durability(DurabilityOptions.using(store, graphs))
+                                    .build())) {
                 var handle = resumed.resume(id).toCompletableFuture().get(7, TimeUnit.SECONDS);
                 var result = handle.completion().toCompletableFuture().get(7, TimeUnit.SECONDS);
                 boolean unknown = status == AgentOperationResolution.Status.UNKNOWN;

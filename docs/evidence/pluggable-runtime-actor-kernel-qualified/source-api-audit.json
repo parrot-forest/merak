@@ -1,0 +1,37 @@
+{
+  "success": true,
+  "created_at": "2026-12-08T14:47:09.667049+00:00",
+  "checks": {
+    "current_source_paths_and_hashes": true,
+    "source_ast_paths_are_unique": true,
+    "migration_dispositions_are_explicit": true,
+    "migration_count_preserved": true,
+    "all_retained_targets_present": true,
+    "all_replaced_old_targets_absent": true,
+    "all_replacement_targets_present": true,
+    "capability_file_ids_unique": true,
+    "capability_method_ids_unique": true,
+    "capability_declaration_count_preserved": true,
+    "all_capability_methods_link_files": true,
+    "capability_method_targets_match_files": true,
+    "all_capability_targets_present": true,
+    "current_public_api_not_empty": true,
+    "public_api_types_are_unique": true
+  },
+  "source_files": 808,
+  "public_types": 390,
+  "public_method_entries": 6416,
+  "migration_retained": 58,
+  "migration_merged": 52,
+  "migration_removed": 12,
+  "capability_files": 134,
+  "capability_declarations": 851,
+  "scope": "Structural/current target reconciliation; full behavioral acceptance remains explicit in TASKS and phase audits",
+  "files": {
+    "<local-workspace>/merak-archives/control-mailbox-20261208/actor-kernel-reviewed-source-inventory/inventory.xml": "94fc095d6227cdd977f8cbcaa300ba41516f45b825eb53b111b961eb3e187fdb",
+    "<local-workspace>/merak-archives/control-mailbox-20261208/actor-kernel-reviewed-public-api/merak-runtime-core-2.0.0-SNAPSHOT.xml": "c1d9094e35fe07295f4a61475298e24425d059d52faf7e80ab6b3092601f6bd4",
+    "<local-workspace>/merak-archives/control-mailbox-20261208/actor-kernel-reviewed-public-api/merak-runtime-akka-2.0.0-SNAPSHOT.xml": "6d1351ad1bdaf053842b8da5c4919c15b5bca2df72b50f50b8fd81b40a9a8b3b",
+    "<local-workspace>/merak-archives/control-mailbox-20261208/actor-kernel-reviewed-frozen-source/migration-inventory.json": "f229e268b40f5a0d387fab35ccf60d8bad2c0b86f620711fe10dfbd1930439e1",
+    "<local-workspace>/work/merak/capability-inventory.json": "2d25d3a5a952cd6299d07dcaade4ffaf69bb6c443fe9702c6fb747b8ce5ce1b7"
+  }
+}

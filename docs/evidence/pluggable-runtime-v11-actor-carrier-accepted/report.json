@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "scope": "逐项验收T18-11正式Actor承载与共享内核组合；Actor压力/容量复查、虚拟pinning、性能/长稳/独立交付仍分别验收。",
+  "verified_task_ids": [
+    "T18-11"
+  ],
+  "full_objective_complete": false,
+  "requirements": {
+    "T18-11": {
+      "实现": "将ActorRuntime/ExecutionActors收敛为Provider及cell/节点Actor/定时/watch适配，共享业务内核；节点Actor经统一派发服务组合平台/异步/虚拟执行。",
+      "验证": "ActorSystem终止、节点停止、监督与恢复区分、借用池关闭及全部作业/取消/派发功能迁入新API；检查被替代控制实现已删除。",
+      "退出": "保留Actor承载机制和完整功能，删除旧接口/重复状态机；不因选择Actor而进入旧API或旧格式执行分支。",
+      "交付物": "正式Akka模块、节点控制与执行资源组合验证。"
+    }
+  },
+  "findings": {
+    "T18-11": {
+      "实现": "AkkaBackend是正式独立Provider，以真实Actor承载每个控制单元；初始化信号、有限时间片、scheduler定时和PostStop/watch生命周期适配共享ControlCells/Run/Attempt/Guardian。节点控制仍是Actor，节点业务通过共同TaskDispatcher选择平台、原生异步或受限虚拟执行，不维护第二份业务消息队列。",
+      "验证": "最终Java17两种、Java21三种执行域的五个Actor完整核心组合全部成功，并通过双JDK正式消费者和三SDK。CellBackendContractTest强制单owner、消息次序、父通知晚于子清理，ControlRetirement/ControlTimers验证停止、满邮箱与迟到信号；RuntimeStatistics直接断言逻辑节点与真实Actor/线程计数分离，关闭后Actor归零。借用执行器所有权、关闭排空及真实强杀恢复均在完整矩阵通过。",
+      "退出": "核心业务无Akka/Scala依赖，Actor适配仅承载初始化/时间片/真实停止；旧ActorRuntime/ExecutionActors及旧JobActor/NodeActor业务分支已删除。选择AKKA只进入正式API、唯一图/Agent与持久格式；不会走旧实现或兼容分支。",
+      "交付物": "当前正式runtime-akka二进制/sources/Javadoc与Provider服务声明，真实节点Actor/定时/停止机制及三执行域组合、实际JAR消费者原件。"
+    }
+  },
+  "raw_report_sha256": "8917054011a9c40e20e7ad55105ed8959837fd2967da8cc42d4aa4e68a0b0e92",
+  "matrix_report_sha256": "01da5f57690f19fdc586db54cf568b5a3fdb747dda233fa73a094e5e9ae8d8d0",
+  "source_zip_sha256": "6e540509a975111ac59b6cfdc98bce2b7651003fa260990b6414d29d593ae7f5",
+  "limits": [
+    "代表XML索引不是缩小范围；完整19阶段、全方法、覆盖率和制品均已另行固定。",
+    "性能/容量/公平性及两后端60分钟长稳和最终空缓存交付继续独立验收。",
+    "历史15秒自身重写超时原因仍未确定，不据功能或单个成本样本宣布根因消除。"
+  ]
+}

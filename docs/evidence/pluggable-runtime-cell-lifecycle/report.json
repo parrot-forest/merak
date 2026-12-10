@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "共享逻辑cell生命周期及Akka承载的限定合同验证",
+  "changes": [
+    "CellRef统一效果前通知权；spawn在子初始化前取得父停止回执信用，删除事后watch。",
+    "定时、地址及业务邮箱归共享ControlCells，Akka原生邮箱仅持有初始化和有限在途时间片。",
+    "每cell持有一个停止信用，controlCellCapacity替换旧ready队列配置名，不保留映射或旧getter。",
+    "最后owner轮次park阻止再领取，PostStop真实清理后退休通知并发送预留的父回执。",
+    "共享受控载体覆盖延迟物理停止、父子清理异常、初始化失败、跨运行时误用及准入失败；实际Actor覆盖满载完成和满载关闭。"
+  ],
+  "validations": [
+    {
+      "batch": "cell-lifecycle-initial-17",
+      "success": true,
+      "tests": {
+        "tests": 71,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "5a416ebde4b7a4b9eb07437249b8a6824ece896f306772480579a914c0d3547c",
+      "source_inputs_sha256": "87cf018498c4b269dfa42732758972be703ed081cfedb401205151bb80b579f9",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "0b0a3afff9d8d2f5ae7f8c7d72b97e91ceb8a72ca183214958849808c15e8fd3",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "ff8815d593bd88c5b7f6ba041be32e91bc196e7cc00be6f595dcabefc85e0c19",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "27532bfef141f3dcb471d34c8cb8e2a66d17404dd8754a0386f1c8233f1b4705",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "81bafcb59312a0e35437134961a4439ab4317843a6c78a88c282421cfe4b6a77",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "2bea7b4b2211bc2cdc8f44e47495788e24c1098d65d46b74fd56c7e1fb1a3be3",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "8c107b6623ac2a7c3c1b2aab9aafd2292804de65fdd870c8c681344b65fccb8c",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "289a5994dcea5b80a8810e5eca9b40ddff887822a38039d9097a3757e64a3885"
+      }
+    },
+    {
+      "batch": "cell-lifecycle-expanded-17",
+      "success": false,
+      "tests": {
+        "tests": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "46d27ae5960e9e50ecba603c01ee140bb23fd979962a482b49f2a69ec5eed493",
+      "source_inputs_sha256": "b8f585fe26afb9315235441d07dacd9edd0844bbd7aad4c1c0448aad2434ecb8",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "a843b6462ea49ca0783abcbefed8db67f34f279d078a81a3f3b295f29758c586",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "a4ec23063138dee652e77d9f82e542af735628fdcb1bc79406acd0c8a077f649",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "d0a1628385fb2063b683c92f85e78f492f147d60239203dedbf5abf2b4dba8be",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "f5a7d3b33c4c85248c4495f0c4ee6f9c37522bea7d918c363df27fde3efa8806",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "60f1d99640fb2773835db58cd77f18a2fc3b8af407c6a70be167ccf112be1c58",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "087954c3bbaa1394c0704b3a6c49e53adca8f3fa00f409730b8e21fe7323fca2"
+      }
+    },
+    {
+      "batch": "cell-lifecycle-expanded-21",
+      "success": false,
+      "tests": {
+        "tests": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "51765f4d7e86532f02ab13943de2ee4df18c0c9ef18635a2f2aa8c49e01eb612",
+      "source_inputs_sha256": "b8f585fe26afb9315235441d07dacd9edd0844bbd7aad4c1c0448aad2434ecb8",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "d95dc1148011831e9e23f51c339f6e5a277d2b41347ba11576ecfa213aa6aea1",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "2a11581ebc30f3e76b59246bd74d21333dccdee5eb54ad3fe0b5721d426a5138",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "4993ce056d9ee3cc8b000d76158e25e39e905031036849fa0c7870c567251dc0",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "b1f389177d6938e82682966cc3e449a861bfae8f9a0cb9ce0fc48ea0284a2862",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "60f1d99640fb2773835db58cd77f18a2fc3b8af407c6a70be167ccf112be1c58",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "4bd021b205c886fb0f10906a918db5e5faf19d5baddc053bcc05d7ff43eae86b"
+      }
+    },
+    {
+      "batch": "cell-lifecycle-v2-17",
+      "success": true,
+      "tests": {
+        "tests": 83,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "cde34c216291a908555d36f3631c748c275f6df72ac6fc9898f340b60c865f8e",
+      "source_inputs_sha256": "846a5a0f921f3c298bf53f21fc13305dfcefe09022e4471378d63e5db57f2f79",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "5889905f5461e90b7e2e81b166e3f329838b330367452d41817b686003e258d7",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "ca4d2b6ca4a95deb21ce0e8a3e470671ee6e05a68db6538bb008e17693f313e9",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "03af87e10514e62569d87e0e563e38dcb33b30b7410c292af5e6c82587198ecb",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "dc956c15aa9330e75190d8e33a45aaa839eed7c024de44ae469c7752dbe96f7e",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "7ffd14e25e017d890ce303d8a1cc8074dd2bbfed6ee0cacdd4bad1bcd813a803",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "ab0dc9b2c20ab7c4be5bc15fe570a125d3021e52dc1b29c57ec7cb23fac7576b",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "4ca4296bcb0712c600b8fd10a38e105e95806dbbb0fc12e96eb163e3f7c45425"
+      }
+    },
+    {
+      "batch": "cell-lifecycle-v2-21",
+      "success": true,
+      "tests": {
+        "tests": 83,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "report_sha256": "e6b4b3e3449a52d9966e81e9a78a6b237d6f60156820d20944a56749f4feca23",
+      "source_inputs_sha256": "846a5a0f921f3c298bf53f21fc13305dfcefe09022e4471378d63e5db57f2f79",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "5e67c024e5a600faa000e4b9ac24005ef76ed86b85e85ebff361c35f11b2308c",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "ca4d2b6ca4a95deb21ce0e8a3e470671ee6e05a68db6538bb008e17693f313e9",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "4a127f2a7e0dffecdd0a053ddfcca73d3a6fd61528a8a63f455f429aebbd2b6a",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "202e0768d65933409b07563f62b63711377ac60cc106c3cf23259668da018620",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "586da75857d30086e8295889e566b9ccc15f6923e6717f6650d51143859787d9",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "ab89640d72afee109d5f3df61fea35b4f5e93eab661a4acb20e229cb56fcbacd",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "4e461f5e7373f4b12f4b9185d7d8da0101a2daa1c0f1df317d1661342acf37a4"
+      }
+    }
+  ],
+  "failures": [
+    "扩大批次双JDK均因新增测试泛型推断为Object编译失败，原报告和输入已固定；显式类型修正后以新批次复验。"
+  ],
+  "limits": [
+    "最终同来源双JDK各83项包含此前71项，不累加。",
+    "业务异步生产者仍待迁移效果前预留；不能据本批关闭可靠容量或完整Actor任务。",
+    "持久格式冻结完整核心属于另一个候选，不能与本批混合为同候选完整验证。"
+  ]
+}

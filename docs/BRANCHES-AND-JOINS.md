@@ -1,8 +1,8 @@
 # 条件分支、跳过与汇合
 
-本能力进入同一ActorAgentGraph、ExecutionCoordinator和Pipeline。
+本能力进入同一ActorAgentGraph、ExecutionCoordinator和TaskLifecycle。
 条件由白名单Task在原worker执行；owner只提交已验证的控制数据，不执行条件函数。
-当前核心在实施和回归中；旧策略路由/ready适配及更广组合将继续按T06验收。
+当前两协调后端共用这些语义，完整组合的验收状态按T18总计划跟踪。
 
 ## 声明与选择
 
@@ -30,14 +30,14 @@ ports是出口名到目标节点ID的白名单；每个目标必须已经通过d
 
 AsyncTaskContext提供只读allowedBranches；异步body用
 `TaskOutcome.routed(output, result, selectedBranches)`返回选择，在原worker合入。
-原两参数TaskOutcome构造器及empty/result方法仍可使用，代表没有显式分支选择。
+使用TaskOutcome.empty()/result(...)表达没有显式分支选择；直接构造时提供全部正式字段。
 策略Task的Merak视图和标准内部异步适配使用同一控制状态，不获得owner引用。
 
 ## 输入边与跳过
 
 未选出口得到显式SKIPPED边终态；不是让后继永久等一份不会到来的消息。
 后继的join决定执行还是继续传播SKIPPED。只有真正执行的节点才创建AttemptIdentity、
-节点Actor和Task；未执行的SKIPPED节点保留0次尝试及空latestAttempt。
+节点控制单元和Task；未执行的SKIPPED节点保留0次尝试及空latestAttempt。
 跳过传播使用owner中的迭代队列，5000节点链已有无Java递归调用的定向验证。
 
 每个输入边只接纳一次终态，源节点完成事件仍先按event/run/node/attempt协议验证。
@@ -109,64 +109,48 @@ new NodeControls(Map.of(), JoinPolicy.ALL_TERMINAL, Set.of("source"))
 ```
 
 分支节点使用`"controls":{"ports":{"yes":"left","no":"right"}}`。
-旧无版本JSON拒绝新增controls；未知字段、join名、出口、目标、重复失败输入等明确拒绝。
+图JSON统一要求显式schemaVersion=1；未知字段、join名、出口、目标、重复失败输入等明确拒绝。
 业务实现仍来自TaskRegistry的白名单类型及确切版本，不按配置反射加载任意类。
 
-GraphPlan在formatVersion=7新增完整NodeControls；当前格式8进一步增加StrategyPlan.control，
-完整导出旧扩展适配声明。控制声明参与equals/hash
-和definitionHash。即使采用默认控制，格式升级也改变发布摘要，宿主需重新准备和发布图。
-schemaVersion继续为1，不等于计划导出格式版本。sameStructure只比较拓扑/任务槽位，
-不能作为控制行为等价证明。冻结的旧格式5/6/7摘要夹具均保留；格式6来自真实JAR
-SHA-256 ee43f4b07f5387f4c1c33d89e4b7623393b58baa916ed1841dea511b6fbac76e，
-用tools/ControlFormatProbe.java对其classpath实际计算，迁移测试剥离新增字段后对照。
+GraphPlan统一导出formatVersion=17，所有图能力使用同一格式。NodeControls是唯一控制声明，
+分支、Join和失败输入参与equals/hash及definitionHash。StrategyPlan只记录实现、钩子版本、工厂类别和上下文摘要，
+不再重复保存控制模式。schemaVersion仍为1，表示图输入文档合同，不等于计划导出版本。
+发布图需要按新摘要重新准备；旧引用/持久绑定在身份核验时拒绝，不自动重写旧存储。
+历史格式摘要与失败原件保留为拒绝/调查证据，不提供旧格式读取路径。
 
 独立消费者BranchJoinExample覆盖JSON分支、发布引用、显式SKIPPED和明确失败处理。
 
-## 旧路由与就绪扩展
+## 策略节点的正式分支与Join
 
-旧Dag使用`StrategyNodeDeclaration(handlerVersion, tasks, control)`显式迁移，原两参数
-构造器保留默认行为。control是不可变`StrategyControlDeclaration`，不包含回调正文或运行对象。
+策略Dag通过`StrategyNodeDeclaration(handlerVersion, tasks, controls)`声明`NodeControls`，
+与代码图和版本化JSON图共享同一分支、Join、失败输入及owner裁定合同。
 
 ```java
-var routing = new StrategyControlDeclaration(
-    NodeControls.branch(Map.of("left", "node.8", "right", "node.9")),
-    StrategyControlDeclaration.Routing.FILTER_DECLARED_OUTPUTS,
-    StrategyControlDeclaration.Readiness.LEGACY_CALLBACK);
-var ready = new StrategyControlDeclaration(
-    NodeControls.join(JoinPolicy.ALL_TERMINAL),
-    StrategyControlDeclaration.Routing.STATIC,
-    StrategyControlDeclaration.Readiness.DECLARED_JOIN);
+var routing = NodeControls.branch(Map.of("left", "node.8", "right", "node.9"));
+var join = NodeControls.join(JoinPolicy.ALL_TERMINAL);
 ```
 
-`FILTER_DECLARED_OUTPUTS`在当前节点流水线、结束及输出钩子成功之后调用一次`onToOutNode`。
-传入只读列表，元素是`TaskNodeEdge<Integer>`，整数就是声明的旧节点索引；列表按端口规范序排列。
-返回值必须是本次提供的边对象子集，每条边至多一次。不能返回新包装对象、null、其它目标或重复边。
-返回空列表明确关闭所有出口。整数目标与控制声明中的`node.<index>`对应，编译时验证真实邻接关系；
-业务代码改写运行节点的outEdgeIndexes不改变冻结图。不会提供ActorRef、ActorContext或调度句柄。
-原代码若强转边为ActorRef，需改为按整数目标过滤，不能靠类型擦除维持旧消息发送行为。
+同步任务或节点输出钩子调用`context.selectBranches(Set.of("left"))`选择声明出口；
+异步body返回`TaskOutcome.routed(output, result, selected)`。空集合关闭全部出口，
+未选择的路径进入SKIPPED且不创建尝试或运行工厂。`allowedBranches()`只读；
+不存在的端口、null选择、同一次尝试重复提交、或与其它互斥控制动作混用均失败，
+不发布该节点局部输出。运行时改写原可变节点的边不改变冻结拓扑。
 
-过滤结果进入同一个`context.selectBranches`和owner边终态协议，未选路径有SKIPPED，
-不会创建尝试或运行工厂。Task/AsyncTask若已选择出口，过滤器的第二次提交会明确失败，
-不会覆盖先前决定；宿主应只选一个控制来源。过滤器抛出的异常保留为节点失败，后继不会
-收到该节点成功输出。无效子集抛`InvalidBranchSelectionException`，不进行业务重试。
-声明的合法业务异常是否重试仍受原NodeExecutionPolicy及安全效果合同约束。
+Join由owner按`ALL_SUCCESS / ALL_TERMINAL / ANY_SUCCESS`真值表判定，
+先固定前驱结果再创建运行节点。ANY_SUCCESS只提供胜者冻结快照；
+ALL_TERMINAL允许观察失败和跳过状态，失败处理仍需显式声明，不能绕过fail-fast。
+外部事件就绪使用正式事件等待，业务前置验证使用任务preExecute或节点输入钩子。
+节点输入容器只记录输入数据，不能另行决定调度就绪。
 
-`DECLARED_JOIN`表示宿主明确以声明的Join替代整个`ReadyDetector/onReady`逻辑，
-不是引擎推断旧回调含义。owner先按三类Join和失败处理声明裁定，再创建新运行节点；
-原检测器由本次运行的SimpleReadyDetector替换，原检测器的初始化、输入接收、完成和
-原onReady均不调用。旧节点输入/输出、start/end及Task生命周期仍保留。每次运行必须
-使用节点工厂，工厂改变节点/Task结构或原检测器类型时拒绝，不修改原型检测器。
-ANY_SUCCESS仍只接收胜者冻结快照，ALL_TERMINAL可观察失败/跳过状态；失败处理
-必须另外声明，不能通过替换就绪规则绕过fail-fast。
+旧边过滤、ReadyDetector/onReady、monitor开关和StrategyControlDeclaration已删除，
+没有FILTER/LEGACY替换模式。任务工厂、输入/输出、Start/End钩子及同步整段覆写仍保留；
+整段覆写的同步流水线和普通策略任务共用TaskLifecycle，内部异步任务必须使用正式异步展开，
+不能在同步覆写中阻塞等待。自定义节点需要每运行工厂，工厂不得改变已编译节点/任务结构或复用原型。
 
-`LEGACY_CALLBACK`保留标准SimpleReadyDetector及原onReady钩子，只能配ALL_SUCCESS。
-onReady返回false给出具体错误，不作为无限等待或成功；任意自定义检测器、未声明路由
-仍在运行工厂前拒绝。无法转成Join的外部事件就绪，需后续事件等待能力，不轮询布尔回调
-或遗漏完成消息。同步整段executeTaskPipeline覆写也可使用显式适配；其内部含AsyncTask
-仍编译拒绝，标准旧流水线的AsyncTask则继续由唯一Pipeline展开和续跑。
-
-可运行的真实JAR示例见`examples/consumer/src/main/java/example/LegacyControlExample.java`，
-同一发布引用分别选择左右、空选择、全选择，期望结果42、42、0、84。
+完整实际JAR示例：`examples/consumer/src/main/java/example/StrategyControlsExample.java`。
+同一发布图分别选择左、右、空、全部出口，期望结果42、42、0、84。
+GraphPlan统一导出formatVersion=17，控制只在NodePlan.controls中表达，不再重复序列化策略控制替换字段。
+本轮同候选回归正在进行，后文是历史成功证据，不据其宣称本轮完成。
 
 ## 当前证据
 

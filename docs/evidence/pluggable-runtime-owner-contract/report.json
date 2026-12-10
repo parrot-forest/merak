@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "scope": "共享控制器owner/装配、异步和结构停止的41项限定回归，不关闭完整实施任务。",
+  "requested_tests": [
+    "CellBackendContractTest",
+    "RuntimeAssemblyTest",
+    "CellControllerTest",
+    "AsyncTaskIntegrationTest",
+    "RuntimeEvolutionControlStopTest"
+  ],
+  "missing_tests": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "tests": {
+    "tests": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reports": [
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-85affd0bf15d4fa8/surefire-reports/TEST-merak.AsyncTaskIntegrationTest.xml",
+      "sha256": "788abe2538aff6910821d4a1d3436ac66cd038704242774b3e0d33b26878a8f3"
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-85affd0bf15d4fa8/surefire-reports/TEST-merak.RuntimeEvolutionControlStopTest.xml",
+      "sha256": "f035c64cb5663253565e173aa8a55f7d9c71edaaa073434079e1977ad4a31699"
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-85affd0bf15d4fa8/surefire-reports/TEST-merak.internal.CellControllerTest.xml",
+      "sha256": "25dcf6eb5e45184909eee386c985d22d538c7e242127560a92f0880e164b661c"
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-85affd0bf15d4fa8/surefire-reports/TEST-merak.internal.RuntimeAssemblyTest.xml",
+      "sha256": "18f502b90126a07834c699f9d840bb32c50dd2362bd0b38ebf6e78425c8bc13f"
+    },
+    {
+      "path": "reports/modules/runtime-conformance/target-verification-85affd0bf15d4fa8/surefire-reports/TEST-merak.runtime.CellBackendContractTest.xml",
+      "sha256": "2dae93e7d6c592bf14f0ae3d97701726e12b89082f713978cf9061f660aa84e7"
+    }
+  ],
+  "source_changed": false,
+  "actual_consumer_jar": true,
+  "artifacts": {
+    "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "593970f121f69952ce0c646c7b179e7f1a5356112847eb3925fa8799160c45a9",
+    "merak-runtime-core-2.0.0-SNAPSHOT.jar": "baf6c60e843275f96c6233ae18074992ae30f515f65a21ba9934edb490b71611"
+  },
+  "build_output": "target-verification-85affd0bf15d4fa8",
+  "log_sha256": "dcaa50275bd86cd8706b3e29b66b6714398b106b5f95afae4a74d7ce62f30870",
+  "limitations": [
+    "Targeted suites are not a complete runtime qualification.",
+    "Dependencies and sources must be bound again for final delivery."
+  ],
+  "verified_task_ids": [],
+  "raw_report_sha256": "cb3b6c755873774b0a577ab12cb1d8dd36a5c79132080fd58cb5a628f7ade3f2"
+}

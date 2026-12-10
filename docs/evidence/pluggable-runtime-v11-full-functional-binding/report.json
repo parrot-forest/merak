@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "scope": "冻结v11完整19阶段、双JDK20库API、同业务六配置小说浏览器的实际8个应用JAR/夹具/28公共依赖最终绑定。完整性能、长稳及空缓存独立交付另验。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "v11-complete-matrix-artifact-binding-v1/report.json",
+      "sha256": "2d5c9e6e8db4fbb94af908ff1f73de62eba5038edc7e3bfae968845b19307099",
+      "success": true
+    },
+    {
+      "batch": "v11-complete-matrix-artifact-binding-v1/matrix-api-artifacts.json",
+      "sha256": "5627a473de8e2abebf11ffa7381f30ffad5fb0db93a0d664b3455c6e4d37c74c",
+      "success": true
+    }
+  ],
+  "failed_attempts": [],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

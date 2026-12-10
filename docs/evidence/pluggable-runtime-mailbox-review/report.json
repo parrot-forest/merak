@@ -1,0 +1,18 @@
+{
+  "success": false,
+  "scope": "审查撤销不完整的Akka mailbox限流资格；保留过去真实测试结果，不修改原始证据。",
+  "verified_task_ids": [],
+  "withdrawn_batches": [
+    "pluggable-runtime-akka-mailbox"
+  ],
+  "findings": [
+    "根、child及self引用各持独立Semaphore，释放没有回到发送方的容量账本。",
+    "Akka timers/watch绕过CellRef入口，接收时却一律释放，无法保持容量守恒。",
+    "任意拒绝完成消息未满足接受前预留，可能让已接受业务的结果/结算丢失。"
+  ],
+  "resolution": "恢复只有正式Provider装配入口的Akka承载，删除不完整Semaphore实现及单次饱和测试；mailbox/ready容量与可靠完成预留保持未实现。",
+  "limits": [
+    "current-final-17/21各4554项确实通过，但包含本次审查否定的实现，不能作为当前恢复后的源码全量证据。",
+    "拒绝把局部测试与全量计数作为容量正确性证明。"
+  ]
+}

@@ -22,7 +22,7 @@ definitionHash 的格式为 definitionFormat=1，摘要包含 handlerVersion 和
 同一内容改graphId或graphVersion不改变内容hash，改handlerVersion会改变hash。
 从已发布图再次发布不会把旧引用递归计入新hash。
 
-节点执行策略使计划导出升级为formatVersion=6，包括默认策略也参与身份。
+当前计划统一导出formatVersion=17，包括默认策略、执行域、停止合同和扇出结果模式都参与身份。
 从格式5升级时需重新编译和发布，不能给新图套用旧definitionHash；JSON输入的
 schemaVersion仍为1。当前同步重试准入、时间线和迁移示例见[节点执行策略](NODE-EXECUTION-POLICY.md)。
 
@@ -92,10 +92,10 @@ withParameters和withTimeout保留图引用。解析后提交快照不保留源�
 不在后续submit时重新查alias。引用图同样接受该解析器的节点、边、任务、标识符和绑定上限
 检查，不能借用已发布图绕过Limits。错误用JSON Pointer定位且不回显业务配置或异常链。
 
-GraphPlan当前导出格式为10，包含配置/策略摘要、逻辑任务数、执行工厂数、节点策略、
+GraphPlan当前导出格式为17，包含配置/策略摘要、逻辑任务数、执行工厂数、节点策略、
 分支/join、FanOut/Loop声明和可选graphReference；
-equals比较这些元数据，sameStructure保持只比较逻辑拓扑/流水线结构。TaskPlan旧六参、
-NodePlan旧五/六/七参和RunEvent旧八参构造器保留。
+equals比较这些元数据，sameStructure只比较逻辑拓扑/流水线结构。TaskPlan、NodePlan
+和RunEvent只保留完整正式构造合同，所有字段须显式提供。
 
 实际JAR示例：[GraphPublicationExample.java](../examples/consumer/src/main/java/example/GraphPublicationExample.java)。
 测试覆盖摘要类型/顺序/版本/绑定变化、纯发布、CAS竞争、失败原子性、历史回退、排队及在飞

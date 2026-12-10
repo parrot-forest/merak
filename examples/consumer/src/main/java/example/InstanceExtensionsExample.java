@@ -7,7 +7,6 @@ import merak.api.MerakJobDSL;
 import merak.core.dag.Dag;
 import merak.core.dag.StaticDAGScheduler;
 import merak.core.dsl.DSLParser;
-import merak.core.task.TaskFactory;
 import merak.core.task.tasknode.SerialPipelineTaskNode;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -27,17 +26,17 @@ public final class InstanceExtensionsExample {
                                 () -> {
                                     parserCount.incrementAndGet();
                                     return new DSLParser() {
-                                        public Dag parse(MerakJobDSL ignored) {
+                                        public Dag parse(
+                                                MerakJobDSL ignored, ExtensionRegistry extensions) {
                                             var start = SerialPipelineTaskNode.create("begin");
                                             start.addTask(
-                                                            TaskFactory.newTask("begin", "local")
+                                                            extensions
+                                                                    .newTask("begin", "local")
                                                                     .get())
                                                     .get();
                                             start.setStart().getOutEdgeIndexes(new int[] {-1});
                                             var end = SerialPipelineTaskNode.create("finish");
-                                            end.addTask(
-                                                            TaskFactory.newTask("finish", "local")
-                                                                    .get())
+                                            end.addTask(extensions.newTask("finish", "local").get())
                                                     .get();
                                             end.setEnd().setInEdgeIndexes(new int[] {0});
                                             return new Dag().addTaskNode(start).addTaskNode(end);
@@ -50,16 +49,20 @@ public final class InstanceExtensionsExample {
                                     schedulerCount.incrementAndGet();
                                     return new StaticDAGScheduler();
                                 });
-        var configuration = MerakConfigurator.defaultConf();
-        configuration.setDefaultDslParserType("local");
-        configuration.setDefaultDagSchedulerType("local");
-        try (var engine = MerakEngine.createAndStart(configuration, registry)) {
+        var configuration =
+                MerakConfigurator.builder()
+                        .defaultDslParserType("local")
+                        .defaultDagSchedulerType("local")
+                        .build();
+        try (var engine =
+                MerakEngine.createAndStart(
+                        configuration.toBuilder().extensions(registry).build())) {
             if (parserCount.get() != 0 || schedulerCount.get() != 0)
                 throw new IllegalStateException("Factories must be lazy");
             var job = engine.newJob();
             job.setJobName("instance_extensions");
             job.setJobDSL(new MerakJobDSL(new Dag()));
-            var result = engine.runJob(job);
+            var result = engine.submit(job).await();
             if (!result.isSucceed())
                 throw new IllegalStateException("Instance graph failed", result.cause());
             if (parserCount.get() != 1
@@ -67,7 +70,7 @@ public final class InstanceExtensionsExample {
                     || !engine.extensions().taskTypes().containsKey("finish"))
                 throw new IllegalStateException(
                         "Wrong extension snapshot or factory invocation count");
-            return result.getInteger("answer").get();
+            return result.result().get("answer", Integer.class).get();
         }
     }
 }

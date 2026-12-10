@@ -95,7 +95,7 @@ public final class BranchJoinExample {
                         && (handle.nodeSnapshots().get("left").attemptsStarted() != 0
                                 || handle.nodeSnapshots().get("right").attemptsStarted() != 0))
                     throw new IllegalStateException("Skipped paths created task attempts");
-                total += result.getInteger("answer").get();
+                total += result.result().get("answer", Integer.class).get();
             }
             if (calls.get() != 2 || engine.resourceStatistics().retainedAttemptRecords() != 0)
                 throw new IllegalStateException("Branch task or resource count is wrong");
@@ -147,7 +147,7 @@ public final class BranchJoinExample {
                     || result.outputs().containsKey("source"))
                 throw new IllegalStateException(
                         "Explicit failure handling lost the failed node state");
-            return result.getInteger("answer").get();
+            return result.result().get("answer", Integer.class).get();
         }
     }
 

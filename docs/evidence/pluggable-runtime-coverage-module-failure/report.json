@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "success": false,
+  "scope": "4826项零失败但完整覆盖率模块门禁失败",
+  "verified_task_ids": [],
+  "validations": [
+    {
+      "success": false,
+      "tests": {
+        "tests": 4826,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "source_inputs_sha256": "d3de140927373e8d39e709209e6991f65ea310f43ad744ccc82f772935adca67",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "1630b2770b1f23f3fbe6a8865715b5d111728092b7c9a55c4a39bff7406871b5",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "973779b0646f87da485b29375dc7e027f3631522e61d94ef7a5c45213edb7f83",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "7c4dc5eef0c419955de9dc9c1c115573daf23aa0c156f4037601f768a3141762",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "408c348ac239198a7a588ed99637781f41acd8040a771be900e09d212fff7898",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "70d5fc741f0ea75509ba3b08736710fe69acaef9577604e60c73b390d36b6532",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "9a294bd80c6245b2fdccdf3442e9122726cb2b8c7fd2e8f1ec79391c36cd42c6",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "838fa9a395b63c78270697a0c4e99fc7291e7dec576b3004d0ee43851d0d2147",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-javadoc.jar": "e039d8ee18a74bfe143c06e7a8da250027c154e248e8a0d8a0b2b1c447c74d8c",
+        "merak-runtime-executor-2.0.0-SNAPSHOT-sources.jar": "ce8a35cd2c87d41ee083e3a2488022f59e409374ac22c60f724d7e4d754df530",
+        "merak-runtime-executor-2.0.0-SNAPSHOT.jar": "3129ff1270942e456313988416c19d4ab8e2b498d9e213c26d0ea4d9ec9f25a9"
+      },
+      "archive": "runtime-matrix-v4/core-17-akka-platform",
+      "report_sha256": "c662ec88b9c0d663ed47af9d817ea45c064eef3d2cc02149385ce0b858552c6f"
+    }
+  ],
+  "limits": [
+    "限定来源与范围；不是T18完整功能、性能、长稳或交付的退出证据。成功与失败原件均保持不变。"
+  ]
+}

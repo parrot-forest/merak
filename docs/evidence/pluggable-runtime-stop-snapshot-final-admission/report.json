@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "verified_task_ids": [],
+  "scope": "单个不可变停止镜像分类及编码",
+  "validations": [
+    {
+      "batch": "stop-snapshot-final-admission-17",
+      "success": true,
+      "tests": {
+        "tests": 66,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "6b9a32bda024c3b626ae578ba0e3b1cbc32a428ab55878f745c17d77830b7b94",
+      "source_inputs_sha256": "6794e1b8036ba03a3fdbeb6a5ad6f83adc64f317d310bf2f23975d49059ace11",
+      "log_sha256": "63a2256fbdc9d09c73ebc8617e892177c3e15c810ff73550530f9c88005b10a8",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "d6c0960368e2ed0a0ec420df218c68bb8057afc89de729b4d12fe573d6987f3f",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "d62a694f9b35f081031b741400b3c64db04bac3a4da76e4d84104a305cd706b3",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "f0632c56f3e68f73f14878f44e65350d766ace97671c552d6f85a919d04b2a69",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "bf7ff0bb48088e64fceb809acb28446fcfb36473034c3f2b269987fde9b53016",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "0413e27ed9ca96acdef380c2314ae720ed890439f67f5c7c48c8e6d7eb7d06dc",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "36cb6f64dfe60d6ab2afe7690b3726ca5cacd02b0f18090ff276d41469326de4",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "58fe1696db68df0b635276afb3b20a2345cd2559d192d6efad20176ffe245709"
+      },
+      "failed_cases": []
+    },
+    {
+      "batch": "stop-snapshot-final-admission-21",
+      "success": true,
+      "tests": {
+        "tests": 66,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_changed": false,
+      "actual_consumer_jar": null,
+      "report_sha256": "9f5deb3c5dd7a69b3f30c33f06ba9f7f26fbfb6f64e7327b813618789207ff5d",
+      "source_inputs_sha256": "6794e1b8036ba03a3fdbeb6a5ad6f83adc64f317d310bf2f23975d49059ace11",
+      "log_sha256": "765dadbd87d5d19f12a5a93955b864b51f002b071c719270fd1a8790d5f2bcb5",
+      "artifacts": {
+        "merak-runtime-akka-2.0.0-SNAPSHOT-javadoc.jar": "81c8ede153094fd13b46df56d7380587a71e8b6386c83634a51ddbf4c625b6f0",
+        "merak-runtime-akka-2.0.0-SNAPSHOT-sources.jar": "52053f2f74f447d6e6d7a5faef001f5c3ee4378f1fa3d075db4c298111a825c0",
+        "merak-runtime-akka-2.0.0-SNAPSHOT.jar": "66a671b5f9157403faf1b1dfd024bba354b985ad0abeefc49e0c88305b02e195",
+        "merak-runtime-conformance-2.0.0-SNAPSHOT.jar": "d4900242968219d33654331cd6d050c89e9c4452ee11c65edfe8894eb36b090d",
+        "merak-runtime-core-2.0.0-SNAPSHOT-javadoc.jar": "31da71aeba6bd785867c3a8a056bd12f0be3f1424131769505a5ba891f14e1f4",
+        "merak-runtime-core-2.0.0-SNAPSHOT-sources.jar": "1cc4ff994fab441e4db32d8a97b4eb61f0ef8d9d8878d3f15ec29b5066f58f1a",
+        "merak-runtime-core-2.0.0-SNAPSHOT.jar": "49fe5f52eb4ad73058d1eb5e6f69df6d3d14e2d80d0743d2930d27de7ec3e6fe"
+      },
+      "failed_cases": []
+    }
+  ],
+  "findings": [
+    "停止准入和checkpoint共用单次捕获的AttemptEffectCheckpoint.Entry，不重复采样变化中的SDK状态。"
+  ],
+  "limits": [
+    "不同冻结候选不得相加测试数；本批不关闭G1及T18完整总目标。",
+    "全部原始日志、XML、源码ZIP及制品保留在本地归档，失败修复另批复验。"
+  ]
+}

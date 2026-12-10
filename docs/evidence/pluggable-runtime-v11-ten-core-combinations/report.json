@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "scope": "v11同来源十个完整核心组合：原XML/JDK/配置/全部声明方法、覆盖率分母及真实制品核对；尚不授予全部19阶段或T18任务资格。",
+  "verified_task_ids": [],
+  "reports": [
+    {
+      "batch": "v11-ten-core-combinations-audit-v1/report.json",
+      "sha256": "2da7285e018e21e901145ab9fc2953d01df3d5d9dfc15721f1564c74eb9f0460",
+      "success": true
+    },
+    {
+      "batch": "v11-ten-core-combinations-audit-v1/methods.json",
+      "sha256": "2a0070f12bec4de194f86a61485dd3e630b2a838989469d4f3fc79303d4249e9",
+      "success": true
+    },
+    {
+      "batch": "v11-ten-core-combinations-audit-v1/coverage-scope.json",
+      "sha256": "3a5e38faa9dc93685b7f95d8fead31b0b2d7e8ee32a2a22cbb269f8918a932b5",
+      "success": true
+    }
+  ],
+  "failed_attempts": [],
+  "limits": [
+    "限定证据，不自动授予完整矩阵、性能、长稳或交付资格；原始成功与失败全部保留。"
+  ]
+}

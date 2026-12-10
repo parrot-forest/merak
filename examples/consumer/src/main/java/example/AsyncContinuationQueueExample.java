@@ -26,7 +26,8 @@ public final class AsyncContinuationQueueExample {
                         new TaskReference("async", "1"),
                         ConfigurationSchema.anyObject(),
                         TaskDescriptor.Effect.READ_ONLY,
-                        TaskDescriptor.Recovery.REPLAY_SAFE);
+                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                        merak.graph.TaskDescriptor.StopContract.NONE);
         var tasks =
                 new TaskRegistry()
                         .registerVersion(
@@ -54,7 +55,15 @@ public final class AsyncContinuationQueueExample {
                 {"schemaVersion":1,"nodes":[{"id":"async","tasks":[{"type":"async","version":"1"}],
                   "executionPolicy":{"queueTimeoutMillis":300}}]}
                 """);
-        var conf = new MerakConfigurator(1, 1, 4).toBuilder().workerExecutor(workers).build();
+        var conf =
+                MerakConfigurator.builder()
+                        .workerThreads(1)
+                        .queueCapacity(1)
+                        .maxActiveJobs(4)
+                        .build()
+                        .toBuilder()
+                        .workerExecutor(workers)
+                        .build();
         try (var engine = MerakEngine.createAndStart(conf)) {
             try {
                 var handle =
@@ -80,7 +89,7 @@ public final class AsyncContinuationQueueExample {
                 if (result.status() != MerakJobResult.Status.FAILED
                         || !(result.cause() instanceof AttemptTimeoutException timeout)
                         || timeout.phase() != AttemptTimeoutException.Phase.CONTINUATION_QUEUE
-                        || result.getObject("uncommitted").isDefined()
+                        || result.result().get("uncommitted").isPresent()
                         || posts.get() != 0
                         || engine.asyncStatistics().liveOperations() != 1)
                     throw new IllegalStateException(

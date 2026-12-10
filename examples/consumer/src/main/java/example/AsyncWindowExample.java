@@ -90,10 +90,24 @@ public final class AsyncWindowExample {
                                     List.of(),
                                     () -> context -> context.setResult("answer", 42))
                             .build();
-            if (engine.runJob(MerakJob.of("control", probe)).getInteger("answer").get() != 42)
+            if (engine.submit(MerakJob.of("control", probe))
+                            .await()
+                            .result()
+                            .get("answer", Integer.class)
+                            .get()
+                    != 42)
                 throw new IllegalStateException("Pending async requests prevented other work");
             for (int i = count - 1; i >= 0; i--)
-                stages.get(i).complete(new TaskOutcome(Values.of("value", i + 1), Values.empty()));
+                stages.get(i)
+                        .complete(
+                                new TaskOutcome(
+                                        Values.of("value", i + 1),
+                                        Values.empty(),
+                                        java.util.Optional.empty(),
+                                        java.util.Optional.empty(),
+                                        java.util.Optional.empty(),
+                                        java.util.Optional.empty(),
+                                        java.util.Optional.empty()));
             var result = handle.await();
             if (!result.isSucceed())
                 throw new IllegalStateException("Async aggregation failed", result.cause());
@@ -109,9 +123,9 @@ public final class AsyncWindowExample {
             }
             if (engine.asyncOperationStatistics().inFlight() != 0
                     || engine.resourceStatistics().retainedAttemptRecords() != 0
-                    || engine.resourceStatistics().reservedNodeActors() != 0)
+                    || engine.resourceStatistics().reservedNodeCells() != 0)
                 throw new IllegalStateException("Async resources retained");
-            return result.getInteger("answer").get();
+            return result.result().get("answer", Integer.class).get();
         }
     }
 
