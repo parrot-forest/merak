@@ -5,6 +5,7 @@
 /adapters/**/target/
 /.idea/
 /.vscode/
+/.metals/metals.log
 /docs/progress/checkpoints/
 /docs/progress/PROJECT_TODO_OFFLINE_*.html
 *.iml
