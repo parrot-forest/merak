@@ -12,15 +12,23 @@ import merak.agent.AgentBudgetExceededException;
 import merak.agent.AgentExecutionException;
 import merak.api.MerakJobResult;
 import merak.api.Values;
+import merak.scheme.SchemeValueCodec;
+import parrot.lang.scheme.EngineSecurityPolicy;
+import parrot.lang.scheme.Printer;
+import parrot.lang.scheme.Reader;
+import parrot.lang.scheme.Value;
 
-/** Wire 1.0 JSON codec and error mapper for {@code bin:merak.*#v1} messages. */
+/** Wire 1.0 dual-protocol (JSON + L0 S-Expr {@code +datum}) codec and error mapper. */
 public final class MerakWireCodec {
+  public static final String DATUM_SUFFIX = "+datum";
   public static final String TYPE_GRAPH_RUN = "bin:merak.graph.Run#v1";
   public static final String TYPE_GRAPH_RUN_RESULT = "bin:merak.graph.RunResult#v1";
   public static final String TYPE_GRAPH_STATUS = "bin:merak.graph.Status#v1";
   public static final String TYPE_GRAPH_RUN_STATUS = "bin:merak.graph.RunStatus#v1";
   public static final String TYPE_AGENT_INVOKE = "bin:merak.agent.Invoke#v1";
   public static final String TYPE_AGENT_RESULT = "bin:merak.agent.Result#v1";
+  public static final String TYPE_EVAL_RUN = "bin:merak.eval.Run#v1";
+  public static final String TYPE_EVAL_RESULT = "bin:merak.eval.Result#v1";
   public static final String TYPE_REPLY = "bin:merak.Reply#v1";
 
   public static final int MAX_PAYLOAD_BYTES = (1024 * 1024) - 28;
@@ -68,13 +76,33 @@ public final class MerakWireCodec {
 
   private MerakWireCodec() {}
 
+  public static boolean isDatumTypeKey(String typeKey) {
+    return typeKey != null && typeKey.endsWith(DATUM_SUFFIX);
+  }
+
+  public static String stripDatumSuffix(String typeKey) {
+    return isDatumTypeKey(typeKey) ? typeKey.substring(0, typeKey.length() - DATUM_SUFFIX.length()) : typeKey;
+  }
+
   public static RequestEnvelope parseEnvelope(byte[] payload) {
+    return parseEnvelope(false, payload);
+  }
+
+  public static RequestEnvelope parseEnvelope(boolean isDatum, byte[] payload) {
     if (payload == null || payload.length > MAX_PAYLOAD_BYTES) {
       throw new WireError(
           CODE_BAD_REQUEST, "merak.bad-request", false, "Payload missing or exceeds 1 MiB Wire budget");
     }
     try {
-      JsonNode root = MAPPER.readTree(payload);
+      JsonNode root;
+      if (isDatum) {
+        String text = new String(payload, StandardCharsets.UTF_8);
+        Value datum = Reader.readDatum("merak-wire", text, EngineSecurityPolicy.dataOnly().resourceLimits());
+        Map<String, Object> map = SchemeValueCodec.toMap(datum);
+        root = MAPPER.valueToTree(map);
+      } else {
+        root = MAPPER.readTree(payload);
+      }
       if (root == null || !root.isObject()) {
         throw new WireError(CODE_BAD_REQUEST, "merak.bad-request", false, "JSON object required");
       }
@@ -86,7 +114,23 @@ public final class MerakWireCodec {
     } catch (WireError error) {
       throw error;
     } catch (Exception err) {
-      throw new WireError(CODE_BAD_REQUEST, "merak.bad-request", false, "Invalid JSON: " + err.getMessage());
+      throw new WireError(CODE_BAD_REQUEST, "merak.bad-request", false, "Invalid payload: " + err.getMessage());
+    }
+  }
+
+  public static byte[] encodeJsonAsDatum(byte[] jsonBytes) {
+    try {
+      @SuppressWarnings("unchecked")
+      Map<String, Object> map = MAPPER.readValue(jsonBytes, LinkedHashMap.class);
+      byte[] bytes = Printer.render(SchemeValueCodec.toScheme(map), false).getBytes(StandardCharsets.UTF_8);
+      if (bytes.length > MAX_PAYLOAD_BYTES) {
+        throw new WireError(CODE_INTERNAL, "merak.payload-too-large", false, "Datum reply exceeds 1 MiB Wire budget");
+      }
+      return bytes;
+    } catch (WireError wire) {
+      throw wire;
+    } catch (Exception err) {
+      throw new WireError(CODE_INTERNAL, "merak.encode", false, err.getMessage());
     }
   }
 
@@ -177,6 +221,18 @@ public final class MerakWireCodec {
   public static Set<String> parseAllowList(byte[] configBytes, String fieldName) {
     if (configBytes == null || configBytes.length == 0) return Set.of();
     try {
+      String text = new String(configBytes, StandardCharsets.UTF_8).trim();
+      if (text.startsWith("(") || text.startsWith(";")) {
+        Value datum = Reader.readDatum("merak-config.sexp", text, EngineSecurityPolicy.dataOnly().resourceLimits());
+        Map<String, Object> map = SchemeValueCodec.toMap(datum);
+        Object raw = map.get(fieldName);
+        if (raw instanceof java.util.List<?> items) {
+          Set<String> set = new LinkedHashSet<>();
+          for (Object item : items) if (item != null) set.add(String.valueOf(item));
+          return Set.copyOf(set);
+        }
+        return Set.of();
+      }
       JsonNode root = MAPPER.readTree(configBytes);
       JsonNode list = root.get(fieldName);
       if (list == null || !list.isArray()) return Set.of();

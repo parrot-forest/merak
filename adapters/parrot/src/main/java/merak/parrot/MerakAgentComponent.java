@@ -44,7 +44,7 @@ public final class MerakAgentComponent implements ComponentSpi {
         handleInvoke(allowedAgents, ask.typeKey(), ask.payload())
             .whenComplete((reply, err) -> {
               if (err == null) {
-                ask.replyTo().tell(new BridgeActor.BridgeReplyOk(MerakWireCodec.TYPE_AGENT_RESULT, reply.payload()));
+                ask.replyTo().tell(new BridgeActor.BridgeReplyOk(reply.typeKey(), reply.payload()));
               } else {
                 MerakWireCodec.WireError wire = MerakWireCodec.mapThrowable(err);
                 ask.replyTo().tell(new BridgeActor.BridgeReplyErr(wire.code(), wire.detailJson()));
@@ -57,7 +57,7 @@ public final class MerakAgentComponent implements ComponentSpi {
               if (err == null) {
                 if (reply.replyTo() != null && reply.correlationId() != null && outbound.isPresent()) {
                   byte[] wrapped = MerakWireCodec.wrapAsyncReply(
-                      reply.correlationId(), MerakWireCodec.TYPE_AGENT_RESULT, reply.payload());
+                      reply.correlationId(), reply.typeKey(), reply.payload());
                   outbound.get().tell(
                       reply.replyTo(), new SchemeMessage(MerakWireCodec.TYPE_REPLY, wrapped, trace), trace);
                 }
@@ -72,10 +72,12 @@ public final class MerakAgentComponent implements ComponentSpi {
     }));
   }
 
-  private record Reply(byte[] payload, String correlationId, String replyTo) {}
+  private record Reply(String typeKey, byte[] payload, String correlationId, String replyTo) {}
 
   private CompletableFuture<Reply> handleInvoke(Set<String> allowedAgents, String typeKey, byte[] payload) {
-    if (!MerakWireCodec.TYPE_AGENT_INVOKE.equals(typeKey)) {
+    boolean isDatum = MerakWireCodec.isDatumTypeKey(typeKey);
+    String baseType = MerakWireCodec.stripDatumSuffix(typeKey);
+    if (!MerakWireCodec.TYPE_AGENT_INVOKE.equals(baseType)) {
       return CompletableFuture.failedFuture(
           new MerakWireCodec.WireError(
               MerakWireCodec.CODE_BAD_REQUEST, "merak.bad-request", false, "Unsupported typeKey: " + typeKey));
@@ -89,7 +91,7 @@ public final class MerakAgentComponent implements ComponentSpi {
       inFlight.incrementAndGet();
     }
     try {
-      MerakWireCodec.RequestEnvelope env = MerakWireCodec.parseEnvelope(payload);
+      MerakWireCodec.RequestEnvelope env = MerakWireCodec.parseEnvelope(isDatum, payload);
       String agentName = MerakWireCodec.requireText(env.body(), "agent");
       if (!allowedAgents.isEmpty() && !allowedAgents.contains(agentName)) {
         onComplete();
@@ -107,7 +109,17 @@ public final class MerakAgentComponent implements ComponentSpi {
       return holder
           .invokeAgent(agentName, input)
           .toCompletableFuture()
-          .thenApply(res -> new Reply(MerakWireCodec.encodeJson(res == null ? Map.of() : res), env.correlationId(), env.replyTo()))
+          .thenApply(res -> {
+            byte[] jsonBytes = MerakWireCodec.encodeJson(res == null ? Map.of() : res);
+            if (isDatum) {
+              return new Reply(
+                  MerakWireCodec.TYPE_AGENT_RESULT + MerakWireCodec.DATUM_SUFFIX,
+                  MerakWireCodec.encodeJsonAsDatum(jsonBytes),
+                  env.correlationId(),
+                  env.replyTo());
+            }
+            return new Reply(MerakWireCodec.TYPE_AGENT_RESULT, jsonBytes, env.correlationId(), env.replyTo());
+          })
           .whenComplete((ok, err) -> onComplete());
     } catch (Throwable err) {
       onComplete();

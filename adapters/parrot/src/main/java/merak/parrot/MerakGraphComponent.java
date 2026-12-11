@@ -95,9 +95,11 @@ public final class MerakGraphComponent implements ComponentSpi {
       inFlight.incrementAndGet();
     }
     try {
-      MerakWireCodec.RequestEnvelope env = MerakWireCodec.parseEnvelope(payload);
+      boolean isDatum = MerakWireCodec.isDatumTypeKey(typeKey);
+      String baseType = MerakWireCodec.stripDatumSuffix(typeKey);
+      MerakWireCodec.RequestEnvelope env = MerakWireCodec.parseEnvelope(isDatum, payload);
       CompletableFuture<Reply> future =
-          switch (typeKey) {
+          switch (baseType) {
             case MerakWireCodec.TYPE_GRAPH_RUN -> handleRun(allowedGraphs, env);
             case MerakWireCodec.TYPE_GRAPH_STATUS -> handleStatus(env);
             default -> CompletableFuture.failedFuture(
@@ -107,6 +109,13 @@ public final class MerakGraphComponent implements ComponentSpi {
                     false,
                     "Unsupported MerakGraph typeKey: " + typeKey));
           };
+      if (isDatum) {
+        future = future.thenApply(r -> new Reply(
+            r.typeKey() + MerakWireCodec.DATUM_SUFFIX,
+            MerakWireCodec.encodeJsonAsDatum(r.payload()),
+            r.correlationId(),
+            r.replyTo()));
+      }
       return future.whenComplete((ok, err) -> onComplete());
     } catch (Throwable err) {
       onComplete();

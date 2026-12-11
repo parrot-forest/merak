@@ -25,6 +25,10 @@ Merak 是独立的 Java 任务图执行库。**唯一入口是 `merak.MerakEngin
 该历史批次新增9项独立跟踪；结果见[适配验收](docs/EXTERNAL-ADAPTERS-VERIFICATION.md)，
 原核心历史测试数不作为新模块完成证据。
 
+另提供可选的 **Scheme 双向集成与 Parrot 多语言联邦适配模块**（`adapters/scheme`、`adapters/parrot`）：
+- **Scheme 双向集成与配置 DSL**：支持用 R6RS Scheme 编排 Merak DAG/Agent、用 Scheme 实现节点/工具逻辑，以及基于同像性的 L0 `.sexp` / L1 `.ss` 可计算配置（`SchemeGraphConfigLoader` + `(merak datum)`），详见 [Scheme 集成设计](docs/SCHEME-INTEGRATION-DESIGN.md)、[Scheme 数据与配置层设计](docs/SCHEME-DATA-AND-CONFIG-DESIGN.md) 与 [examples/scheme-config/](examples/scheme-config/README.md)。
+- **Parrot 多语言联邦与远程安全求值**：暴露 `/user/merak-graph`、`/user/merak-agent` 与 `/user/merak-eval`（受限字节码白名单远程求值），全面支持 JSON 与 `+datum` 双协议，详见 [Parrot 多语言联邦集成设计](docs/PARROT-POLYGLOT-INTEGRATION-DESIGN.md) 与 [examples/parrot-polyglot/](examples/parrot-polyglot/README.md)。
+
 运行中的节点和Agent可返回本次才定义的图结构。`GraphDocument`/`evolvingNode`支持新子图、自身重写和同run的新图段；`GraphPatch`原子修改未来节点、依赖、区域与输入绑定，包含worker领取前的排队撤回及已启动节点的显式停止确认。完整接入和迁移见[运行时动态图指南](docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md)，代码见[RuntimeGraphExample](examples/consumer/src/main/java/example/RuntimeGraphExample.java)、[RuntimePatchExample](examples/consumer/src/main/java/example/RuntimePatchExample.java)及[AgentRuntimeGraphExample](examples/consumer/src/main/java/example/AgentRuntimeGraphExample.java)。
 
 句柄的 `plan()` 保留初始计划，`effectivePlan(scope)` 和 `topologySnapshot(scope, afterRevision)` 查询当前结构；`graphEvolutions(cursor, limit, maxBytes)` 提供有界纯元数据分页，见[运行时结构查询](docs/GRAPH-EVOLUTION-OBSERVABILITY.md)。四模式共用原权限、审批、预算、持久事务与取消；实际工具仍逐参数授权及结算。生成结构、模型/工具效果、停止证明、接管、归档退休与墓碑已通过分层及真实强杀验收。完整功能、成本、长稳和独立交付分别留证，不能据功能通过宣称全部完成。

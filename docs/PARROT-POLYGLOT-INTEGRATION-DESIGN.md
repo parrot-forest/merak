@@ -3,6 +3,7 @@
 - **所属仓库**：`parrot-forest/merak`（同时覆盖 `parrot-forest/merak-fsm` 的接入设计）
 - **相关仓库**：`parrot`（Rust 核心 + JVM / Erlang / Python 网关）、`parrot-scheme-jvm`（Scheme 解释器与 Scheme Actor 运行时）
 - **前置文档**：[Merak × parrot-scheme-jvm 集成设计](SCHEME-INTEGRATION-DESIGN.md)、`merak-fsm/docs/SCHEME-INTEGRATION-DESIGN.md`
+- **延伸方案**：[Scheme 同像性配置、数据交换协议与分级 Engine 强保护安全架构设计](SCHEME-DATA-AND-CONFIG-DESIGN.md)（JSON / `+datum` 双协议、L0–L3 分级安全模式与远程受限程序执行）
 - **文档性质**：架构与技术方案（尚未实现）。第 2 节列出的事实均已对照源码核实；第 10 节列出必须补齐的差距。
 
 ---

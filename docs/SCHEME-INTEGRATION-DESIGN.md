@@ -3,7 +3,9 @@
 - **所属仓库**：`parrot-forest/merak`（作者：`zshuo336`）
 - **目标版本**：Merak `2.0.0-SNAPSHOT`（Java 17）× `parrot-scheme-jvm` `0.2.8`（Java 11+）
 - **核心前提**：**零侵入 `parrot-scheme-jvm`**——所有集成代码均位于 `merak` 仓库内部，单向依赖 `parrot.lang.scheme:parrot-scheme-jvm`。
-- **延伸阅读**：跨 Parrot 多语言联邦（Rust / JVM / Scheme / Merak / Merak-FSM / Erlang / Python 七方互操作）完整方案见 [PARROT-POLYGLOT-INTEGRATION-DESIGN.md](PARROT-POLYGLOT-INTEGRATION-DESIGN.md)。
+- **延伸阅读**：
+  - 跨 Parrot 多语言联邦（Rust / JVM / Scheme / Merak / Merak-FSM / Erlang / Python 七方互操作）完整方案见 [PARROT-POLYGLOT-INTEGRATION-DESIGN.md](PARROT-POLYGLOT-INTEGRATION-DESIGN.md)。
+  - Scheme 同像性配置、Wire `+datum` 双协议及远程程序受限执行（L0–L3 分级安全 + Engine 指令/原语白名单强保护）见 [SCHEME-DATA-AND-CONFIG-DESIGN.md](SCHEME-DATA-AND-CONFIG-DESIGN.md)。
 
 ---
 
