@@ -19,6 +19,8 @@
     <module>spring-ai</module>
     <module>langchain4j</module>
     <module>agentscope</module>
+    <module>scheme</module>
+    <module>parrot</module>
   </modules>
   <profiles>
     <profile>

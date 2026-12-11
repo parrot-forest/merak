@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>io.github.actoragentgraph</groupId>
+    <artifactId>merak-adapters</artifactId>
+    <version>2.0.0-SNAPSHOT</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+  <artifactId>merak-adapter-parrot</artifactId>
+  <name>Merak Parrot Component Adapter</name>
+  <description>Parrot JVM ComponentSpi adapters for Merak graphs/agents and outbound Parrot ToolClient</description>
+  <properties>
+    <merak.module.name>merak.adapter.parrot</merak.module.name>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>io.github.actoragentgraph</groupId>
+      <artifactId>merak-runtime-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.github.actoragentgraph</groupId>
+      <artifactId>merak-adapter-scheme</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>parrot.protocol</groupId>
+      <artifactId>parrot-protocol-jvm</artifactId>
+      <version>0.1.0</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.typesafe.akka</groupId>
+      <artifactId>akka-actor-typed_2.13</artifactId>
+      <version>2.6.20</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.scala-lang</groupId>
+      <artifactId>scala-library</artifactId>
+      <version>2.13.16</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>merak.fsm</groupId>
+      <artifactId>merak-fsm-scheme</artifactId>
+      <version>1.0.0-SNAPSHOT</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>merak.fsm</groupId>
+      <artifactId>merak-fsm-parrot</artifactId>
+      <version>1.0.0-SNAPSHOT</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>parrot.lang.scheme</groupId>
+      <artifactId>parrot-scheme-jvm-actor-launcher</artifactId>
+      <version>0.2.8</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

@@ -1,0 +1,40 @@
+{
+  "version": "1",
+  "vectors": [
+    {
+      "name": "fsm_fire_request",
+      "typeKey": "bin:merak.fsm.Fire#v1",
+      "payload": {
+        "machineId": "order-flow",
+        "instanceId": "ord-001",
+        "eventId": "evt-7f3a",
+        "event": "pay",
+        "payload": { "channel": "card", "amount": 120 }
+      }
+    },
+    {
+      "name": "graph_run_request",
+      "typeKey": "bin:merak.graph.Run#v1",
+      "payload": {
+        "graph": "order-pipeline",
+        "runId": "run-20261211-0001",
+        "inputs": { "orderId": "ORD-1001", "amount": 200 },
+        "timeoutMs": 5000
+      }
+    },
+    {
+      "name": "async_reply_correlation_envelope",
+      "typeKey": "bin:merak.fsm.Fire#v1",
+      "payload": {
+        "correlationId": "c-91ab",
+        "replyTo": "parrot://erl-gw-1/user/session-mgr",
+        "request": {
+          "machineId": "order-flow",
+          "instanceId": "ord-001",
+          "eventId": "evt-ship",
+          "event": "ship"
+        }
+      }
+    }
+  ]
+}
