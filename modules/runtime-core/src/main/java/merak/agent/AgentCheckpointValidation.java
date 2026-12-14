@@ -7,6 +7,54 @@ import java.util.*;
 final class AgentCheckpointValidation {
     private AgentCheckpointValidation() {}
 
+    static void validateNamed(
+            AgentDefinition definition,
+            String contract,
+            String sessionKey,
+            String metaKey,
+            TaskCheckpointView checkpoint) {
+        for (var reference : definition.allowedTools()) {
+            var binding = definition.tools().resolve(reference);
+            if (binding.descriptor().recovery() == merak.graph.TaskDescriptor.Recovery.RECONCILE
+                    && !(binding.client() instanceof ReconcilingToolClient)) throw invalid();
+        }
+        if (!checkpoint.restoring()) return;
+        var metaSnap = checkpoint.taskStates().get(metaKey);
+        if (metaSnap != null) {
+            Values meta = metaSnap.data();
+            AgentDocuments.fields(
+                    meta,
+                    "formatVersion",
+                    "ownerNodePath",
+                    "contractHash",
+                    "epoch",
+                    "status",
+                    "cumulativeTokens",
+                    "cumulativeCostMicros");
+            if (!Integer.valueOf(1).equals(meta.get("formatVersion").orElseThrow())) throw invalid();
+            if (!contract.equals(meta.require("contractHash", String.class))) throw invalid();
+        }
+        var saved = checkpoint.taskStates().get(sessionKey);
+        if (saved == null) return;
+        var format = saved.data().get("formatVersion").orElseThrow();
+        if (!Integer.valueOf(AgentSessionState.FORMAT_VERSION).equals(format)) throw invalid();
+        var state =
+                AgentSessionState.restore(
+                        contract,
+                        definition.limits(),
+                        definition.allowedTools().stream()
+                                .map(
+                                        reference ->
+                                                definition.tools().resolve(reference).descriptor())
+                                .toList(),
+                        saved.data());
+        for (var operation : state.operations()) {
+            if (operation.phase() == AgentSessionState.Phase.SUCCEEDED) {
+                validateResult(definition, operation);
+            }
+        }
+    }
+
     static void validate(
             AgentDefinition definition, String contract, TaskCheckpointView checkpoint) {
         var input =

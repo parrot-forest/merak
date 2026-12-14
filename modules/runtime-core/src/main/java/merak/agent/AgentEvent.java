@@ -43,6 +43,13 @@ public record AgentEvent(Type type, Values metadata) {
                 handle, "agent." + sessionName, AgentSessionAccess.namedKey(sessionName));
     }
 
+    /** Metadata (epoch, status, ownerNodePath, cumulativeTokens/Cost) for a durable named session. */
+    public static Optional<Values> latestSessionMetadata(JobHandle handle, String sessionName) {
+        return Optional.ofNullable(
+                        handle.taskStateSnapshots().get(AgentSessionAccess.metaKey(sessionName)))
+                .map(TaskStateSnapshot::data);
+    }
+
     private static Optional<AgentUsage> latestUsage(
             JobHandle handle, String diagnosticKey, String stateKey) {
         var diagnostic =

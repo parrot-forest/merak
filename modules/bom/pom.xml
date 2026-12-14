@@ -67,6 +67,31 @@
         <artifactId>merak-dispatch-virtual</artifactId>
         <version>${project.version}</version>
       </dependency>
+      <dependency>
+        <groupId>io.github.actoragentgraph</groupId>
+        <artifactId>merak-cluster-api</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.github.actoragentgraph</groupId>
+        <artifactId>merak-cluster-parrot</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.github.actoragentgraph</groupId>
+        <artifactId>merak-cluster-akka</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.github.actoragentgraph</groupId>
+        <artifactId>merak-adapter-agent-kit</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.github.actoragentgraph</groupId>
+        <artifactId>merak-adapter-mcp</artifactId>
+        <version>${project.version}</version>
+      </dependency>
     </dependencies>
   </dependencyManagement>
 </project>

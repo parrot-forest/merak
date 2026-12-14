@@ -46,6 +46,23 @@ final class AgentWindow {
         return new AgentWindow(limits, goal, next, discarded);
     }
 
+    /**
+     * Continues a previously finished session window under a new goal/input while preserving the
+     * immutable host SYSTEM instructions and prior conversation history.
+     */
+    AgentWindow resumeWith(AgentInput nextInput) {
+        Objects.requireNonNull(nextInput, "nextInput");
+        var resumed = new AgentWindow(limits, nextInput.goal(), messages, dropped);
+        resumed =
+                resumed.append(
+                        new AgentMessage(
+                                AgentMessage.Source.USER, Values.of("goal", nextInput.goal())));
+        for (var extra : nextInput.context()) {
+            resumed = resumed.append(extra);
+        }
+        return resumed;
+    }
+
     private boolean fits(List<AgentMessage> candidate) {
         try {
             AgentData.bytes(

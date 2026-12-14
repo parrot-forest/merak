@@ -32,6 +32,9 @@ final class AgentController {
     private final CancellationCapability modelCancellation;
     private final String sessionKey;
     private final String diagnosticKey;
+    private final String sessionName;
+    private final boolean durableNamed;
+    private final boolean resumeNamed;
 
     private record Pending(String key, ToolCall call, Optional<Instant> approvalExpiry) {
         Pending(String key, ToolCall call) {
@@ -54,10 +57,21 @@ final class AgentController {
     }
 
     AgentController(AgentDefinition definition) {
-        this(definition, null);
+        this(definition, null, false, false);
     }
 
     AgentController(AgentDefinition definition, String sessionName) {
+        this(definition, sessionName, false, false);
+    }
+
+    AgentController(
+            AgentDefinition definition,
+            String sessionName,
+            boolean durableNamed,
+            boolean resumeNamed) {
+        this.sessionName = sessionName;
+        this.durableNamed = sessionName != null && durableNamed;
+        this.resumeNamed = this.durableNamed && resumeNamed;
         sessionKey =
                 sessionName == null
                         ? AgentSessionAccess.KEY
@@ -176,16 +190,15 @@ final class AgentController {
                                         (AsyncTask)
                                                 context -> {
                                                     var sink = context.events();
-                                                    var initial =
+                                                    var agentInput =
+                                                            AgentInput.fromValues(
+                                                                    AgentDocuments.object(
+                                                                            context.parameters()
+                                                                                    .get("agentInput")
+                                                                                    .orElseThrow()));
+                                                    var freshInitial =
                                                             AgentWindow.initial(
-                                                                            definition,
-                                                                            AgentInput.fromValues(
-                                                                                    AgentDocuments
-                                                                                            .object(
-                                                                                                    context.parameters()
-                                                                                                            .get(
-                                                                                                                    "agentInput")
-                                                                                                            .orElseThrow())))
+                                                                            definition, agentInput)
                                                                     .toValues();
                                                     return projection(context)
                                                             .thenCompose(
@@ -194,31 +207,85 @@ final class AgentController {
                                                                                 session(
                                                                                         context
                                                                                                 .state());
-                                                                        return (sessionKey.equals(
-                                                                                                AgentSessionAccess
-                                                                                                        .KEY)
-                                                                                        ? ledger
-                                                                                                .update(
-                                                                                                        state ->
-                                                                                                                Values
-                                                                                                                        .empty())
-                                                                                        : ledger
-                                                                                                .initializeNamed())
+                                                                        if (sessionKey.equals(
+                                                                                AgentSessionAccess
+                                                                                        .KEY)) {
+                                                                            return ledger.update(
+                                                                                            state ->
+                                                                                                    Values
+                                                                                                            .empty())
+                                                                                    .thenApply(
+                                                                                            view
+                                                                                                    ::publish)
+                                                                                    .thenApply(
+                                                                                            saved ->
+                                                                                                    new AgentSessionAccess
+                                                                                                            .NamedInitOutcome(
+                                                                                                            saved,
+                                                                                                            Optional
+                                                                                                                    .empty(),
+                                                                                                            1));
+                                                                        }
+                                                                        if (durableNamed) {
+                                                                            var nodeId =
+                                                                                    context.attemptIdentity()
+                                                                                            .node();
+                                                                            String ownerPath =
+                                                                                    nodeId.path()
+                                                                                            + nodeId.nodeId();
+                                                                            return ledger.initializeNamedDurable(
+                                                                                            ownerPath,
+                                                                                            resumeNamed)
+                                                                                    .thenApply(
+                                                                                            outcome ->
+                                                                                                    new AgentSessionAccess
+                                                                                                            .NamedInitOutcome(
+                                                                                                            view.publish(
+                                                                                                                    outcome
+                                                                                                                            .committed()),
+                                                                                                            outcome
+                                                                                                                    .restoredWindow(),
+                                                                                                            outcome
+                                                                                                                    .epoch()));
+                                                                        }
+                                                                        return ledger.initializeNamed()
                                                                                 .thenApply(
                                                                                         view
-                                                                                                ::publish);
+                                                                                                ::publish)
+                                                                                .thenApply(
+                                                                                        saved ->
+                                                                                                new AgentSessionAccess
+                                                                                                        .NamedInitOutcome(
+                                                                                                        saved,
+                                                                                                        Optional
+                                                                                                                .empty(),
+                                                                                                        1));
                                                                     })
                                                             .thenApply(
-                                                                    saved -> {
+                                                                    outcome -> {
                                                                         budgetEvent(
                                                                                 sink,
-                                                                                saved.usage());
+                                                                                outcome.committed()
+                                                                                        .usage());
+                                                                        Values startWindow =
+                                                                                outcome.restoredWindow()
+                                                                                        .map(
+                                                                                                prior ->
+                                                                                                        AgentWindow
+                                                                                                                .fromValues(
+                                                                                                                        definition,
+                                                                                                                        prior)
+                                                                                                                .resumeWith(
+                                                                                                                        agentInput)
+                                                                                                                .toValues())
+                                                                                        .orElse(
+                                                                                                freshInitial);
                                                                         return TaskOutcome.looping(
                                                                                 Values.empty(),
                                                                                 Values.empty(),
                                                                                 new LoopRequest(
                                                                                         loop.name(),
-                                                                                        initial,
+                                                                                        startWindow,
                                                                                         java.util
                                                                                                 .Optional
                                                                                                 .empty()));
@@ -286,43 +353,46 @@ final class AgentController {
                                 control(
                                         "finish",
                                         () ->
-                                                preparedState(
-                                                        (context, state) -> {
-                                                            state.close();
-                                                            return Values.empty();
-                                                        },
-                                                        (context, data) -> {
-                                                            var finish =
-                                                                    (AgentAction.Finish)
-                                                                            action(
-                                                                                    context.input(
-                                                                                            "decide"));
-                                                            var output =
-                                                                    definition
-                                                                            .outputSchema()
-                                                                            .validateAndFreeze(
-                                                                                    finish
-                                                                                            .output());
-                                                            var usage =
-                                                                    AgentDocuments.usage(
-                                                                            data.get("usage")
-                                                                                    .orElseThrow());
-                                                            return TaskOutcome.result(
-                                                                    LoopStep.finish(
-                                                                                    context
-                                                                                            .parameters(),
-                                                                                    new AgentResult(
-                                                                                                    output,
-                                                                                                    usage,
-                                                                                                    AgentWindow
-                                                                                                            .fromValues(
-                                                                                                                    definition,
-                                                                                                                    context
-                                                                                                                            .parameters())
-                                                                                                            .droppedMessages())
-                                                                                            .toValues())
-                                                                            .toValues());
-                                                        })))
+                                                durableNamed
+                                                        ? finishDurableNamedTask()
+                                                        : preparedState(
+                                                                (context, state) -> {
+                                                                    state.close();
+                                                                    return Values.empty();
+                                                                },
+                                                                (context, data) -> {
+                                                                    var finish =
+                                                                            (AgentAction.Finish)
+                                                                                    action(
+                                                                                            context.input(
+                                                                                                    "decide"));
+                                                                    var output =
+                                                                            definition
+                                                                                    .outputSchema()
+                                                                                    .validateAndFreeze(
+                                                                                            finish
+                                                                                                    .output());
+                                                                    var usage =
+                                                                            AgentDocuments.usage(
+                                                                                    data.get(
+                                                                                                    "usage")
+                                                                                            .orElseThrow());
+                                                                    return TaskOutcome.result(
+                                                                            LoopStep.finish(
+                                                                                            context
+                                                                                                    .parameters(),
+                                                                                            new AgentResult(
+                                                                                                            output,
+                                                                                                            usage,
+                                                                                                            AgentWindow
+                                                                                                                    .fromValues(
+                                                                                                                            definition,
+                                                                                                                            context
+                                                                                                                                    .parameters())
+                                                                                                                    .droppedMessages())
+                                                                                                    .toValues())
+                                                                                    .toValues());
+                                                                })))
                         .node(
                                 "continue",
                                 List.of("decide"),
@@ -803,8 +873,18 @@ final class AgentController {
 
         @Override
         public void validateCheckpoint(Values configuration, TaskCheckpointView checkpoint) {
-            if (role.equals("initialize"))
-                AgentCheckpointValidation.validate(definition, contract, checkpoint);
+            if (role.equals("initialize")) {
+                if (durableNamed) {
+                    AgentCheckpointValidation.validateNamed(
+                            definition,
+                            contract,
+                            sessionKey,
+                            AgentSessionAccess.metaKey(sessionName),
+                            checkpoint);
+                } else {
+                    AgentCheckpointValidation.validate(definition, contract, checkpoint);
+                }
+            }
         }
     }
 
@@ -879,7 +959,9 @@ final class AgentController {
                         ConfigurationSchema.anyObject(),
                         TaskDescriptor.Effect.PURE,
                         named && role.equals("initialize")
-                                ? TaskDescriptor.Recovery.NONE
+                                ? (durableNamed
+                                        ? TaskDescriptor.Recovery.REPLAY_SAFE
+                                        : TaskDescriptor.Recovery.NONE)
                                 : TaskDescriptor.Recovery.REPLAY_SAFE,
                         merak.graph.TaskDescriptor.StopContract.NONE);
         var registry =
@@ -920,6 +1002,47 @@ final class AgentController {
                 limits,
                 tools.stream().map(ToolRegistry.Binding::descriptor).toList(),
                 sessionKey);
+    }
+
+    private AsyncTask finishDurableNamedTask() {
+        return context -> {
+            var finish = (AgentAction.Finish) action(context.input("decide"));
+            var output = definition.outputSchema().validateAndFreeze(finish.output());
+            var window = AgentWindow.fromValues(definition, context.parameters());
+            var sink = context.events();
+            var ledger = session(context.state());
+            return projection(context)
+                    .thenCompose(
+                            view ->
+                                    ledger.update(
+                                                    state -> {
+                                                        state.close();
+                                                        return Values.empty();
+                                                    })
+                                            .thenApply(view::publish))
+                    .thenCompose(
+                            saved -> {
+                                budgetEvent(sink, saved.usage());
+                                Values windowToSave =
+                                        window.append(
+                                                        new AgentMessage(
+                                                                AgentMessage.Source.ASSISTANT,
+                                                                output))
+                                                .toValues();
+                                return ledger.markNamedFinished(windowToSave, saved.usage())
+                                        .thenApply(
+                                                ignored ->
+                                                        TaskOutcome.result(
+                                                                LoopStep.finish(
+                                                                                context.parameters(),
+                                                                                new AgentResult(
+                                                                                                output,
+                                                                                                saved.usage(),
+                                                                                                window.droppedMessages())
+                                                                                        .toValues())
+                                                                        .toValues()));
+                            });
+        };
     }
 
     private CompletionStage<Projection> projection(AsyncTaskContext context) {

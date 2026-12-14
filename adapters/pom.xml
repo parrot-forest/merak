@@ -21,6 +21,8 @@
     <module>agentscope</module>
     <module>scheme</module>
     <module>parrot</module>
+    <module>agent-kit</module>
+    <module>mcp</module>
   </modules>
   <profiles>
     <profile>

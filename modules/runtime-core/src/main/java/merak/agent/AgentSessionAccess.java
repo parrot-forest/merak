@@ -8,21 +8,26 @@ import java.util.function.Function;
 /** 在原状态通道计算并提交候选；转换函数须无副作用且可重算，只在调用方执行。 */
 final class AgentSessionAccess {
     static final String KEY = "merak.agent.session.v1";
+    static final String META_PREFIX = "merak.agent.session.meta.v1.";
+    static final String WINDOW_PREFIX = "merak.agent.session.window.v1.";
 
     record Committed<T>(T value, AgentUsage usage, long revision) {}
+
+    record NamedInitOutcome(Committed<Values> committed, Optional<Values> restoredWindow, int epoch) {}
 
     private final TaskStateAccess access;
     private final String contract;
     private final AgentLimits limits;
     private final List<ToolDescriptor> tools;
     private final String key;
+    private final String sessionName;
 
     AgentSessionAccess(
             TaskStateAccess access,
             String contract,
             AgentLimits limits,
             Collection<ToolDescriptor> tools) {
-        this(access, contract, limits, tools, KEY);
+        this(access, contract, limits, tools, KEY, null);
     }
 
     AgentSessionAccess(
@@ -31,11 +36,26 @@ final class AgentSessionAccess {
             AgentLimits limits,
             Collection<ToolDescriptor> tools,
             String key) {
+        this(access, contract, limits, tools, key, extractName(key));
+    }
+
+    private AgentSessionAccess(
+            TaskStateAccess access,
+            String contract,
+            AgentLimits limits,
+            Collection<ToolDescriptor> tools,
+            String key,
+            String sessionName) {
         this.access = Objects.requireNonNull(access);
         this.contract = contract;
         this.limits = limits;
         this.tools = List.copyOf(tools);
         this.key = Objects.requireNonNull(key);
+        this.sessionName = sessionName;
+    }
+
+    private static String extractName(String key) {
+        return key.startsWith(KEY + ".") ? key.substring(KEY.length() + 1) : null;
     }
 
     static String namedKey(String name) {
@@ -43,6 +63,288 @@ final class AgentSessionAccess {
             throw new IllegalArgumentException(
                     "Agent session name must contain 1-64 identifier characters");
         return KEY + "." + name;
+    }
+
+    static String metaKey(String name) {
+        namedKey(name);
+        return META_PREFIX + name;
+    }
+
+    static String windowKey(String name) {
+        namedKey(name);
+        return WINDOW_PREFIX + name;
+    }
+
+    CompletionStage<NamedInitOutcome> initializeNamedDurable(
+            String ownerNodePath, boolean allowResume) {
+        Objects.requireNonNull(ownerNodePath, "ownerNodePath");
+        if (sessionName == null) {
+            return CompletableFuture.failedStage(
+                    new IllegalStateException("Durable named init requires a named session"));
+        }
+        String mKey = metaKey(sessionName);
+        String wKey = windowKey(sessionName);
+        return access.read(mKey)
+                .thenCompose(
+                        metaSnap -> {
+                            if (metaSnap.revision() == 0) {
+                                // First-ever creation of this durable named session
+                                Values meta =
+                                        Values.copyOf(
+                                                Map.of(
+                                                        "formatVersion",
+                                                        1,
+                                                        "ownerNodePath",
+                                                        ownerNodePath,
+                                                        "contractHash",
+                                                        contract,
+                                                        "epoch",
+                                                        1,
+                                                        "status",
+                                                        "ACTIVE",
+                                                        "cumulativeTokens",
+                                                        0L,
+                                                        "cumulativeCostMicros",
+                                                        0L));
+                                return access.compareAndSet(mKey, 0, meta)
+                                        .thenCompose(
+                                                receipt -> {
+                                                    if (!receipt.applied()) {
+                                                        return CompletableFuture.failedStage(
+                                                                new IllegalStateException(
+                                                                        "Agent session name has already been used in this run"));
+                                                    }
+                                                    return ensureSessionStateInitialized(1, Optional.empty());
+                                                });
+                            }
+                            Values existing = metaSnap.data();
+                            String prevOwner = existing.require("ownerNodePath", String.class);
+                            String prevContract = existing.require("contractHash", String.class);
+                            int prevEpoch =
+                                    AgentDocuments.integer(existing.get("epoch").orElseThrow())
+                                            .intValueExact();
+                            String status = existing.require("status", String.class);
+                            long cumTokens =
+                                    AgentDocuments.integer(
+                                                    existing.get("cumulativeTokens").orElseThrow())
+                                            .longValueExact();
+                            long cumCost =
+                                    AgentDocuments.integer(
+                                                    existing.get("cumulativeCostMicros")
+                                                            .orElseThrow())
+                                            .longValueExact();
+
+                            if (!contract.equals(prevContract)) {
+                                return CompletableFuture.failedStage(
+                                        new IllegalStateException(
+                                                "Durable named session contract mismatch for: "
+                                                        + sessionName));
+                            }
+                            // Case A: Same ownerNodePath -> Idempotent crash recovery re-entry
+                            if (ownerNodePath.equals(prevOwner)) {
+                                CompletionStage<Optional<Values>> winStage =
+                                        prevEpoch > 1
+                                                ? access.read(wKey)
+                                                        .thenApply(
+                                                                s ->
+                                                                        s.revision() == 0
+                                                                                ? Optional.empty()
+                                                                                : Optional.of(s.data()))
+                                                : CompletableFuture.completedStage(Optional.empty());
+                                return winStage.thenCompose(
+                                        win -> ensureSessionStateInitialized(prevEpoch, win));
+                            }
+                            // Case B: Different ownerNodePath requesting RESUME on a FINISHED session
+                            if (allowResume && "FINISHED".equals(status)) {
+                                int nextEpoch = Math.incrementExact(prevEpoch);
+                                Values nextMeta =
+                                        Values.copyOf(
+                                                Map.of(
+                                                        "formatVersion",
+                                                        1,
+                                                        "ownerNodePath",
+                                                        ownerNodePath,
+                                                        "contractHash",
+                                                        contract,
+                                                        "epoch",
+                                                        nextEpoch,
+                                                        "status",
+                                                        "ACTIVE",
+                                                        "cumulativeTokens",
+                                                        cumTokens,
+                                                        "cumulativeCostMicros",
+                                                        cumCost));
+                                return access.compareAndSet(mKey, metaSnap.revision(), nextMeta)
+                                        .thenCompose(
+                                                receipt -> {
+                                                    if (!receipt.applied()) {
+                                                        return CompletableFuture.failedStage(
+                                                                new IllegalStateException(
+                                                                        "Concurrent resume conflict on session: "
+                                                                                + sessionName));
+                                                    }
+                                                    return access.read(wKey)
+                                                            .thenCompose(
+                                                                    winSnap -> {
+                                                                        Optional<Values> priorWin =
+                                                                                winSnap.revision() == 0
+                                                                                        ? Optional.empty()
+                                                                                        : Optional.of(
+                                                                                                winSnap.data());
+                                                                        return resetSessionForNewEpoch(
+                                                                                nextEpoch, priorWin);
+                                                                    });
+                                                });
+                            }
+                            return CompletableFuture.failedStage(
+                                    new IllegalStateException(
+                                            "Agent session name has already been used in this run"));
+                        });
+    }
+
+    private CompletionStage<NamedInitOutcome> ensureSessionStateInitialized(
+            int epoch, Optional<Values> restoredWindow) {
+        return access.read(key)
+                .thenCompose(
+                        snap -> {
+                            if (snap.revision() > 0) {
+                                var restored =
+                                        AgentSessionState.restore(
+                                                contract, limits, tools, snap.data());
+                                return CompletableFuture.completedStage(
+                                        new NamedInitOutcome(
+                                                new Committed<>(
+                                                        Values.empty(),
+                                                        restored.usage(),
+                                                        snap.revision()),
+                                                restoredWindow,
+                                                epoch));
+                            }
+                            var session = new AgentSessionState(contract, limits, tools);
+                            return access.compareAndSet(key, 0, session.checkpoint())
+                                    .thenCompose(
+                                            receipt ->
+                                                    receipt.applied()
+                                                            ? CompletableFuture.completedStage(
+                                                                    new NamedInitOutcome(
+                                                                            new Committed<>(
+                                                                                    Values.empty(),
+                                                                                    session.usage(),
+                                                                                    receipt.current()
+                                                                                            .revision()),
+                                                                            restoredWindow,
+                                                                            epoch))
+                                                            : ensureSessionStateInitialized(
+                                                                    epoch, restoredWindow));
+                        });
+    }
+
+    private CompletionStage<NamedInitOutcome> resetSessionForNewEpoch(
+            int nextEpoch, Optional<Values> priorWindow) {
+        return access.read(key)
+                .thenCompose(
+                        snap -> {
+                            var fresh = new AgentSessionState(contract, limits, tools);
+                            return access.compareAndSet(key, snap.revision(), fresh.checkpoint())
+                                    .thenCompose(
+                                            receipt ->
+                                                    receipt.applied()
+                                                            ? CompletableFuture.completedStage(
+                                                                    new NamedInitOutcome(
+                                                                            new Committed<>(
+                                                                                    Values.empty(),
+                                                                                    fresh.usage(),
+                                                                                    receipt.current()
+                                                                                            .revision()),
+                                                                            priorWindow,
+                                                                            nextEpoch))
+                                                            : resetSessionForNewEpoch(
+                                                                    nextEpoch, priorWindow));
+                        });
+    }
+
+    CompletionStage<Void> markNamedFinished(Values finalWindow, AgentUsage epochUsage) {
+        if (sessionName == null) return CompletableFuture.completedStage(null);
+        String mKey = metaKey(sessionName);
+        String wKey = windowKey(sessionName);
+        return saveWindow(wKey, finalWindow, 16)
+                .thenCompose(ignored -> finishMetadata(mKey, epochUsage, 16));
+    }
+
+    private CompletionStage<Void> saveWindow(String wKey, Values finalWindow, int remaining) {
+        if (remaining == 0) {
+            return CompletableFuture.failedStage(
+                    new RejectedExecutionException("Window persistence contention limit reached"));
+        }
+        return access.read(wKey)
+                .thenCompose(
+                        snap ->
+                                access.compareAndSet(wKey, snap.revision(), finalWindow)
+                                        .thenCompose(
+                                                receipt ->
+                                                        receipt.applied()
+                                                                ? CompletableFuture.completedStage(
+                                                                        null)
+                                                                : saveWindow(
+                                                                        wKey,
+                                                                        finalWindow,
+                                                                        remaining - 1)));
+    }
+
+    private CompletionStage<Void> finishMetadata(
+            String mKey, AgentUsage epochUsage, int remaining) {
+        if (remaining == 0) {
+            return CompletableFuture.failedStage(
+                    new RejectedExecutionException("Metadata persistence contention limit reached"));
+        }
+        return access.read(mKey)
+                .thenCompose(
+                        snap -> {
+                            if (snap.revision() == 0) return CompletableFuture.completedStage(null);
+                            Values cur = snap.data();
+                            if ("FINISHED".equals(cur.require("status", String.class))) {
+                                return CompletableFuture.completedStage(null);
+                            }
+                            long cumTokens =
+                                    AgentDocuments.integer(
+                                                    cur.get("cumulativeTokens").orElseThrow())
+                                            .longValueExact()
+                                            + epochUsage.spentTokens().longValueExact();
+                            long cumCost =
+                                    AgentDocuments.integer(
+                                                    cur.get("cumulativeCostMicros").orElseThrow())
+                                            .longValueExact()
+                                            + epochUsage.spentEstimatedCostMicros()
+                                                    .longValueExact();
+                            Values next =
+                                    Values.copyOf(
+                                            Map.of(
+                                                    "formatVersion",
+                                                    1,
+                                                    "ownerNodePath",
+                                                    cur.require("ownerNodePath", String.class),
+                                                    "contractHash",
+                                                    cur.require("contractHash", String.class),
+                                                    "epoch",
+                                                    AgentDocuments.integer(
+                                                                    cur.get("epoch").orElseThrow())
+                                                            .intValueExact(),
+                                                    "status",
+                                                    "FINISHED",
+                                                    "cumulativeTokens",
+                                                    cumTokens,
+                                                    "cumulativeCostMicros",
+                                                    cumCost));
+                            return access.compareAndSet(mKey, snap.revision(), next)
+                                    .thenCompose(
+                                            receipt ->
+                                                    receipt.applied()
+                                                            ? CompletableFuture.completedStage(null)
+                                                            : finishMetadata(
+                                                                    mKey,
+                                                                    epochUsage,
+                                                                    remaining - 1));
+                        });
     }
 
     CompletionStage<Committed<Values>> initializeNamed() {

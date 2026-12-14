@@ -28,6 +28,10 @@ Merak 是独立的 Java 任务图执行库。**唯一入口是 `merak.MerakEngin
 另提供可选的 **Scheme 双向集成与 Parrot 多语言联邦适配模块**（`adapters/scheme`、`adapters/parrot`）：
 - **Scheme 双向集成与配置 DSL**：支持用 R6RS Scheme 编排 Merak DAG/Agent、用 Scheme 实现节点/工具逻辑，以及基于同像性的 L0 `.sexp` / L1 `.ss` 可计算配置（`SchemeGraphConfigLoader` + `(merak datum)`），详见 [Scheme 集成设计](docs/SCHEME-INTEGRATION-DESIGN.md)、[Scheme 数据与配置层设计](docs/SCHEME-DATA-AND-CONFIG-DESIGN.md) 与 [examples/scheme-config/](examples/scheme-config/README.md)。
 - **Parrot 多语言联邦与远程安全求值**：暴露 `/user/merak-graph`、`/user/merak-agent` 与 `/user/merak-eval`（受限字节码白名单远程求值），全面支持 JSON 与 `+datum` 双协议，详见 [Parrot 多语言联邦集成设计](docs/PARROT-POLYGLOT-INTEGRATION-DESIGN.md) 与 [examples/parrot-polyglot/](examples/parrot-polyglot/README.md)。
+- **全能 Agent 套件、动态多 Agent 与可插拔远程/集群模式**：
+  - **多 Agent 持久恢复与动态团队**（`merak.agent` / `merak.agent.team`）：支持 `AgentJobs.durableGraph` / `resumableGraph`（JDBC 崩溃接管与 `RESUME` 跨轮记忆续聊）、`AgentTeamPolicy` 动态扩编与拓扑编排、`BudgetSlice` 父子预算原子切分与 `PeerMailbox` 结构化协作；
+  - **第一层 Agent 能力套件**（`adapters/agent-kit`、`adapters/mcp`）：版本化 Workspace 工具（`fs.read`/`write`/`edit`/`glob`/`grep`/`shell.bash` + 路径越狱/容器沙箱）、无损可分支 JSONL 会话树与上下文压缩、`SKILL.md` 技能目录、图内 Hooks、模型动态拓扑蓝图及 MCP Schema 冻结防漂移适配；
+  - **可插拔远程与集群模式**（`modules/cluster-api`、`modules/cluster-parrot`、`modules/cluster-akka`）：中立集群 SPI + JDBC 代际 Fencing 租约，同时支持 **Parrot 原生控制面集群**、**Akka Typed Cluster Sharding + Receptionist（禁 Java 序列化）** 以及 **Akka/Parrot 混合叠加模式**。完整架构见 [全能 Agent、动态团队与集群架构设计](docs/AGENT-TEAM-AND-CLUSTER-DESIGN.md)，从零到生产实战教程见 [Agent、动态团队与集群使用指南](docs/agent-cluster-guide/README.md)。
 
 运行中的节点和Agent可返回本次才定义的图结构。`GraphDocument`/`evolvingNode`支持新子图、自身重写和同run的新图段；`GraphPatch`原子修改未来节点、依赖、区域与输入绑定，包含worker领取前的排队撤回及已启动节点的显式停止确认。完整接入和迁移见[运行时动态图指南](docs/RUNTIME-GRAPH-EVOLUTION-USAGE.md)，代码见[RuntimeGraphExample](examples/consumer/src/main/java/example/RuntimeGraphExample.java)、[RuntimePatchExample](examples/consumer/src/main/java/example/RuntimePatchExample.java)及[AgentRuntimeGraphExample](examples/consumer/src/main/java/example/AgentRuntimeGraphExample.java)。
 

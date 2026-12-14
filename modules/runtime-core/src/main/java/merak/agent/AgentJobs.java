@@ -29,6 +29,38 @@ public final class AgentJobs {
                 .graph();
     }
 
+    /**
+     * Durable named Agent subgraph supporting JDBC persistence and idempotent crash recovery
+     * ({@code Recovery.REPLAY_SAFE}) via {@code ownerNodePath + contractHash} ownership binding.
+     */
+    public static merak.graph.ActorAgentGraph durableGraph(
+            AgentDefinition definition, String sessionName) {
+        return graph(definition, AgentSessionOptions.durable(sessionName));
+    }
+
+    /**
+     * Resumable durable named Agent subgraph that can reopen a previously {@code FINISHED} named
+     * session in the same run, advancing its {@code epoch} and preserving prior conversation
+     * history while enforcing strict ownership and contract compatibility.
+     */
+    public static merak.graph.ActorAgentGraph resumableGraph(
+            AgentDefinition definition, String sessionName) {
+        return graph(definition, AgentSessionOptions.resume(sessionName));
+    }
+
+    /** Named Agent subgraph configured via explicit {@link AgentSessionOptions}. */
+    public static merak.graph.ActorAgentGraph graph(
+            AgentDefinition definition, AgentSessionOptions options) {
+        Objects.requireNonNull(definition, "definition");
+        Objects.requireNonNull(options, "options");
+        return new AgentController(
+                        definition,
+                        options.sessionName(),
+                        options.durable(),
+                        options.allowResume())
+                .graph();
+    }
+
     public static MerakJob job(String name, merak.graph.PublishedGraph graph, AgentInput input) {
         return MerakJob.published(name, graph)
                 .withParameters(parameters(input))

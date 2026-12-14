@@ -245,6 +245,9 @@
     <module>modules/runtime-akka</module>
     <module>modules/runtime-executor</module>
     <module>modules/runtime-conformance</module>
+    <module>modules/cluster-api</module>
+    <module>modules/cluster-parrot</module>
+    <module>modules/cluster-akka</module>
     <module>adapters</module>
     <module>examples/consumer</module>
     <module>examples/novelist</module>
