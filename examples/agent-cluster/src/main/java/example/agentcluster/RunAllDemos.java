@@ -13,9 +13,10 @@ public final class RunAllDemos {
     AgentKitAndMcpDemo.run();
     ClusterDeploymentDemo.run();
     SchemeEcosystemInteropDemo.run();
+    JavaHostEcosystemInteropDemo.run();
 
     System.out.println("\n========================================================================");
-    System.out.println(" ALL 5 DEMOS PASSED SUCCESSFULLY!");
+    System.out.println(" ALL 6 DEMOS PASSED SUCCESSFULLY!");
     System.out.println("========================================================================");
   }
 }

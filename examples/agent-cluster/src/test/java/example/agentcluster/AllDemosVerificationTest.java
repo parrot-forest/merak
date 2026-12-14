@@ -30,4 +30,9 @@ class AllDemosVerificationTest {
   void demo5SchemeAndCrossComponentEcosystemInterop() throws Exception {
     SchemeEcosystemInteropDemo.run();
   }
+
+  @Test
+  void demo6JavaHostFullCrossComponentEcosystemInterop() throws Exception {
+    JavaHostEcosystemInteropDemo.run();
+  }
 }
