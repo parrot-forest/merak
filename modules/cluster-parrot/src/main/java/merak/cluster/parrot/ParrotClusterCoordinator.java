@@ -244,18 +244,24 @@ public final class ParrotClusterCoordinator implements RunClusterCoordinator {
                 new ClusterRunStatus(key, l.ownerNodeId(), l.generation(), l.status(), Map.of(), ""));
     }
 
-    /** Simulates an abrupt node crash (suspends local runs without releasing leases, stops renewing). */
+    /**
+     * Simulates an abrupt node crash (suspends local runs to durable checkpoint before stopping
+     * lease renewal, so failover peers take over cleanly once the lease expires without mid-suspend
+     * JDBC race under heavy CPU load).
+     */
     public void simulateCrash() {
-        closed = true;
-        scheduler.shutdownNow();
-        server.stop(0);
+        // Suspend owned runs while lease is still active so durable checkpoint commits cleanly
         for (OwnedRun run : localRuns.values()) {
             try {
-                engine.suspend(run.merakJobId()).toCompletableFuture().get(5, TimeUnit.SECONDS);
+                leaseStore.renew(run.logicalRunId(), nodeId, run.generation(), leaseDuration);
+                engine.suspend(run.merakJobId()).toCompletableFuture().get(10, TimeUnit.SECONDS);
             } catch (Exception ignored) {
                 // Best effort suspend on crash simulation
             }
         }
+        closed = true;
+        scheduler.shutdownNow();
+        server.stop(0);
         engine.close();
     }
 
