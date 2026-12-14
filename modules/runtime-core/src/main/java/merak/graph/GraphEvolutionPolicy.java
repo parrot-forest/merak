@@ -352,7 +352,7 @@ public final class GraphEvolutionPolicy {
             throw rejected(merak.api.GraphEvolutionException.Reason.DISABLED);
         if (document.documentBytes() > limits.maxDocumentBytes())
             throw rejected(merak.api.GraphEvolutionException.Reason.LIMIT);
-        var graph = document.compile(tasks, limits.parserLimits(), graphs, this);
+        var graph = document.compile(tasks, limits.compilerLimits(), graphs, this);
         var contracts =
                 new TreeMap<TaskReference, GraphBindingManifest.TaskContract>(
                         Comparator.comparing(TaskReference::type)
@@ -384,7 +384,8 @@ public final class GraphEvolutionPolicy {
             throw rejected(merak.api.GraphEvolutionException.Reason.LIMIT);
         var candidate =
                 patch.compile(
-                        base, new JsonGraphParser(tasks, limits.parserLimits(), graphs, this));
+                        base,
+                        new GraphDocumentCompiler(tasks, limits.compilerLimits(), graphs, this));
         var contracts =
                 new TreeMap<TaskReference, GraphBindingManifest.TaskContract>(
                         Comparator.comparing(TaskReference::type)

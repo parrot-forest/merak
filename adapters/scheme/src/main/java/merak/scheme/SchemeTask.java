@@ -45,14 +45,19 @@ public final class SchemeTask implements Task {
     ctxMap.put("depth", depth);
     ctxMap.put("parameters", params);
 
-    // Merge job parameters + predecessor outputs into a single flat inputs alist for ergonomics,
-    // while also exposing predecessor-keyed map under 'predecessors.
+    // Merge job parameters + predecessor outputs + declared inputBindings into a single flat inputs alist
+    // for ergonomics, while also exposing predecessor-keyed map under 'predecessors and bound map under 'bound.
     Map<String, Object> inputsMap = new LinkedHashMap<>(params);
     Map<String, Object> byPred = new LinkedHashMap<>();
     for (Map.Entry<String, Values> entry : context.inputs().entrySet()) {
       Map<String, Object> predMap = entry.getValue().asMap();
       byPred.put(entry.getKey(), predMap);
       inputsMap.putAll(predMap);
+    }
+    Map<String, Object> boundMap = context.boundInputs().asMap();
+    if (!boundMap.isEmpty()) {
+      inputsMap.putAll(boundMap);
+      inputsMap.put("bound", boundMap);
     }
     inputsMap.put("predecessors", byPred);
 

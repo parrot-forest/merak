@@ -29,7 +29,7 @@ public final class GraphDocument {
         envelope = JsonConfiguration.freeze(Values.copyOf(data));
         bytes =
                 ExpansionValues.bytes(
-                        envelope.asMap(), JsonGraphParser.Limits.defaults().maxDocumentBytes());
+                        envelope.asMap(), GraphCompilerLimits.defaults().maxDocumentBytes());
         contentHash = JsonConfiguration.fingerprint(envelope);
     }
 
@@ -38,9 +38,23 @@ public final class GraphDocument {
         return new GraphDocument(Objects.requireNonNull(graph, "graph"));
     }
 
-    /** Parses the versioned envelope, using the original strict graph JSON token rules. */
+    /** Parses the versioned envelope using the strict JSON {@link GraphDocumentCodec}. */
     public static GraphDocument parse(String json) {
-        return fromValues(new JsonGraphParser(new TaskRegistry()).readValues(json));
+        return parse(json, JsonGraphParser.codec());
+    }
+
+    /** Parses a graph document using any format-specific {@link GraphDocumentCodec} (JSON, Scheme, etc.). */
+    public static GraphDocument parse(String source, GraphDocumentCodec codec) {
+        return parse(source, codec, GraphCompilerLimits.defaults());
+    }
+
+    /** Parses a graph document using any {@link GraphDocumentCodec} and explicit {@link GraphCompilerLimits}. */
+    public static GraphDocument parse(
+            String source, GraphDocumentCodec codec, GraphCompilerLimits limits) {
+        Objects.requireNonNull(source, "source");
+        Objects.requireNonNull(codec, "codec");
+        Objects.requireNonNull(limits, "limits");
+        return codec.decodeDocument(source, limits);
     }
 
     public static GraphDocument fromValues(Values data) {
@@ -73,29 +87,34 @@ public final class GraphDocument {
 
     /** Pure compilation. Execution permission and runtime resource admission remain separate. */
     public ActorAgentGraph compile(TaskRegistry registry) {
-        return compile(registry, JsonGraphParser.Limits.defaults(), null);
+        return compile(registry, GraphCompilerLimits.defaults(), null);
+    }
+
+    public ActorAgentGraph compile(
+            TaskRegistry registry, GraphCompilerLimits limits, GraphRegistry graphs) {
+        return compile(registry, limits, graphs, null);
     }
 
     public ActorAgentGraph compile(
             TaskRegistry registry, JsonGraphParser.Limits limits, GraphRegistry graphs) {
-        return compile(registry, limits, graphs, null);
+        return compile(registry, Objects.requireNonNull(limits, "limits").toCompilerLimits(), graphs, null);
     }
 
     ActorAgentGraph compile(
             TaskRegistry registry,
-            JsonGraphParser.Limits limits,
+            GraphCompilerLimits limits,
             GraphRegistry graphs,
             GraphEvolutionPolicy inheritedEvolution) {
         Objects.requireNonNull(limits, "limits");
         if (bytes > limits.maxDocumentBytes())
             throw new IllegalArgumentException("Graph document envelope exceeds byte limit");
         var compiled =
-                new JsonGraphParser(
+                new GraphDocumentCompiler(
                                 Objects.requireNonNull(registry, "registry").snapshot(),
                                 limits,
                                 graphs == null ? null : graphs.snapshot(),
                                 inheritedEvolution)
-                        .parseDocument(graph);
+                        .compile(graph);
         var visited = Collections.newSetFromMap(new IdentityHashMap<ActorAgentGraph, Boolean>());
         requireVersionedBindings(compiled, visited);
         return compiled;

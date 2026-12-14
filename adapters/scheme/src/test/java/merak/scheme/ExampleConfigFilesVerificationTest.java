@@ -7,7 +7,19 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.Map;
+import java.util.Set;
+import merak.MerakEngine;
+import merak.api.GraphEvolutionMode;
+import merak.api.MerakJob;
+import merak.api.Values;
 import merak.graph.ActorAgentGraph;
+import merak.graph.ConfigurationSchema;
+import merak.graph.GraphDocument;
+import merak.graph.GraphEvolutionPolicy;
+import merak.graph.GraphPatch;
+import merak.graph.TaskDescriptor;
+import merak.graph.TaskReference;
+import merak.graph.TaskRegistry;
 import org.junit.jupiter.api.Test;
 import parrot.lang.scheme.EngineSecurityPolicy;
 import parrot.lang.scheme.Reader;
@@ -62,6 +74,97 @@ class ExampleConfigFilesVerificationTest {
       Map<String, Object> parsed = SchemeValueCodec.toMap(datum);
       assertNotNull(parsed.get("profile"));
       assertNotNull(parsed.get("entry"));
+
+      // 4) Full schemaVersion=1 Scheme examples backed by shared GraphDocumentCompiler!
+      TaskRegistry reg = new TaskRegistry();
+      SchemeTaskRegistry.registerSchemeEval(reg, holder.schemePool());
+      reg.registerVersion(
+          new TaskDescriptor(
+              new TaskReference("order.validate", "1"),
+              ConfigurationSchema.anyObject(),
+              TaskDescriptor.Effect.PURE,
+              TaskDescriptor.Recovery.REPLAY_SAFE,
+              TaskDescriptor.StopContract.NONE),
+          cfg -> ctx -> {
+            int amt = ctx.boundInputs().require("amount", Integer.class);
+            int min = cfg.require("minAmount", Integer.class);
+            int max = cfg.require("maxAmount", Integer.class);
+            if (amt < min || amt > max) throw new IllegalArgumentException("Out of range");
+            ctx.setOutput("validatedAmount", amt);
+          });
+      reg.registerVersion(
+          new TaskDescriptor(
+              new TaskReference("order.audit", "1"),
+              ConfigurationSchema.anyObject(),
+              TaskDescriptor.Effect.PURE,
+              TaskDescriptor.Recovery.REPLAY_SAFE,
+              TaskDescriptor.StopContract.NONE),
+          cfg -> ctx -> {
+            ctx.setOutput("channel", cfg.require("channel", String.class));
+            ctx.setResult("auditedChannel", cfg.require("channel", String.class));
+          });
+      reg.registerVersion(
+          new TaskDescriptor(
+              new TaskReference("region.quote", "1"),
+              ConfigurationSchema.anyObject(),
+              TaskDescriptor.Effect.PURE,
+              TaskDescriptor.Recovery.REPLAY_SAFE,
+              TaskDescriptor.StopContract.NONE),
+          cfg -> ctx -> {
+            String region = cfg.require("region", String.class);
+            int base = cfg.require("basePrice", Integer.class);
+            int offset = switch (region) {
+              case "us-east" -> 10;
+              case "eu-west" -> 20;
+              default -> 30;
+            };
+            ctx.setOutput("price", base + offset);
+          });
+
+      SchemeGraphParser fullParser = new SchemeGraphParser(reg);
+
+      // 4a) L0 full-graph-document.sexp
+      GraphDocument fullDoc = fullParser.parseDocumentDatum(dir.resolve("full-graph-document.sexp"));
+      ActorAgentGraph fullGraph = fullDoc.compile(reg);
+      try (MerakEngine engine = MerakEngine.createAndStart()) {
+        var res =
+            engine
+                .submit(
+                    MerakJob.of("full-sexp", fullGraph)
+                        .withParameters(Values.copyOf(Map.of("amount", 200, "currency", "USD"))))
+                .await();
+        assertTrue(res.isSucceed(), () -> "full-graph-document.sexp failed: " + res.cause());
+        assertEquals(215L, ((Number) res.result().require("finalAmount", Number.class)).longValue());
+        assertEquals("USD", res.result().require("currency", String.class));
+
+        // 4b) L1 programmable-pipeline-dsl.ss
+        GraphDocument dslDoc = fullParser.parseDocumentDsl(dir.resolve("programmable-pipeline-dsl.ss"));
+        ActorAgentGraph dslGraph = dslDoc.compile(reg);
+        var dslRes = engine.submit(MerakJob.of("dsl-full", dslGraph)).await();
+        assertTrue(dslRes.isSucceed(), () -> "programmable-pipeline-dsl.ss failed: " + dslRes.cause());
+        // (100+10) + (100+20) + (100+30) = 360
+        assertEquals(360L, ((Number) dslRes.result().require("totalPrice", Number.class)).longValue());
+
+        // 4c) L0 runtime-patch.sexp applied cleanly onto fullGraph!
+        GraphPatch patch = fullParser.parsePatchDatum(dir.resolve("runtime-patch.sexp"));
+        GraphEvolutionPolicy evoPolicy =
+            GraphEvolutionPolicy.builder(reg, "h1")
+                .modes(Set.of(GraphEvolutionMode.PATCH_SCOPE))
+                .allowTask(new TaskReference("order.validate", "1"))
+                .allowTask(SchemeTaskRegistry.SCHEME_EVAL_REF)
+                .allowTask(new TaskReference("order.audit", "1"))
+                .build();
+        var patched = evoPolicy.compilePatch(patch, fullGraph, false);
+        assertTrue(patched.graph().nodes().containsKey("audit"));
+        var patchedRes =
+            engine
+                .submit(
+                    MerakJob.of("patched-sexp", patched.graph())
+                        .withParameters(Values.copyOf(Map.of("amount", 200, "currency", "USD"))))
+                .await();
+        assertTrue(patchedRes.isSucceed(), () -> "runtime-patch.sexp failed: " + patchedRes.cause());
+        assertEquals("compliance", patchedRes.outputs().get("audit").require("channel", String.class));
+      }
     }
   }
 }

@@ -152,3 +152,46 @@ CanonicalSnapshot snap = SchemeGraphConfigLoader.snapshot(path, EngineSecurityPo
 | **E3：`/user/merak-eval` 组件** | `merak/adapters/parrot` | `MerakEvalComponent`（依托 E1 的 `EngineSecurityPolicy`）、档位钳制、可选签名/哈希白名单、执行指标与 `parrotDrain()` |
 | **E4：配置加载器与 DSL 宏库** | `merak-adapter-scheme`、`merak-fsm-scheme` | `SchemeGraphConfigLoader`、`SchemeFsmConfigLoader`（`loadDatum` + `evalConfig`）、`scheme-ast` 内联编译、规范快照与 `(merak graph dsl)` / `(merak fsm dsl)` |
 | **E5：跨语言 S-Expr 1.0** | `parrot`（Rust / Python / Erlang） | 三语言零依赖 S-Expr 1.0 编解码器 + 共享 `golden-vectors.sexp` 黄金向量校验 |
+
+
+---
+
+## 7. 统一格式无关图编译底座：`GraphDocumentCompiler` × JSON / Scheme 100% 同构等价
+
+为彻底消除 JSON 构图与 Scheme 构图之间的代码重复与能力鸿沟，Merak 在 `merak-runtime-core` 中将图编译职责进行了严格的**职责分离（前端解码 vs. 格式无关 IR 编译）**：
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│                           格式前端（薄解码层）                           │
+│                                                                         │
+│   JsonGraphParser (merak-runtime-core)    SchemeGraphParser / Codec     │
+│   - 实现 GraphDocumentCodec ("json")       (merak-adapter-scheme)       │
+│   - Jackson 严格限额/重键/有限浮点校验    - 实现 GraphDocumentCodec     │
+│   - 仅负责 JSON 文本 -> 规范 Values       - L0 DATA_ONLY / L1 PURE DSL  │
+│                                           - kebab-case 规范化 + 重键拦截 │
+│                                           - (scheme-ast ...) ->         │
+│                                             scheme.eval v1 版本化去糖   │
+└───────────────────┬────────────────────────────────────┬────────────────┘
+                    │ canonical Values                   │ canonical Values
+                    ▼                                    ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│          共享格式无关图编译核心（merak-runtime-core / merak.graph）      │
+│                                                                         │
+│   • GraphCompilerLimits   ：统一文档字节、节点/边/任务/深度/绑定限额     │
+│   • GraphDocumentCodec    ：格式无关前端解码 SPI                         │
+│   • GraphDocumentCompiler ：唯一图 IR 编译真相源（零代码复制）           │
+│       - schemaVersion / graphRef / evolutionRegions / inputSchema       │
+│       - outputMapping / nodes / dependsOn / 多任务 tasks (TaskRegistry) │
+│       - inputBindings / outputSchema / executionPolicy (retry/timeout)  │
+│       - controls (ports/join/handledFailureInputs) / fanOuts / loops    │
+│       - inheritEvolution / GraphPatch overlay & adjustBindings          │
+│   • GraphDocument / GraphPatch：仅依赖 GraphDocumentCompiler & Codec    │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 关键架构收益
+1. **零重复代码、单一真相源**：`JsonGraphParser` 剥离全部 900+ 行图编译逻辑后仅保留 ~200 行纯 JSON 解码并委托给 `GraphDocumentCompiler`；`SchemeGraphParser` 同样 100% 委托给 `GraphDocumentCompiler`。任何新图原语只需在 `GraphDocumentCompiler` 维护一份，JSON 与 Scheme 立即同步生效。
+2. **100% 功能与内容哈希逐字节等价**：同一逻辑图分别用 JSON、Scheme L0 `.sexp`（kebab-case）、Scheme L1 `.ss` 可计算 DSL 编写时，产出的 `GraphDocument.contentHash()`、`GraphPatch.contentHash()` 与 `GraphPlan.definitionHash()` **完全逐字节一致**。
+3. **用户键名零污染**：仅对 Merak 规范结构键（如 `schema-version`、`depends-on`、`execution-policy`、`fan-outs`）执行 kebab-case → camelCase 归一化；`config`、`inputBindings`、`outputMapping`、`ports`、`fanOuts`、`loops`、`inputSchema.properties`、`reconnect` 下的用户自定义键名保持 100% 原样。
+4. **内联 Scheme AST 可持久化恢复**：通过 `SchemeTaskRegistry.registerSchemeEval(registry, pool)` 注册版本化 `scheme.eval` v`1`，Scheme 图中的 `(scheme-ast ...)` / `(scheme ...)` 语法糖自动去糖为标准版本化 `TaskBinding`，从而无缝支持 `GraphDocument`、`GraphPatch`、`EvolveGraph` 动态演进与 `JdbcRunStore` 跨引擎暂停/恢复。
+5. **实测覆盖**：见 [SchemeGraphParserParityAndDurabilityTest.java](../adapters/scheme/src/test/java/merak/scheme/SchemeGraphParserParityAndDurabilityTest.java) 与 [ExampleConfigFilesVerificationTest.java](../adapters/scheme/src/test/java/merak/scheme/ExampleConfigFilesVerificationTest.java)。

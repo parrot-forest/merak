@@ -73,7 +73,7 @@ public final class GraphPatch {
         operations = List.copyOf(parsed);
         bytes =
                 ExpansionValues.bytes(
-                        envelope.asMap(), JsonGraphParser.Limits.defaults().maxDocumentBytes());
+                        envelope.asMap(), GraphCompilerLimits.defaults().maxDocumentBytes());
         hash = JsonConfiguration.fingerprint(envelope);
     }
 
@@ -82,7 +82,21 @@ public final class GraphPatch {
     }
 
     public static GraphPatch parse(String json) {
-        return of(new JsonGraphParser(new TaskRegistry()).readValues(json));
+        return parse(json, JsonGraphParser.codec());
+    }
+
+    /** Parses a structural graph patch using any format-specific {@link GraphDocumentCodec}. */
+    public static GraphPatch parse(String source, GraphDocumentCodec codec) {
+        return parse(source, codec, GraphCompilerLimits.defaults());
+    }
+
+    /** Parses a structural graph patch using any {@link GraphDocumentCodec} and explicit limits. */
+    public static GraphPatch parse(
+            String source, GraphDocumentCodec codec, GraphCompilerLimits limits) {
+        Objects.requireNonNull(source, "source");
+        Objects.requireNonNull(codec, "codec");
+        Objects.requireNonNull(limits, "limits");
+        return codec.decodePatch(source, limits);
     }
 
     public static Builder builder() {
@@ -105,7 +119,7 @@ public final class GraphPatch {
         return operations.size();
     }
 
-    Candidate compile(ActorAgentGraph base, JsonGraphParser parser) {
+    Candidate compile(ActorAgentGraph base, GraphDocumentCompiler compiler) {
         var removed = new LinkedHashSet<String>();
         var bound = new LinkedHashSet<String>();
         var replaced = new LinkedHashSet<String>();
@@ -148,7 +162,7 @@ public final class GraphPatch {
             }
         var document = Values.copyOf(Map.of("schemaVersion", 1, "nodes", definitions));
         var graph =
-                parser.parseOverlay(
+                compiler.compileOverlay(
                         document,
                         base,
                         removed,
@@ -196,7 +210,7 @@ public final class GraphPatch {
                                                     merged,
                                                     id(op.get("id").orElseThrow()),
                                                     object(op.get("bindings").orElseThrow()),
-                                                    parser,
+                                                    compiler,
                                                     touched);
                                     case "replaceRegion" ->
                                             op.require("reconnect", Map.class)
@@ -206,7 +220,7 @@ public final class GraphPatch {
                                                                             merged,
                                                                             id(target),
                                                                             object(bindings),
-                                                                            parser,
+                                                                            compiler,
                                                                             touched));
                                     default -> {}
                                 }
@@ -234,11 +248,11 @@ public final class GraphPatch {
             Map<String, ActorAgentGraph.Node> nodes,
             String id,
             Values bindings,
-            JsonGraphParser parser,
+            GraphDocumentCompiler compiler,
             Set<String> touched) {
         var original = nodes.get(id);
         if (original == null) throw new IllegalArgumentException("Unknown binding target");
-        nodes.put(id, parser.adjustBindings(original, bindings));
+        nodes.put(id, compiler.adjustBindings(original, bindings));
         touched.add(id);
     }
 

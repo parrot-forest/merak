@@ -23,6 +23,18 @@ public final class GraphDefinitionException extends IllegalArgumentException {
         this.pointer = pointer.length() > 512 ? pointer.substring(0, 512) : pointer;
     }
 
+    public static GraphDefinitionException invalidDocument(String pointer, String message) {
+        return new GraphDefinitionException(
+                GraphEvolutionException.Reason.INVALID_DOCUMENT,
+                pointer == null ? "" : pointer,
+                message);
+    }
+
+    public static GraphDefinitionException limitExceeded(String pointer, String message) {
+        return new GraphDefinitionException(
+                GraphEvolutionException.Reason.LIMIT, pointer == null ? "" : pointer, message);
+    }
+
     public GraphEvolutionException.Reason reason() {
         return reason;
     }

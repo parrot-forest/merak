@@ -15,7 +15,7 @@ public record GraphEvolutionLimits(
         int maxValidationAttempts) {
     public GraphEvolutionLimits {
         if (maxDocumentBytes < 1
-                || maxDocumentBytes > JsonGraphParser.Limits.defaults().maxDocumentBytes()
+                || maxDocumentBytes > GraphCompilerLimits.defaults().maxDocumentBytes()
                 || maxNodesPerProposal < 1
                 || maxEdgesPerProposal < 0
                 || maxDepth < 1
@@ -34,12 +34,16 @@ public record GraphEvolutionLimits(
                 1_048_576, 1000, 10_000, 8, 64, 10_000, 100_000, 16_777_216, 64, 128);
     }
 
-    JsonGraphParser.Limits parserLimits() {
-        var defaults = JsonGraphParser.Limits.defaults();
+    GraphCompilerLimits compilerLimits() {
+        var defaults = GraphCompilerLimits.defaults();
         return defaults.toBuilder()
                 .maxDocumentBytes(maxDocumentBytes)
                 .maxNodes(Math.min(maxNodesPerProposal, defaults.maxNodes()))
                 .maxEdges(Math.min(maxEdgesPerProposal, defaults.maxEdges()))
                 .build();
+    }
+
+    JsonGraphParser.Limits parserLimits() {
+        return JsonGraphParser.Limits.from(compilerLimits());
     }
 }

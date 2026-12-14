@@ -14,6 +14,8 @@ import java.util.Objects;
 import java.util.function.Supplier;
 import merak.api.Task;
 import merak.graph.ActorAgentGraph;
+import merak.graph.GraphDocument;
+import merak.graph.GraphPatch;
 import parrot.lang.scheme.Engine;
 import parrot.lang.scheme.EngineSecurityPolicy;
 import parrot.lang.scheme.Printer;
@@ -54,6 +56,30 @@ public final class SchemeGraphConfigLoader {
       Path file, EngineSecurityPolicy policy, MerakRuntimeHolder holder) throws IOException {
     return evalConfig(
         file.getFileName().toString(), Files.readString(file, StandardCharsets.UTF_8), policy, holder);
+  }
+
+  /** L0 DATA_ONLY: parses a full schemaVersion=1 {@link GraphDocument} backed by shared {@code GraphDocumentCompiler}. */
+  public static GraphDocument loadDocument(String sexpText) {
+    return GraphDocument.parse(sexpText, SchemeGraphCodec.dataOnly());
+  }
+
+  /** L1 RESTRICTED_PURE: evaluates a Scheme DSL into a full schemaVersion=1 {@link GraphDocument}. */
+  public static GraphDocument evalDocument(String schemeSource, EngineSecurityPolicy policy) {
+    SchemeGraphCodec codec =
+        policy == null ? SchemeGraphCodec.restrictedPure() : SchemeGraphCodec.withPolicy(policy);
+    return GraphDocument.parse(schemeSource, codec);
+  }
+
+  /** L0 DATA_ONLY: parses a structural {@link GraphPatch} from pure S-Expression text. */
+  public static GraphPatch loadPatch(String sexpText) {
+    return GraphPatch.parse(sexpText, SchemeGraphCodec.dataOnly());
+  }
+
+  /** L1 RESTRICTED_PURE: evaluates a Scheme DSL into a structural {@link GraphPatch}. */
+  public static GraphPatch evalPatch(String schemeSource, EngineSecurityPolicy policy) {
+    SchemeGraphCodec codec =
+        policy == null ? SchemeGraphCodec.restrictedPure() : SchemeGraphCodec.withPolicy(policy);
+    return GraphPatch.parse(schemeSource, codec);
   }
 
   /** Evaluates a graph config DSL and produces an auditable canonical S-Expr snapshot + SHA-256. */
