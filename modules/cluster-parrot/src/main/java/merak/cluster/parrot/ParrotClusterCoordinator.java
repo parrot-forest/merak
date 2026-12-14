@@ -245,12 +245,11 @@ public final class ParrotClusterCoordinator implements RunClusterCoordinator {
     }
 
     /**
-     * Simulates an abrupt node crash (suspends local runs to durable checkpoint before stopping
-     * lease renewal, so failover peers take over cleanly once the lease expires without mid-suspend
-     * JDBC race under heavy CPU load).
+     * Simulates a graceful stop/crash with suspend (suspends local runs to durable checkpoint
+     * before stopping lease renewal). Use {@link #simulateHardKill()} to test cold un-suspended
+     * crash recovery.
      */
     public void simulateCrash() {
-        // Suspend owned runs while lease is still active so durable checkpoint commits cleanly
         for (OwnedRun run : localRuns.values()) {
             try {
                 leaseStore.renew(run.logicalRunId(), nodeId, run.generation(), leaseDuration);
@@ -262,6 +261,19 @@ public final class ParrotClusterCoordinator implements RunClusterCoordinator {
         closed = true;
         scheduler.shutdownNow();
         server.stop(0);
+        engine.close();
+    }
+
+    /**
+     * Simulates an abrupt cold crash (equivalent to {@code kill -9} / power loss): stops lease
+     * renewal, HTTP server, and engine immediately WITHOUT calling {@code engine.suspend()},
+     * leaving durable JDBC state un-suspended for surviving peers to fence and recover.
+     */
+    public void simulateHardKill() {
+        closed = true;
+        scheduler.shutdownNow();
+        server.stop(0);
+        localRuns.clear();
         engine.close();
     }
 
@@ -309,12 +321,15 @@ public final class ParrotClusterCoordinator implements RunClusterCoordinator {
                                         localRuns.put(newLease.runId(), owned);
                                         watchCompletion(owned);
                                     } else if (err != null) {
+                                        // Release lease for immediate retry instead of leaving an orphaned RUNNING lease!
+                                        leaseStore.expireForRetry(
+                                                newLease.runId(), nodeId, newLease.generation());
                                         System.err.println(
                                                 "[ParrotClusterCoordinator:"
                                                         + nodeId
                                                         + "] resume failed for "
                                                         + newLease.runId()
-                                                        + ": "
+                                                        + " (lease expired for retry): "
                                                         + err);
                                     }
                                 });

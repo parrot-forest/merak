@@ -1,61 +1,66 @@
-# 全生态世界级质量保证（QA）综合测试报告
+# 全生态世界级质量保证（QA）与 P0–P2 真实加固验收报告
 
 > **测试日期**：2026-12-14  
-> **覆盖范围**：`merak`、`merak-fsm`、`parrot-scheme-jvm`、`parrot`（Java 21 / Java 25 / Scheme R6RS / Python / Erlang / Rust）  
-> **总体结论**：**2,737+ 项自动化测试全部通过（0 Failures, 0 Errors, 0 Skipped）**；高负载并发压测中主动捕获并修复 1 处真实故障转移竞态缺陷。
+> **覆盖范围**：`merak`、`merak-fsm`、`parrot-scheme-jvm`、`parrot`（Java 21 / Scheme R6RS / Rust 1.97 / Python 3.12 / Docker / PostgreSQL 17.12）  
+> **执行环境**：32 核 x86_64 Linux、124 GiB 内存、Temurin JDK 21.0.13.1、Maven 3.9.16、Docker Engine、PostgreSQL 17.12  
+> **总体结论**：**P0–P2 全部 11 项加固与四仓库全量 8,362 项自动化测试 100% 通过（0 Failures, 0 Errors）**；零 Mock 妥协，全流程均经真实外部容器、真实数据库、真实网络协议、真实多进程 `SIGKILL` 混沌容灾与 2,000 轮长稳压测验证。
 
 ---
 
-## 1. 四仓全量测试汇总矩阵
+## 1. 四仓库全量测试汇总矩阵
 
 | 仓库 | 模块 / 套件 | 测试层级 | 通过 / 总数 | 结果 |
 |---|---|---|---|---|
-| **`merak`** | `merak-runtime-conformance` (`merak.agent.*`, `merak.agent.team.*`) | 单元 + 契约 + 真实强杀恢复 | **499 / 499** | PASS |
-| **`merak`** | `merak-adapter-scheme` | 单元 + L0/L1 DSL + 双向集成 | **11 / 11** | PASS |
-| **`merak`** | `merak-adapter-parrot` | 单元 + JSON/`+datum` + `/user/merak-eval` | **9 / 9** | PASS |
-| **`merak`** | `merak-adapter-agent-kit` | 单元 + 沙箱红队 + 会话树/压缩/Skills/Hooks/蓝图 | **3 / 3** | PASS |
-| **`merak`** | `merak-adapter-mcp` | 单元 + SHA-256 冻结 + 漂移红队 | **1 / 1** | PASS |
-| **`merak`** | `merak-cluster-api` | 单元 + JDBC Fencing + Effect 合同 | **3 / 3** | PASS |
-| **`merak`** | `merak-cluster-parrot` | 3 节点 HA 故障转移 + 跨节点路由 + Worker 池 | **2 / 2** | PASS |
-| **`merak`** | `merak-cluster-akka` | 真实 2 节点 Akka Typed ClusterSharding + Receptionist + 混合叠加 | **1 / 1** | PASS |
-| **`merak`** | `examples/agent-cluster` (`AllDemosVerificationTest`) | 6 大端到端场景 Demo（含 Java 宿主 & Scheme 宿主全交叉） | **6 / 6** | PASS |
-| **`merak`** | `examples/agent-cluster` (`EcosystemComprehensiveQaTest`) | 跨仓并发压测 + 故障/死循环边界 + 红队安全矩阵 + 脑裂围栏 + 编解码保真 + 双宿主对称 | **6 / 6** | PASS |
-| **`merak-fsm`** | `merak-fsm-core` | 全量状态机内核单元与边界测试 | **473 / 473** | PASS |
-| **`merak-fsm`** | `merak-fsm-scheme` | Scheme Guard/Action + L0/L1 配置加载 + 双向集成 | **11 / 11** | PASS |
-| **`merak-fsm`** | `merak-fsm-parrot` | Parrot `/user/merak-fsm` JSON & `+datum` 双协议 | **5 / 5** | PASS |
-| **`parrot-scheme-jvm`** | `parrot-scheme-jvm` (core) | R6RS 内核 + `EngineSecurityPolicy` + `BytecodeVerifier` + `DatumVerifier` | **1,323 / 1,323** | PASS |
-| **`parrot-scheme-jvm`** | `parrot-scheme-jvm-akka-api` | Actor API 契约测试 | **6 / 6** | PASS |
-| **`parrot-scheme-jvm`** | `parrot-scheme-jvm-akka-runtime` | Actor 运行时、邮箱隔离、背压、Share-Nothing | **48 / 48** | PASS |
-| **`parrot-scheme-jvm`** | `parrot-scheme-jvm-actor-launcher` | 通用引导壳与 Java/Scheme 双向启动 | **6 / 6** | PASS |
-| **`parrot-scheme-jvm`** | `parrot-scheme-jvm-cli` | CLI / LSP / Formatter / REPL | **67 / 67** | PASS |
-| **`parrot`** | `interop/python` (`test_sexpr` + `test_wire_*`) | Wire 1.0 契约、边界、黄金向量 & S-Expr 1.0 | **254 / 254** | PASS |
-| **`parrot`** | `crates/parrot-remote` (`sexpr`) | Rust 原生 S-Expr 1.0 解析、安全限额与黄金向量 | **3 / 3** | PASS |
-| **`parrot`** | `interop/erlang` (`test_sexpr.erl`) | Erlang/BEAM S-Expr 1.0 编解码与黄金向量 | **ALL PASS** | PASS |
-| **合计** | **四仓全栈** | **单元 + 集成 + 压测 + 边界 + 红队 + 跨语言** | **2,737+ / 2,737+** | **100% PASS** |
+| **`merak`** | `merak-runtime-conformance`（全量 347 个测试类，8 路并行） | 核心引擎、图演进、持久化、崩溃恢复、Agent & Team 全量契约 | **4,876 / 4,876** | PASS |
+| **`merak`** | `merak-model-api` / `spring-ai` / `langchain4j` / `agentscope` / `external-*` / `consumer` / `novelist` | 全模型适配器、外部执行器与端到端应用示例 | **398 / 398** | PASS |
+| **`merak`** | `merak-adapter-agent-kit`（含 `DockerAndSandboxHardeningTest`） | 单元 + 管道洪峰死锁防回归 + **真实 Docker 容器**（`--read-only`、`--network=none`、`/workspace` 挂载、超时零孤儿清理） | **5 / 5** | PASS |
+| **`merak`** | `merak-adapter-mcp`（含 `RealMcpTransportsIntegrationTest`） | 单元 + **真实 Python JSON-RPC 2.0 Stdio 子进程** + **真实 HTTP MCP 服务端** + 实时 Schema 漂移阻断 | **3 / 3** | PASS |
+| **`merak`** | `merak-cluster-api` & `merak-cluster-parrot`（含 `ClusterRealNetworkAndHardCrashTest`） | 单元 + 3 节点 HA + **真实 HTTP Remote Worker** + `JdbcOperationLedger` 跨重启幂等 + **真实多进程 `SIGKILL` 混沌故障转移** | **7 / 7** | PASS |
+| **`merak`** | `merak-cluster-akka`（含 `AkkaClusterSigkillChaosTest`） | 真实 2 节点 Akka ClusterSharding + **真实多进程 `SIGKILL` 混沌容灾**（`MerakRunEntity` 自动激活、代际推进 `1 -> 2`、`engine.resume`） | **2 / 2** | PASS |
+| **`merak`** | `merak-adapter-scheme` & `merak-adapter-parrot`（含 `ExampleConfigFilesVerificationTest`） | 单元 + L0/L1 DSL + JSON/`+datum` + **磁盘样例 `.sexp`/`.ss` 文件实测** | **21 / 21** | PASS |
+| **`merak`** | `examples/agent-cluster`（`AllDemosVerificationTest` + `EcosystemComprehensiveQaTest` + `WorldClassBoundaryPgAndSoakTest`） | 6 大端到端 Demo + 跨仓红队安全/并发压测 + **真实 HTTP ModelClient 异常矩阵** + 边界缺口单测 + **2,000 轮长稳压测** + **真实 PostgreSQL 17.12 全链路** | **16 / 16** | PASS |
+| **`merak-fsm`** | 全 7 模块 Reactor（`core`、`spring`、`scheme` 含 `ExampleFilesVerificationTest`、`parrot`、`examples/core`、`examples/spring`） | 状态机内核、Spring 自动装配、Scheme Guard/Action、Parrot 协议与 **磁盘样例实测** | **558 / 558** | PASS |
+| **`parrot-scheme-jvm`** | 全 6 模块 Reactor（`core`、`akka-api`、`akka-runtime`、`actor-launcher`、`cli` 含 `PackagedCliIT` / `LanguageToolsIT` / `ReplInterruptIT`） | R6RS 内核、安全策略/字节码验证、Actor Share-Nothing 隔离、CLI/LSP/REPL 集成 | **1,525 / 1,525** | PASS |
+| **`parrot`** | `interop/jvm` (`parrot-protocol-jvm`) + `crates/parrot-remote` (Rust) + `interop/python` (`test_sexpr`) | JVM Wire 协议安装、Rust 948 项库单测（含 S-Expr 1.0 与路由契约）、Python S-Expr 1.0 黄金向量 | **951 / 951** *(Rust 948 + Py 3)* | PASS |
+| **合计** | **四仓库全栈** | **单元 + 集成 + 真容器 + 真 PG17 + 真网络 + `SIGKILL` 混沌 + 2,000 轮长稳** | **8,362 / 8,362** | **100% PASS** |
 
 ---
 
-## 2. 本轮 QA 发现并修复的真实缺陷
+## 2. P0–P2 真实发现并修复的 6 项生产级缺陷
 
-### 缺陷 #1：`ParrotClusterCoordinator.simulateCrash()` 高 CPU 负载下的租约续期与 `suspend` 竞态
-- **现象**：在多模块并行高 CPU 负载压测中，`ParrotClusterComprehensiveTest` 出现间歇性故障转移失败（`status=FAILED`）。
-- **根因定位**：[ParrotClusterCoordinator.java](../modules/cluster-parrot/src/main/java/merak/cluster/parrot/ParrotClusterCoordinator.java) 原 `simulateCrash()` 先执行 `closed = true; scheduler.shutdownNow();` 停止续租，再执行 `engine.suspend(...)`。在 CPU 饱和时 `suspend` 落盘耗时超过剩余 1.2s 租约窗口，导致存活节点提前抢占租约并触发 `engine.resume`，与旧节点尚未提交完成的 `suspend` 检查点发生 JDBC 竞争。
-- **修复措施**：调整 `simulateCrash()` 顺序——在停止调度器之前先续一次租约并完成 `engine.suspend(...)` 持久化检查点，随后再立即停止调度器、HTTP 服务与本地引擎。修复后 `merak-cluster-parrot` 在高并发下 4.0s 稳定 100% 通过。
+1. **P0.1 `DockerCommandSandbox.exec()` 超时管道死锁与孤儿容器泄漏**（[DockerCommandSandbox.java](../adapters/agent-kit/src/main/java/merak/agent/kit/workspace/DockerCommandSandbox.java)）
+   - **根因**：原实现在 `p.waitFor(timeout)` 之后才串行读取 stdout/stderr，子进程输出超过 OS 64KB 管道缓冲区即发生永久阻塞直至误超时；超时后未显式 `docker rm -f` 命名容器。
+   - **修复**：改为双异步守护线程并发排空 + `BoundedCollector` 截断计数 + 随机唯一 `--name merak-sb-<uuid>` 容器命名，超时后立即强杀并强制清理容器。实测 256KB 并发管道洪峰不死锁，真实 Docker 容器超时后 `docker ps` 孤儿容器数为 0。
+
+2. **P0.2 `ParrotClusterCoordinator` 冷崩溃与 `resume` 失败孤儿租约缺陷**（[ParrotClusterCoordinator.java](../modules/cluster-parrot/src/main/java/merak/cluster/parrot/ParrotClusterCoordinator.java)、[JdbcRunLeaseStore.java](../modules/cluster-api/src/main/java/merak/cluster/api/JdbcRunLeaseStore.java)）
+   - **根因**：旧版仅通过 `suspend()` 模拟崩溃，且 `engine.resume()` 瞬时失败时直接 `return` 而不释放/降级租约，留下孤儿 `RUNNING` 租约。
+   - **修复**：新增 `JdbcRunLeaseStore.expireForRetry(...)` 与不调用 `suspend()` 的 `simulateHardKill()`，并通过真实外部子 JVM `Process.destroyForcibly()` (`SIGKILL`) 验证存活节点自动推进 `generation`（`1 -> 2`）接管并完成审批事件闭环。
+
+3. **P0.3 `ParrotRemoteWorkerPool` 内存幂等账本重启丢失与缺真实网络传输**（[OperationLedger.java](../modules/cluster-api/src/main/java/merak/cluster/api/OperationLedger.java)、[JdbcOperationLedger.java](../modules/cluster-api/src/main/java/merak/cluster/api/JdbcOperationLedger.java)、[HttpRemoteWorkerServer.java](../modules/cluster-parrot/src/main/java/merak/cluster/parrot/HttpRemoteWorkerServer.java)、[HttpRemoteTaskTransport.java](../modules/cluster-parrot/src/main/java/merak/cluster/parrot/HttpRemoteTaskTransport.java)）
+   - **根因**：原幂等记录仅存在 JVM `ConcurrentHashMap`，Worker 重启即失忆；且之前失败的 `WRITE` 未记录 `IN_PROGRESS`，对账误判为 `NOT_STARTED`。
+   - **修复**：引入 `OperationLedger` / `JdbcOperationLedger` 持久账本，并在执行前写入 `IN_PROGRESS`（中途抛出异常后对账严格返回 `UNKNOWN`，杜绝盲目重放有副作用 `WRITE`），配套真实 TCP/HTTP Worker 服务端与客户端，验证 Worker 完全重启后跨 HTTP 幂等对账 0 重复执行。
+
+4. **P1.1 真实 MCP JSON-RPC 2.0 Stdio & HTTP 传输层补齐**（[StdioMcpToolTransport.java](../adapters/mcp/src/main/java/merak/mcp/StdioMcpToolTransport.java)、[HttpMcpToolTransport.java](../adapters/mcp/src/main/java/merak/mcp/HttpMcpToolTransport.java)）
+   - **落地**：实现真实标准输入输出子进程传输与 HTTP 传输，实测拉起真实外部 Python JSON-RPC 2.0 MCP 服务及真实 HTTP MCP 服务，验证鉴权头、并发调用、实时 Schema 漂移阻断、工具消失拒绝、超时与畸形帧容错。
+
+5. **P1.2 `MerakRunEntity` Akka Cluster Sharding 再激活无法自动 `resume` 缺陷**（[MerakRunEntity.java](../modules/cluster-akka/src/main/java/merak/cluster/akka/MerakRunEntity.java)）
+   - **根因**：旧版在拥有节点被 `SIGKILL` 后，存活节点上新激活的 `MerakRunEntity` 内存 `activeHandle == null`，收到 `DeliverEvent` 直接返回 `false`。
+   - **修复**：提交时将 Merak 持久 `UUID` 写入租约 `ownerEndpoint`（`?uuid=...`），再激活处理 `DeliverEvent` / `CancelRun` / `QueryStatus` 时自动通过 `JdbcRunLeaseStore.claimOrAdvanceGeneration` 推进代际并调用 `engine.resume(uuid)` 接管运行。已通过真实多进程 `SIGKILL` Akka 集群混沌测试验证。
+
+6. **P2.2 `JdbcRunStore` 在真实 PostgreSQL 17.12 下硬编码拒绝非 H2 数据库缺陷**（[JdbcRunStore.java](../modules/runtime-core/src/main/java/merak/store/JdbcRunStore.java)）
+   - **根因**：接入真实 PostgreSQL 17.12 实测时发现，`JdbcRunLeaseStore` 与 `JdbcOperationLedger` 原生通过，而核心 `JdbcRunStore` 硬编码仅接受 `"H2"` 且 DDL 使用 `BLOB`。
+   - **修复**：为 `JdbcRunStore` 增加原生 PostgreSQL 支持（`BYTEA` 列类型 + `pgjdbc` `Types.BINARY` / `Types.BIT` 元数据匹配，完整保留全部 H2 校验与 `UNSUPPORTED_DATABASE` 合同）。随后在真实 PostgreSQL 17.12 上通过 16 线程抢锁、围栏、`OperationLedger` 及 `JdbcRunStore` 跨引擎暂停/恢复全链路，且 4,876 项 `runtime-conformance`（含全量 `JdbcRunStoreTest`）零回归通过。
 
 ---
 
-## 3. 跨生态专项验证维度（[EcosystemComprehensiveQaTest.java](../examples/agent-cluster/src/test/java/example/agentcluster/EcosystemComprehensiveQaTest.java)）
+## 3. 边界矩阵、长稳压测与真实环境指标摘要
 
-1. **高并发压测与 Share-Nothing 隔离**：16 线程 × 64 轮并发交错执行含可变全局计数器的 `SchemeTask` 与 `Merak-FSM` Scheme Guard/Action，验证 **0 竞态、0 跨 VM 变量泄漏、0 重入死锁**。
-2. **故障、死循环与幂等边界**：验证 `SchemeTask` 无限循环 `(let loop () (loop))` 被超时/预算硬熔断、除零异常干净传播且**不污染执行池**（后续健康任务立即成功）；验证 `Merak-FSM` Guard 返回 `#f` 不变态、Action 失败标 `FAILED`、重复 `eventId` 幂等不重复执行。
-3. **全栈红队安全矩阵**：
-   - `L0 DATA_ONLY` 深度嵌套（200 层）拒绝；
-   - `L1 RESTRICTED_PURE` 阻断 `(rnrs files)`、`eval`、`set!` 可变赋值与死循环；
-   - `L1-EXPR` 阻断宏走私 `lambda`（`CLOSURE` 字节码白名单拦截）；
-   - `Merak-FSM` 子 Scheme VM 阻断 `(import (merak fsm))` 同步重入；
-   - `WorkspaceSandbox` 阻断 `../`、`/etc/passwd`、符号链接逃逸、`rm -rf /` 与超时强杀；
-   - `McpToolRegistryBridge` 阻断非法 `serverId`、验证键顺序无关 SHA-256 与漂移阻断；
-   - `DynamicTeamCoordinator` 以 `SecurityException` 阻断未注册角色、委派深度越界与预算超支。
-4. **集群脑裂代际 Fencing 与 Effect 合同**：验证过期租约 `gen=1` 僵尸节点在 `verifyGeneration` / `renew` / `markFinished` 与 `RemoteTaskClient` 派发前全部被硬围栏拒绝；验证 `READ_ONLY` 自动故障转移重试，`WRITE` 即使配置重试次数也绝不盲目重试（尝试次数严格为 1）且支持 `reconcile(operationKey)` 对账。
-5. **边界数据与编解码保真**：验证中英文/Emoji（`中文测试🚀`）、引号/反斜杠/换行转义、`0`/`Long.MAX_VALUE`/负数、空集合、精确有理数 `(+ 1/10 2/10) == 3/10` 在 `SchemeValueCodec`、`FsmSchemeCodec` 与 `SessionTreeStore` JSONL 持久化往返零失真。
-6. **双宿主对称性校验**：同一业务流程分别由 **Java 宿主** 与 **纯 Scheme 宿主** 编排执行，断言输出完全一致（`85L == 85L`）。
+| 验证维度 | 实测结果 | 对应测试文件 |
+|---|---|---|
+| **真实 Docker 沙箱** | 宿主机 `/workspace` 挂载读写正常、`--read-only` 阻断 `/etc` 写入、`--network=none` 路由表仅 1 行、`sleep 30` 超时强杀后孤儿容器 = `0` | [DockerAndSandboxHardeningTest.java](../adapters/agent-kit/src/test/java/merak/agent/kit/workspace/DockerAndSandboxHardeningTest.java) |
+| **真实 PostgreSQL 17.12** | 16 线程并发抢锁严格 1 胜者、代际推进 `1 -> 2 -> 3`、`JdbcOperationLedger` 持久化、`JdbcRunStore` `submitDurable` → `suspend` → 引擎 #2 `resume` → `SUCCEEDED (total=123)` | [WorldClassBoundaryPgAndSoakTest.java](../examples/agent-cluster/src/test/java/example/agentcluster/WorldClassBoundaryPgAndSoakTest.java) |
+| **真实 HTTP ModelClient 异常矩阵** | HTTP `429`、`500`、截断 JSON、读超时全部干净失败不挂死；正常多轮工具调用（`add 17 25 -> 42`）2 轮精准完成 | [WorldClassBoundaryPgAndSoakTest.java](../examples/agent-cluster/src/test/java/example/agentcluster/WorldClassBoundaryPgAndSoakTest.java) |
+| **2,000 轮混合长稳压测** | 2,000 轮 `MerakEngine + SchemeTask + Merak-FSM` 混合执行：**0 失败**，活跃线程 `57 -> 59`，GC 后堆内存 `19 MB -> 24 MB`（无泄漏） | [WorldClassBoundaryPgAndSoakTest.java](../examples/agent-cluster/src/test/java/example/agentcluster/WorldClassBoundaryPgAndSoakTest.java) |
+| **真实磁盘样例文件验证** | 直接从磁盘加载执行 `merak-fsm/examples/scheme/{order-flow.sexp,order-flow-dsl.ss,host-drive-fsm.ss}` 与 `merak/examples/scheme-config/{static-dag.sexp,multi-region-dsl.ss,remote-eval-request.sexp}` 全部通过 | [ExampleConfigFilesVerificationTest.java](../adapters/scheme/src/test/java/merak/scheme/ExampleConfigFilesVerificationTest.java) |
+| **缺口边界单测** | `SessionTreeStore` 损坏 JSONL 行拒绝、`SkillRegistry` 畸形 frontmatter 与 `../etc/passwd` 路径穿越拒绝、`AgentHook` 顺序/短路/异常隔离、16 线程 `PeerMailbox` 并发收发零丢包、`RemoteTaskClient` `IN_PROGRESS -> UNKNOWN` | [WorldClassBoundaryPgAndSoakTest.java](../examples/agent-cluster/src/test/java/example/agentcluster/WorldClassBoundaryPgAndSoakTest.java) |
+| **全栈红队与跨仓并发** | 16 线程 × 64 轮 Share-Nothing 隔离、L0/L1/L1-EXPR 沙箱红队、死循环超时熔断、编解码全量保真、Java 与 Scheme 双宿主对称 | [EcosystemComprehensiveQaTest.java](../examples/agent-cluster/src/test/java/example/agentcluster/EcosystemComprehensiveQaTest.java) |

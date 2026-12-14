@@ -9,7 +9,7 @@ import java.time.Clock;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/** JDBC事务存储；当前合同仅验证H2。借入DataSource，close不关闭宿主连接池。 */
+/** JDBC事务存储；支持H2与PostgreSQL。借入DataSource，close不关闭宿主连接池。 */
 public final class JdbcRunStore implements RunStore {
     private static final String CREATE_SCHEMA =
             "CREATE TABLE IF NOT EXISTS merak_schema (singleton INTEGER PRIMARY KEY CHECK (singleton=1), format_version INTEGER NOT NULL)";
@@ -51,14 +51,18 @@ public final class JdbcRunStore implements RunStore {
         checkOpen();
         if (initialized) return;
         try (var connection = source.getConnection()) {
-            if (!"H2".equals(connection.getMetaData().getDatabaseProductName()))
+            String product = connection.getMetaData().getDatabaseProductName();
+            boolean postgres = "PostgreSQL".equalsIgnoreCase(product);
+            if (!"H2".equals(product) && !postgres)
                 throw new RunStoreException(RunStoreException.Code.UNSUPPORTED_DATABASE);
             // H2 2.3.232 can silently restore an older state during close-time compaction.
-            if (connection
-                    .getMetaData()
-                    .getDatabaseProductVersion()
-                    .matches("2\\.3\\.232(?:\\s.*)?"))
+            if ("H2".equals(product)
+                    && connection
+                            .getMetaData()
+                            .getDatabaseProductVersion()
+                            .matches("2\\.3\\.232(?:\\s.*)?"))
                 throw new RunStoreException(RunStoreException.Code.UNSUPPORTED_DATABASE_VERSION);
+            String binaryColumnType = postgres ? "BYTEA" : "BLOB";
             connection.setAutoCommit(true);
             boolean schemaVisible = tableExists(connection, "merak_schema");
             if (!schemaVisible) execute(connection, CREATE_SCHEMA);
@@ -82,11 +86,15 @@ public final class JdbcRunStore implements RunStore {
             if (version == null) {
                 execute(
                         connection,
-                        "CREATE TABLE IF NOT EXISTS merak_run (run_id VARCHAR(36) PRIMARY KEY, revision BIGINT NOT NULL, owner_epoch BIGINT NOT NULL, payload BLOB NOT NULL, payload_hash VARCHAR(64) NOT NULL, event_count INTEGER NOT NULL, receipt_count INTEGER NOT NULL, last_sequence BIGINT NOT NULL)");
+                        "CREATE TABLE IF NOT EXISTS merak_run (run_id VARCHAR(36) PRIMARY KEY, revision BIGINT NOT NULL, owner_epoch BIGINT NOT NULL, payload "
+                                + binaryColumnType
+                                + " NOT NULL, payload_hash VARCHAR(64) NOT NULL, event_count INTEGER NOT NULL, receipt_count INTEGER NOT NULL, last_sequence BIGINT NOT NULL)");
                 // 与建表同一schema操作，避开H2独立CREATE INDEX IF NOT EXISTS的并发竞争。
                 execute(
                         connection,
-                        "CREATE TABLE IF NOT EXISTS merak_outbox (run_id VARCHAR(36) NOT NULL, event_id VARCHAR(36) NOT NULL, sequence_no BIGINT NOT NULL, revision BIGINT NOT NULL, event_type VARCHAR(128) NOT NULL, payload BLOB NOT NULL, payload_hash VARCHAR(64) NOT NULL, acknowledged BOOLEAN NOT NULL, PRIMARY KEY(run_id,event_id), CONSTRAINT merak_outbox_sequence UNIQUE(run_id,sequence_no), CONSTRAINT merak_outbox_pending UNIQUE(run_id,acknowledged,sequence_no), FOREIGN KEY(run_id) REFERENCES merak_run(run_id))");
+                        "CREATE TABLE IF NOT EXISTS merak_outbox (run_id VARCHAR(36) NOT NULL, event_id VARCHAR(36) NOT NULL, sequence_no BIGINT NOT NULL, revision BIGINT NOT NULL, event_type VARCHAR(128) NOT NULL, payload "
+                                + binaryColumnType
+                                + " NOT NULL, payload_hash VARCHAR(64) NOT NULL, acknowledged BOOLEAN NOT NULL, PRIMARY KEY(run_id,event_id), CONSTRAINT merak_outbox_sequence UNIQUE(run_id,sequence_no), CONSTRAINT merak_outbox_pending UNIQUE(run_id,acknowledged,sequence_no), FOREIGN KEY(run_id) REFERENCES merak_run(run_id))");
                 execute(
                         connection,
                         "CREATE TABLE IF NOT EXISTS merak_received (run_id VARCHAR(36) NOT NULL, event_id VARCHAR(36) NOT NULL, direction SMALLINT NOT NULL, revision BIGINT NOT NULL, PRIMARY KEY(run_id,event_id,direction), FOREIGN KEY(run_id) REFERENCES merak_run(run_id))");
@@ -248,6 +256,7 @@ public final class JdbcRunStore implements RunStore {
             Map<String, Integer> lengths)
             throws SQLException {
         var metadata = connection.getMetaData();
+        boolean postgres = "PostgreSQL".equalsIgnoreCase(metadata.getDatabaseProductName());
         String name =
                 metadata.storesUpperCaseIdentifiers() ? table.toUpperCase(Locale.ROOT) : table;
         var found = new HashSet<String>();
@@ -256,7 +265,9 @@ public final class JdbcRunStore implements RunStore {
             while (columns.next()) {
                 if (!name.equals(columns.getString("TABLE_NAME"))) continue;
                 String column = columns.getString("COLUMN_NAME").toLowerCase(Locale.ROOT);
-                if (!Objects.equals(expected.get(column), columns.getInt("DATA_TYPE"))
+                Integer expectedType = expected.get(column);
+                int actualType = columns.getInt("DATA_TYPE");
+                if (!matchesColumnType(expectedType, actualType, postgres)
                         || columns.getInt("NULLABLE") != DatabaseMetaData.columnNoNulls
                         || lengths.containsKey(column)
                                 && columns.getInt("COLUMN_SIZE") != lengths.get(column))
@@ -266,6 +277,14 @@ public final class JdbcRunStore implements RunStore {
         }
         if (!found.equals(expected.keySet()))
             throw new RunStoreException(RunStoreException.Code.INCOMPATIBLE_SCHEMA);
+    }
+
+    private static boolean matchesColumnType(Integer expected, int actual, boolean postgres) {
+        if (expected == null) return false;
+        if (expected.intValue() == actual) return true;
+        if (!postgres) return false;
+        if (expected == Types.BLOB && actual == Types.BINARY) return true;
+        return expected == Types.BOOLEAN && actual == Types.BIT;
     }
 
     private static void uniqueOutboxSequence(Connection connection) throws SQLException {

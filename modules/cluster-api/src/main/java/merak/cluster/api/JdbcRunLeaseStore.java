@@ -171,6 +171,43 @@ public final class JdbcRunLeaseStore {
         }
     }
 
+    /** Updates the endpoint metadata for an owned lease (e.g. attaching persisted Merak UUID). */
+    public boolean updateEndpoint(
+            String runId, String ownerNodeId, long expectedGeneration, String ownerEndpoint) {
+        String sql =
+                "UPDATE merak_run_leases SET owner_endpoint = ? "
+                        + "WHERE run_id = ? AND owner_node_id = ? AND generation = ? AND status = 'RUNNING'";
+        try (Connection conn = dataSource.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, ownerEndpoint == null ? "" : ownerEndpoint);
+            ps.setString(2, runId);
+            ps.setString(3, ownerNodeId);
+            ps.setLong(4, expectedGeneration);
+            return ps.executeUpdate() == 1;
+        } catch (SQLException err) {
+            throw new IllegalStateException("Failed to update lease endpoint: " + runId, err);
+        }
+    }
+
+    /**
+     * Immediately expires an owned lease so another healthy peer (or next poll) can retry takeover
+     * if {@code engine.resume()} failed transiently, preventing orphaned {@code RUNNING} leases.
+     */
+    public boolean expireForRetry(String runId, String ownerNodeId, long expectedGeneration) {
+        String sql =
+                "UPDATE merak_run_leases SET lease_expires_epoch_ms = 0 "
+                        + "WHERE run_id = ? AND owner_node_id = ? AND generation = ? AND status = 'RUNNING'";
+        try (Connection conn = dataSource.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, runId);
+            ps.setString(2, ownerNodeId);
+            ps.setLong(3, expectedGeneration);
+            return ps.executeUpdate() == 1;
+        } catch (SQLException err) {
+            throw new IllegalStateException("Failed to expire lease for retry: " + runId, err);
+        }
+    }
+
     public boolean markFinished(
             String runId, String ownerNodeId, long expectedGeneration, RunLease.Status terminalStatus) {
         if (terminalStatus == RunLease.Status.RUNNING) {

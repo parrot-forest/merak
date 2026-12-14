@@ -358,7 +358,7 @@ public final class DynamicTeamCoordinator {
     /**
      * Registers {@code team.spawn_topology@1}, {@code peer.send@1}, and {@code peer.poll@1} into a
      * standard Merak {@link ToolRegistry} so any coordinator Agent can dynamically expand teams and
-     * communicate with peers inside Merak's standard 5-stage authorization & budget loop.
+     * communicate with peers inside Merak's standard 5-stage authorization &amp; budget loop.
      */
     public static void registerTeamTools(
             ToolRegistry registry,

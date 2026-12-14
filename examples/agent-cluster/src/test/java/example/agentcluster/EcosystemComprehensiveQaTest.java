@@ -531,13 +531,21 @@ class EcosystemComprehensiveQaTest {
                   .get(5, TimeUnit.SECONDS));
       assertEquals(1, writeAttempts.get(), "WRITE must NEVER blindly retry!");
 
-      // Reconcile on unknown/uncompleted operationKey returns NOT_STARTED
-      var rec =
+      // Dispatched WRITE that threw midway is recorded IN_PROGRESS -> reconcile MUST return UNKNOWN (never blindly replay!)
+      var recFailed =
           writeClient
               .reconcile(new ToolCall("op-write-fail", ref, Values.empty()), null)
               .toCompletableFuture()
               .get(5, TimeUnit.SECONDS);
-      assertEquals(AgentOperationResolution.Status.NOT_STARTED, rec.status());
+      assertEquals(AgentOperationResolution.Status.UNKNOWN, recFailed.status());
+
+      // Never-dispatched operationKey returns NOT_STARTED
+      var recNeverSent =
+          writeClient
+              .reconcile(new ToolCall("op-write-never-dispatched", ref, Values.empty()), null)
+              .toCompletableFuture()
+              .get(5, TimeUnit.SECONDS);
+      assertEquals(AgentOperationResolution.Status.NOT_STARTED, recNeverSent.status());
     }
   }
 

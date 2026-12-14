@@ -49,10 +49,15 @@ public final class ParrotRemoteWorkerPool implements RemoteTaskTransport, AutoCl
 
     private final Map<String, List<WorkerNode>> pools = new ConcurrentHashMap<>();
     private final Map<String, AtomicInteger> rrCounters = new ConcurrentHashMap<>();
-    private final Map<String, RemoteTaskResult> operationLedger = new ConcurrentHashMap<>();
+    private final OperationLedger operationLedger;
     private final ExecutorService executor;
 
     public ParrotRemoteWorkerPool(int threads) {
+        this(threads, null);
+    }
+
+    public ParrotRemoteWorkerPool(int threads, OperationLedger operationLedger) {
+        this.operationLedger = operationLedger != null ? operationLedger : inMemoryLedger();
         AtomicInteger seq = new AtomicInteger(1);
         this.executor =
                 Executors.newFixedThreadPool(
@@ -64,6 +69,30 @@ public final class ParrotRemoteWorkerPool implements RemoteTaskTransport, AutoCl
                         });
     }
 
+    private static OperationLedger inMemoryLedger() {
+        Map<String, RemoteTaskResult> mem = new ConcurrentHashMap<>();
+        return new OperationLedger() {
+            @Override
+            public Optional<RemoteTaskResult> find(String operationKey) {
+                return Optional.ofNullable(mem.get(operationKey));
+            }
+
+            @Override
+            public void recordInProgress(String operationKey, String workerId) {
+                mem.putIfAbsent(
+                        operationKey,
+                        new RemoteTaskResult(
+                                operationKey, RemoteTaskResult.Status.IN_PROGRESS, workerId, Map.of(), ""));
+            }
+
+            @Override
+            public void recordCompleted(
+                    String operationKey, String workerId, Map<String, Object> output) {
+                mem.put(operationKey, RemoteTaskResult.completed(operationKey, workerId, output));
+            }
+        };
+    }
+
     public ParrotRemoteWorkerPool registerWorker(WorkerNode worker) {
         pools.computeIfAbsent(worker.poolName(), k -> new CopyOnWriteArrayList<>()).add(worker);
         return this;
@@ -72,9 +101,9 @@ public final class ParrotRemoteWorkerPool implements RemoteTaskTransport, AutoCl
     @Override
     public CompletionStage<RemoteTaskResult> dispatch(RemoteTaskEnvelope envelope) {
         // Idempotent hit: if this operationKey already completed, return the authoritative result!
-        RemoteTaskResult existing = operationLedger.get(envelope.getOperationKey());
-        if (existing != null && existing.getStatus() == RemoteTaskResult.Status.COMPLETED) {
-            return CompletableFuture.completedStage(existing);
+        Optional<RemoteTaskResult> existing = operationLedger.find(envelope.getOperationKey());
+        if (existing.isPresent() && existing.get().getStatus() == RemoteTaskResult.Status.COMPLETED) {
+            return CompletableFuture.completedStage(existing.get());
         }
 
         List<WorkerNode> workers = pools.get(envelope.getWorkerPool());
@@ -102,13 +131,16 @@ public final class ParrotRemoteWorkerPool implements RemoteTaskTransport, AutoCl
                                 "Task not registered on worker: " + envelope.taskReference());
                     }
                     try {
+                        operationLedger.recordInProgress(envelope.getOperationKey(), selected.workerId());
                         Map<String, Object> out = handler.execute(envelope);
+                        Map<String, Object> safeOut = out == null ? Map.of() : out;
                         RemoteTaskResult done =
                                 RemoteTaskResult.completed(
                                         envelope.getOperationKey(),
                                         selected.workerId(),
-                                        out == null ? Map.of() : out);
-                        operationLedger.put(envelope.getOperationKey(), done);
+                                        safeOut);
+                        operationLedger.recordCompleted(
+                                envelope.getOperationKey(), selected.workerId(), safeOut);
                         return done;
                     } catch (Exception err) {
                         throw new CompletionException(err);
@@ -119,9 +151,10 @@ public final class ParrotRemoteWorkerPool implements RemoteTaskTransport, AutoCl
 
     @Override
     public CompletionStage<RemoteTaskResult> reconcile(String workerPool, String operationKey) {
-        RemoteTaskResult recorded = operationLedger.get(operationKey);
         return CompletableFuture.completedStage(
-                recorded != null ? recorded : RemoteTaskResult.notStarted(operationKey));
+                operationLedger
+                        .find(operationKey)
+                        .orElseGet(() -> RemoteTaskResult.notStarted(operationKey)));
     }
 
     private WorkerNode pickHealthyWorker(String poolName, List<WorkerNode> workers) {

@@ -204,6 +204,11 @@ public final class MerakRunEntity {
                                     return;
                                 }
                                 activeHandle = handle;
+                                leaseStore.updateEndpoint(
+                                        entityId,
+                                        nodeId,
+                                        generation,
+                                        "akka://" + nodeId + "?uuid=" + handle.id());
                                 cmd.replyTo.tell(currentReply());
                                 watchCompletion(handle);
                             });
@@ -211,7 +216,7 @@ public final class MerakRunEntity {
         }
 
         private Behavior<Command> onDeliverEvent(DeliverEvent cmd) {
-            JobHandle handle = activeHandle;
+            JobHandle handle = ensureResumedHandle();
             if (handle == null) {
                 cmd.replyTo.tell(new BooleanReply(false));
                 return Behaviors.same();
@@ -244,7 +249,7 @@ public final class MerakRunEntity {
         }
 
         private Behavior<Command> onCancel(CancelRun cmd) {
-            JobHandle handle = activeHandle;
+            JobHandle handle = ensureResumedHandle();
             if (handle == null) {
                 cmd.replyTo.tell(new BooleanReply(false));
                 return Behaviors.same();
@@ -257,8 +262,62 @@ public final class MerakRunEntity {
         }
 
         private Behavior<Command> onQueryStatus(QueryStatus cmd) {
+            if (activeHandle == null && status == RunLease.Status.RUNNING) {
+                ensureResumedHandle();
+            }
             cmd.replyTo.tell(currentReply());
             return Behaviors.same();
+        }
+
+        private synchronized JobHandle ensureResumedHandle() {
+            if (activeHandle != null) {
+                return activeHandle;
+            }
+            Optional<RunLease> existing = leaseStore.find(entityId);
+            if (existing.isEmpty()) {
+                return null;
+            }
+            if (existing.get().status() != RunLease.Status.RUNNING) {
+                this.generation = existing.get().generation();
+                this.status = existing.get().status();
+                return null;
+            }
+            UUID merakUuid = extractUuid(existing.get().ownerEndpoint());
+            if (merakUuid == null) {
+                return null;
+            }
+            Optional<RunLease> claimed =
+                    leaseStore.claimOrAdvanceGeneration(
+                            entityId, nodeId, "akka://" + nodeId + "?uuid=" + merakUuid, leaseDuration);
+            if (claimed.isEmpty()) {
+                return null;
+            }
+            this.generation = claimed.get().generation();
+            try {
+                JobHandle resumed = engine.resume(merakUuid).toCompletableFuture().join();
+                this.activeHandle = resumed;
+                this.status = RunLease.Status.RUNNING;
+                watchCompletion(resumed);
+                return resumed;
+            } catch (Exception err) {
+                this.terminalError = err.getMessage() == null ? err.toString() : err.getMessage();
+                return null;
+            }
+        }
+
+        private static UUID extractUuid(String endpoint) {
+            if (endpoint == null) {
+                return null;
+            }
+            int idx = endpoint.indexOf("?uuid=");
+            if (idx < 0) {
+                return null;
+            }
+            try {
+                return UUID.fromString(endpoint.substring(idx + 6).trim());
+            } catch (IllegalArgumentException ignored) {
+                return null;
+            }
         }
 
         private void watchCompletion(JobHandle handle) {
