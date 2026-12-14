@@ -2,6 +2,10 @@
 
 欢迎阅读 Merak 2.0 进阶实战手册。本教程面向希望在生产环境中构建 **企业级高可靠 Coding Agent、动态协作多 Agent 团队，以及多机容错/跨语言集群** 的 Java 开发者，在 100% 保留 Merak 内核强合同（不可变定义、凭证不入检查点、五阶段授权、事前预算预留、未知写不盲目重放、代际租约事务）的前提下，手把手带你掌握全部四大演进能力。
 
+> **架构设计总纲**：[AGENT-TEAM-AND-CLUSTER-DESIGN.md](../AGENT-TEAM-AND-CLUSTER-DESIGN.md)  
+> **全生态互调指南（Scheme 作宿主/执行逻辑 × Actor × Merak × Merak-FSM × Parrot）**：[ECOSYSTEM-INTEROP-GUIDE.md](../ECOSYSTEM-INTEROP-GUIDE.md)  
+> **一键可运行 5 合 1 示例工程**：[examples/agent-cluster/](../../examples/agent-cluster/README.md)
+
 ---
 
 ## 30 分钟学习路线图
