@@ -3,6 +3,7 @@ package merak.agent.kit.skills;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
+import java.nio.file.attribute.BasicFileAttributes;
 import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -18,21 +19,33 @@ import merak.graph.TaskReference;
  *
  * <p>Only compact skill metadata ({@code name + description}) is exposed in the initial system
  * instructions; full skill bodies are loaded on demand via the read-only {@code skill.load@1} tool.
+ * Enforces symlink rejection, file size caps, anchored YAML frontmatter parsing, duplicate-name
+ * protection, thread-safe access, and bounded catalog prompts.
  */
 public final class SkillRegistry {
     public static final TaskReference SKILL_LOAD = new TaskReference("skill.load", "1");
+    public static final long MAX_SKILL_FILE_BYTES = 256L * 1024L;
+    public static final int MAX_CATALOG_PROMPT_CHARS = 16_384;
 
     public record SkillEntry(String name, String description, String body, Path sourceFile) {}
 
-    private final Map<String, SkillEntry> skills = new LinkedHashMap<>();
+    private final Map<String, SkillEntry> skills = Collections.synchronizedMap(new LinkedHashMap<>());
 
     public SkillRegistry scanDirectory(Path rootDir) throws IOException {
-        if (!Files.exists(rootDir)) return this;
-        try (Stream<Path> walk = Files.walk(rootDir)) {
+        Objects.requireNonNull(rootDir, "rootDir");
+        if (!Files.exists(rootDir, LinkOption.NOFOLLOW_LINKS)) return this;
+        if (Files.isSymbolicLink(rootDir)) {
+            throw new SecurityException("Skill root directory must not be a symbolic link: " + rootDir);
+        }
+        Path canonicalRoot = rootDir.toRealPath();
+        try (Stream<Path> walk = Files.walk(canonicalRoot)) {
             walk.filter(p -> p.getFileName().toString().equals("SKILL.md"))
                     .sorted()
                     .forEach(
                             p -> {
+                                if (hasSymlinkSegment(canonicalRoot, p)) {
+                                    throw new SecurityException("Skill file traverses a symbolic link: " + p);
+                                }
                                 try {
                                     registerSkillFile(p);
                                 } catch (IOException err) {
@@ -44,15 +57,34 @@ public final class SkillRegistry {
     }
 
     public SkillRegistry registerSkillFile(Path skillMd) throws IOException {
+        return registerSkillFile(skillMd, false);
+    }
+
+    public SkillRegistry registerSkillFile(Path skillMd, boolean allowOverwrite) throws IOException {
+        Objects.requireNonNull(skillMd, "skillMd");
+        if (Files.isSymbolicLink(skillMd)) {
+            throw new SecurityException("Skill file must not be a symbolic link: " + skillMd);
+        }
+        BasicFileAttributes attrs =
+                Files.readAttributes(skillMd, BasicFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
+        if (!attrs.isRegularFile()) {
+            throw new IllegalArgumentException("Skill path is not a regular file: " + skillMd);
+        }
+        if (attrs.size() > MAX_SKILL_FILE_BYTES) {
+            throw new IllegalArgumentException(
+                    "Skill file exceeds max size (" + attrs.size() + " > " + MAX_SKILL_FILE_BYTES + "): " + skillMd);
+        }
         String raw = Files.readString(skillMd, StandardCharsets.UTF_8);
         String name = skillMd.getParent() != null ? skillMd.getParent().getFileName().toString() : "skill";
         String description = "";
         String body = raw;
         if (raw.startsWith("---\n") || raw.startsWith("---\r\n")) {
-            int end = raw.indexOf("\n---", 3);
-            if (end > 0) {
-                String fm = raw.substring(4, end);
-                body = raw.substring(end + 4).trim();
+            int fmStart = raw.startsWith("---\r\n") ? 5 : 4;
+            int end = findAnchoredFrontmatterEnd(raw, fmStart);
+            if (end >= fmStart) {
+                String fm = raw.substring(fmStart, end);
+                int bodyStart = skipClosingDelimiter(raw, end);
+                body = raw.substring(bodyStart).trim();
                 for (String line : fm.split("\\R")) {
                     int colon = line.indexOf(':');
                     if (colon <= 0) continue;
@@ -63,7 +95,18 @@ public final class SkillRegistry {
                 }
             }
         }
-        skills.put(name, new SkillEntry(name, description, body, skillMd));
+        String cleanName = sanitizeSingleLine(name);
+        if (cleanName.isBlank()) {
+            throw new IllegalArgumentException("Skill name must not be blank: " + skillMd);
+        }
+        String cleanDesc = sanitizeSingleLine(description);
+        SkillEntry entry = new SkillEntry(cleanName, cleanDesc, body, skillMd);
+        synchronized (skills) {
+            if (!allowOverwrite && skills.containsKey(cleanName)) {
+                throw new IllegalArgumentException("Duplicate skill name rejected: " + cleanName);
+            }
+            skills.put(cleanName, entry);
+        }
         return this;
     }
 
@@ -72,15 +115,26 @@ public final class SkillRegistry {
     }
 
     public Collection<SkillEntry> all() {
-        return Collections.unmodifiableCollection(skills.values());
+        synchronized (skills) {
+            return List.copyOf(skills.values());
+        }
     }
 
-    /** Compact catalog text safe to inject into {@code AgentDefinition.systemInstructions}. */
+    /** Compact, bounded catalog text safe to inject into {@code AgentDefinition.systemInstructions}. */
     public String catalogPrompt() {
-        if (skills.isEmpty()) return "";
+        List<SkillEntry> snapshot;
+        synchronized (skills) {
+            if (skills.isEmpty()) return "";
+            snapshot = List.copyOf(skills.values());
+        }
         StringBuilder sb = new StringBuilder("Available skills (call skill.load@1 to inspect):\n");
-        for (SkillEntry s : skills.values()) {
-            sb.append("- ").append(s.name()).append(": ").append(s.description()).append('\n');
+        for (SkillEntry s : snapshot) {
+            String line = "- " + s.name() + ": " + s.description() + "\n";
+            if (sb.length() + line.length() > MAX_CATALOG_PROMPT_CHARS) {
+                sb.append("... (truncated)\n");
+                break;
+            }
+            sb.append(line);
         }
         return sb.toString();
     }
@@ -117,5 +171,44 @@ public final class SkillRegistry {
                                             "body",
                                             entry.body())));
                 });
+    }
+
+    private static int findAnchoredFrontmatterEnd(String raw, int from) {
+        int pos = from;
+        int len = raw.length();
+        while (pos < len) {
+            int lineEnd = raw.indexOf('\n', pos);
+            int endIdx = lineEnd < 0 ? len : lineEnd;
+            String line = raw.substring(pos, endIdx);
+            if (line.endsWith("\r")) line = line.substring(0, line.length() - 1);
+            if ("---".equals(line)) {
+                return pos;
+            }
+            if (lineEnd < 0) break;
+            pos = lineEnd + 1;
+        }
+        return -1;
+    }
+
+    private static int skipClosingDelimiter(String raw, int delimiterStart) {
+        int nextNl = raw.indexOf('\n', delimiterStart);
+        return nextNl < 0 ? raw.length() : nextNl + 1;
+    }
+
+    private static String sanitizeSingleLine(String text) {
+        if (text == null) return "";
+        return text.replace('\r', ' ').replace('\n', ' ').replace('\0', ' ').trim();
+    }
+
+    private static boolean hasSymlinkSegment(Path root, Path target) {
+        if (!target.startsWith(root)) return true;
+        Path rel = root.relativize(target);
+        Path cursor = root;
+        for (Path segment : rel) {
+            if (segment.toString().isEmpty()) continue;
+            cursor = cursor.resolve(segment);
+            if (Files.isSymbolicLink(cursor)) return true;
+        }
+        return false;
     }
 }

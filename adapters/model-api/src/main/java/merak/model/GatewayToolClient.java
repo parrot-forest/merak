@@ -6,7 +6,10 @@ import merak.external.*;
 import java.util.Objects;
 import java.util.concurrent.*;
 
-/** Optional tool transport bridge. Authorization and actual argument approval remain in Merak. */
+/**
+ * Optional tool transport bridge. Authorization and actual argument approval remain in Merak.
+ * Awaits {@link ExternalCall#result()} so {@link CallOptions#timeout()} is enforced promptly.
+ */
 public final class GatewayToolClient implements ToolClient {
     private final ExternalClient<ToolCall, Values> client;
     private final CallOptions options;
@@ -23,12 +26,17 @@ public final class GatewayToolClient implements ToolClient {
         var call = client.execute(request, options.withOperationKey(context.operationKey()));
         var registration = context.onCancellation(call::cancel);
         call.settled().whenComplete((value, error) -> registration.close());
-        return call.completion()
+        return call.result()
                 .handle(
                         (value, error) -> {
-                            if (error != null)
+                            if (error != null) {
+                                Throwable root =
+                                        error instanceof CompletionException && error.getCause() != null
+                                                ? error.getCause()
+                                                : error;
                                 throw new CompletionException(
-                                        new UncertainAsyncOperationException(error));
+                                        new UncertainAsyncOperationException(root));
+                            }
                             return value;
                         });
     }

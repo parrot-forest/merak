@@ -36,7 +36,8 @@ public final class MerakAgentComponent implements ComponentSpi {
 
   @Override
   public Behavior<Object> behavior(ComponentContext ctx) {
-    Set<String> allowedAgents = MerakWireCodec.parseAllowList(ctx.configJava().orElse(null), "allowedAgents");
+    Optional<Set<String>> allowedAgents =
+        MerakWireCodec.parseOptionalAllowList(ctx.configJava().orElse(null), "allowedAgents");
     Optional<SchemeParrotPort> outbound = ctx.outboundPortJava();
 
     return Behaviors.setup(actorContext -> Behaviors.receiveMessage(msg -> {
@@ -74,7 +75,8 @@ public final class MerakAgentComponent implements ComponentSpi {
 
   private record Reply(String typeKey, byte[] payload, String correlationId, String replyTo) {}
 
-  private CompletableFuture<Reply> handleInvoke(Set<String> allowedAgents, String typeKey, byte[] payload) {
+  private CompletableFuture<Reply> handleInvoke(
+      Optional<Set<String>> allowedAgents, String typeKey, byte[] payload) {
     boolean isDatum = MerakWireCodec.isDatumTypeKey(typeKey);
     String baseType = MerakWireCodec.stripDatumSuffix(typeKey);
     if (!MerakWireCodec.TYPE_AGENT_INVOKE.equals(baseType)) {
@@ -93,7 +95,7 @@ public final class MerakAgentComponent implements ComponentSpi {
     try {
       MerakWireCodec.RequestEnvelope env = MerakWireCodec.parseEnvelope(isDatum, payload);
       String agentName = MerakWireCodec.requireText(env.body(), "agent");
-      if (!allowedAgents.isEmpty() && !allowedAgents.contains(agentName)) {
+      if (allowedAgents.isPresent() && !allowedAgents.get().contains(agentName)) {
         onComplete();
         return CompletableFuture.failedFuture(
             new MerakWireCodec.WireError(

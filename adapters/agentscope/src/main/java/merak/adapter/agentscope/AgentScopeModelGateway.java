@@ -5,11 +5,15 @@ import io.agentscope.core.message.*;
 import merak.agent.*;
 import merak.external.*;
 import merak.model.*;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.*;
 
 /** Bounded single model stream. No ReActAgent, toolkit or framework-owned loop is constructed. */
 public final class AgentScopeModelGateway implements ModelGateway {
+    private static final int DEFAULT_MAX_OUTPUT_TOKENS = 16_384;
+    private static final int MAX_STREAM_BYTES = 1_048_576;
+
     public enum TextMode {
         DELTAS,
         SNAPSHOTS
@@ -29,35 +33,57 @@ public final class AgentScopeModelGateway implements ModelGateway {
             BlockingDispatcher dispatcher,
             ModelMapping<Request, List<ChatResponse>> mapping,
             int maxEvents) {
+        this(model, dispatcher, mapping, maxEvents, TextMode.DELTAS);
+    }
+
+    public AgentScopeModelGateway(
+            Model model,
+            BlockingDispatcher dispatcher,
+            ModelMapping<Request, List<ChatResponse>> mapping,
+            int maxEvents,
+            TextMode mode) {
         Objects.requireNonNull(model);
-        if (maxEvents < 1 || maxEvents > 4096)
+        Objects.requireNonNull(mode);
+        if (maxEvents < 1 || maxEvents > 16_384)
             throw new IllegalArgumentException("Invalid stream event limit");
         delegate =
                 new BlockingModelGateway<>(
                         dispatcher,
                         mapping,
                         request -> {
-                            var bytes = new java.util.concurrent.atomic.AtomicLong();
+                            var deltaBytes = new java.util.concurrent.atomic.AtomicLong();
                             var responses =
                                     model.stream(request.messages(), List.of(), request.options())
                                             .take((long) maxEvents + 1)
                                             .doOnNext(
                                                     response -> {
+                                                        long snapshotBytes = 0L;
                                                         for (var block : response.getContent()) {
-                                                            if (!(block instanceof TextBlock text))
+                                                            if (block instanceof ThinkingBlock) {
+                                                                continue;
+                                                            }
+                                                            if (!(block instanceof TextBlock text)) {
                                                                 throw new IllegalArgumentException(
                                                                         "Only text action content is allowed");
-                                                            if (bytes.addAndGet(
-                                                                            text.getText()
-                                                                                    .getBytes(
-                                                                                            java.nio
-                                                                                                    .charset
-                                                                                                    .StandardCharsets
-                                                                                                    .UTF_8)
-                                                                                    .length)
-                                                                    > 1_048_576)
-                                                                throw new IllegalArgumentException(
-                                                                        "Model stream byte limit exceeded");
+                                                            }
+                                                            int len =
+                                                                    text.getText() == null
+                                                                            ? 0
+                                                                            : text.getText()
+                                                                                    .getBytes(StandardCharsets.UTF_8)
+                                                                                    .length;
+                                                            if (mode == TextMode.SNAPSHOTS) {
+                                                                snapshotBytes += len;
+                                                                if (snapshotBytes > MAX_STREAM_BYTES) {
+                                                                    throw new IllegalArgumentException(
+                                                                            "Model stream byte limit exceeded");
+                                                                }
+                                                            } else {
+                                                                if (deltaBytes.addAndGet(len) > MAX_STREAM_BYTES) {
+                                                                    throw new IllegalArgumentException(
+                                                                            "Model stream byte limit exceeded");
+                                                                }
+                                                            }
                                                         }
                                                     })
                                             .collectList()
@@ -74,7 +100,7 @@ public final class AgentScopeModelGateway implements ModelGateway {
     /** Text delta streams with a final cumulative usage snapshot. */
     public static AgentScopeModelGateway jsonActions(
             Model model, BlockingDispatcher dispatcher, JsonActionProtocol protocol) {
-        return jsonActions(model, dispatcher, protocol, TextMode.DELTAS);
+        return jsonActions(model, dispatcher, protocol, TextMode.DELTAS, 1024, DEFAULT_MAX_OUTPUT_TOKENS);
     }
 
     public static AgentScopeModelGateway jsonActions(
@@ -82,12 +108,31 @@ public final class AgentScopeModelGateway implements ModelGateway {
             BlockingDispatcher dispatcher,
             JsonActionProtocol protocol,
             TextMode mode) {
+        return jsonActions(model, dispatcher, protocol, mode, 1024, DEFAULT_MAX_OUTPUT_TOKENS);
+    }
+
+    public static AgentScopeModelGateway jsonActions(
+            Model model,
+            BlockingDispatcher dispatcher,
+            JsonActionProtocol protocol,
+            TextMode mode,
+            int maxEvents,
+            int defaultMaxOutputTokens) {
         Objects.requireNonNull(mode);
+        if (defaultMaxOutputTokens < 1) {
+            throw new IllegalArgumentException("defaultMaxOutputTokens must be >= 1");
+        }
         return new AgentScopeModelGateway(
                 model,
                 dispatcher,
                 new ModelMapping<>() {
+                    @Override
                     public Request encode(ModelRequest request) throws Exception {
+                        return encode(request, CallOptions.within(Duration.ofSeconds(30)));
+                    }
+
+                    @Override
+                    public Request encode(ModelRequest request, CallOptions options) throws Exception {
                         var messages =
                                 List.of(
                                         Msg.builder()
@@ -100,32 +145,61 @@ public final class AgentScopeModelGateway implements ModelGateway {
                                                 .role(MsgRole.USER)
                                                 .textContent(protocol.prompt(request))
                                                 .build());
+                        Duration timeout =
+                                options != null && options.timeout() != null
+                                        ? options.timeout()
+                                        : Duration.ofSeconds(30);
                         var execution =
                                 ExecutionConfig.builder()
                                         .maxAttempts(1)
-                                        .timeout(Duration.ofSeconds(30))
+                                        .timeout(timeout)
                                         .build();
-                        return new Request(
-                                messages,
+                        var genBuilder =
                                 GenerateOptions.builder()
-                                        .maxTokens(Math.toIntExact(request.reservedTokens()))
-                                        .executionConfig(execution)
-                                        .build());
+                                        .maxTokens(resolveMaxOutputTokens(request, defaultMaxOutputTokens))
+                                        .executionConfig(execution);
+                        request.configuration()
+                                .get("temperature")
+                                .filter(Number.class::isInstance)
+                                .map(v -> ((Number) v).doubleValue())
+                                .ifPresent(genBuilder::temperature);
+                        return new Request(messages, genBuilder.build());
                     }
 
+                    @Override
                     public ModelResponse decode(
                             ModelRequest request, List<ChatResponse> responses) {
                         var text = new StringBuilder();
                         ChatUsage usage = null;
                         for (var response : responses) {
-                            if (response.getUsage() != null) usage = response.getUsage();
-                            if (mode == TextMode.SNAPSHOTS && !response.getContent().isEmpty())
-                                text.setLength(0);
+                            ChatUsage candidate = response.getUsage();
+                            if (candidate != null
+                                    && (usage == null
+                                            || candidate.getInputTokens() > 0
+                                            || candidate.getOutputTokens() > 0)) {
+                                usage = candidate;
+                            }
+                            boolean hasText = false;
                             for (var block : response.getContent()) {
-                                if (!(block instanceof TextBlock part))
+                                if (block instanceof TextBlock) {
+                                    hasText = true;
+                                    break;
+                                }
+                            }
+                            if (mode == TextMode.SNAPSHOTS && hasText) {
+                                text.setLength(0);
+                            }
+                            for (var block : response.getContent()) {
+                                if (block instanceof ThinkingBlock) {
+                                    continue;
+                                }
+                                if (!(block instanceof TextBlock part)) {
                                     throw new IllegalArgumentException(
                                             "Unexpected native model content");
-                                text.append(part.getText());
+                                }
+                                if (part.getText() != null) {
+                                    text.append(part.getText());
+                                }
                             }
                         }
                         Objects.requireNonNull(usage, "Missing final cumulative model usage");
@@ -133,7 +207,21 @@ public final class AgentScopeModelGateway implements ModelGateway {
                                 text.toString(), usage.getInputTokens(), usage.getOutputTokens());
                     }
                 },
-                1024);
+                maxEvents,
+                mode);
+    }
+
+    private static int resolveMaxOutputTokens(ModelRequest request, int defaultMaxOutputTokens) {
+        long requested =
+                request.configuration()
+                        .get("maxOutputTokens")
+                        .filter(Number.class::isInstance)
+                        .map(v -> ((Number) v).longValue())
+                        .filter(v -> v > 0)
+                        .orElse((long) defaultMaxOutputTokens);
+        long reserved = request.reservedTokens() > 0 ? request.reservedTokens() : requested;
+        long capped = Math.min(requested, reserved);
+        return (int) Math.max(1L, Math.min(Integer.MAX_VALUE, capped));
     }
 
     @Override

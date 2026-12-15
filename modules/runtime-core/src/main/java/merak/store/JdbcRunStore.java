@@ -46,11 +46,14 @@ public final class JdbcRunStore implements RunStore {
         return limits;
     }
 
+    private static final long PG_INIT_ADVISORY_LOCK_KEY = 7281946502314L;
+
     @Override
     public synchronized void initialize() {
         checkOpen();
         if (initialized) return;
         try (var connection = source.getConnection()) {
+            boolean originalAutoCommit = connection.getAutoCommit();
             String product = connection.getMetaData().getDatabaseProductName();
             boolean postgres = "PostgreSQL".equalsIgnoreCase(product);
             if (!"H2".equals(product) && !postgres)
@@ -63,56 +66,88 @@ public final class JdbcRunStore implements RunStore {
                             .matches("2\\.3\\.232(?:\\s.*)?"))
                 throw new RunStoreException(RunStoreException.Code.UNSUPPORTED_DATABASE_VERSION);
             String binaryColumnType = postgres ? "BYTEA" : "BLOB";
-            connection.setAutoCommit(true);
-            boolean schemaVisible = tableExists(connection, "merak_schema");
-            if (!schemaVisible) execute(connection, CREATE_SCHEMA);
-            columns(
-                    connection,
-                    "merak_schema",
-                    Map.of("singleton", Types.INTEGER, "format_version", Types.INTEGER),
-                    Map.of());
-            Integer version = version(connection);
-            if (version != null && version != 2)
-                throw new RunStoreException(RunStoreException.Code.INCOMPATIBLE_SCHEMA);
-            if (schemaVisible && version == null) {
-                // H2先发布表、后创建约束。空版本头表用同一DDL取得数据库元数据锁，等并发创建真正结束；
-                // 已发布或不支持的版本不执行这条语句，IF NOT EXISTS也不会修复现有结构。
-                execute(connection, CREATE_SCHEMA);
-                version = version(connection);
+            try {
+                if (postgres) {
+                    // Serialize concurrent PostgreSQL cold-start DDL across JVM nodes via
+                    // transaction-scoped advisory lock, eliminating pg_type_typname_nsp_index 23505 races.
+                    connection.setAutoCommit(false);
+                    try (var lockStmt = connection.prepareStatement("SELECT pg_advisory_xact_lock(?)")) {
+                        lockStmt.setLong(1, PG_INIT_ADVISORY_LOCK_KEY);
+                        try (var ignored = lockStmt.executeQuery()) {
+                            // Advisory lock held until commit/rollback
+                        }
+                    }
+                } else {
+                    connection.setAutoCommit(true);
+                }
+                boolean schemaVisible = tableExists(connection, "merak_schema");
+                if (!schemaVisible) execute(connection, CREATE_SCHEMA);
+                columns(
+                        connection,
+                        "merak_schema",
+                        Map.of("singleton", Types.INTEGER, "format_version", Types.INTEGER),
+                        Map.of());
+                Integer version = version(connection);
                 if (version != null && version != 2)
                     throw new RunStoreException(RunStoreException.Code.INCOMPATIBLE_SCHEMA);
-            }
-            primaryKey(connection, "merak_schema", Set.of("singleton"));
-            if (version == null) {
-                execute(
-                        connection,
-                        "CREATE TABLE IF NOT EXISTS merak_run (run_id VARCHAR(36) PRIMARY KEY, revision BIGINT NOT NULL, owner_epoch BIGINT NOT NULL, payload "
-                                + binaryColumnType
-                                + " NOT NULL, payload_hash VARCHAR(64) NOT NULL, event_count INTEGER NOT NULL, receipt_count INTEGER NOT NULL, last_sequence BIGINT NOT NULL)");
-                // 与建表同一schema操作，避开H2独立CREATE INDEX IF NOT EXISTS的并发竞争。
-                execute(
-                        connection,
-                        "CREATE TABLE IF NOT EXISTS merak_outbox (run_id VARCHAR(36) NOT NULL, event_id VARCHAR(36) NOT NULL, sequence_no BIGINT NOT NULL, revision BIGINT NOT NULL, event_type VARCHAR(128) NOT NULL, payload "
-                                + binaryColumnType
-                                + " NOT NULL, payload_hash VARCHAR(64) NOT NULL, acknowledged BOOLEAN NOT NULL, PRIMARY KEY(run_id,event_id), CONSTRAINT merak_outbox_sequence UNIQUE(run_id,sequence_no), CONSTRAINT merak_outbox_pending UNIQUE(run_id,acknowledged,sequence_no), FOREIGN KEY(run_id) REFERENCES merak_run(run_id))");
-                execute(
-                        connection,
-                        "CREATE TABLE IF NOT EXISTS merak_received (run_id VARCHAR(36) NOT NULL, event_id VARCHAR(36) NOT NULL, direction SMALLINT NOT NULL, revision BIGINT NOT NULL, PRIMARY KEY(run_id,event_id,direction), FOREIGN KEY(run_id) REFERENCES merak_run(run_id))");
-                execute(
-                        connection,
-                        "CREATE TABLE IF NOT EXISTS merak_lifecycle (run_id VARCHAR(36) PRIMARY KEY, touched_millis BIGINT NOT NULL, phase VARCHAR(16) NOT NULL, terminal BOOLEAN NOT NULL, revision BIGINT NOT NULL, owner_epoch BIGINT NOT NULL, payload_hash VARCHAR(64) NOT NULL, archive_hash VARCHAR(64) NOT NULL, last_sequence BIGINT NOT NULL, CONSTRAINT merak_lifecycle_retention UNIQUE(phase,terminal,touched_millis,run_id))");
+                if (!postgres && schemaVisible && version == null) {
+                    // H2先发布表、后创建约束。空版本头表用同一DDL取得数据库元数据锁，等并发创建真正结束；
+                    // 已发布或不支持的版本不执行这条语句，IF NOT EXISTS也不会修复现有结构。
+                    execute(connection, CREATE_SCHEMA);
+                    version = version(connection);
+                    if (version != null && version != 2)
+                        throw new RunStoreException(RunStoreException.Code.INCOMPATIBLE_SCHEMA);
+                }
+                primaryKey(connection, "merak_schema", Set.of("singleton"));
+                if (version == null) {
+                    execute(
+                            connection,
+                            "CREATE TABLE IF NOT EXISTS merak_run (run_id VARCHAR(36) PRIMARY KEY, revision BIGINT NOT NULL, owner_epoch BIGINT NOT NULL, payload "
+                                    + binaryColumnType
+                                    + " NOT NULL, payload_hash VARCHAR(64) NOT NULL, event_count INTEGER NOT NULL, receipt_count INTEGER NOT NULL, last_sequence BIGINT NOT NULL)");
+                    // 与建表同一schema操作，避开H2独立CREATE INDEX IF NOT EXISTS的并发竞争。
+                    execute(
+                            connection,
+                            "CREATE TABLE IF NOT EXISTS merak_outbox (run_id VARCHAR(36) NOT NULL, event_id VARCHAR(36) NOT NULL, sequence_no BIGINT NOT NULL, revision BIGINT NOT NULL, event_type VARCHAR(128) NOT NULL, payload "
+                                    + binaryColumnType
+                                    + " NOT NULL, payload_hash VARCHAR(64) NOT NULL, acknowledged BOOLEAN NOT NULL, PRIMARY KEY(run_id,event_id), CONSTRAINT merak_outbox_sequence UNIQUE(run_id,sequence_no), CONSTRAINT merak_outbox_pending UNIQUE(run_id,acknowledged,sequence_no), FOREIGN KEY(run_id) REFERENCES merak_run(run_id))");
+                    execute(
+                            connection,
+                            "CREATE TABLE IF NOT EXISTS merak_received (run_id VARCHAR(36) NOT NULL, event_id VARCHAR(36) NOT NULL, direction SMALLINT NOT NULL, revision BIGINT NOT NULL, PRIMARY KEY(run_id,event_id,direction), FOREIGN KEY(run_id) REFERENCES merak_run(run_id))");
+                    execute(
+                            connection,
+                            "CREATE TABLE IF NOT EXISTS merak_lifecycle (run_id VARCHAR(36) PRIMARY KEY, touched_millis BIGINT NOT NULL, phase VARCHAR(16) NOT NULL, terminal BOOLEAN NOT NULL, revision BIGINT NOT NULL, owner_epoch BIGINT NOT NULL, payload_hash VARCHAR(64) NOT NULL, archive_hash VARCHAR(64) NOT NULL, last_sequence BIGINT NOT NULL, CONSTRAINT merak_lifecycle_retention UNIQUE(phase,terminal,touched_millis,run_id))");
+                    validateSchema(connection);
+                    validateLifecycleSchema(connection);
+                    try {
+                        execute(connection, "INSERT INTO merak_schema VALUES (1,2)");
+                    } catch (SQLException failure) {
+                        if (!duplicate(failure)) throw failure;
+                    }
+                }
                 validateSchema(connection);
+                if (!Integer.valueOf(2).equals(version(connection)))
+                    throw new RunStoreException(RunStoreException.Code.INCOMPATIBLE_SCHEMA);
                 validateLifecycleSchema(connection);
+                if (postgres) {
+                    connection.commit();
+                }
+            } catch (SQLException | RuntimeException failure) {
+                if (postgres) {
+                    try {
+                        connection.rollback();
+                    } catch (SQLException ignored) {
+                    }
+                }
+                throw failure;
+            } finally {
                 try {
-                    execute(connection, "INSERT INTO merak_schema VALUES (1,2)");
-                } catch (SQLException failure) {
-                    if (!duplicate(failure)) throw failure;
+                    if (connection.getAutoCommit() != originalAutoCommit) {
+                        connection.setAutoCommit(originalAutoCommit);
+                    }
+                } catch (SQLException ignored) {
                 }
             }
-            validateSchema(connection);
-            if (!Integer.valueOf(2).equals(version(connection)))
-                throw new RunStoreException(RunStoreException.Code.INCOMPATIBLE_SCHEMA);
-            validateLifecycleSchema(connection);
         } catch (SQLException failure) {
             throw unavailable(failure);
         }
@@ -120,17 +155,32 @@ public final class JdbcRunStore implements RunStore {
         initialized = true;
     }
 
+    private static String escapeMetadataPattern(DatabaseMetaData metadata, String literal)
+            throws SQLException {
+        String esc = metadata.getSearchStringEscape();
+        if (esc == null || esc.isEmpty()) return literal;
+        return literal.replace(esc, esc + esc).replace("_", esc + "_").replace("%", esc + "%");
+    }
+
     private static boolean tableExists(Connection connection, String table) throws SQLException {
         var metadata = connection.getMetaData();
         String name =
                 metadata.storesUpperCaseIdentifiers() ? table.toUpperCase(Locale.ROOT) : table;
+        String schema = connection.getSchema();
+        String schemaPat = schema == null ? null : escapeMetadataPattern(metadata, schema);
         try (var tables =
                 metadata.getTables(
                         connection.getCatalog(),
-                        connection.getSchema(),
-                        name,
+                        schemaPat,
+                        escapeMetadataPattern(metadata, name),
                         new String[] {"TABLE"})) {
-            return tables.next();
+            while (tables.next()) {
+                if (name.equals(tables.getString("TABLE_NAME"))
+                        && (schema == null || schema.equals(tables.getString("TABLE_SCHEM")))) {
+                    return true;
+                }
+            }
+            return false;
         }
     }
 
@@ -259,15 +309,23 @@ public final class JdbcRunStore implements RunStore {
         boolean postgres = "PostgreSQL".equalsIgnoreCase(metadata.getDatabaseProductName());
         String name =
                 metadata.storesUpperCaseIdentifiers() ? table.toUpperCase(Locale.ROOT) : table;
+        String schema = connection.getSchema();
+        String schemaPat = schema == null ? null : escapeMetadataPattern(metadata, schema);
         var found = new HashSet<String>();
         try (var columns =
-                metadata.getColumns(connection.getCatalog(), connection.getSchema(), name, "%")) {
+                metadata.getColumns(
+                        connection.getCatalog(),
+                        schemaPat,
+                        escapeMetadataPattern(metadata, name),
+                        "%")) {
             while (columns.next()) {
                 if (!name.equals(columns.getString("TABLE_NAME"))) continue;
+                if (schema != null && !schema.equals(columns.getString("TABLE_SCHEM"))) continue;
                 String column = columns.getString("COLUMN_NAME").toLowerCase(Locale.ROOT);
                 Integer expectedType = expected.get(column);
                 int actualType = columns.getInt("DATA_TYPE");
-                if (!matchesColumnType(expectedType, actualType, postgres)
+                String typeName = columns.getString("TYPE_NAME");
+                if (!matchesColumnType(expectedType, actualType, typeName, postgres)
                         || columns.getInt("NULLABLE") != DatabaseMetaData.columnNoNulls
                         || lengths.containsKey(column)
                                 && columns.getInt("COLUMN_SIZE") != lengths.get(column))
@@ -279,12 +337,19 @@ public final class JdbcRunStore implements RunStore {
             throw new RunStoreException(RunStoreException.Code.INCOMPATIBLE_SCHEMA);
     }
 
-    private static boolean matchesColumnType(Integer expected, int actual, boolean postgres) {
+    private static boolean matchesColumnType(
+            Integer expected, int actual, String typeName, boolean postgres) {
         if (expected == null) return false;
         if (expected.intValue() == actual) return true;
         if (!postgres) return false;
         if (expected == Types.BLOB && actual == Types.BINARY) return true;
-        return expected == Types.BOOLEAN && actual == Types.BIT;
+        if (expected == Types.BOOLEAN) {
+            return actual == Types.BIT
+                    || (typeName != null
+                            && ("bool".equalsIgnoreCase(typeName)
+                                    || "boolean".equalsIgnoreCase(typeName)));
+        }
+        return false;
     }
 
     private static void uniqueOutboxSequence(Connection connection) throws SQLException {

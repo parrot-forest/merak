@@ -12,14 +12,16 @@ import merak.graph.*;
 /**
  * Dynamic multi-agent team compiler and coordinator.
  *
- * <p>Compiles a runtime {@link TeamTopologySpec} proposed by a coordinator Agent (or host) into a
- * single Merak {@link ActorAgentGraph} of durable/resumable named Agent subgraphs, enforcing:
+ * <p>Wave 3 hardening:
  * <ul>
- *   <li>Strict role template whitelisting and anti-escalation ceilings ({@link AgentTeamPolicy})</li>
- *   <li>Delegation depth and team size hard bounds</li>
- *   <li>Atomic parent-child {@link BudgetSlice} pre-reservation and settlement ({@link TeamBudgetLedger})</li>
- *   <li>Structured handoff of predecessor outputs and ACL-checked {@link PeerMailbox} messaging</li>
- *   <li>Iterative author↔reviewer loops using {@link AgentSessionOptions#resume(String)}</li>
+ *   <li>Atomic quota check/reservation under {@code quotaLock} with guaranteed {@code try/finally}
+ *       rollback of both {@link BudgetSlice}s and spawn counters on any failure;</li>
+ *   <li>Genuine {@link Semaphore} enforcement of {@code policy.maxConcurrentSubAgents()};</li>
+ *   <li>Verified caller identity propagation in {@code registerTeamTools}, idempotent
+ *       {@code peer.send@1} deduplication by {@code operationKey}, and accurate {@code Effect.WRITE /
+ *       Recovery.NONE} declaration on mutating {@code peer.poll@1};</li>
+ *   <li>Durable JDBC checkpoint/restore via {@link JdbcTeamStateStore};</li>
+ *   <li>Composable {@link #compileSubgraph} for single-{@code runId} {@code EvolveGraph} embedding.</li>
  * </ul>
  */
 public final class DynamicTeamCoordinator {
@@ -40,119 +42,86 @@ public final class DynamicTeamCoordinator {
     private final AgentTeamPolicy policy;
     private final TeamBudgetLedger budgetLedger;
     private final PeerMailbox peerMailbox;
+    private final Object quotaLock = new Object();
     private final AtomicInteger totalSpawned = new AtomicInteger(0);
     private final Map<String, AtomicInteger> roleSpawnCounts = new ConcurrentHashMap<>();
+    private final Semaphore concurrencySemaphore;
+    private final ConcurrentHashMap<String, PeerMailbox.PeerMessage> sentByOperationKey =
+            new ConcurrentHashMap<>();
 
     public DynamicTeamCoordinator(
             AgentTeamPolicy policy, TeamBudgetLedger budgetLedger, PeerMailbox peerMailbox) {
         this.policy = Objects.requireNonNull(policy, "policy");
         this.budgetLedger = Objects.requireNonNull(budgetLedger, "budgetLedger");
         this.peerMailbox = Objects.requireNonNull(peerMailbox, "peerMailbox");
+        this.concurrencySemaphore = new Semaphore(Math.max(1, policy.maxConcurrentSubAgents()));
     }
 
-    public AgentTeamPolicy policy() {
-        return policy;
+    public AgentTeamPolicy policy() { return policy; }
+    public TeamBudgetLedger budgetLedger() { return budgetLedger; }
+    public PeerMailbox peerMailbox() { return peerMailbox; }
+
+    /** Persists budget ledger, peer mailbox, and spawn quota counters into {@link JdbcTeamStateStore}. */
+    public void checkpointTo(JdbcTeamStateStore store, String teamRunId) {
+        Objects.requireNonNull(store, "store");
+        Objects.requireNonNull(teamRunId, "teamRunId");
+        Map<String, Integer> counts = new LinkedHashMap<>();
+        synchronized (quotaLock) {
+            roleSpawnCounts.forEach((k, v) -> counts.put(k, v.get()));
+            store.save(
+                    new JdbcTeamStateStore.PersistedTeamState(
+                            teamRunId,
+                            budgetLedger.snapshotValues(),
+                            peerMailbox.snapshot(),
+                            totalSpawned.get(),
+                            counts));
+        }
     }
 
-    public TeamBudgetLedger budgetLedger() {
-        return budgetLedger;
-    }
-
-    public PeerMailbox peerMailbox() {
-        return peerMailbox;
+    /** Restores a full {@link DynamicTeamCoordinator} from {@link JdbcTeamStateStore}. */
+    public static Optional<DynamicTeamCoordinator> restoreFrom(
+            JdbcTeamStateStore store, String teamRunId, AgentTeamPolicy policy) {
+        Objects.requireNonNull(store, "store");
+        Objects.requireNonNull(teamRunId, "teamRunId");
+        Objects.requireNonNull(policy, "policy");
+        return store.load(teamRunId)
+                .map(
+                        state -> {
+                            TeamBudgetLedger restoredBudget =
+                                    TeamBudgetLedger.restore(state.budgetSnapshot());
+                            PeerMailbox restoredMailbox =
+                                    PeerMailbox.restore(policy, state.mailboxSnapshot());
+                            DynamicTeamCoordinator coord =
+                                    new DynamicTeamCoordinator(policy, restoredBudget, restoredMailbox);
+                            coord.totalSpawned.set(state.totalSpawned());
+                            state.roleSpawnCounts()
+                                    .forEach(
+                                            (role, cnt) ->
+                                                    coord.roleSpawnCounts.put(role, new AtomicInteger(cnt)));
+                            return coord;
+                        });
     }
 
     /**
-     * Compiles and executes a dynamic multi-agent {@link TeamTopologySpec} on the given
-     * {@link MerakEngine} at the specified delegation depth, atomically reserving and settling
-     * {@link BudgetSlice}s for every member.
+     * Compiles a {@link TeamTopologySpec} into an embeddable {@link ActorAgentGraph} (suitable for
+     * single-{@code runId} {@code EvolveGraph} or parent fan-out composition) using caller-provided
+     * pre-reserved slices.
      */
-    public TeamExecutionResult execute(
-            MerakEngine engine,
-            String parentSession,
+    public ActorAgentGraph compileSubgraph(
             TeamTopologySpec spec,
-            int currentDepth,
-            Duration timeout)
-            throws Exception {
-        Objects.requireNonNull(engine, "engine");
+            Map<String, BudgetSlice> reservedSlices,
+            Map<String, String> sessionNames) {
         Objects.requireNonNull(spec, "spec");
-        if (currentDepth + 1 > policy.maxDelegationDepth()) {
-            throw new SecurityException(
-                    "Delegation depth limit exceeded: "
-                            + (currentDepth + 1)
-                            + " > "
-                            + policy.maxDelegationDepth());
-        }
-        if (spec.members().size() > policy.maxTotalSubAgents()) {
-            throw new SecurityException(
-                    "Topology member count exceeds maxTotalSubAgents: "
-                            + spec.members().size()
-                            + " > "
-                            + policy.maxTotalSubAgents());
-        }
-
-        // 1. Validate roles, quotas, and atomically reserve BudgetSlices (rollback on any failure)
-        Map<String, BudgetSlice> reservedSlices = new LinkedHashMap<>();
-        Map<String, String> sessionNames = new LinkedHashMap<>();
-        Map<String, Integer> pendingRoleCounts = new LinkedHashMap<>();
-        int count = spec.members().size();
-        if (totalSpawned.get() + count > policy.maxTotalSubAgents()) {
-            throw new SecurityException(
-                    "Cumulative spawned sub-agents exceed maxTotalSubAgents: "
-                            + policy.maxTotalSubAgents());
-        }
-
-        try {
-            for (TeamTopologySpec.MemberNode member : spec.members()) {
-                AgentRoleTemplate role = policy.requireRole(member.roleId());
-                int priorRoleCount =
-                        roleSpawnCounts
-                                .computeIfAbsent(role.roleId(), k -> new AtomicInteger(0))
-                                .get();
-                int nextRoleCount = pendingRoleCounts.merge(role.roleId(), 1, Integer::sum);
-                if (priorRoleCount + nextRoleCount > role.maxInstancesPerRun()) {
-                    throw new SecurityException(
-                            "Role '"
-                                    + role.roleId()
-                                    + "' exceeds maxInstancesPerRun="
-                                    + role.maxInstancesPerRun());
-                }
-
-                String sessionName =
-                        member.explicitSessionName() != null
-                                ? member.explicitSessionName()
-                                : sanitizeSessionName(
-                                        spec.topologyId() + "." + member.alias());
-                BudgetSlice slice =
-                        budgetLedger.allocate(
-                                parentSession,
-                                sessionName,
-                                member.budgetTokens(),
-                                member.budgetCostMicros(),
-                                member.budgetToolCalls(),
-                                member.budgetTurns());
-                reservedSlices.put(member.alias(), slice);
-                sessionNames.put(member.alias(), sessionName);
-            }
-        } catch (RuntimeException err) {
-            // Rollback all slices reserved so far
-            for (BudgetSlice slice : reservedSlices.values()) {
-                budgetLedger.settle(slice.sliceId(), 0L, 0L, 0, 0);
-            }
-            throw err;
-        }
-
-        totalSpawned.addAndGet(count);
-        pendingRoleCounts.forEach(
-                (r, delta) -> roleSpawnCounts.get(r).addAndGet(delta));
-
-        // 2. Compile dynamic topology into a Merak ActorAgentGraph of durable/resumable named agents
         ActorAgentGraph.Builder builder = ActorAgentGraph.builder();
         for (TeamTopologySpec.MemberNode member : spec.members()) {
             AgentRoleTemplate role = policy.requireRole(member.roleId());
             BudgetSlice slice = reservedSlices.get(member.alias());
             String sessionName = sessionNames.get(member.alias());
-            AgentDefinition clampedDef = clampDefinition(role.definition(), slice);
+            // Keep identical contract across iterative resume rounds on the same sessionName!
+            AgentDefinition clampedDef =
+                    member.resumeExisting()
+                            ? clampDefinitionForResume(role.definition(), slice)
+                            : clampDefinition(role.definition(), slice);
             AgentSessionOptions opts =
                     member.resumeExisting()
                             ? AgentSessionOptions.resume(sessionName)
@@ -196,7 +165,6 @@ public final class DynamicTeamCoordinator {
                                                     AgentMessage.Source.USER,
                                                     Values.of("upstream", upstream)));
                                 }
-                                // Deliver any unread structured peer messages to this role/alias
                                 List<PeerMailbox.PeerMessage> peerMsgs = new ArrayList<>();
                                 peerMsgs.addAll(peerMailbox.poll(member.alias()));
                                 if (!member.alias().equals(member.roleId())) {
@@ -234,7 +202,6 @@ public final class DynamicTeamCoordinator {
                             });
         }
 
-        // Terminal aggregator node collects all leaf/member outputs cleanly
         List<String> allAliases = spec.members().stream().map(TeamTopologySpec.MemberNode::alias).toList();
         builder.node(
                 "team.aggregate",
@@ -249,50 +216,158 @@ public final class DynamicTeamCoordinator {
                             }
                             context.setResult("members", outputs);
                         });
+        return builder.build();
+    }
 
-        ActorAgentGraph teamGraph = builder.build();
-        JobHandle handle =
-                engine.submit(
-                        MerakJob.of("team." + spec.topologyId(), teamGraph)
-                                .withTimeout(timeout == null ? Duration.ofMinutes(2) : timeout));
-        MerakJobResult jobResult = handle.await();
+    /**
+     * Compiles and executes a dynamic multi-agent {@link TeamTopologySpec} on the given
+     * {@link MerakEngine} at the specified delegation depth, atomically reserving and settling
+     * {@link BudgetSlice}s for every member (rolling back on any failure).
+     */
+    public TeamExecutionResult execute(
+            MerakEngine engine,
+            String parentSession,
+            TeamTopologySpec spec,
+            int currentDepth,
+            Duration timeout)
+            throws Exception {
+        Objects.requireNonNull(engine, "engine");
+        Objects.requireNonNull(spec, "spec");
+        if (currentDepth + 1 > policy.maxDelegationDepth()) {
+            throw new SecurityException(
+                    "Delegation depth limit exceeded: "
+                            + (currentDepth + 1)
+                            + " > "
+                            + policy.maxDelegationDepth());
+        }
+        int count = spec.members().size();
+        if (count > policy.maxTotalSubAgents()) {
+            throw new SecurityException(
+                    "Topology member count exceeds maxTotalSubAgents: "
+                            + count
+                            + " > "
+                            + policy.maxTotalSubAgents());
+        }
 
-        // 3. Settle every BudgetSlice (returning unused tokens/cost back to parent ledger!)
-        Map<String, AgentUsage> usageByAlias = new LinkedHashMap<>();
-        for (TeamTopologySpec.MemberNode member : spec.members()) {
-            String sessionName = sessionNames.get(member.alias());
-            BudgetSlice slice = reservedSlices.get(member.alias());
-            Optional<AgentUsage> usage = AgentEvent.latestUsage(handle, sessionName);
-            if (usage.isPresent()) {
-                AgentUsage u = usage.get();
-                usageByAlias.put(member.alias(), u);
-                budgetLedger.settle(
-                        slice.sliceId(),
-                        u.spentTokens().longValueExact(),
-                        u.spentEstimatedCostMicros().longValueExact(),
-                        u.toolCalls(),
-                        u.modelCalls());
-            } else {
-                budgetLedger.settle(slice.sliceId(), 0L, 0L, 0, 0);
+        Map<String, BudgetSlice> reservedSlices = new LinkedHashMap<>();
+        Map<String, String> sessionNames = new LinkedHashMap<>();
+        Map<String, Integer> pendingRoleCounts = new LinkedHashMap<>();
+
+        // 1. Atomic quota check + reservation under quotaLock (eliminates TOCTOU race!)
+        synchronized (quotaLock) {
+            if (totalSpawned.get() + count > policy.maxTotalSubAgents()) {
+                throw new SecurityException(
+                        "Cumulative spawned sub-agents exceed maxTotalSubAgents: "
+                                + policy.maxTotalSubAgents());
+            }
+            try {
+                for (TeamTopologySpec.MemberNode member : spec.members()) {
+                    AgentRoleTemplate role = policy.requireRole(member.roleId());
+                    int priorRoleCount =
+                            roleSpawnCounts
+                                    .computeIfAbsent(role.roleId(), k -> new AtomicInteger(0))
+                                    .get();
+                    int nextRoleCount = pendingRoleCounts.merge(role.roleId(), 1, Integer::sum);
+                    if (priorRoleCount + nextRoleCount > role.maxInstancesPerRun()) {
+                        throw new SecurityException(
+                                "Role '"
+                                        + role.roleId()
+                                        + "' exceeds maxInstancesPerRun="
+                                        + role.maxInstancesPerRun());
+                    }
+
+                    String sessionName =
+                            member.explicitSessionName() != null
+                                    ? member.explicitSessionName()
+                                    : sanitizeSessionName(spec.topologyId() + "." + member.alias());
+                    BudgetSlice slice =
+                            budgetLedger.allocate(
+                                    parentSession,
+                                    sessionName,
+                                    member.budgetTokens(),
+                                    member.budgetCostMicros(),
+                                    member.budgetToolCalls(),
+                                    member.budgetTurns());
+                    reservedSlices.put(member.alias(), slice);
+                    sessionNames.put(member.alias(), sessionName);
+                }
+                totalSpawned.addAndGet(count);
+                pendingRoleCounts.forEach((r, delta) -> roleSpawnCounts.get(r).addAndGet(delta));
+            } catch (RuntimeException err) {
+                for (BudgetSlice slice : reservedSlices.values()) {
+                    budgetLedger.settle(slice.sliceId(), 0L, 0L, 0, 0);
+                }
+                throw err;
             }
         }
 
-        Map<String, Values> memberOutputs = new LinkedHashMap<>();
-        if (jobResult.isSucceed()) {
-            @SuppressWarnings("unchecked")
-            Map<String, Map<String, Object>> raw =
-                    (Map<String, Map<String, Object>>)
-                            jobResult.result().get("members").orElse(Map.of());
-            raw.forEach((k, v) -> memberOutputs.put(k, Values.copyOf(v)));
+        int permits = Math.min(count, Math.max(1, policy.maxConcurrentSubAgents()));
+        boolean permitsAcquired = false;
+        boolean settled = false;
+        JobHandle handle = null;
+        try {
+            concurrencySemaphore.acquire(permits);
+            permitsAcquired = true;
+
+            ActorAgentGraph teamGraph = compileSubgraph(spec, reservedSlices, sessionNames);
+            handle =
+                    engine.submit(
+                            MerakJob.of("team." + spec.topologyId(), teamGraph)
+                                    .withTimeout(timeout == null ? Duration.ofMinutes(2) : timeout));
+            MerakJobResult jobResult = handle.await();
+
+            Map<String, AgentUsage> usageByAlias = new LinkedHashMap<>();
+            for (TeamTopologySpec.MemberNode member : spec.members()) {
+                String sessionName = sessionNames.get(member.alias());
+                BudgetSlice slice = reservedSlices.get(member.alias());
+                Optional<AgentUsage> usage = AgentEvent.latestUsage(handle, sessionName);
+                if (usage.isPresent()) {
+                    AgentUsage u = usage.get();
+                    usageByAlias.put(member.alias(), u);
+                    budgetLedger.settle(
+                            slice.sliceId(),
+                            u.spentTokens().longValueExact(),
+                            u.spentEstimatedCostMicros().longValueExact(),
+                            u.toolCalls(),
+                            u.modelCalls());
+                } else {
+                    budgetLedger.settle(slice.sliceId(), 0L, 0L, 0, 0);
+                }
+            }
+            settled = true;
+
+            Map<String, Values> memberOutputs = new LinkedHashMap<>();
+            if (jobResult.isSucceed()) {
+                @SuppressWarnings("unchecked")
+                Map<String, Map<String, Object>> raw =
+                        (Map<String, Map<String, Object>>)
+                                jobResult.result().get("members").orElse(Map.of());
+                raw.forEach((k, v) -> memberOutputs.put(k, Values.copyOf(v)));
+            }
+            return new TeamExecutionResult(
+                    spec.topologyId(),
+                    jobResult.isSucceed(),
+                    Collections.unmodifiableMap(memberOutputs),
+                    Collections.unmodifiableMap(usageByAlias),
+                    budgetLedger.snapshot(),
+                    peerMailbox.history(),
+                    jobResult.cause());
+        } finally {
+            if (permitsAcquired) {
+                concurrencySemaphore.release(permits);
+            }
+            if (!settled) {
+                // Guaranteed cleanup on compile/submit/interrupt failure: zero leaked budget slices or quotas!
+                for (BudgetSlice slice : reservedSlices.values()) {
+                    budgetLedger.settle(slice.sliceId(), 0L, 0L, 0, 0);
+                }
+                synchronized (quotaLock) {
+                    totalSpawned.addAndGet(-count);
+                    pendingRoleCounts.forEach(
+                            (r, delta) -> roleSpawnCounts.get(r).addAndGet(-delta));
+                }
+            }
         }
-        return new TeamExecutionResult(
-                spec.topologyId(),
-                jobResult.isSucceed(),
-                Collections.unmodifiableMap(memberOutputs),
-                Collections.unmodifiableMap(usageByAlias),
-                budgetLedger.snapshot(),
-                peerMailbox.history(),
-                jobResult.cause());
     }
 
     /**
@@ -355,19 +430,34 @@ public final class DynamicTeamCoordinator {
                 Duration.ofMinutes(2));
     }
 
-    /**
-     * Registers {@code team.spawn_topology@1}, {@code peer.send@1}, and {@code peer.poll@1} into a
-     * standard Merak {@link ToolRegistry} so any coordinator Agent can dynamically expand teams and
-     * communicate with peers inside Merak's standard 5-stage authorization &amp; budget loop.
-     */
+    /** Registers team tools without pinning a single caller identity (backward-compatible). */
     public static void registerTeamTools(
             ToolRegistry registry,
             MerakEngine engine,
             DynamicTeamCoordinator coordinator,
             int currentDepth) {
+        registerTeamTools(registry, engine, coordinator, null, currentDepth);
+    }
+
+    /**
+     * Registers {@code team.spawn_topology@1}, {@code peer.send@1}, and {@code peer.poll@1} into a
+     * standard Merak {@link ToolRegistry}. When {@code boundCallerIdentity} is non-blank, caller
+     * spoofing in {@code peer.send@1} ({@code from}) and mailbox theft in {@code peer.poll@1}
+     * ({@code recipient}) are strictly rejected.
+     */
+    public static void registerTeamTools(
+            ToolRegistry registry,
+            MerakEngine engine,
+            DynamicTeamCoordinator coordinator,
+            String boundCallerIdentity,
+            int currentDepth) {
         Objects.requireNonNull(registry, "registry");
         Objects.requireNonNull(engine, "engine");
         Objects.requireNonNull(coordinator, "coordinator");
+        String fixedCaller =
+                (boundCallerIdentity == null || boundCallerIdentity.isBlank())
+                        ? null
+                        : boundCallerIdentity.trim();
 
         registry.register(
                 new ToolDescriptor(
@@ -385,10 +475,16 @@ public final class DynamicTeamCoordinator {
                         CancellationCapability.REQUEST_ONLY),
                 (call, ctx) -> {
                     TeamTopologySpec spec = TeamTopologySpec.fromValues(call.arguments());
+                    String parentSession =
+                            fixedCaller != null
+                                    ? fixedCaller
+                                    : (ctx != null && ctx.attempt() != null
+                                            ? ctx.attempt().node().runId() + ":" + ctx.attempt().node().nodeId()
+                                            : "parent");
                     TeamExecutionResult res =
                             coordinator.execute(
                                     engine,
-                                    "parent",
+                                    parentSession,
                                     spec,
                                     currentDepth,
                                     Duration.ofMinutes(2));
@@ -423,14 +519,41 @@ public final class DynamicTeamCoordinator {
                         CancellationCapability.REQUEST_ONLY),
                 (call, ctx) -> {
                     Values args = call.arguments();
-                    String from = args.require("from", String.class);
+                    String requestedFrom = args.require("from", String.class);
+                    if (fixedCaller != null && !fixedCaller.equals(requestedFrom)) {
+                        return CompletableFuture.failedStage(
+                                new SecurityException(
+                                        "Caller identity spoofing denied: expected from='"
+                                                + fixedCaller
+                                                + "' but got '"
+                                                + requestedFrom
+                                                + "'"));
+                    }
                     String to = args.require("to", String.class);
                     String topic = args.require("topic", String.class);
                     @SuppressWarnings("unchecked")
                     Map<String, Object> payload =
                             (Map<String, Object>) args.get("payload").orElse(Map.of());
-                    PeerMailbox.PeerMessage msg =
-                            coordinator.peerMailbox().send(from, to, topic, Values.copyOf(payload));
+                    String opKey = ctx != null ? ctx.operationKey() : null;
+                    PeerMailbox.PeerMessage msg;
+                    if (opKey != null) {
+                        msg =
+                                coordinator.sentByOperationKey.computeIfAbsent(
+                                        opKey,
+                                        k ->
+                                                coordinator
+                                                        .peerMailbox()
+                                                        .send(
+                                                                requestedFrom,
+                                                                to,
+                                                                topic,
+                                                                Values.copyOf(payload)));
+                    } else {
+                        msg =
+                                coordinator
+                                        .peerMailbox()
+                                        .send(requestedFrom, to, topic, Values.copyOf(payload));
+                    }
                     return CompletableFuture.completedStage(
                             Values.copyOf(Map.of("sequence", msg.sequence(), "sent", true)));
                 });
@@ -440,8 +563,8 @@ public final class DynamicTeamCoordinator {
                         TOOL_PEER_POLL,
                         ConfigurationSchema.anyObject(),
                         ConfigurationSchema.anyObject(),
-                        TaskDescriptor.Effect.READ_ONLY,
-                        TaskDescriptor.Recovery.REPLAY_SAFE,
+                        TaskDescriptor.Effect.WRITE,
+                        TaskDescriptor.Recovery.NONE,
                         Duration.ofSeconds(10),
                         "team",
                         8,
@@ -451,6 +574,15 @@ public final class DynamicTeamCoordinator {
                         CancellationCapability.REQUEST_ONLY),
                 (call, ctx) -> {
                     String recipient = call.arguments().require("recipient", String.class);
+                    if (fixedCaller != null && !fixedCaller.equals(recipient)) {
+                        return CompletableFuture.failedStage(
+                                new SecurityException(
+                                        "Mailbox theft denied: caller '"
+                                                + fixedCaller
+                                                + "' cannot poll recipient '"
+                                                + recipient
+                                                + "'"));
+                    }
                     List<PeerMailbox.PeerMessage> drained = coordinator.peerMailbox().poll(recipient);
                     List<Map<String, Object>> rows =
                             drained.stream()
@@ -483,6 +615,10 @@ public final class DynamicTeamCoordinator {
                 slice.clamp(base.limits()),
                 base.authorizationPolicy(),
                 base.graphPolicy());
+    }
+
+    private static AgentDefinition clampDefinitionForResume(AgentDefinition base, BudgetSlice slice) {
+        return clampDefinition(base, slice);
     }
 
     private static String sanitizeSessionName(String raw) {

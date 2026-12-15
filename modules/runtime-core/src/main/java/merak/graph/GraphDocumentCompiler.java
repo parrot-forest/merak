@@ -105,6 +105,45 @@ public final class GraphDocumentCompiler {
         return compileTree(root, registry.snapshot(), frozen, base, replaced, adjustments);
     }
 
+    private NodePlacement placement(JsonNode raw, JsonPointer path) {
+        fields(raw, Set.of("mode", "workerPool", "tags"), path);
+        String modeText =
+                raw.has("mode")
+                        ? identifier(raw.get("mode"), path.appendProperty("mode")).toUpperCase()
+                        : "LOCAL";
+        NodePlacement.Mode mode;
+        try {
+            mode = NodePlacement.Mode.valueOf(modeText);
+        } catch (IllegalArgumentException bad) {
+            throw error(path.appendProperty("mode"), "Expected LOCAL or REMOTE");
+        }
+        String workerPool = "";
+        if (raw.has("workerPool")) {
+            JsonNode poolNode = raw.get("workerPool");
+            if (poolNode == null || !poolNode.isTextual()) {
+                throw error(path.appendProperty("workerPool"), "Expected a string");
+            }
+            workerPool = poolNode.textValue().trim();
+        }
+        if (mode == NodePlacement.Mode.REMOTE && workerPool.isBlank()) {
+            throw error(path.appendProperty("workerPool"), "REMOTE placement requires workerPool");
+        }
+        Set<String> tags = new LinkedHashSet<>();
+        if (raw.has("tags")) {
+            JsonNode tagsNode = raw.get("tags");
+            JsonPointer tagsPath = path.appendProperty("tags");
+            array(tagsNode, tagsPath);
+            for (int i = 0; i < tagsNode.size(); i++) {
+                JsonNode item = tagsNode.get(i);
+                if (item == null || !item.isTextual() || item.textValue().isBlank()) {
+                    throw error(tagsPath.appendIndex(i), "Expected a non-blank string tag");
+                }
+                tags.add(item.textValue());
+            }
+        }
+        return new NodePlacement(mode, workerPool, tags);
+    }
+
     private void validateDocumentLimits(JsonNode value, JsonPointer path, int depth) {
         if ((value.isContainerNode() && depth >= limits.maxDepth())
                 || (value.isTextual() && value.textValue().length() > limits.maxStringLength())
@@ -240,9 +279,14 @@ public final class GraphDocumentCompiler {
                             "controls",
                             "fanOuts",
                             "loops",
-                            "inheritEvolution"),
+                            "inheritEvolution",
+                            "placement"),
                     nodePath);
             String id = identifier(node.get("id"), nodePath.appendProperty("id"));
+            NodePlacement nodePlacement =
+                    node.has("placement")
+                            ? placement(node.get("placement"), nodePath.appendProperty("placement"))
+                            : NodePlacement.local();
             var nodeBindings = NodeBindings.builder();
             if (node.has("inputBindings")) {
                 var mapping =
@@ -318,7 +362,7 @@ public final class GraphDocumentCompiler {
                             taskPath.appendProperty("type").toString(),
                             "Task capability is not allowed");
                 try {
-                    pipeline.add(selected.bind(new TaskReference(type, version), configuration));
+                    pipeline.add(selected.bind(new TaskReference(type, version), configuration, nodePlacement));
                 } catch (TaskRegistry.ResolutionException unknown) {
                     boolean atVersion =
                             unknown.reason() != TaskRegistry.ResolutionFailure.UNKNOWN_TYPE;

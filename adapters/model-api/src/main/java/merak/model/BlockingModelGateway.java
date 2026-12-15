@@ -11,6 +11,16 @@ public final class BlockingModelGateway<Q, R> implements ModelGateway {
         R invoke(Q input) throws Exception;
     }
 
+    /**
+     * Marks a deterministic local failure thrown during {@link ModelMapping#encode} BEFORE any
+     * remote provider call was initiated.
+     */
+    static final class DeterministicBeforeInvokeException extends RuntimeException {
+        DeterministicBeforeInvokeException(Throwable cause) {
+            super(cause);
+        }
+    }
+
     private final BlockingDispatcher dispatcher;
     private final ModelMapping<Q, R> mapping;
     private final Invocation<Q, R> invocation;
@@ -27,7 +37,16 @@ public final class BlockingModelGateway<Q, R> implements ModelGateway {
     @Override
     public ExternalCall<ModelResponse> execute(ModelRequest request, CallOptions options) {
         return dispatcher.submit(
-                () -> mapping.decode(request, invocation.invoke(mapping.encode(request, options))),
+                () -> {
+                    Q encoded;
+                    try {
+                        encoded = mapping.encode(request, options);
+                    } catch (Throwable encodeErr) {
+                        throw new DeterministicBeforeInvokeException(encodeErr);
+                    }
+                    R raw = invocation.invoke(encoded);
+                    return mapping.decode(request, raw);
+                },
                 options);
     }
 }

@@ -158,4 +158,72 @@ public final class TeamBudgetLedger {
                 active,
                 settled);
     }
+
+    /** Serializes the full ledger state for durable JDBC checkpointing. */
+    public synchronized merak.api.Values snapshotValues() {
+        List<Map<String, Object>> sliceRows = new ArrayList<>(slices.size());
+        for (SliceEntry e : slices.values()) {
+            BudgetSlice s = e.slice();
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("sliceId", s.sliceId());
+            row.put("parentSession", s.parentSession());
+            row.put("childSession", s.childSession());
+            row.put("allocatedTokens", s.allocatedTokens());
+            row.put("allocatedCostMicros", s.allocatedCostMicros());
+            row.put("allocatedToolCalls", s.allocatedToolCalls());
+            row.put("allocatedTurns", s.allocatedTurns());
+            row.put("settled", e.settled());
+            sliceRows.add(row);
+        }
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("formatVersion", 1);
+        out.put("totalTokens", totalTokens);
+        out.put("totalCostMicros", totalCostMicros);
+        out.put("totalToolCalls", totalToolCalls);
+        out.put("totalTurns", totalTurns);
+        out.put("reservedTokens", reservedTokens);
+        out.put("spentTokens", spentTokens);
+        out.put("reservedCostMicros", reservedCostMicros);
+        out.put("spentCostMicros", spentCostMicros);
+        out.put("reservedToolCalls", reservedToolCalls);
+        out.put("spentToolCalls", spentToolCalls);
+        out.put("reservedTurns", reservedTurns);
+        out.put("spentTurns", spentTurns);
+        out.put("slices", sliceRows);
+        return merak.api.Values.copyOf(out);
+    }
+
+    /** Restores a {@link TeamBudgetLedger} from a checkpoint created by {@link #snapshotValues()}. */
+    @SuppressWarnings("unchecked")
+    public static TeamBudgetLedger restore(merak.api.Values snapshot) {
+        Objects.requireNonNull(snapshot, "snapshot");
+        long tTok = ((Number) snapshot.require("totalTokens", Number.class)).longValue();
+        long tCost = ((Number) snapshot.require("totalCostMicros", Number.class)).longValue();
+        int tTools = ((Number) snapshot.require("totalToolCalls", Number.class)).intValue();
+        int tTurns = ((Number) snapshot.require("totalTurns", Number.class)).intValue();
+        TeamBudgetLedger ledger = new TeamBudgetLedger(tTok, tCost, tTools, tTurns);
+        ledger.reservedTokens = ((Number) snapshot.require("reservedTokens", Number.class)).longValue();
+        ledger.spentTokens = ((Number) snapshot.require("spentTokens", Number.class)).longValue();
+        ledger.reservedCostMicros = ((Number) snapshot.require("reservedCostMicros", Number.class)).longValue();
+        ledger.spentCostMicros = ((Number) snapshot.require("spentCostMicros", Number.class)).longValue();
+        ledger.reservedToolCalls = ((Number) snapshot.require("reservedToolCalls", Number.class)).intValue();
+        ledger.spentToolCalls = ((Number) snapshot.require("spentToolCalls", Number.class)).intValue();
+        ledger.reservedTurns = ((Number) snapshot.require("reservedTurns", Number.class)).intValue();
+        ledger.spentTurns = ((Number) snapshot.require("spentTurns", Number.class)).intValue();
+        List<Map<String, Object>> rows = (List<Map<String, Object>>) snapshot.require("slices", List.class);
+        for (Map<String, Object> r : rows) {
+            BudgetSlice s =
+                    new BudgetSlice(
+                            String.valueOf(r.get("sliceId")),
+                            String.valueOf(r.get("parentSession")),
+                            String.valueOf(r.get("childSession")),
+                            ((Number) r.get("allocatedTokens")).longValue(),
+                            ((Number) r.get("allocatedCostMicros")).longValue(),
+                            ((Number) r.get("allocatedToolCalls")).intValue(),
+                            ((Number) r.get("allocatedTurns")).intValue());
+            boolean settled = Boolean.TRUE.equals(r.get("settled"));
+            ledger.slices.put(s.sliceId(), new SliceEntry(s, settled));
+        }
+        return ledger;
+    }
 }

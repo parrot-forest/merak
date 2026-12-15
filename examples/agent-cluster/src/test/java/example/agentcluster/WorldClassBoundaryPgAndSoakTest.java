@@ -243,9 +243,13 @@ class WorldClassBoundaryPgAndSoakTest {
   @Test
   void agentKitHooksSkillsSessionTreePeerMailboxAndInProgressReconcileBoundaries(@TempDir Path dir)
       throws Exception {
-    // 1) SessionTreeStore: corrupt JSONL lines must be rejected deterministically (no silent corruption)
+    // 1) SessionTreeStore: corrupt non-tail JSONL lines must be rejected deterministically
+    //    (while a torn final tail line from a crash is recovered cleanly).
     Path corruptFile = dir.resolve("corrupt.jsonl");
-    Files.writeString(corruptFile, "{NOT-JSON-LINE\n", StandardCharsets.UTF_8);
+    Files.writeString(
+        corruptFile,
+        "{NOT-JSON-LINE\n{\"id\":\"e2\",\"parentId\":null,\"kind\":\"MESSAGE\",\"role\":\"USER\",\"content\":\"ok\",\"createdAt\":1}\n",
+        StandardCharsets.UTF_8);
     assertThrows(Exception.class, () -> new SessionTreeStore(corruptFile));
 
     // 2) SkillRegistry: malformed/missing frontmatter & unknown skill load rejected cleanly
@@ -440,9 +444,14 @@ class WorldClassBoundaryPgAndSoakTest {
               .end()
               .build();
 
-      // Warmup 50 cycles before sampling baseline threads & heap
+      // Warmup 50 DAG + FSM cycles so lazy executor/runtime pools settle before baseline sampling
       for (int i = 0; i < 50; i++) {
         assertTrue(engine.submit(MerakJob.of("w-" + i, dag).withParameters(Values.of("x", (long) i))).await().isSucceed());
+        if (i < 16) {
+          String wid = "wfsm-" + i;
+          fsm.create(wid, new LinkedHashMap<>());
+          assertTrue(fsm.fire(wid, "wev-" + i, "CLOSE", Map.of()).isTransitioned());
+        }
       }
       System.gc();
       Thread.sleep(100);
@@ -543,11 +552,14 @@ class WorldClassBoundaryPgAndSoakTest {
       assertFalse(leaseStore.verifyGeneration(contestedRun, winnerLease.ownerNodeId(), 1L));
       assertTrue(leaseStore.verifyGeneration(contestedRun, "pg-failover", 2L));
       assertTrue(leaseStore.expireForRetry(contestedRun, "pg-failover", 2L));
-      RunLease gen3 =
+      // Wave 2 hardening: expireForRetry immediately bumps generation (2 -> 3) to fence gen-2 zombies,
+      // and the subsequent tryFailoverClaim advances generation again (3 -> 4).
+      assertFalse(leaseStore.verifyGeneration(contestedRun, "pg-failover", 2L));
+      RunLease genNext =
           leaseStore.tryFailoverClaim(contestedRun, "pg-retry-node", "http://retry", Duration.ofSeconds(5))
               .orElseThrow();
-      assertEquals(3L, gen3.generation());
-      assertTrue(leaseStore.markFinished(contestedRun, "pg-retry-node", 3L, RunLease.Status.SUCCEEDED));
+      assertEquals(4L, genNext.generation());
+      assertTrue(leaseStore.markFinished(contestedRun, "pg-retry-node", genNext.generation(), RunLease.Status.SUCCEEDED));
     } finally {
       racePool.shutdownNow();
     }

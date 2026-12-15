@@ -2,6 +2,7 @@ package merak.cluster.api;
 
 import java.util.Objects;
 import java.util.Set;
+import merak.graph.NodePlacement;
 
 /** Declarative execution placement for Merak nodes/tools (local JVM vs distributed remote pool). */
 public record ExecutionPlacement(Mode mode, String workerPool, Set<String> tags) {
@@ -25,5 +26,18 @@ public record ExecutionPlacement(Mode mode, String workerPool, Set<String> tags)
 
     public static ExecutionPlacement remote(String workerPool, String... tags) {
         return new ExecutionPlacement(Mode.REMOTE, workerPool, Set.of(tags));
+    }
+
+    public NodePlacement toNodePlacement() {
+        return mode == Mode.REMOTE
+                ? NodePlacement.remote(workerPool, tags)
+                : NodePlacement.local();
+    }
+
+    public static ExecutionPlacement fromNodePlacement(NodePlacement placement) {
+        Objects.requireNonNull(placement, "placement");
+        return placement.mode() == NodePlacement.Mode.REMOTE
+                ? new ExecutionPlacement(Mode.REMOTE, placement.workerPool(), placement.tags())
+                : local();
     }
 }

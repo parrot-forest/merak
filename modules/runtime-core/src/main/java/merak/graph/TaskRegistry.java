@@ -38,15 +38,31 @@ public final class TaskRegistry {
             FanOutDefinition composition) {}
 
     private final AtomicReference<Map<TaskReference, Registration>> registrations;
+    private final AtomicReference<RemoteNodeDispatcher> remoteDispatcher;
     private final boolean readOnly;
 
     public TaskRegistry() {
-        this(Map.of(), false);
+        this(Map.of(), null, false);
     }
 
-    private TaskRegistry(Map<TaskReference, Registration> state, boolean readOnly) {
+    private TaskRegistry(
+            Map<TaskReference, Registration> state,
+            RemoteNodeDispatcher remoteDispatcher,
+            boolean readOnly) {
         registrations = new AtomicReference<>(state);
+        this.remoteDispatcher = new AtomicReference<>(remoteDispatcher);
         this.readOnly = readOnly;
+    }
+
+    /** Installs a {@link RemoteNodeDispatcher} for compiling {@link NodePlacement.Mode#REMOTE} nodes. */
+    public TaskRegistry withRemoteDispatcher(RemoteNodeDispatcher dispatcher) {
+        writable();
+        this.remoteDispatcher.set(Objects.requireNonNull(dispatcher, "dispatcher"));
+        return this;
+    }
+
+    public java.util.Optional<RemoteNodeDispatcher> remoteDispatcher() {
+        return java.util.Optional.ofNullable(remoteDispatcher.get());
     }
 
     private void writable() {
@@ -92,7 +108,7 @@ public final class TaskRegistry {
     }
 
     public TaskRegistry snapshot() {
-        return new TaskRegistry(registrations.get(), true);
+        return new TaskRegistry(registrations.get(), remoteDispatcher.get(), true);
     }
 
     /** 返回合并确切版本后的只读快照；重名版本拒绝，原注册表不改变。 */
@@ -108,7 +124,11 @@ public final class TaskRegistry {
                                 throw new IllegalArgumentException(
                                         "Task version already registered");
                         });
-        return new TaskRegistry(Collections.unmodifiableMap(versions), true);
+        RemoteNodeDispatcher mergedDispatcher =
+                additions.remoteDispatcher.get() != null
+                        ? additions.remoteDispatcher.get()
+                        : remoteDispatcher.get();
+        return new TaskRegistry(Collections.unmodifiableMap(versions), mergedDispatcher, true);
     }
 
     public List<TaskDescriptor> descriptors() {
@@ -123,6 +143,11 @@ public final class TaskRegistry {
     }
 
     public TaskBinding bind(TaskReference reference, Values configuration) {
+        return bind(reference, configuration, NodePlacement.local());
+    }
+
+    public TaskBinding bind(
+            TaskReference reference, Values configuration, NodePlacement placement) {
         Objects.requireNonNull(reference, "reference");
         var state = registrations.get();
         Registration registration = state.get(reference);
@@ -133,6 +158,21 @@ public final class TaskRegistry {
                             : ResolutionFailure.UNKNOWN_TYPE);
         Values frozen =
                 registration.descriptor().configurationSchema().validateAndFreeze(configuration);
+        if (placement != null && placement.mode() == NodePlacement.Mode.REMOTE) {
+            RemoteNodeDispatcher dispatcher = remoteDispatcher.get();
+            if (dispatcher == null) {
+                throw new IllegalStateException(
+                        "Node requires REMOTE placement on pool '"
+                                + placement.workerPool()
+                                + "' but no RemoteNodeDispatcher is registered on TaskRegistry");
+            }
+            TaskDescriptor descriptor = registration.descriptor();
+            return new TaskBinding(
+                    descriptor,
+                    frozen,
+                    cfg -> dispatcher.createRemoteTask(descriptor, placement, cfg),
+                    null);
+        }
         return new TaskBinding(
                 registration.descriptor(),
                 frozen,

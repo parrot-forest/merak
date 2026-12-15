@@ -40,7 +40,7 @@ public final class WorkflowBlueprintRegistry {
                 String goal = parameters.require("goal", String.class);
                 String plannerRole = (String) parameters.get("plannerRole").orElse("planner");
                 String executorRole = (String) parameters.get("executorRole").orElse("executor");
-                long perTokens = longArg(parameters, "budgetTokensPerNode", 1000L);
+                long perTokens = positiveLongArg(parameters, "budgetTokensPerNode", 1000L);
                 yield new TeamTopologySpec(
                         topologyId,
                         TeamTopologySpec.Pattern.SEQUENTIAL_HANDOFF,
@@ -60,9 +60,14 @@ public final class WorkflowBlueprintRegistry {
                 if (branches.isEmpty() || branches.size() > 16) {
                     throw new IllegalArgumentException("branches must contain 1..16 items");
                 }
+                for (Object b : branches) {
+                    if (!(b instanceof String s) || s.isBlank()) {
+                        throw new IllegalArgumentException("Each branch must be a non-blank string");
+                    }
+                }
                 String explorerRole = (String) parameters.get("explorerRole").orElse("explorer");
                 String mergerRole = (String) parameters.get("mergerRole").orElse("merger");
-                long perTokens = longArg(parameters, "budgetTokensPerNode", 1000L);
+                long perTokens = positiveLongArg(parameters, "budgetTokensPerNode", 1000L);
                 List<TeamTopologySpec.MemberNode> nodes = new ArrayList<>();
                 List<String> deps = new ArrayList<>();
                 for (int i = 0; i < branches.size(); i++) {
@@ -83,7 +88,7 @@ public final class WorkflowBlueprintRegistry {
                 String coderRole = (String) parameters.get("coderRole").orElse("coder");
                 String testerRole = (String) parameters.get("testerRole").orElse("tester");
                 int rounds = Math.max(1, Math.min(5, intArg(parameters, "rounds", 2)));
-                long perTokens = longArg(parameters, "budgetTokensPerNode", 1000L);
+                long perTokens = positiveLongArg(parameters, "budgetTokensPerNode", 1000L);
                 List<TeamTopologySpec.MemberNode> nodes = new ArrayList<>();
                 String prevTester = null;
                 for (int r = 1; r <= rounds; r++) {
@@ -119,6 +124,27 @@ public final class WorkflowBlueprintRegistry {
     /** Registers {@code workflow.select_topology@1} into {@link ToolRegistry} so a model chooses its own workflow topology. */
     public static void registerBlueprintTool(
             ToolRegistry registry, MerakEngine engine, DynamicTeamCoordinator coordinator) {
+        registerBlueprintTool(registry, engine, coordinator, "parent", 0);
+    }
+
+    /**
+     * Registers {@code workflow.select_topology@1} bound to an explicit host-authenticated parent
+     * session and current delegation depth.
+     */
+    public static void registerBlueprintTool(
+            ToolRegistry registry,
+            MerakEngine engine,
+            DynamicTeamCoordinator coordinator,
+            String parentSession,
+            int currentDepth) {
+        Objects.requireNonNull(registry, "registry");
+        Objects.requireNonNull(engine, "engine");
+        Objects.requireNonNull(coordinator, "coordinator");
+        String effectiveParent =
+                parentSession == null || parentSession.isBlank() ? "parent" : parentSession;
+        if (currentDepth < 0) {
+            throw new IllegalArgumentException("currentDepth must be >= 0");
+        }
         registry.register(
                 new ToolDescriptor(
                         TOOL_SELECT_TOPOLOGY,
@@ -149,7 +175,8 @@ public final class WorkflowBlueprintRegistry {
                     BlueprintKind kind = BlueprintKind.valueOf(args.require("blueprint", String.class));
                     TeamTopologySpec spec = buildSpec(id, kind, args);
                     DynamicTeamCoordinator.TeamExecutionResult res =
-                            coordinator.execute(engine, "parent", spec, 0, Duration.ofMinutes(2));
+                            coordinator.execute(
+                                    engine, effectiveParent, spec, currentDepth, Duration.ofMinutes(2));
                     if (!res.succeed()) {
                         return CompletableFuture.failedStage(
                                 res.cause() != null ? res.cause() : new IllegalStateException("Topology failed"));
@@ -161,9 +188,13 @@ public final class WorkflowBlueprintRegistry {
                 });
     }
 
-    private static long longArg(Values v, String key, long def) {
+    private static long positiveLongArg(Values v, String key, long def) {
         Object raw = v.get(key).orElse(null);
-        return raw instanceof Number n ? n.longValue() : def;
+        long val = raw instanceof Number n ? n.longValue() : def;
+        if (val <= 0) {
+            throw new IllegalArgumentException(key + " must be positive: " + val);
+        }
+        return val;
     }
 
     private static int intArg(Values v, String key, int def) {

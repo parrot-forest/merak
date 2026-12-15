@@ -5,14 +5,15 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import merak.cluster.api.*;
+import merak.graph.TaskDescriptor;
 import merak.graph.TaskReference;
 
 /**
  * Multi-worker Parrot distributed execution pool implementing {@link RemoteTaskTransport}.
  *
  * <p>Supports round-robin dispatch across registered worker nodes, live health toggling/failover,
- * pool-wide idempotent {@code operationKey} result recording, and authoritative
- * {@link #reconcile(String, String)} queries for Merak's {@code Effect.WRITE} safety contract.
+ * deadline enforcement, atomic {@code operationKey} mutual exclusion for {@code Effect.WRITE}, and
+ * authoritative {@link #reconcile(String, String)} queries returning {@code UNKNOWN} on ledger errors.
  */
 public final class ParrotRemoteWorkerPool implements RemoteTaskTransport, AutoCloseable {
 
@@ -57,40 +58,24 @@ public final class ParrotRemoteWorkerPool implements RemoteTaskTransport, AutoCl
     }
 
     public ParrotRemoteWorkerPool(int threads, OperationLedger operationLedger) {
-        this.operationLedger = operationLedger != null ? operationLedger : inMemoryLedger();
+        this.operationLedger = operationLedger != null ? operationLedger : OperationLedger.inMemory();
+        int maxWorkers = Math.max(2, threads);
         AtomicInteger seq = new AtomicInteger(1);
-        this.executor =
-                Executors.newFixedThreadPool(
-                        Math.max(2, threads),
+        ThreadPoolExecutor tpe =
+                new ThreadPoolExecutor(
+                        maxWorkers,
+                        maxWorkers,
+                        60L,
+                        TimeUnit.SECONDS,
+                        new ArrayBlockingQueue<>(256),
                         r -> {
                             Thread t = new Thread(r, "merak-parrot-worker-" + seq.getAndIncrement());
                             t.setDaemon(true);
                             return t;
-                        });
-    }
-
-    private static OperationLedger inMemoryLedger() {
-        Map<String, RemoteTaskResult> mem = new ConcurrentHashMap<>();
-        return new OperationLedger() {
-            @Override
-            public Optional<RemoteTaskResult> find(String operationKey) {
-                return Optional.ofNullable(mem.get(operationKey));
-            }
-
-            @Override
-            public void recordInProgress(String operationKey, String workerId) {
-                mem.putIfAbsent(
-                        operationKey,
-                        new RemoteTaskResult(
-                                operationKey, RemoteTaskResult.Status.IN_PROGRESS, workerId, Map.of(), ""));
-            }
-
-            @Override
-            public void recordCompleted(
-                    String operationKey, String workerId, Map<String, Object> output) {
-                mem.put(operationKey, RemoteTaskResult.completed(operationKey, workerId, output));
-            }
-        };
+                        },
+                        new ThreadPoolExecutor.AbortPolicy());
+        tpe.allowCoreThreadTimeOut(true);
+        this.executor = tpe;
     }
 
     public ParrotRemoteWorkerPool registerWorker(WorkerNode worker) {
@@ -100,10 +85,14 @@ public final class ParrotRemoteWorkerPool implements RemoteTaskTransport, AutoCl
 
     @Override
     public CompletionStage<RemoteTaskResult> dispatch(RemoteTaskEnvelope envelope) {
-        // Idempotent hit: if this operationKey already completed, return the authoritative result!
-        Optional<RemoteTaskResult> existing = operationLedger.find(envelope.getOperationKey());
+        String opKey = envelope.getOperationKey();
+        Optional<RemoteTaskResult> existing = operationLedger.find(opKey);
         if (existing.isPresent() && existing.get().getStatus() == RemoteTaskResult.Status.COMPLETED) {
             return CompletableFuture.completedStage(existing.get());
+        }
+        if (envelope.getDeadlineEpochMs() > 0 && System.currentTimeMillis() > envelope.getDeadlineEpochMs()) {
+            return CompletableFuture.completedStage(
+                    RemoteTaskResult.failed(opKey, "", "Remote task deadline exceeded"));
         }
 
         List<WorkerNode> workers = pools.get(envelope.getWorkerPool());
@@ -126,23 +115,28 @@ public final class ParrotRemoteWorkerPool implements RemoteTaskTransport, AutoCl
                     RemoteTaskHandler handler = selected.handler(envelope.taskReference());
                     if (handler == null) {
                         return RemoteTaskResult.failed(
-                                envelope.getOperationKey(),
+                                opKey,
                                 selected.workerId(),
                                 "Task not registered on worker: " + envelope.taskReference());
                     }
+                    if (envelope.getEffect() == TaskDescriptor.Effect.WRITE) {
+                        if (!operationLedger.tryBeginInProgress(opKey, selected.workerId())) {
+                            return operationLedger
+                                    .find(opKey)
+                                    .orElseGet(() -> RemoteTaskResult.inProgress(opKey, selected.workerId()));
+                        }
+                    } else {
+                        operationLedger.recordInProgress(opKey, selected.workerId());
+                    }
                     try {
-                        operationLedger.recordInProgress(envelope.getOperationKey(), selected.workerId());
                         Map<String, Object> out = handler.execute(envelope);
                         Map<String, Object> safeOut = out == null ? Map.of() : out;
                         RemoteTaskResult done =
-                                RemoteTaskResult.completed(
-                                        envelope.getOperationKey(),
-                                        selected.workerId(),
-                                        safeOut);
-                        operationLedger.recordCompleted(
-                                envelope.getOperationKey(), selected.workerId(), safeOut);
+                                RemoteTaskResult.completed(opKey, selected.workerId(), safeOut);
+                        operationLedger.recordCompleted(opKey, selected.workerId(), safeOut);
                         return done;
                     } catch (Exception err) {
+                        operationLedger.recordFailed(opKey, selected.workerId(), String.valueOf(err.getMessage()));
                         throw new CompletionException(err);
                     }
                 },
@@ -151,10 +145,15 @@ public final class ParrotRemoteWorkerPool implements RemoteTaskTransport, AutoCl
 
     @Override
     public CompletionStage<RemoteTaskResult> reconcile(String workerPool, String operationKey) {
-        return CompletableFuture.completedStage(
-                operationLedger
-                        .find(operationKey)
-                        .orElseGet(() -> RemoteTaskResult.notStarted(operationKey)));
+        try {
+            return CompletableFuture.completedStage(
+                    operationLedger
+                            .find(operationKey)
+                            .orElseGet(() -> RemoteTaskResult.notStarted(operationKey)));
+        } catch (Exception err) {
+            return CompletableFuture.completedStage(
+                    RemoteTaskResult.unknown(operationKey, "Operation ledger unavailable: " + err.getMessage()));
+        }
     }
 
     private WorkerNode pickHealthyWorker(String poolName, List<WorkerNode> workers) {

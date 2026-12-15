@@ -79,7 +79,9 @@ class MerakParrotComprehensiveTest {
     assertEquals(MerakWireCodec.CODE_INTERNAL,
         MerakWireCodec.mapThrowable(new RuntimeException("err")).code());
 
-    assertTrue(MerakWireCodec.parseAllowList("{bad".getBytes(StandardCharsets.UTF_8), "allowedGraphs").isEmpty());
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> MerakWireCodec.parseAllowList("{bad".getBytes(StandardCharsets.UTF_8), "allowedGraphs"));
   }
 
   @Test
@@ -230,7 +232,7 @@ class MerakParrotComprehensiveTest {
                 Duration.ofSeconds(3),
                 sys.scheduler())
             .toCompletableFuture().get(5, TimeUnit.SECONDS);
-        assertEquals("COMPLETED", MAPPER.readTree(assertInstanceOf(BridgeActor.BridgeReplyOk.class, stOk).payload()).get("state").asText());
+        assertEquals("SUCCEEDED", MAPPER.readTree(assertInstanceOf(BridgeActor.BridgeReplyOk.class, stOk).payload()).get("state").asText());
 
         Object stMissing = AskPattern.ask(
                 sys,

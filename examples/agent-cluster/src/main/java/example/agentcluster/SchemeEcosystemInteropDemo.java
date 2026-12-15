@@ -64,39 +64,44 @@ public final class SchemeEcosystemInteropDemo {
       SchemeScriptRegistry fsmScripts = new SchemeScriptRegistry();
 
       // =====================================================================
-      // PART A: Merak-FSM configured in L0 S-Expr with Scheme Guard & Action
+      // PART A: Merak-FSM configured in L1 RESTRICTED_PURE S-Expr with inline Scheme Guard & Action
       // =====================================================================
       String orderFsmSexp =
           """
-          ((id . "order-fsm")
-           (states . ((CREATED . initial)
-                      (PAID . normal)
-                      (SHIPPED . final)))
-           (transitions
-            . (((from . CREATED)
-                (to . PAID)
-                (event . "PAY")
-                (condition . ((type . "scheme-ast")
-                              (ast . ((import (rnrs base) (rnrs lists))
-                                      (define (evaluate-condition cond-meta ctx)
-                                        (let ((amt (assq 'amount ctx)))
-                                          (and amt (> (cdr amt) 0))))))))
-                (action . ((type . "scheme-ast")
-                           (ast . ((import (rnrs base) (rnrs lists))
-                                   (define (execute-action action-meta ctx)
-                                     (list (cons 'paid-by (cdr (assq 'buyer ctx)))
-                                           (cons 'charged (cdr (assq 'amount ctx))))))))))
-               ((from . PAID)
-                (to . SHIPPED)
-                (event . "SHIP")
-                (action . ((type . "scheme-ast")
-                           (ast . ((import (rnrs base))
-                                   (define (execute-action action-meta ctx)
-                                     '((carrier . "EXPRESS")
-                                       (shipped . #t)))))))))))
+          '((id . "order-fsm")
+            (states . ((CREATED . initial)
+                       (PAID . normal)
+                       (SHIPPED . final)))
+            (transitions
+             . (((from . CREATED)
+                 (to . PAID)
+                 (event . "PAY")
+                 (condition . ((type . "scheme-ast")
+                               (ast . ((import (rnrs base) (rnrs lists))
+                                       (define (evaluate-condition cond-meta ctx)
+                                         (let ((amt (assq 'amount ctx)))
+                                           (and amt (> (cdr amt) 0))))))))
+                 (action . ((type . "scheme-ast")
+                            (ast . ((import (rnrs base) (rnrs lists))
+                                    (define (execute-action action-meta ctx)
+                                      (list (cons 'paid-by (cdr (assq 'buyer ctx)))
+                                            (cons 'charged (cdr (assq 'amount ctx))))))))))
+                ((from . PAID)
+                 (to . SHIPPED)
+                 (event . "SHIP")
+                 (action . ((type . "scheme-ast")
+                            (ast . ((import (rnrs base))
+                                    (define (execute-action action-meta ctx)
+                                      '((carrier . "EXPRESS")
+                                        (shipped . #t)))))))))))
           """;
-      SchemeFsmConfigLoader.loadDatum(
-          "order-fsm.sexp", orderFsmSexp, fsmRegistry, fsmScripts, fsmRuntime);
+      SchemeFsmConfigLoader.evalConfig(
+          "order-fsm.sexp",
+          orderFsmSexp,
+          EngineSecurityPolicy.restrictedPure(),
+          fsmRegistry,
+          fsmScripts,
+          fsmRuntime);
 
       // Register a Java node inside Merak that calls Merak-FSM (Cross-component: Merak -> Merak-FSM!)
       merakHolder.registerJavaNode(

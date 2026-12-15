@@ -1,30 +1,35 @@
 package merak.agent.kit.workspace;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
 /**
  * Docker container workspace sandbox that jails file operations via {@link LocalDirectorySandbox}
- * and executes commands inside an ephemeral, network-isolated, resource-capped container.
+ * and executes commands inside an ephemeral, non-root, capability-dropped, network-isolated,
+ * resource-capped container.
  *
- * <p>Drains stdout and stderr concurrently on daemon threads with bounded byte limits prior to
- * {@link Process#waitFor(long, TimeUnit)} so neither hanging commands nor full OS pipe buffers can
- * deadlock the caller. On timeout, forcibly kills both the CLI process and the named container
- * ({@code docker rm -f}) to avoid orphan background containers.
+ * <p>Drains stdout and stderr concurrently on daemon threads with synchronized, UTF-8-safe bounded
+ * byte limits prior to {@link Process#waitFor(long, TimeUnit)} so neither hanging commands nor full
+ * OS pipe buffers can deadlock the caller. Always removes the ephemeral container in a {@code
+ * try/finally} block on timeout, error, or interruption so zero orphan containers leak.
  */
 public final class DockerCommandSandbox implements WorkspaceSandbox {
+    private static final Pattern SAFE_LIMIT = Pattern.compile("^[0-9]+(\\.[0-9]+)?[kKmMgGbB]?$");
+    private static final Pattern SAFE_IMAGE = Pattern.compile("^[a-zA-Z0-9][a-zA-Z0-9._/:@-]{0,254}$");
+    private static final Pattern SAFE_CONTAINER_NAME = Pattern.compile("^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$");
+
     private final LocalDirectorySandbox fileJail;
     private final String image;
     private final String memoryLimit;
     private final String cpuLimit;
     private final boolean disableNetwork;
     private final boolean readOnlyRootFs;
+    private final String containerUser;
 
     public DockerCommandSandbox(
             Path rootDir,
@@ -36,14 +41,27 @@ public final class DockerCommandSandbox implements WorkspaceSandbox {
             boolean readOnlyRootFs)
             throws IOException {
         this.fileJail = new LocalDirectorySandbox(rootDir, policy);
-        if (image == null || image.isBlank()) {
-            throw new IllegalArgumentException("Docker image required");
+        String hostPath = fileJail.root().toAbsolutePath().toString();
+        if (hostPath.indexOf(':') >= 0 || hostPath.indexOf('\0') >= 0) {
+            throw new IllegalArgumentException("Workspace path must not contain ':' or NUL for Docker bind mount: " + hostPath);
+        }
+        if (image == null || image.isBlank() || image.startsWith("-") || !SAFE_IMAGE.matcher(image).matches()) {
+            throw new IllegalArgumentException("Invalid Docker image name: " + image);
+        }
+        String mem = memoryLimit == null ? "512m" : memoryLimit;
+        String cpu = cpuLimit == null ? "1.0" : cpuLimit;
+        if (!SAFE_LIMIT.matcher(mem).matches()) {
+            throw new IllegalArgumentException("Invalid Docker memory limit: " + mem);
+        }
+        if (!SAFE_LIMIT.matcher(cpu).matches()) {
+            throw new IllegalArgumentException("Invalid Docker CPU limit: " + cpu);
         }
         this.image = image;
-        this.memoryLimit = memoryLimit == null ? "512m" : memoryLimit;
-        this.cpuLimit = cpuLimit == null ? "1.0" : cpuLimit;
+        this.memoryLimit = mem;
+        this.cpuLimit = cpu;
         this.disableNetwork = disableNetwork;
         this.readOnlyRootFs = readOnlyRootFs;
+        this.containerUser = resolveNonRootContainerUser(fileJail.root());
     }
 
     @Override
@@ -63,7 +81,11 @@ public final class DockerCommandSandbox implements WorkspaceSandbox {
 
     /** Builds hardened {@code docker run} argv with an optional explicit ephemeral container name. */
     public List<String> buildDockerCommand(String command, String containerName) {
-        fileJail.validateCommand(command);
+        fileJail.validateCommand(command, false);
+        if (containerName != null && !containerName.isBlank()
+                && !SAFE_CONTAINER_NAME.matcher(containerName).matches()) {
+            throw new IllegalArgumentException("Invalid container name: " + containerName);
+        }
         List<String> argv = new ArrayList<>();
         argv.add("docker");
         argv.add("run");
@@ -72,6 +94,10 @@ public final class DockerCommandSandbox implements WorkspaceSandbox {
             argv.add("--name");
             argv.add(containerName);
         }
+        argv.add("--user");
+        argv.add(containerUser);
+        argv.add("--cap-drop=ALL");
+        argv.add("--security-opt=no-new-privileges:true");
         if (disableNetwork) {
             argv.add("--network=none");
         }
@@ -97,11 +123,16 @@ public final class DockerCommandSandbox implements WorkspaceSandbox {
             throws IOException, InterruptedException {
         String containerName = "merak-sb-" + UUID.randomUUID().toString().substring(0, 12);
         List<String> argv = buildDockerCommand(command, containerName);
-        CommandResult result = execArgv(argv, timeout, maxOutputBytes);
-        if (result.timedOut()) {
-            bestEffortRemoveContainer(containerName);
+        boolean completedCleanly = false;
+        try {
+            CommandResult result = execArgv(argv, timeout, maxOutputBytes);
+            completedCleanly = !result.timedOut();
+            return result;
+        } finally {
+            if (!completedCleanly) {
+                bestEffortRemoveContainer(containerName);
+            }
         }
-        return result;
     }
 
     /**
@@ -110,11 +141,15 @@ public final class DockerCommandSandbox implements WorkspaceSandbox {
      */
     static CommandResult execArgv(List<String> argv, Duration timeout, int maxOutputBytes)
             throws IOException, InterruptedException {
+        Objects.requireNonNull(timeout, "timeout");
+        if (timeout.isNegative() || timeout.isZero()) {
+            throw new IllegalArgumentException("timeout must be positive");
+        }
         int cap = Math.max(1, maxOutputBytes);
         ProcessBuilder pb = new ProcessBuilder(argv);
         Process proc = pb.start();
-        BoundedCollector outBuf = new BoundedCollector(cap);
-        BoundedCollector errBuf = new BoundedCollector(cap);
+        LocalDirectorySandbox.BoundedCollector outBuf = new LocalDirectorySandbox.BoundedCollector(cap);
+        LocalDirectorySandbox.BoundedCollector errBuf = new LocalDirectorySandbox.BoundedCollector(cap);
         Thread tOut = new Thread(() -> outBuf.drain(proc.getInputStream()), "merak-docker-stdout");
         Thread tErr = new Thread(() -> errBuf.drain(proc.getErrorStream()), "merak-docker-stderr");
         tOut.setDaemon(true);
@@ -122,10 +157,20 @@ public final class DockerCommandSandbox implements WorkspaceSandbox {
         tOut.start();
         tErr.start();
 
-        boolean finished = proc.waitFor(Math.max(1L, timeout.toMillis()), TimeUnit.MILLISECONDS);
-        if (!finished) {
-            proc.destroyForcibly();
-            proc.waitFor(2, TimeUnit.SECONDS);
+        boolean finished = false;
+        try {
+            finished = proc.waitFor(timeout.toNanos(), TimeUnit.NANOSECONDS);
+            if (!finished) {
+                LocalDirectorySandbox.killProcessTree(proc);
+            }
+        } catch (InterruptedException interrupted) {
+            LocalDirectorySandbox.killProcessTree(proc);
+            Thread.currentThread().interrupt();
+            throw interrupted;
+        } finally {
+            if (!finished && proc.isAlive()) {
+                LocalDirectorySandbox.killProcessTree(proc);
+            }
         }
         tOut.join(1000);
         tErr.join(1000);
@@ -135,7 +180,26 @@ public final class DockerCommandSandbox implements WorkspaceSandbox {
                 outBuf.text(),
                 errBuf.text(),
                 !finished,
-                outBuf.truncated || errBuf.truncated);
+                outBuf.isTruncated() || errBuf.isTruncated());
+    }
+
+    /**
+     * Selects a guaranteed non-root {@code uid:gid} for the container: uses the workspace owner's
+     * POSIX uid:gid when non-root (so bind-mounted workspace writes succeed cleanly without
+     * root-owned artifacts), falling back to {@code 65534:65534} (nobody) whenever uid is 0 or
+     * POSIX attributes are unavailable.
+     */
+    private static String resolveNonRootContainerUser(Path workspaceDir) {
+        try {
+            Object uid = Files.getAttribute(workspaceDir, "unix:uid");
+            Object gid = Files.getAttribute(workspaceDir, "unix:gid");
+            if (uid instanceof Number u && gid instanceof Number g && u.intValue() > 0 && g.intValue() > 0) {
+                return u.intValue() + ":" + g.intValue();
+            }
+        } catch (Throwable ignored) {
+            // Non-POSIX filesystem
+        }
+        return "65534:65534";
     }
 
     private static void bestEffortRemoveContainer(String containerName) {
@@ -144,38 +208,6 @@ public final class DockerCommandSandbox implements WorkspaceSandbox {
             rm.waitFor(3, TimeUnit.SECONDS);
         } catch (Exception ignored) {
             // Container may already have exited cleanly
-        }
-    }
-
-    private static final class BoundedCollector {
-        private final int maxBytes;
-        private final ByteArrayOutputStream out = new ByteArrayOutputStream();
-        private volatile boolean truncated;
-
-        BoundedCollector(int maxBytes) {
-            this.maxBytes = maxBytes;
-        }
-
-        void drain(InputStream in) {
-            byte[] buf = new byte[4096];
-            try {
-                int n;
-                while ((n = in.read(buf)) != -1) {
-                    int remaining = maxBytes - out.size();
-                    if (remaining > 0) {
-                        out.write(buf, 0, Math.min(n, remaining));
-                    }
-                    if (n > remaining) {
-                        truncated = true;
-                    }
-                }
-            } catch (IOException ignored) {
-                // Stream closed on process termination
-            }
-        }
-
-        String text() {
-            return out.toString(StandardCharsets.UTF_8);
         }
     }
 }

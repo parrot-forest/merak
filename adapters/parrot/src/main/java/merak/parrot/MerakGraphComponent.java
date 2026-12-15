@@ -3,11 +3,11 @@ package merak.parrot;
 import akka.actor.typed.Behavior;
 import akka.actor.typed.javadsl.Behaviors;
 import java.time.Duration;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 import merak.graph.ActorAgentGraph;
 import merak.scheme.MerakRuntimeHolder;
@@ -22,15 +22,31 @@ import parrot.protocol.jvm.ComponentSpi;
 /**
  * Parrot JVM {@link ComponentSpi} exposing Merak task graphs at {@code /user/merak-graph}.
  *
- * <p>Supports {@code bin:merak.graph.Run#v1}, {@code bin:merak.graph.Status#v1}, {@code runId}
- * idempotent deduplication, {@code allowedGraphs} whitelisting, {@code parrotDrain()}, and the
- * {@code replyTo} + {@code correlationId} async reply pattern for Erlang/Python callers.
+ * <p>Wave 5 hardening:
+ * <ul>
+ *   <li>Atomic {@code runId} deduplication placeholder eliminating duplicate concurrent launches;</li>
+ *   <li>Bounded LRU run-cache eviction preventing unbounded memory growth;</li>
+ *   <li>Accurate terminal status reporting ({@code SUCCEEDED}/{@code FAILED}/{@code CANCELLED}/
+ *       {@code TIMED_OUT}) in {@code bin:merak.graph.Status#v1};</li>
+ *   <li>Full {@code +datum} async reply &amp; error envelopes on {@code BridgeDeliver}/{@code BridgeTell}.</li>
+ * </ul>
  */
 public final class MerakGraphComponent implements ComponentSpi {
   private static final int MAX_RUN_CACHE = 4096;
 
+  private record CachedRun(CompletableFuture<RunOutcome> future) {}
+
+  private record RunOutcome(String status, byte[] jsonBytes) {}
+
   private final MerakRuntimeHolder holder;
-  private final ConcurrentHashMap<String, CompletableFuture<byte[]>> runResults = new ConcurrentHashMap<>();
+  private final Object cacheLock = new Object();
+  private final Map<String, CachedRun> runResults =
+      new LinkedHashMap<>(128, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, CachedRun> eldest) {
+          return size() > MAX_RUN_CACHE && eldest.getValue().future().isDone();
+        }
+      };
   private final AtomicInteger inFlight = new AtomicInteger(0);
   private final Object drainLock = new Object();
   private volatile boolean draining = false;
@@ -46,51 +62,95 @@ public final class MerakGraphComponent implements ComponentSpi {
 
   @Override
   public Behavior<Object> behavior(ComponentContext ctx) {
-    Set<String> allowedGraphs = MerakWireCodec.parseAllowList(ctx.configJava().orElse(null), "allowedGraphs");
+    Optional<Set<String>> allowedGraphs =
+        MerakWireCodec.parseOptionalAllowList(ctx.configJava().orElse(null), "allowedGraphs");
     Optional<SchemeParrotPort> outbound = ctx.outboundPortJava();
 
-    return Behaviors.setup(actorContext -> Behaviors.receiveMessage(msg -> {
-      if (msg instanceof BridgeActor.BridgeAsk ask) {
-        handleMessage(allowedGraphs, ask.typeKey(), ask.payload())
-            .whenComplete((reply, err) -> {
-              if (err == null) {
-                ask.replyTo().tell(new BridgeActor.BridgeReplyOk(reply.typeKey(), reply.payload()));
-              } else {
-                MerakWireCodec.WireError wire = MerakWireCodec.mapThrowable(err);
-                ask.replyTo().tell(new BridgeActor.BridgeReplyErr(wire.code(), wire.detailJson()));
-              }
-            });
-      } else if (msg instanceof BridgeActor.BridgeDeliver deliver) {
-        Optional<TraceParent> trace = toSchemeTrace(deliver.traceParent());
-        handleMessage(allowedGraphs, deliver.typeKey(), deliver.payload())
-            .whenComplete((reply, err) -> {
-              if (err == null) {
-                maybeSendAsyncReply(outbound, reply, trace);
-                deliver.replyTo().tell(BridgeActor.BridgeCompleted$.MODULE$);
-              } else {
-                MerakWireCodec.WireError wire = MerakWireCodec.mapThrowable(err);
-                deliver.replyTo().tell(new BridgeActor.BridgeReplyErr(wire.code(), wire.detailJson()));
-              }
-            });
-      } else if (msg instanceof BridgeActor.BridgeTell tell) {
-        Optional<TraceParent> trace = toSchemeTrace(tell.traceParent());
-        handleMessage(allowedGraphs, tell.typeKey(), tell.payload())
-            .whenComplete((reply, err) -> {
-              if (err == null) maybeSendAsyncReply(outbound, reply, trace);
-            });
-      }
-      return Behaviors.same();
-    }));
+    return Behaviors.setup(
+        actorContext ->
+            Behaviors.receiveMessage(
+                msg -> {
+                  if (msg instanceof BridgeActor.BridgeAsk ask) {
+                    handleMessage(allowedGraphs, ask.typeKey(), ask.payload())
+                        .whenComplete(
+                            (reply, err) -> {
+                              if (err == null) {
+                                ask.replyTo()
+                                    .tell(
+                                        new BridgeActor.BridgeReplyOk(
+                                            reply.typeKey(), reply.payload()));
+                              } else {
+                                MerakWireCodec.WireError wire = MerakWireCodec.mapThrowable(err);
+                                ask.replyTo()
+                                    .tell(
+                                        new BridgeActor.BridgeReplyErr(
+                                            wire.code(), wire.detailJson()));
+                              }
+                            });
+                  } else if (msg instanceof BridgeActor.BridgeDeliver deliver) {
+                    Optional<TraceParent> trace = toSchemeTrace(deliver.traceParent());
+                    handleMessage(allowedGraphs, deliver.typeKey(), deliver.payload())
+                        .whenComplete(
+                            (reply, err) -> {
+                              if (err == null) {
+                                maybeSendAsyncReply(outbound, reply, trace);
+                                deliver.replyTo().tell(BridgeActor.BridgeCompleted$.MODULE$);
+                              } else {
+                                MerakWireCodec.WireError wire = MerakWireCodec.mapThrowable(err);
+                                deliver
+                                    .replyTo()
+                                    .tell(
+                                        new BridgeActor.BridgeReplyErr(
+                                            wire.code(), wire.detailJson()));
+                              }
+                            });
+                  } else if (msg instanceof BridgeActor.BridgeTell tell) {
+                    Optional<TraceParent> trace = toSchemeTrace(tell.traceParent());
+                    handleMessage(allowedGraphs, tell.typeKey(), tell.payload())
+                        .whenComplete(
+                            (reply, err) -> {
+                              if (err == null) {
+                                maybeSendAsyncReply(outbound, reply, trace);
+                              } else if (outbound.isPresent()) {
+                                MerakWireCodec.peekAsyncMeta(tell.typeKey(), tell.payload())
+                                    .ifPresent(
+                                        meta -> {
+                                          MerakWireCodec.WireError wire =
+                                              MerakWireCodec.mapThrowable(err);
+                                          byte[] wrappedErr =
+                                              MerakWireCodec.wrapAsyncError(
+                                                  meta.correlationId(), wire, meta.isDatum());
+                                          String replyType =
+                                              meta.isDatum()
+                                                  ? MerakWireCodec.TYPE_REPLY
+                                                      + MerakWireCodec.DATUM_SUFFIX
+                                                  : MerakWireCodec.TYPE_REPLY;
+                                          outbound
+                                              .get()
+                                              .tell(
+                                                  meta.replyTo(),
+                                                  new SchemeMessage(replyType, wrappedErr, trace),
+                                                  trace);
+                                        });
+                              }
+                            });
+                  }
+                  return Behaviors.same();
+                }));
   }
 
   private record Reply(String typeKey, byte[] payload, String correlationId, String replyTo) {}
 
-  private CompletableFuture<Reply> handleMessage(Set<String> allowedGraphs, String typeKey, byte[] payload) {
+  private CompletableFuture<Reply> handleMessage(
+      Optional<Set<String>> allowedGraphs, String typeKey, byte[] payload) {
     synchronized (drainLock) {
       if (draining) {
         return CompletableFuture.failedFuture(
             new MerakWireCodec.WireError(
-                MerakWireCodec.CODE_INTERNAL, "merak.draining", true, "MerakGraphComponent is draining"));
+                MerakWireCodec.CODE_INTERNAL,
+                "merak.draining",
+                true,
+                "MerakGraphComponent is draining"));
       }
       inFlight.incrementAndGet();
     }
@@ -110,11 +170,14 @@ public final class MerakGraphComponent implements ComponentSpi {
                     "Unsupported MerakGraph typeKey: " + typeKey));
           };
       if (isDatum) {
-        future = future.thenApply(r -> new Reply(
-            r.typeKey() + MerakWireCodec.DATUM_SUFFIX,
-            MerakWireCodec.encodeJsonAsDatum(r.payload()),
-            r.correlationId(),
-            r.replyTo()));
+        future =
+            future.thenApply(
+                r ->
+                    new Reply(
+                        r.typeKey() + MerakWireCodec.DATUM_SUFFIX,
+                        MerakWireCodec.encodeJsonAsDatum(r.payload()),
+                        r.correlationId(),
+                        r.replyTo()));
       }
       return future.whenComplete((ok, err) -> onComplete());
     } catch (Throwable err) {
@@ -123,53 +186,103 @@ public final class MerakGraphComponent implements ComponentSpi {
     }
   }
 
-  private CompletableFuture<Reply> handleRun(Set<String> allowedGraphs, MerakWireCodec.RequestEnvelope env) {
+  private CompletableFuture<Reply> handleRun(
+      Optional<Set<String>> allowedGraphs, MerakWireCodec.RequestEnvelope env) {
     String graphName = MerakWireCodec.requireText(env.body(), "graph");
-    if (!allowedGraphs.isEmpty() && !allowedGraphs.contains(graphName)) {
+    if (allowedGraphs.isPresent() && !allowedGraphs.get().contains(graphName)) {
       return CompletableFuture.failedFuture(
           new MerakWireCodec.WireError(
-              MerakWireCodec.CODE_FORBIDDEN, "merak.forbidden", false, "Graph not permitted: " + graphName));
+              MerakWireCodec.CODE_FORBIDDEN,
+              "merak.forbidden",
+              false,
+              "Graph not permitted: " + graphName));
     }
     ActorAgentGraph graph =
         holder
             .findGraph(graphName)
-            .orElseThrow(() -> new MerakWireCodec.WireError(
-                MerakWireCodec.CODE_NOT_FOUND, "merak.graph.not-found", false, "Unknown graph: " + graphName));
+            .orElseThrow(
+                () ->
+                    new MerakWireCodec.WireError(
+                        MerakWireCodec.CODE_NOT_FOUND,
+                        "merak.graph.not-found",
+                        false,
+                        "Unknown graph: " + graphName));
     String runId = MerakWireCodec.textOrNull(env.body(), "runId");
     Map<String, Object> inputs = MerakWireCodec.toMap(env.body().get("inputs"));
-    long timeoutMs = env.body().hasNonNull("timeoutMs") ? env.body().get("timeoutMs").asLong() : 10_000L;
+    long timeoutMs =
+        env.body().hasNonNull("timeoutMs") ? env.body().get("timeoutMs").asLong() : 10_000L;
 
+    CompletableFuture<RunOutcome> outcomeFuture;
+    boolean shouldLaunch;
     if (runId != null) {
-      CompletableFuture<byte[]> existing = runResults.get(runId);
-      if (existing != null) {
-        return existing.thenApply(bytes -> new Reply(
-            MerakWireCodec.TYPE_GRAPH_RUN_RESULT, bytes, env.correlationId(), env.replyTo()));
+      synchronized (cacheLock) {
+        CachedRun existing = runResults.get(runId);
+        if (existing != null) {
+          outcomeFuture = existing.future();
+          shouldLaunch = false;
+        } else {
+          outcomeFuture = new CompletableFuture<>();
+          runResults.put(runId, new CachedRun(outcomeFuture));
+          shouldLaunch = true;
+        }
+      }
+    } else {
+      outcomeFuture = new CompletableFuture<>();
+      shouldLaunch = true;
+    }
+
+    if (shouldLaunch) {
+      try {
+        holder
+            .runGraph(graphName, graph, inputs, Duration.ofMillis(Math.max(1L, timeoutMs)))
+            .whenComplete(
+                (res, err) -> {
+                  if (err != null) {
+                    outcomeFuture.completeExceptionally(err);
+                  } else {
+                    try {
+                      byte[] bytes = MerakWireCodec.encodeGraphResult(runId, res);
+                      outcomeFuture.complete(new RunOutcome(res.status().name(), bytes));
+                    } catch (Throwable encodeErr) {
+                      outcomeFuture.completeExceptionally(encodeErr);
+                    }
+                  }
+                });
+      } catch (Throwable submitErr) {
+        outcomeFuture.completeExceptionally(submitErr);
       }
     }
 
-    CompletableFuture<byte[]> runFuture =
-        holder
-            .runGraph(graphName, graph, inputs, Duration.ofMillis(Math.max(1L, timeoutMs)))
-            .toCompletableFuture()
-            .thenApply(res -> MerakWireCodec.encodeGraphResult(runId, res));
-
-    if (runId != null && runResults.size() < MAX_RUN_CACHE) {
-      CompletableFuture<byte[]> raced = runResults.putIfAbsent(runId, runFuture);
-      if (raced != null) runFuture = raced;
-    }
-    return runFuture.thenApply(bytes -> new Reply(
-        MerakWireCodec.TYPE_GRAPH_RUN_RESULT, bytes, env.correlationId(), env.replyTo()));
+    return outcomeFuture.thenApply(
+        outcome ->
+            new Reply(
+                MerakWireCodec.TYPE_GRAPH_RUN_RESULT,
+                outcome.jsonBytes(),
+                env.correlationId(),
+                env.replyTo()));
   }
 
   private CompletableFuture<Reply> handleStatus(MerakWireCodec.RequestEnvelope env) {
     String runId = MerakWireCodec.requireText(env.body(), "runId");
-    CompletableFuture<byte[]> existing = runResults.get(runId);
+    CachedRun existing;
+    synchronized (cacheLock) {
+      existing = runResults.get(runId);
+    }
     if (existing == null) {
       return CompletableFuture.failedFuture(
           new MerakWireCodec.WireError(
               MerakWireCodec.CODE_NOT_FOUND, "merak.run.not-found", false, "Unknown runId: " + runId));
     }
-    String state = existing.isCompletedExceptionally() ? "FAILED" : (existing.isDone() ? "COMPLETED" : "RUNNING");
+    CompletableFuture<RunOutcome> fut = existing.future();
+    String state;
+    if (!fut.isDone()) {
+      state = "RUNNING";
+    } else if (fut.isCompletedExceptionally()) {
+      state = "FAILED";
+    } else {
+      RunOutcome outcome = fut.getNow(null);
+      state = outcome == null ? "COMPLETED" : outcome.status();
+    }
     byte[] bytes = MerakWireCodec.encodeJson(Map.of("runId", runId, "state", state));
     return CompletableFuture.completedFuture(
         new Reply(MerakWireCodec.TYPE_GRAPH_RUN_STATUS, bytes, env.correlationId(), env.replyTo()));
@@ -178,8 +291,12 @@ public final class MerakGraphComponent implements ComponentSpi {
   private static void maybeSendAsyncReply(
       Optional<SchemeParrotPort> outbound, Reply reply, Optional<TraceParent> trace) {
     if (reply.replyTo() != null && reply.correlationId() != null && outbound.isPresent()) {
-      byte[] wrapped = MerakWireCodec.wrapAsyncReply(reply.correlationId(), reply.typeKey(), reply.payload());
-      outbound.get().tell(reply.replyTo(), new SchemeMessage(MerakWireCodec.TYPE_REPLY, wrapped, trace), trace);
+      boolean isDatum = MerakWireCodec.isDatumTypeKey(reply.typeKey());
+      byte[] wrapped =
+          MerakWireCodec.wrapAsyncReply(reply.correlationId(), reply.typeKey(), reply.payload());
+      String replyType =
+          isDatum ? MerakWireCodec.TYPE_REPLY + MerakWireCodec.DATUM_SUFFIX : MerakWireCodec.TYPE_REPLY;
+      outbound.get().tell(reply.replyTo(), new SchemeMessage(replyType, wrapped, trace), trace);
     }
   }
 

@@ -6,7 +6,10 @@ import java.util.Objects;
 import java.util.concurrent.*;
 import java.util.function.Function;
 
-/** Framework-independent task bridge, usable with native async clients or bounded synchronous offloads. */
+/**
+ * Framework-independent task bridge, usable with native async clients or bounded synchronous
+ * offloads. Awaits {@link ExternalCall#result()} so {@link CallOptions#timeout()} is enforced.
+ */
 public final class ExternalTask<I, O> implements AsyncTask {
     private final ExternalClient<I, O> client;
     private final CallOptions options;
@@ -39,12 +42,17 @@ public final class ExternalTask<I, O> implements AsyncTask {
         var call = client.execute(input.apply(context), options);
         var registration = context.onCancellation(call::cancel);
         call.settled().whenComplete((value, error) -> registration.close());
-        return call.completion()
+        return call.result()
                 .handle(
                         (value, error) -> {
-                            if (error != null)
+                            if (error != null) {
+                                Throwable root =
+                                        error instanceof CompletionException && error.getCause() != null
+                                                ? error.getCause()
+                                                : error;
                                 throw new CompletionException(
-                                        new UncertainAsyncOperationException(error));
+                                        new UncertainAsyncOperationException(root));
+                            }
                             return Objects.requireNonNull(output.apply(value), "Null task outcome");
                         });
     }

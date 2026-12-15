@@ -68,6 +68,17 @@ final class AgentSessionState {
     private final Map<String, AttemptIdentity> intents = new LinkedHashMap<>();
     private final Set<String> queryIntents = new HashSet<>();
     private boolean settlementOnly;
+    private int sessionEpoch = 1;
+
+    int sessionEpoch() {
+        return sessionEpoch;
+    }
+
+    AgentSessionState withSessionEpoch(int epoch) {
+        if (epoch < 1) throw invalid();
+        this.sessionEpoch = epoch;
+        return this;
+    }
 
     private record Batch(String hash, List<String> keys) {
         Batch {
@@ -559,6 +570,9 @@ final class AgentSessionState {
                         ? BatchMode.UNDECIDED
                         : batchTurns.isEmpty() ? BatchMode.DIRECT : BatchMode.MODEL_TURN;
         data.put("batchMode", mode.name());
+        if (sessionEpoch > 1) {
+            data.put("sessionEpoch", sessionEpoch);
+        }
         return JsonConfiguration.freeze(Values.copyOf(data));
     }
 
@@ -569,25 +583,47 @@ final class AgentSessionState {
             int format =
                     AgentDocuments.integer(data.get("formatVersion").orElseThrow()).intValueExact();
             if (format != FORMAT_VERSION) throw invalid();
-            AgentDocuments.fields(
-                    data,
-                    "formatVersion",
-                    "contract",
-                    "budget",
-                    "operations",
-                    "batches",
-                    "intents",
-                    "planFeedback",
-                    "planFeedbackCount",
-                    "planRepairs",
-                    "batchTurns",
-                    "batchMode");
+            boolean hasEpoch = data.get("sessionEpoch").isPresent();
+            if (hasEpoch) {
+                AgentDocuments.fields(
+                        data,
+                        "formatVersion",
+                        "contract",
+                        "budget",
+                        "operations",
+                        "batches",
+                        "intents",
+                        "planFeedback",
+                        "planFeedbackCount",
+                        "planRepairs",
+                        "batchTurns",
+                        "batchMode",
+                        "sessionEpoch");
+            } else {
+                AgentDocuments.fields(
+                        data,
+                        "formatVersion",
+                        "contract",
+                        "budget",
+                        "operations",
+                        "batches",
+                        "intents",
+                        "planFeedback",
+                        "planFeedbackCount",
+                        "planRepairs",
+                        "batchTurns",
+                        "batchMode");
+            }
             var batchMode = BatchMode.valueOf(data.require("batchMode", String.class));
             if (!contract.equals(data.require("contract", String.class))) throw invalid();
             var budgetData = AgentDocuments.object(data.get("budget").orElseThrow());
             var budget = AgentBudget.restore(limits, tools, budgetData);
             var session =
                     new AgentSessionState(contract, limits, tools, budget, new LinkedHashMap<>());
+            if (hasEpoch) {
+                int ep = AgentDocuments.integer(data.get("sessionEpoch").orElseThrow()).intValueExact();
+                session.withSessionEpoch(ep);
+            }
             var ids = new HashSet<Long>();
             int models = 0, toolCount = 0;
             for (var raw : data.require("operations", List.class)) {

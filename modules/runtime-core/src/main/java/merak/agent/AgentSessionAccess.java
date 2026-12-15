@@ -114,7 +114,8 @@ final class AgentSessionAccess {
                                                                 new IllegalStateException(
                                                                         "Agent session name has already been used in this run"));
                                                     }
-                                                    return ensureSessionStateInitialized(1, Optional.empty());
+                                                    return ensureSessionStateInitialized(
+                                                            1, Optional.empty(), 16);
                                                 });
                             }
                             Values existing = metaSnap.data();
@@ -152,7 +153,7 @@ final class AgentSessionAccess {
                                                                                 : Optional.of(s.data()))
                                                 : CompletableFuture.completedStage(Optional.empty());
                                 return winStage.thenCompose(
-                                        win -> ensureSessionStateInitialized(prevEpoch, win));
+                                        win -> ensureSessionStateInitialized(prevEpoch, win, 16));
                             }
                             // Case B: Different ownerNodePath requesting RESUME on a FINISHED session
                             if (allowResume && "FINISHED".equals(status)) {
@@ -192,7 +193,7 @@ final class AgentSessionAccess {
                                                                                         : Optional.of(
                                                                                                 winSnap.data());
                                                                         return resetSessionForNewEpoch(
-                                                                                nextEpoch, priorWin);
+                                                                                nextEpoch, priorWin, 16);
                                                                     });
                                                 });
                             }
@@ -203,7 +204,11 @@ final class AgentSessionAccess {
     }
 
     private CompletionStage<NamedInitOutcome> ensureSessionStateInitialized(
-            int epoch, Optional<Values> restoredWindow) {
+            int epoch, Optional<Values> restoredWindow, int remaining) {
+        if (remaining <= 0) {
+            return CompletableFuture.failedStage(
+                    new RejectedExecutionException("Named session init contention limit reached"));
+        }
         return access.read(key)
                 .thenCompose(
                         snap -> {
@@ -211,6 +216,11 @@ final class AgentSessionAccess {
                                 var restored =
                                         AgentSessionState.restore(
                                                 contract, limits, tools, snap.data());
+                                // Crash recovery across dual-CAS: metaKey advanced to epoch > restored.sessionEpoch()
+                                // before sessionKey was reset -> idempotently finish resetting sessionKey for epoch!
+                                if (restored.sessionEpoch() < epoch) {
+                                    return resetSessionForNewEpoch(epoch, restoredWindow, remaining - 1);
+                                }
                                 return CompletableFuture.completedStage(
                                         new NamedInitOutcome(
                                                 new Committed<>(
@@ -220,7 +230,7 @@ final class AgentSessionAccess {
                                                 restoredWindow,
                                                 epoch));
                             }
-                            var session = new AgentSessionState(contract, limits, tools);
+                            var session = new AgentSessionState(contract, limits, tools).withSessionEpoch(epoch);
                             return access.compareAndSet(key, 0, session.checkpoint())
                                     .thenCompose(
                                             receipt ->
@@ -235,16 +245,35 @@ final class AgentSessionAccess {
                                                                             restoredWindow,
                                                                             epoch))
                                                             : ensureSessionStateInitialized(
-                                                                    epoch, restoredWindow));
+                                                                    epoch, restoredWindow, remaining - 1));
                         });
     }
 
     private CompletionStage<NamedInitOutcome> resetSessionForNewEpoch(
-            int nextEpoch, Optional<Values> priorWindow) {
+            int nextEpoch, Optional<Values> priorWindow, int remaining) {
+        if (remaining <= 0) {
+            return CompletableFuture.failedStage(
+                    new RejectedExecutionException("Named session epoch reset contention limit reached"));
+        }
         return access.read(key)
                 .thenCompose(
                         snap -> {
-                            var fresh = new AgentSessionState(contract, limits, tools);
+                            if (snap.revision() > 0) {
+                                var current =
+                                        AgentSessionState.restore(
+                                                contract, limits, tools, snap.data());
+                                if (current.sessionEpoch() >= nextEpoch) {
+                                    return CompletableFuture.completedStage(
+                                            new NamedInitOutcome(
+                                                    new Committed<>(
+                                                            Values.empty(),
+                                                            current.usage(),
+                                                            snap.revision()),
+                                                    priorWindow,
+                                                    nextEpoch));
+                                }
+                            }
+                            var fresh = new AgentSessionState(contract, limits, tools).withSessionEpoch(nextEpoch);
                             return access.compareAndSet(key, snap.revision(), fresh.checkpoint())
                                     .thenCompose(
                                             receipt ->
@@ -259,7 +288,7 @@ final class AgentSessionAccess {
                                                                             priorWindow,
                                                                             nextEpoch))
                                                             : resetSessionForNewEpoch(
-                                                                    nextEpoch, priorWindow));
+                                                                    nextEpoch, priorWindow, remaining - 1));
                         });
     }
 

@@ -1,5 +1,8 @@
 package merak.cluster.api;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.CompletionStage;
@@ -15,16 +18,28 @@ public interface RemoteTaskTransport {
     CompletionStage<RemoteTaskResult> reconcile(String workerPool, String operationKey);
 
     /**
-     * Hybrid router dispatching each {@code workerPool} prefix to its matching transport (e.g.
-     * {@code jvm.*} over Akka Cluster Receptionist and {@code parrot.*} / {@code python.*} /
-     * {@code scheme.*} over Parrot Wire 1.0).
+     * Hybrid router dispatching each {@code workerPool} prefix to its matching transport using
+     * deterministic longest-prefix matching (e.g. {@code jvm.gpu.} takes priority over {@code jvm.}).
      */
     final class Composite implements RemoteTaskTransport {
-        private final Map<String, RemoteTaskTransport> routesByPrefix;
+        private final List<Map.Entry<String, RemoteTaskTransport>> sortedRoutes;
         private final RemoteTaskTransport fallback;
 
         public Composite(Map<String, RemoteTaskTransport> routesByPrefix, RemoteTaskTransport fallback) {
-            this.routesByPrefix = Map.copyOf(Objects.requireNonNull(routesByPrefix));
+            Objects.requireNonNull(routesByPrefix, "routesByPrefix");
+            List<Map.Entry<String, RemoteTaskTransport>> list = new ArrayList<>();
+            routesByPrefix.forEach(
+                    (prefix, transport) ->
+                            list.add(
+                                    Map.entry(
+                                            Objects.requireNonNull(prefix, "prefix"),
+                                            Objects.requireNonNull(transport, "transport"))));
+            list.sort(
+                    Comparator.<Map.Entry<String, RemoteTaskTransport>>comparingInt(
+                                    e -> e.getKey().length())
+                            .reversed()
+                            .thenComparing(Map.Entry::getKey));
+            this.sortedRoutes = List.copyOf(list);
             this.fallback = fallback;
         }
 
@@ -39,7 +54,7 @@ public interface RemoteTaskTransport {
         }
 
         private RemoteTaskTransport resolve(String pool) {
-            for (var entry : routesByPrefix.entrySet()) {
+            for (var entry : sortedRoutes) {
                 if (pool.startsWith(entry.getKey())) {
                     return entry.getValue();
                 }

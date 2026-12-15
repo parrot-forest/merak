@@ -120,6 +120,7 @@ class MerakSchemeComprehensiveTest {
         StandardCharsets.UTF_8);
 
     try (MerakRuntimeHolder holder = new MerakRuntimeHolder()) {
+      holder.allowScriptDirectory(tempDir);
       NativeLibrary merakLib = MerakSchemeLibrary.create(holder);
       String program = ""
           + "(import (rnrs) (merak))\n"

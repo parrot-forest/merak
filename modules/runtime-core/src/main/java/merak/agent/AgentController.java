@@ -906,7 +906,22 @@ final class AgentController {
                             tools.stream().map(ToolRegistry.Binding::descriptor).toList(),
                             saved.data());
             session.close();
-            return Map.of(sessionKey, session.checkpoint());
+            Map<String, Values> updates = new LinkedHashMap<>();
+            updates.put(sessionKey, session.checkpoint());
+            if (durableNamed && sessionName != null) {
+                String mKey = AgentSessionAccess.metaKey(sessionName);
+                var metaSnap = checkpoint.taskStates().get(mKey);
+                if (metaSnap != null) {
+                    Values cur = metaSnap.data();
+                    if ("ACTIVE".equals(cur.get("status").orElse(null))) {
+                        String termStatus = state == RunState.SUCCEEDED ? "FINISHED" : "CLOSED";
+                        Map<String, Object> nextMeta = new LinkedHashMap<>(cur.asMap());
+                        nextMeta.put("status", termStatus);
+                        updates.put(mKey, Values.copyOf(nextMeta));
+                    }
+                }
+            }
+            return Map.copyOf(updates);
         }
     }
 

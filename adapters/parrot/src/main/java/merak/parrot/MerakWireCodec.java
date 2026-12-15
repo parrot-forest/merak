@@ -7,6 +7,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import merak.agent.AgentBudgetExceededException;
 import merak.agent.AgentExecutionException;
@@ -167,14 +168,71 @@ public final class MerakWireCodec {
 
   public static byte[] wrapAsyncReply(String correlationId, String innerTypeKey, byte[] innerPayload) {
     try {
+      if (isDatumTypeKey(innerTypeKey)) {
+        String rawDatum = new String(innerPayload, StandardCharsets.UTF_8);
+        Value bodyVal =
+            Reader.readDatum("merak-async-reply", rawDatum, EngineSecurityPolicy.dataOnly().resourceLimits());
+        Map<String, Object> env = new LinkedHashMap<>();
+        env.put("correlationId", correlationId);
+        env.put("typeKey", innerTypeKey);
+        env.put("ok", true);
+        env.put("body", bodyVal);
+        byte[] bytes = Printer.render(SchemeValueCodec.toScheme(env), false).getBytes(StandardCharsets.UTF_8);
+        if (bytes.length > MAX_PAYLOAD_BYTES) {
+          throw new WireError(
+              CODE_INTERNAL, "merak.payload-too-large", false, "Async datum reply exceeds 1 MiB Wire budget");
+        }
+        return bytes;
+      }
       Map<String, Object> env = new LinkedHashMap<>();
       env.put("correlationId", correlationId);
       env.put("typeKey", innerTypeKey);
       env.put("ok", true);
       env.put("body", MAPPER.readTree(innerPayload));
       return encodeJson(env);
+    } catch (WireError wire) {
+      throw wire;
     } catch (Exception err) {
-      return innerPayload;
+      throw new IllegalStateException("Failed to wrap async reply", err);
+    }
+  }
+
+  public static byte[] wrapAsyncError(String correlationId, WireError error, boolean isDatum) {
+    try {
+      if (isDatum) {
+        Map<String, Object> errMap = new LinkedHashMap<>();
+        errMap.put("code", error.code());
+        errMap.put("message", error.getMessage() == null ? "error" : error.getMessage());
+        Map<String, Object> env = new LinkedHashMap<>();
+        env.put("correlationId", correlationId);
+        env.put("ok", false);
+        env.put("code", error.code());
+        env.put("error", errMap);
+        return Printer.render(SchemeValueCodec.toScheme(env), false).getBytes(StandardCharsets.UTF_8);
+      }
+      Map<String, Object> env = new LinkedHashMap<>();
+      env.put("correlationId", correlationId);
+      env.put("ok", false);
+      env.put("code", error.code());
+      env.put("error", MAPPER.readTree(error.detailJson()));
+      return encodeJson(env);
+    } catch (Exception err) {
+      return error.detailJson().getBytes(StandardCharsets.UTF_8);
+    }
+  }
+
+  public record AsyncMeta(String correlationId, String replyTo, boolean isDatum) {}
+
+  public static Optional<AsyncMeta> peekAsyncMeta(String typeKey, byte[] payload) {
+    try {
+      boolean isDatum = isDatumTypeKey(typeKey);
+      RequestEnvelope env = parseEnvelope(isDatum, payload);
+      if (env.correlationId() != null && env.replyTo() != null) {
+        return Optional.of(new AsyncMeta(env.correlationId(), env.replyTo(), isDatum));
+      }
+      return Optional.empty();
+    } catch (Exception ignored) {
+      return Optional.empty();
     }
   }
 
@@ -218,32 +276,66 @@ public final class MerakWireCodec {
     return (child != null && child.isTextual()) ? child.asText() : null;
   }
 
-  public static Set<String> parseAllowList(byte[] configBytes, String fieldName) {
-    if (configBytes == null || configBytes.length == 0) return Set.of();
+  /**
+   * Parses an optional allowlist field from JSON or S-Expression component configuration using
+   * strict Fail-Closed semantics:
+   * <ul>
+   *   <li>Absent/empty config or absent field -&gt; {@link Optional#empty()} (unrestricted).</li>
+   *   <li>Explicit empty array/list ({@code []} / {@code ()}) -&gt; {@code Optional.of(Set.of())} (deny all).</li>
+   *   <li>Malformed config or non-list field -&gt; throws {@link IllegalArgumentException} (fail fast).</li>
+   * </ul>
+   */
+  public static Optional<Set<String>> parseOptionalAllowList(byte[] configBytes, String fieldName) {
+    if (configBytes == null || configBytes.length == 0) return Optional.empty();
+    String text = new String(configBytes, StandardCharsets.UTF_8).trim();
+    if (text.isEmpty()) return Optional.empty();
     try {
-      String text = new String(configBytes, StandardCharsets.UTF_8).trim();
       if (text.startsWith("(") || text.startsWith(";")) {
         Value datum = Reader.readDatum("merak-config.sexp", text, EngineSecurityPolicy.dataOnly().resourceLimits());
         Map<String, Object> map = SchemeValueCodec.toMap(datum);
+        if (!map.containsKey(fieldName)) return Optional.empty();
         Object raw = map.get(fieldName);
+        if (raw == null) {
+          throw new IllegalArgumentException("Config field '" + fieldName + "' must be a list of strings");
+        }
         if (raw instanceof java.util.List<?> items) {
           Set<String> set = new LinkedHashSet<>();
-          for (Object item : items) if (item != null) set.add(String.valueOf(item));
-          return Set.copyOf(set);
+          for (Object item : items) {
+            if (item == null) {
+              throw new IllegalArgumentException("Config field '" + fieldName + "' contains null entry");
+            }
+            set.add(String.valueOf(item));
+          }
+          return Optional.of(Set.copyOf(set));
         }
-        return Set.of();
+        throw new IllegalArgumentException("Config field '" + fieldName + "' must be a list of strings");
       }
       JsonNode root = MAPPER.readTree(configBytes);
+      if (root == null || !root.isObject()) {
+        throw new IllegalArgumentException("Component config must be a JSON object");
+      }
+      if (!root.has(fieldName)) return Optional.empty();
       JsonNode list = root.get(fieldName);
-      if (list == null || !list.isArray()) return Set.of();
+      if (list == null || !list.isArray()) {
+        throw new IllegalArgumentException("Config field '" + fieldName + "' must be a JSON array of strings");
+      }
       Set<String> set = new LinkedHashSet<>();
       for (JsonNode item : list) {
-        if (item.isTextual()) set.add(item.asText());
+        if (!item.isTextual()) {
+          throw new IllegalArgumentException("Config field '" + fieldName + "' must contain only strings");
+        }
+        set.add(item.asText());
       }
-      return Set.copyOf(set);
-    } catch (Exception ignored) {
-      return Set.of();
+      return Optional.of(Set.copyOf(set));
+    } catch (IllegalArgumentException bad) {
+      throw bad;
+    } catch (Exception err) {
+      throw new IllegalArgumentException("Failed to parse component config for '" + fieldName + "': " + err.getMessage(), err);
     }
+  }
+
+  public static Set<String> parseAllowList(byte[] configBytes, String fieldName) {
+    return parseOptionalAllowList(configBytes, fieldName).orElse(Set.of());
   }
 
   private static void checkDepth(JsonNode node, int depth) {

@@ -1,5 +1,6 @@
 package merak.agent.kit.hooks;
 
+import java.util.Objects;
 import merak.agent.*;
 import merak.api.Values;
 
@@ -16,6 +17,11 @@ public interface AgentHook {
     }
 
     record HookOutcome(Decision decision, String reason) {
+        public HookOutcome {
+            Objects.requireNonNull(decision, "decision");
+            reason = reason == null ? "" : reason;
+        }
+
         public static HookOutcome allow() {
             return new HookOutcome(Decision.ALLOW, "");
         }
@@ -31,9 +37,13 @@ public interface AgentHook {
 
     default void afterModel(ModelRequest request, ModelResponse response, AgentCallContext context) {}
 
+    default void onModelError(ModelRequest request, Throwable error, AgentCallContext context) {}
+
     default HookOutcome beforeTool(ToolCall call, AgentCallContext context) {
         return HookOutcome.allow();
     }
 
     default void afterTool(ToolCall call, Values result, AgentCallContext context) {}
+
+    default void onToolError(ToolCall call, Throwable error, AgentCallContext context) {}
 }

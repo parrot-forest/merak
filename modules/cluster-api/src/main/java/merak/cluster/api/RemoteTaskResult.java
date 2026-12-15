@@ -12,7 +12,8 @@ public final class RemoteTaskResult {
         COMPLETED,
         NOT_STARTED,
         IN_PROGRESS,
-        FAILED
+        FAILED,
+        UNKNOWN
     }
 
     private final String operationKey;
@@ -29,7 +30,7 @@ public final class RemoteTaskResult {
             @JsonProperty("output") Map<String, Object> output,
             @JsonProperty("error") String error) {
         this.operationKey = operationKey;
-        this.status = status;
+        this.status = status == null ? Status.UNKNOWN : status;
         this.workerId = workerId == null ? "" : workerId;
         this.output =
                 output == null
@@ -47,8 +48,16 @@ public final class RemoteTaskResult {
         return new RemoteTaskResult(operationKey, Status.NOT_STARTED, "", Map.of(), "");
     }
 
+    public static RemoteTaskResult inProgress(String operationKey, String workerId) {
+        return new RemoteTaskResult(operationKey, Status.IN_PROGRESS, workerId, Map.of(), "");
+    }
+
     public static RemoteTaskResult failed(String operationKey, String workerId, String error) {
         return new RemoteTaskResult(operationKey, Status.FAILED, workerId, Map.of(), error);
+    }
+
+    public static RemoteTaskResult unknown(String operationKey, String reason) {
+        return new RemoteTaskResult(operationKey, Status.UNKNOWN, "", Map.of(), reason == null ? "unknown" : reason);
     }
 
     public String getOperationKey() { return operationKey; }

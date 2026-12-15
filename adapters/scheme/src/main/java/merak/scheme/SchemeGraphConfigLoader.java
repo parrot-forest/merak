@@ -28,6 +28,7 @@ import parrot.lang.scheme.Value;
  * with inline {@code scheme-ast} node compilation and deterministic SHA-256 snapshots.
  */
 public final class SchemeGraphConfigLoader {
+  public static final int MAX_CONFIG_BYTES = 1024 * 1024;
 
   public record CanonicalSnapshot(String canonicalSexp, String sha256) {}
 
@@ -36,26 +37,48 @@ public final class SchemeGraphConfigLoader {
   /** L0 DATA_ONLY: loads a static S-Expression DAG config with zero code evaluation. */
   public static ActorAgentGraph loadDatum(String name, String sexpText, MerakRuntimeHolder holder) {
     Objects.requireNonNull(sexpText, "sexpText");
+    checkSize(sexpText, name);
     Value datum = Reader.readDatum(name, sexpText, EngineSecurityPolicy.dataOnly().resourceLimits());
-    return buildFromSpecValue(datum, holder);
+    return buildFromSpecValue(datum, holder, holder.allowedScriptDirectory().orElse(null));
   }
 
   public static ActorAgentGraph loadDatum(Path file, MerakRuntimeHolder holder) throws IOException {
-    return loadDatum(file.getFileName().toString(), Files.readString(file, StandardCharsets.UTF_8), holder);
+    Objects.requireNonNull(file, "file");
+    long size = Files.size(file);
+    if (size > MAX_CONFIG_BYTES) {
+      throw new IllegalArgumentException("Config file exceeds max size " + MAX_CONFIG_BYTES + " bytes: " + file);
+    }
+    String text = Files.readString(file, StandardCharsets.UTF_8);
+    Path effectiveBaseDir =
+        holder.allowedScriptDirectory().orElse(file.toAbsolutePath().normalize().getParent());
+    Value datum =
+        Reader.readDatum(file.getFileName().toString(), text, EngineSecurityPolicy.dataOnly().resourceLimits());
+    return buildFromSpecValue(datum, holder, effectiveBaseDir);
   }
 
   /** L1 RESTRICTED_PURE: evaluates a computable Scheme graph DSL under {@link EngineSecurityPolicy}. */
   public static ActorAgentGraph evalConfig(
       String name, String schemeSource, EngineSecurityPolicy policy, MerakRuntimeHolder holder) {
+    Objects.requireNonNull(schemeSource, "schemeSource");
+    checkSize(schemeSource, name);
     EngineSecurityPolicy effective = policy == null ? EngineSecurityPolicy.restrictedPure() : policy;
     Engine.Result evaluated = Engine.evaluateRestricted(name, schemeSource, effective);
-    return buildFromSpecValue(evaluated.value, holder);
+    return buildFromSpecValue(evaluated.value, holder, holder.allowedScriptDirectory().orElse(null));
   }
 
   public static ActorAgentGraph evalConfig(
       Path file, EngineSecurityPolicy policy, MerakRuntimeHolder holder) throws IOException {
-    return evalConfig(
-        file.getFileName().toString(), Files.readString(file, StandardCharsets.UTF_8), policy, holder);
+    Objects.requireNonNull(file, "file");
+    long size = Files.size(file);
+    if (size > MAX_CONFIG_BYTES) {
+      throw new IllegalArgumentException("Config file exceeds max size " + MAX_CONFIG_BYTES + " bytes: " + file);
+    }
+    String source = Files.readString(file, StandardCharsets.UTF_8);
+    EngineSecurityPolicy effective = policy == null ? EngineSecurityPolicy.restrictedPure() : policy;
+    Engine.Result evaluated = Engine.evaluateRestricted(file.getFileName().toString(), source, effective);
+    Path effectiveBaseDir =
+        holder.allowedScriptDirectory().orElse(file.toAbsolutePath().normalize().getParent());
+    return buildFromSpecValue(evaluated.value, holder, effectiveBaseDir);
   }
 
   /** L0 DATA_ONLY: parses a full schemaVersion=1 {@link GraphDocument} backed by shared {@code GraphDocumentCompiler}. */
@@ -84,6 +107,8 @@ public final class SchemeGraphConfigLoader {
 
   /** Evaluates a graph config DSL and produces an auditable canonical S-Expr snapshot + SHA-256. */
   public static CanonicalSnapshot snapshot(String name, String schemeSource, EngineSecurityPolicy policy) {
+    Objects.requireNonNull(schemeSource, "schemeSource");
+    checkSize(schemeSource, name);
     EngineSecurityPolicy effective = policy == null ? EngineSecurityPolicy.restrictedPure() : policy;
     Engine.Result evaluated = Engine.evaluateRestricted(name, schemeSource, effective);
     String rendered = Printer.render(evaluated.value, false);
@@ -107,7 +132,8 @@ public final class SchemeGraphConfigLoader {
     return sb.toString();
   }
 
-  static ActorAgentGraph buildFromSpecValue(Value specVal, MerakRuntimeHolder holder) {
+  static ActorAgentGraph buildFromSpecValue(
+      Value specVal, MerakRuntimeHolder holder, Path allowedScriptBaseDir) {
     Map<String, Value> rawTop = toRawAlist(specVal);
     Map<String, Object> spec = SchemeValueCodec.toMap(specVal);
     String graphName = requireString(spec.get("name"), "spec.name");
@@ -125,6 +151,9 @@ public final class SchemeGraphConfigLoader {
       Map<String, Value> rawNode = toRawAlist(nodeVal);
       Map<String, Object> nodeMap = SchemeValueCodec.toMap(nodeVal);
       String id = requireString(nodeMap.get("id"), "node.id");
+      if (nodeFactories.containsKey(id)) {
+        throw new IllegalArgumentException("Duplicate node id: " + id);
+      }
       String type = String.valueOf(nodeMap.getOrDefault("type", "scheme")).toLowerCase();
       Supplier<? extends Task> factory = switch (type) {
         case "scheme" -> {
@@ -137,13 +166,8 @@ public final class SchemeGraphConfigLoader {
         }
         case "scheme-file" -> {
           String p = requireString(nodeMap.get("path"), "node.path");
-          String src;
-          try {
-            src = Files.readString(Path.of(p), StandardCharsets.UTF_8);
-          } catch (IOException err) {
-            throw new IllegalArgumentException("Failed to read Scheme node file: " + p, err);
-          }
-          yield () -> new SchemeTask(p, src, holder.schemePool());
+          String src = MerakRuntimeHolder.readConfinedScript(allowedScriptBaseDir, p);
+          yield () -> new SchemeTask(id + ".ss", src, holder.schemePool());
         }
         case "java-node" -> {
           String ref = requireString(nodeMap.get("ref"), "node.ref");
@@ -156,16 +180,34 @@ public final class SchemeGraphConfigLoader {
       deps.computeIfAbsent(id, k -> new ArrayList<>());
       nCursor = pair.cdr();
     }
+    if (nCursor != Value.NIL) {
+      throw new IllegalArgumentException("spec.nodes must be a proper list");
+    }
 
     Value rawEdges = rawTop.get("edges");
-    if (rawEdges instanceof Value.Pair) {
+    if (rawEdges != null && rawEdges != Value.NIL) {
+      if (!(rawEdges instanceof Value.Pair)) {
+        throw new IllegalArgumentException("spec.edges must be a proper list");
+      }
       Value eCursor = rawEdges;
       while (eCursor instanceof Value.Pair pair) {
         Map<String, Object> edge = SchemeValueCodec.toMap(pair.car());
         String from = requireString(edge.get("from"), "edge.from");
         String to = requireString(edge.get("to"), "edge.to");
-        deps.computeIfAbsent(to, k -> new ArrayList<>()).add(from);
+        if (!nodeFactories.containsKey(from)) {
+          throw new IllegalArgumentException("Edge references unknown source node: " + from);
+        }
+        if (!nodeFactories.containsKey(to)) {
+          throw new IllegalArgumentException("Edge references unknown target node: " + to);
+        }
+        if (from.equals(to)) {
+          throw new IllegalArgumentException("Self-loop edge is not permitted: " + from);
+        }
+        deps.get(to).add(from);
         eCursor = pair.cdr();
+      }
+      if (eCursor != Value.NIL) {
+        throw new IllegalArgumentException("spec.edges must be a proper list");
       }
     }
 
@@ -178,7 +220,16 @@ public final class SchemeGraphConfigLoader {
     return built;
   }
 
+  private static void checkSize(String text, String name) {
+    if (text.getBytes(StandardCharsets.UTF_8).length > MAX_CONFIG_BYTES) {
+      throw new IllegalArgumentException("Config exceeds max size " + MAX_CONFIG_BYTES + " bytes: " + name);
+    }
+  }
+
   private static Map<String, Value> toRawAlist(Value value) {
+    if (value != Value.NIL && !(value instanceof Value.Pair)) {
+      throw new IllegalArgumentException("Expected alist");
+    }
     Map<String, Value> map = new LinkedHashMap<>();
     Value cursor = value;
     while (cursor instanceof Value.Pair pair) {
@@ -188,12 +239,17 @@ public final class SchemeGraphConfigLoader {
       map.put(SchemeValueCodec.asKey(entry.car()), entry.cdr());
       cursor = pair.cdr();
     }
+    if (cursor != Value.NIL) {
+      throw new IllegalArgumentException("Expected proper alist (no dotted tail)");
+    }
     return map;
   }
 
   private static String requireString(Object obj, String label) {
     if (obj == null) throw new IllegalArgumentException("Missing required field: " + label);
-    return String.valueOf(obj);
+    String s = String.valueOf(obj);
+    if (s.isBlank()) throw new IllegalArgumentException("Required field must not be blank: " + label);
+    return s;
   }
 
   private static String sha256Hex(String text) {

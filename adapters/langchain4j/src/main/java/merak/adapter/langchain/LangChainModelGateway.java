@@ -9,8 +9,12 @@ import merak.external.*;
 import merak.model.*;
 import java.util.Objects;
 
-/** Uses one low-level model request. AiServices, memory and tool executors are not installed. */
+/**
+ * Uses one low-level model request. AiServices, memory and tool executors are not installed, and
+ * framework-native tool specifications are rejected before dispatch.
+ */
 public final class LangChainModelGateway implements ModelGateway {
+    private static final int DEFAULT_MAX_OUTPUT_TOKENS = 16_384;
     private final BlockingModelGateway<ChatRequest, ChatResponse> delegate;
 
     public LangChainModelGateway(
@@ -18,22 +22,56 @@ public final class LangChainModelGateway implements ModelGateway {
             BlockingDispatcher dispatcher,
             ModelMapping<ChatRequest, ChatResponse> mapping) {
         Objects.requireNonNull(model);
-        delegate = new BlockingModelGateway<>(dispatcher, mapping, model::chat);
+        delegate =
+                new BlockingModelGateway<>(
+                        dispatcher,
+                        mapping,
+                        chatRequest -> {
+                            if (chatRequest.toolSpecifications() != null
+                                    && !chatRequest.toolSpecifications().isEmpty()) {
+                                throw new IllegalArgumentException(
+                                        "Executable framework tools are not allowed in the model adapter");
+                            }
+                            return model.chat(chatRequest);
+                        });
     }
 
     public static LangChainModelGateway jsonActions(
             ChatModel model, BlockingDispatcher dispatcher, JsonActionProtocol protocol) {
+        return jsonActions(model, dispatcher, protocol, DEFAULT_MAX_OUTPUT_TOKENS);
+    }
+
+    public static LangChainModelGateway jsonActions(
+            ChatModel model,
+            BlockingDispatcher dispatcher,
+            JsonActionProtocol protocol,
+            int defaultMaxOutputTokens) {
+        if (defaultMaxOutputTokens < 1) {
+            throw new IllegalArgumentException("defaultMaxOutputTokens must be >= 1");
+        }
         return new LangChainModelGateway(
                 model,
                 dispatcher,
                 new ModelMapping<>() {
                     public ChatRequest encode(ModelRequest request) throws Exception {
-                        return ChatRequest.builder()
-                                .messages(
-                                        SystemMessage.from(protocol.instructions()),
-                                        UserMessage.from(protocol.prompt(request)))
-                                .maxOutputTokens(Math.toIntExact(request.reservedTokens()))
-                                .build();
+                        int maxOutputTokens = resolveMaxOutputTokens(request, defaultMaxOutputTokens);
+                        var builder =
+                                ChatRequest.builder()
+                                        .messages(
+                                                SystemMessage.from(protocol.instructions()),
+                                                UserMessage.from(protocol.prompt(request)))
+                                        .maxOutputTokens(maxOutputTokens);
+                        if (request.model() != null
+                                && request.model().type() != null
+                                && !request.model().type().isBlank()) {
+                            builder.modelName(request.model().type());
+                        }
+                        request.configuration()
+                                .get("temperature")
+                                .filter(Number.class::isInstance)
+                                .map(v -> ((Number) v).doubleValue())
+                                .ifPresent(builder::temperature);
+                        return builder.build();
                     }
 
                     public ModelResponse decode(ModelRequest request, ChatResponse response) {
@@ -51,6 +89,19 @@ public final class LangChainModelGateway implements ModelGateway {
                                 usage.outputTokenCount());
                     }
                 });
+    }
+
+    private static int resolveMaxOutputTokens(ModelRequest request, int defaultMaxOutputTokens) {
+        long requested =
+                request.configuration()
+                        .get("maxOutputTokens")
+                        .filter(Number.class::isInstance)
+                        .map(v -> ((Number) v).longValue())
+                        .filter(v -> v > 0)
+                        .orElse((long) defaultMaxOutputTokens);
+        long reserved = request.reservedTokens() > 0 ? request.reservedTokens() : requested;
+        long capped = Math.min(requested, reserved);
+        return (int) Math.max(1L, Math.min(Integer.MAX_VALUE, capped));
     }
 
     @Override

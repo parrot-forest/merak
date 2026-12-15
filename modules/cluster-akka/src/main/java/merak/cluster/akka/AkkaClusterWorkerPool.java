@@ -14,14 +14,17 @@ import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import merak.cluster.api.*;
+import merak.graph.TaskDescriptor;
 import merak.graph.TaskReference;
 
 /**
  * Akka Typed {@code Cluster Receptionist} distributed JVM worker pool implementing
  * {@link RemoteTaskTransport} over Artery TCP + Jackson JSON (zero Java serialization).
  *
- * <p>Composable with {@code ParrotRemoteWorkerPool} via {@link RemoteTaskTransport.Composite} for
- * Hybrid JVM + Polyglot clusters.
+ * <p>Wave 2 hardening: supports durable {@link OperationLedger} (e.g. {@link JdbcOperationLedger}),
+ * enforces {@code deadlineEpochMs} and atomic {@code tryBeginInProgress} for {@code Effect.WRITE},
+ * records terminal failures, and fails closed to {@code UNKNOWN} on reconciliation whenever no
+ * workers are discovered, unreachable workers exist in Receptionist, or any worker query fails.
  */
 public final class AkkaClusterWorkerPool implements RemoteTaskTransport {
 
@@ -67,6 +70,9 @@ public final class AkkaClusterWorkerPool implements RemoteTaskTransport {
         }
     }
 
+    private record DiscoveryResult(
+            List<ActorRef<WorkerCommand>> reachable, int totalIncludingUnreachable) {}
+
     private final ActorSystem<?> system;
     private final Duration askTimeout;
     private final AtomicInteger rr = new AtomicInteger(0);
@@ -80,11 +86,20 @@ public final class AkkaClusterWorkerPool implements RemoteTaskTransport {
         return ServiceKey.create(WorkerCommand.class, "merak.worker." + workerPool);
     }
 
-    /** Creates an Akka Worker Actor behavior that registers itself with Cluster Receptionist. */
+    /** Creates an Akka Worker Actor behavior backed by an in-memory atomic {@link OperationLedger}. */
     public static Behavior<WorkerCommand> workerBehavior(
             String workerId, String workerPool, Map<TaskReference, TaskHandler> handlers) {
+        return workerBehavior(workerId, workerPool, handlers, null);
+    }
+
+    /** Creates an Akka Worker Actor behavior backed by an explicit (durable or in-memory) {@link OperationLedger}. */
+    public static Behavior<WorkerCommand> workerBehavior(
+            String workerId,
+            String workerPool,
+            Map<TaskReference, TaskHandler> handlers,
+            OperationLedger externalLedger) {
         Map<TaskReference, TaskHandler> safeHandlers = Map.copyOf(handlers);
-        Map<String, RemoteTaskResult> ledger = new ConcurrentHashMap<>();
+        OperationLedger ledger = externalLedger != null ? externalLedger : OperationLedger.inMemory();
         return Behaviors.setup(
                 ctx -> {
                     ctx.getSystem()
@@ -95,11 +110,23 @@ public final class AkkaClusterWorkerPool implements RemoteTaskTransport {
                                     ExecuteTask.class,
                                     cmd -> {
                                         RemoteTaskEnvelope env = cmd.envelope;
-                                        RemoteTaskResult prev = ledger.get(env.getOperationKey());
-                                        if (prev != null
-                                                && prev.getStatus()
+                                        String opKey = env.getOperationKey();
+                                        Optional<RemoteTaskResult> prev = ledger.find(opKey);
+                                        if (prev.isPresent()
+                                                && prev.get().getStatus()
                                                         == RemoteTaskResult.Status.COMPLETED) {
-                                            cmd.replyTo.tell(new TaskReply(prev));
+                                            cmd.replyTo.tell(new TaskReply(prev.get()));
+                                            return Behaviors.same();
+                                        }
+                                        if (env.getDeadlineEpochMs() > 0
+                                                && System.currentTimeMillis() > env.getDeadlineEpochMs()) {
+                                            ledger.recordFencedNotStarted(opKey, workerId, "Deadline exceeded");
+                                            cmd.replyTo.tell(
+                                                    new TaskReply(
+                                                            RemoteTaskResult.failed(
+                                                                    opKey,
+                                                                    workerId,
+                                                                    "Remote task deadline exceeded")));
                                             return Behaviors.same();
                                         }
                                         TaskHandler h = safeHandlers.get(env.taskReference());
@@ -107,42 +134,53 @@ public final class AkkaClusterWorkerPool implements RemoteTaskTransport {
                                             cmd.replyTo.tell(
                                                     new TaskReply(
                                                             RemoteTaskResult.failed(
-                                                                    env.getOperationKey(),
+                                                                    opKey,
                                                                     workerId,
-                                                                    "Unknown task: "
-                                                                            + env.taskReference())));
+                                                                    "Unknown task: " + env.taskReference())));
                                             return Behaviors.same();
+                                        }
+                                        if (env.getEffect() == TaskDescriptor.Effect.WRITE) {
+                                            if (!ledger.tryBeginInProgress(opKey, workerId)) {
+                                                RemoteTaskResult race =
+                                                        ledger.find(opKey)
+                                                                .orElseGet(
+                                                                        () ->
+                                                                                RemoteTaskResult.inProgress(
+                                                                                        opKey, workerId));
+                                                cmd.replyTo.tell(new TaskReply(race));
+                                                return Behaviors.same();
+                                            }
+                                        } else {
+                                            ledger.recordInProgress(opKey, workerId);
                                         }
                                         try {
                                             Map<String, Object> out = h.execute(env);
+                                            Map<String, Object> safeOut = out == null ? Map.of() : out;
                                             RemoteTaskResult done =
-                                                    RemoteTaskResult.completed(
-                                                            env.getOperationKey(),
-                                                            workerId,
-                                                            out == null ? Map.of() : out);
-                                            ledger.put(env.getOperationKey(), done);
+                                                    RemoteTaskResult.completed(opKey, workerId, safeOut);
+                                            ledger.recordCompleted(opKey, workerId, safeOut);
                                             cmd.replyTo.tell(new TaskReply(done));
                                         } catch (Exception err) {
+                                            ledger.recordFailed(opKey, workerId, String.valueOf(err.getMessage()));
                                             cmd.replyTo.tell(
                                                     new TaskReply(
                                                             RemoteTaskResult.failed(
-                                                                    env.getOperationKey(),
+                                                                    opKey,
                                                                     workerId,
-                                                                    String.valueOf(
-                                                                            err.getMessage()))));
+                                                                    String.valueOf(err.getMessage()))));
                                         }
                                         return Behaviors.same();
                                     })
                             .onMessage(
                                     ReconcileTask.class,
                                     cmd -> {
-                                        RemoteTaskResult prev = ledger.get(cmd.operationKey);
-                                        cmd.replyTo.tell(
-                                                new TaskReply(
-                                                        prev != null
-                                                                ? prev
-                                                                : RemoteTaskResult.notStarted(
-                                                                        cmd.operationKey)));
+                                        RemoteTaskResult prev =
+                                                ledger.find(cmd.operationKey)
+                                                        .orElseGet(
+                                                                () ->
+                                                                        RemoteTaskResult.notStarted(
+                                                                                cmd.operationKey));
+                                        cmd.replyTo.tell(new TaskReply(prev));
                                         return Behaviors.same();
                                     })
                             .build();
@@ -151,9 +189,10 @@ public final class AkkaClusterWorkerPool implements RemoteTaskTransport {
 
     @Override
     public CompletionStage<RemoteTaskResult> dispatch(RemoteTaskEnvelope envelope) {
-        return findWorkers(envelope.getWorkerPool())
+        return discoverWorkers(envelope.getWorkerPool())
                 .thenCompose(
-                        workers -> {
+                        discovered -> {
+                            List<ActorRef<WorkerCommand>> workers = discovered.reachable();
                             if (workers.isEmpty()) {
                                 return CompletableFuture.failedStage(
                                         new IllegalStateException(
@@ -173,14 +212,18 @@ public final class AkkaClusterWorkerPool implements RemoteTaskTransport {
 
     @Override
     public CompletionStage<RemoteTaskResult> reconcile(String workerPool, String operationKey) {
-        return findWorkers(workerPool)
+        return discoverWorkers(workerPool)
                 .thenCompose(
-                        workers -> {
+                        discovered -> {
+                            List<ActorRef<WorkerCommand>> workers = discovered.reachable();
                             if (workers.isEmpty()) {
                                 return CompletableFuture.completedStage(
-                                        RemoteTaskResult.notStarted(operationKey));
+                                        RemoteTaskResult.unknown(
+                                                operationKey,
+                                                "No reachable Akka Cluster workers in pool: " + workerPool));
                             }
-                            // Query all discovered workers in pool for authoritative completion record
+                            boolean hasUnreachable =
+                                    discovered.totalIncludingUnreachable() > workers.size();
                             List<CompletableFuture<RemoteTaskResult>> queries =
                                     workers.stream()
                                             .map(
@@ -194,30 +237,60 @@ public final class AkkaClusterWorkerPool implements RemoteTaskTransport {
                                                                             askTimeout,
                                                                             system.scheduler())
                                                                     .thenApply(r -> r.result)
+                                                                    .exceptionally(
+                                                                            err ->
+                                                                                    RemoteTaskResult.unknown(
+                                                                                            operationKey,
+                                                                                            "Worker reconcile failed: "
+                                                                                                    + err.getMessage()))
                                                                     .toCompletableFuture())
                                             .toList();
                             return CompletableFuture.allOf(queries.toArray(new CompletableFuture[0]))
                                     .thenApply(
                                             ignored -> {
+                                                RemoteTaskResult inProgress = null;
+                                                RemoteTaskResult unknown = null;
                                                 for (var f : queries) {
                                                     RemoteTaskResult r = f.join();
                                                     if (r.getStatus()
                                                             == RemoteTaskResult.Status.COMPLETED) {
                                                         return r;
                                                     }
+                                                    if (r.getStatus()
+                                                            == RemoteTaskResult.Status.IN_PROGRESS) {
+                                                        inProgress = r;
+                                                    } else if (r.getStatus() == RemoteTaskResult.Status.UNKNOWN
+                                                            || r.getStatus() == RemoteTaskResult.Status.FAILED) {
+                                                        unknown = r;
+                                                    }
+                                                }
+                                                if (inProgress != null) return inProgress;
+                                                if (unknown != null) return unknown;
+                                                if (hasUnreachable) {
+                                                    return RemoteTaskResult.unknown(
+                                                            operationKey,
+                                                            "Some workers in pool " + workerPool + " are unreachable");
                                                 }
                                                 return RemoteTaskResult.notStarted(operationKey);
                                             });
-                        });
+                        })
+                .exceptionally(
+                        err ->
+                                RemoteTaskResult.unknown(
+                                        operationKey, "Receptionist query failed: " + err.getMessage()));
     }
 
-    private CompletionStage<List<ActorRef<WorkerCommand>>> findWorkers(String workerPool) {
+    private CompletionStage<DiscoveryResult> discoverWorkers(String workerPool) {
         ServiceKey<WorkerCommand> key = serviceKey(workerPool);
         return AskPattern.<Receptionist.Command, Receptionist.Listing>ask(
                         system.receptionist(),
                         replyTo -> Receptionist.find(key, replyTo),
                         Duration.ofSeconds(5),
                         system.scheduler())
-                .thenApply(listing -> new ArrayList<>(listing.getServiceInstances(key)));
+                .thenApply(
+                        listing ->
+                                new DiscoveryResult(
+                                        new ArrayList<>(listing.getServiceInstances(key)),
+                                        listing.getAllServiceInstances(key).size()));
     }
 }

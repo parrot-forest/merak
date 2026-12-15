@@ -6,7 +6,11 @@ import merak.external.*;
 import java.util.Objects;
 import java.util.concurrent.*;
 
-/** Merak retains turn ownership. Late actual responses still reach its original settlement pipeline. */
+/**
+ * Merak retains turn ownership. Late actual responses still reach its original settlement pipeline.
+ * Failures known to have happened locally before remote invocation propagate directly rather than
+ * being misclassified as {@link UncertainAsyncOperationException}.
+ */
 public final class GatewayModelClient implements ModelClient {
     private final ModelGateway gateway;
     private final CallOptions options;
@@ -26,10 +30,24 @@ public final class GatewayModelClient implements ModelClient {
         return call.completion()
                 .handle(
                         (response, failure) -> {
-                            if (failure != null)
+                            if (failure != null) {
+                                Throwable root = unwrap(failure);
+                                if (root instanceof BlockingModelGateway.DeterministicBeforeInvokeException det) {
+                                    Throwable cause = det.getCause() != null ? det.getCause() : det;
+                                    throw new CompletionException(cause);
+                                }
                                 throw new CompletionException(
-                                        new UncertainAsyncOperationException(failure));
+                                        new UncertainAsyncOperationException(root));
+                            }
                             return response;
                         });
+    }
+
+    private static Throwable unwrap(Throwable failure) {
+        Throwable cur = failure;
+        while (cur instanceof CompletionException && cur.getCause() != null) {
+            cur = cur.getCause();
+        }
+        return cur;
     }
 }
