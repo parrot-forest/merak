@@ -5,9 +5,11 @@
 /adapters/**/target/
 /.idea/
 /.vscode/
-/.metals/metals.log
+/.bloop/
+/.metals/
+/.bsp/
 /docs/progress/checkpoints/
-/docs/progress/PROJECT_TODO_OFFLINE_*.html
+/docs/progress/PROJECT_TODO_OFFLINE*.html
 *.iml
 .DS_Store
 __pycache__/
