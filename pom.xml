@@ -1,15 +1,39 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>io.github.actoragentgraph</groupId>
+  <groupId>io.github.parrot-forest</groupId>
   <artifactId>merak-parent</artifactId>
-  <version>2.0.0-SNAPSHOT</version>
+  <version>2.0.0</version>
   <name>Merak (ActorAgentGraph)</name>
-  <description>统一任务图与Agent语义，可替换协调后端和受限任务执行资源。</description>
+  <description>Unified task-graph and agent runtime with pluggable coordination backends, durable recovery, dynamic multi-agent teams, and distributed cluster execution.</description>
+  <url>https://github.com/parrot-forest/merak</url>
+  <licenses>
+    <license>
+      <name>Apache License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+  <developers>
+    <developer>
+      <id>zshuo336</id>
+      <name>zshuo336</name>
+      <email>zshuo336@gmail.com</email>
+      <organization>Parrot Forest</organization>
+      <organizationUrl>https://github.com/parrot-forest</organizationUrl>
+    </developer>
+  </developers>
+  <scm>
+    <url>https://github.com/parrot-forest/merak</url>
+    <connection>scm:git:https://github.com/parrot-forest/merak.git</connection>
+    <developerConnection>scm:git:https://github.com/parrot-forest/merak.git</developerConnection>
+    <tag>HEAD</tag>
+  </scm>
   <properties>
     <merak.tests.required>false</merak.tests.required>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <project.build.outputTimestamp>2026-12-08T00:00:00Z</project.build.outputTimestamp>
+    <project.build.outputTimestamp>2026-12-16T00:00:00Z</project.build.outputTimestamp>
+    <central.autoPublish>false</central.autoPublish>
     <maven.compiler.release>17</maven.compiler.release>
     <akka.version>2.6.20</akka.version>
     <jackson.version>2.18.11</jackson.version>
@@ -93,22 +117,22 @@
         <scope>test</scope>
       </dependency>
       <dependency>
-        <groupId>io.github.actoragentgraph</groupId>
+        <groupId>io.github.parrot-forest</groupId>
         <artifactId>merak-runtime-core</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
-        <groupId>io.github.actoragentgraph</groupId>
+        <groupId>io.github.parrot-forest</groupId>
         <artifactId>merak-runtime-akka</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
-        <groupId>io.github.actoragentgraph</groupId>
+        <groupId>io.github.parrot-forest</groupId>
         <artifactId>merak-runtime-executor</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
-        <groupId>io.github.actoragentgraph</groupId>
+        <groupId>io.github.parrot-forest</groupId>
         <artifactId>merak-dispatch-virtual</artifactId>
         <version>${project.version}</version>
       </dependency>
@@ -116,6 +140,28 @@
   </dependencyManagement>
   <build>
     <directory>${project.basedir}/${merak.build.output}</directory>
+    <resources>
+      <resource><directory>src/main/resources</directory></resource>
+      <resource>
+        <directory>${maven.multiModuleProjectDirectory}</directory>
+        <targetPath>META-INF</targetPath>
+        <includes><include>LICENSE</include></includes>
+      </resource>
+    </resources>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-deploy-plugin</artifactId>
+          <version>3.1.4</version>
+        </plugin>
+        <plugin>
+          <groupId>org.sonatype.central</groupId>
+          <artifactId>central-publishing-maven-plugin</artifactId>
+          <version>0.12.0</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -216,10 +262,11 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-javadoc-plugin</artifactId>
-        <version>3.8.0</version>
+        <version>3.11.2</version>
         <configuration>
           <quiet>true</quiet>
-          <doclint>all,-missing</doclint>
+          <doclint>none</doclint>
+          <legacyMode>true</legacyMode>
           <encoding>UTF-8</encoding>
           <docencoding>UTF-8</docencoding>
           <charset>UTF-8</charset>
@@ -237,6 +284,41 @@
   </build>
   <profiles>
     <profile><id>java21-execution</id><activation><jdk>[21,)</jdk></activation><modules><module>modules/dispatch-virtual</module></modules></profile>
+    <profile>
+      <id>release</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>3.2.7</version>
+            <executions>
+              <execution>
+                <id>sign-artifacts</id>
+                <phase>verify</phase>
+                <goals><goal>sign</goal></goals>
+                <configuration>
+                  <gpgArguments>
+                    <arg>--pinentry-mode</arg>
+                    <arg>loopback</arg>
+                  </gpgArguments>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>0.12.0</version>
+            <extensions>true</extensions>
+            <configuration>
+              <publishingServerId>central</publishingServerId>
+              <autoPublish>${central.autoPublish}</autoPublish>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
   </profiles>
   <packaging>pom</packaging>
   <modules>

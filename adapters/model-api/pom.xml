@@ -2,22 +2,24 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>io.github.actoragentgraph</groupId>
+    <groupId>io.github.parrot-forest</groupId>
     <artifactId>merak-adapters</artifactId>
-    <version>2.0.0-SNAPSHOT</version>
+    <version>2.0.0</version>
   </parent>
   <artifactId>merak-model-api</artifactId>
+  <name>merak-model-api</name>
+  <description>Merak module merak-model-api.</description>
   <dependencies>
     <dependency>
-      <groupId>io.github.actoragentgraph</groupId>
+      <groupId>io.github.parrot-forest</groupId>
       <artifactId>merak-runtime-core</artifactId>
     </dependency>
     <dependency>
-      <groupId>io.github.actoragentgraph</groupId>
+      <groupId>io.github.parrot-forest</groupId>
       <artifactId>merak-external-api</artifactId>
     </dependency>
     <dependency>
-      <groupId>io.github.actoragentgraph</groupId>
+      <groupId>io.github.parrot-forest</groupId>
       <artifactId>merak-external-executor</artifactId>
       <scope>test</scope>
     </dependency>

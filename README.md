@@ -10,7 +10,7 @@ Merak 是独立的 Java 任务图执行库。**唯一入口是 `merak.MerakEngin
 
 可替换运行时的当前接入方式见[中文接入指南](docs/PLUGGABLE-RUNTIME-GUIDE.md)，设计与逐项验收见[技术方案](docs/PLUGGABLE-RUNTIME-DESIGN.md)和[执行计划](docs/PLUGGABLE-RUNTIME-EXECUTION-PLAN.md)。
 共享核心、AKKA/EXECUTOR协调后端、平台/原生异步/受限虚拟执行、宿主路由与跨后端接管已通过当前v13完整19阶段功能资格及实际API、模块路径和六配置同业务浏览器核验。
-当前为`2.0.0-SNAPSHOT`本地交付候选，功能、性能、长稳和双JDK独立交付分别核验；运行时资格按同候选分别验收；全24项当前状态、最终计划及源码/制品和成功/失败摘要由任务清单与本地交付封套固定。旧API、配置与持久格式不保留兼容读取。
+当前为`2.0.0`本地交付候选，功能、性能、长稳和双JDK独立交付分别核验；运行时资格按同候选分别验收；全24项当前状态、最终计划及源码/制品和成功/失败摘要由任务清单与本地交付封套固定。旧API、配置与持久格式不保留兼容读取。
 
 原核心交付候选已通过双JDK完整库各4494项、默认/宿主全部真实JAR消费者各330项、
 同build覆盖率及1509个JUnit方法对账，C03至C22需求审计核1299原件通过。
@@ -63,14 +63,14 @@ mvn -s .mvn/settings.xml compile
 
 ```xml
 <dependency>
-  <groupId>io.github.actoragentgraph</groupId>
+  <groupId>io.github.parrot-forest</groupId>
   <artifactId>merak-runtime-core</artifactId>
-  <version>2.0.0-SNAPSHOT</version>
+  <version>2.0.0</version>
 </dependency>
 <dependency>
-  <groupId>io.github.actoragentgraph</groupId>
+  <groupId>io.github.parrot-forest</groupId>
   <artifactId>merak-runtime-akka</artifactId>
-  <version>2.0.0-SNAPSHOT</version>
+  <version>2.0.0</version>
 </dependency>
 ```
 

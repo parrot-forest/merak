@@ -13,7 +13,7 @@ cleanup_staging() {
 trap cleanup_staging EXIT
 mvn "${options[@]}" -f "$project_dir/pom.xml" -pl examples/novelist -am -DskipTests install
 mvn "${options[@]}" -f "$example_dir/pom.xml" dependency:copy-dependencies -DincludeScope=runtime "-DoutputDirectory=$novel_staging_dir/lib"
-cp "$example_dir/target/novelist-2.0.0-SNAPSHOT.jar" "$novel_staging_dir/app.jar"
+cp "$example_dir/target/novelist-2.0.0.jar" "$novel_staging_dir/app.jar"
 (
   cd "$novel_staging_dir"
   shasum -a 256 app.jar lib/*.jar > SHA256SUMS
