@@ -17,14 +17,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Agent Runtime, Agent Kit & Dynamic Multi-Agent Teams**:
   - First-class Agent control graph (`AgentJobs`), per-call approval binding, bounded token/cost/concurrency ledgers, and optional model-driven graph evolution (`AgentGraphPolicy`).
   - Named multi-agent sessions with JDBC durability (`AgentJobs.durableGraph` / `resumableGraph`), `DynamicTeamCoordinator`, `BudgetSlice` atomic budget partitioning, and durable `PeerMailbox`.
-  - Optional `merak-agent-kit` (versioned Workspace tools, container sandbox, lossless branching JSONL `SessionTreeStore`, `ContextCompactor`, `SKILL.md` registry, hooks, workflow blueprints) and `merak-mcp` (MCP protocol `initialize` handshake, Streamable HTTP SSE, schema pinning).
+  - Optional `merak-adapter-agent-kit` (versioned Workspace tools, container sandbox, lossless branching JSONL `SessionTreeStore`, `ContextCompactor`, `SKILL.md` registry, hooks, workflow blueprints) and `merak-adapter-mcp` (MCP protocol `initialize` handshake, Streamable HTTP SSE, schema pinning).
   - External model framework adapters (`merak-spring-ai`, `merak-langchain4j`, `merak-agentscope`) enforcing single-turn completion without bypassing Merak approval or budget controls.
 - **Pluggable Remote & Cluster Execution**:
   - Neutral cluster SPI (`merak-cluster-api`) with `ExecutionPlacement` declarative remote node routing and JDBC owner-epoch lease fencing.
   - `merak-cluster-parrot` (Parrot Wire 1.0 & HTTP worker pool) and `merak-cluster-akka` (Akka Typed Cluster Sharding + Receptionist).
 - **Scheme & Parrot Polyglot Ecosystem**:
-  - Shared data-driven `GraphDocumentCompiler` + `GraphDocumentCodec` architecture powering both JSON (`JsonGraphParser`) and Scheme (`SchemeGraphParser` / L0 `.sexp` / L1 `.ss` in `merak-scheme`).
-  - Bidirectional Scheme host library `(merak)` and Parrot Wire 1.0 multi-language federation adapter (`merak-parrot`, exposing `/user/merak-graph`, `/user/merak-agent`, and sandboxed `/user/merak-eval`).
+  - Shared data-driven `GraphDocumentCompiler` + `GraphDocumentCodec` architecture powering both JSON (`JsonGraphParser`) and Scheme (`SchemeGraphParser` / L0 `.sexp` / L1 `.ss` in `merak-adapter-scheme`).
+  - Bidirectional Scheme host library `(merak)` and Parrot Wire 1.0 multi-language federation adapter (`merak-adapter-parrot`, exposing `/user/merak-graph`, `/user/merak-agent`, and sandboxed `/user/merak-eval`).
 
 ### Breaking Changes (from 1.x)
 - Coordinates changed to `io.github.parrot-forest:merak-*:2.0.0`.

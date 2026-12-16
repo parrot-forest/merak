@@ -29,10 +29,10 @@
 - **确定性 JDBC 持久执行与崩溃恢复**：`JdbcRunStore`（schema v2）提供事务快照、Revision CAS、Owner Epoch 围栏、`suspend` / `resume` 跨进程接管、事件去重、任务事务状态与终态对账，未知写副作用绝不盲目重放。
 - **可控的 AI Agent 运行时与动态多 Agent 团队**：
   - 将 Agent 编译为确定性图控制回路，凭证保留在宿主闭包中，工具调用实施版本化注册、参数哈希审批绑定与前置 Token/费用预留。
-  - 提供 `merak-agent-kit`（工作区工具、容器沙箱、无损可分支 JSONL 会话树、上下文压缩、`SKILL.md` 技能目录、图内 Hooks 与工作流蓝图）、`merak-mcp`（标准 MCP 协议与 Schema 冻结）以及 Spring AI / LangChain4j / AgentScope 单轮模型适配。
+  - 提供 `merak-adapter-agent-kit`（工作区工具、容器沙箱、无损可分支 JSONL 会话树、上下文压缩、`SKILL.md` 技能目录、图内 Hooks 与工作流蓝图）、`merak-adapter-mcp`（标准 MCP 协议与 Schema 冻结）以及 Spring AI / LangChain4j / AgentScope 单轮模型适配。
   - 支持命名会话持久化（`AgentJobs.durableGraph` / `resumableGraph`）、`DynamicTeamCoordinator` 动态扩编、原子预算切片（`BudgetSlice`）与持久 `PeerMailbox`。
 - **可插拔远程与集群执行**：中立集群 SPI（`merak-cluster-api`）支持声明式 `ExecutionPlacement` 远程节点路由与 JDBC 租约围栏，提供 Parrot 原生控制面（`merak-cluster-parrot`）与 Akka Typed Cluster Sharding（`merak-cluster-akka`）两种集群后端。
-- **Scheme 双向集成与 Parrot 多语言联邦**：JSON 与 R6RS Scheme 共享底层 `GraphDocumentCompiler` 编译底座；支持 L0 `.sexp` / L1 `.ss` 配置与纯 Scheme 宿主库 `(merak)`，并可通过 `merak-parrot` 接入 Rust / Python / Erlang 多语言网络（JSON + `+datum` 双协议）。
+- **Scheme 双向集成与 Parrot 多语言联邦**：JSON 与 R6RS Scheme 共享底层 `GraphDocumentCompiler` 编译底座；支持 L0 `.sexp` / L1 `.ss` 配置与纯 Scheme 宿主库 `(merak)`，并可通过 `merak-adapter-parrot` 接入 Rust / Python / Erlang 多语言网络（JSON + `+datum` 双协议）。
 
 ---
 
@@ -43,9 +43,9 @@
 | **BOM** | `merak-bom` | 统一管理 Merak 全部模块版本 |
 | **核心与协调后端** | `merak-runtime-core`、`merak-runtime-akka`、`merak-runtime-executor`、`merak-dispatch-virtual` (JDK 21+) | 共享任务图核心、Akka/Executor 协调后端与虚拟线程派发 |
 | **集群与远程执行** | `merak-cluster-api`、`merak-cluster-parrot`、`merak-cluster-akka` | 集群 SPI、JDBC 租约围栏、Parrot/HTTP Worker 池与 Akka Cluster Sharding |
-| **Agent 套件与 MCP** | `merak-agent-kit`、`merak-mcp` | Workspace 工具、Docker 沙箱、会话树、技能、Hooks、蓝图与 MCP 传输 |
-| **模型与外部调用适配** | `merak-external-api`、`merak-external-executor`、`merak-model-api`、`merak-spring-ai`、`merak-langchain4j`、`merak-agentscope` | 受限异步卸载与三大 Java AI 框架单轮适配 |
-| **Scheme & Parrot 适配** | `merak-scheme`、`merak-parrot` | R6RS Scheme 双向集成、Scheme 图解析与 Parrot Wire 1.0 多语言联邦 |
+| **Agent 套件与 MCP** | `merak-adapter-agent-kit`、`merak-adapter-mcp` | Workspace 工具、Docker 沙箱、会话树、技能、Hooks、蓝图与 MCP 传输 |
+| **模型与外部调用适配** | `merak-external-api`、`merak-external-executor`、`merak-external-virtual` (JDK 21+)、`merak-model-api`、`merak-spring-ai`、`merak-langchain4j`、`merak-agentscope` | 受限异步卸载与三大 Java AI 框架单轮适配 |
+| **Scheme & Parrot 适配** | `merak-adapter-scheme`、`merak-adapter-parrot` | R6RS Scheme 双向集成、Scheme 图解析与 Parrot Wire 1.0 多语言联邦 |
 
 ---
 
@@ -161,7 +161,7 @@ var job = MerakJob.of("json_job", graph);
 ]}
 ```
 
-引入 `merak-scheme` 后，也可使用完全同构的 Scheme `.sexp` / `.ss` 定义同一张图（详见 [examples/scheme-config/](examples/scheme-config/README.md)）：
+引入 `merak-adapter-scheme` 后，也可使用完全同构的 Scheme `.sexp` / `.ss` 定义同一张图（详见 [examples/scheme-config/](examples/scheme-config/README.md)）：
 
 ```scheme
 ((schemaVersion . 1)
