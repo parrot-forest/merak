@@ -341,6 +341,10 @@ public final class ParrotClusterCoordinator implements RunClusterCoordinator {
      * crash recovery.
      */
     public void simulateCrash() {
+        // Mark closed before suspending so watchCompletion never mistakes suspension for terminal FAILED.
+        closed = true;
+        renewScheduler.shutdownNow();
+        failoverScheduler.shutdownNow();
         for (OwnedRun run : localRuns.values()) {
             try {
                 leaseStore.renew(run.logicalRunId(), nodeId, run.generation(), leaseDuration);
