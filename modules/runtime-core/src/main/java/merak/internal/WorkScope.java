@@ -94,22 +94,22 @@ final class WorkScope implements AutoCloseable {
         continuations.remove(ticket);
     }
 
-    // A completed node can notify its owner before its worker takes the next queued task.
-    // Never retain another run's task after it leaves the executor queue.
-    private volatile java.lang.ref.WeakReference<Runnable> handoff;
+    // A task can be registered before execute() places it in the worker queue.
+    // Concurrent completions must never move the registration boundary backwards.
+    private final java.util.concurrent.atomic.AtomicLong handoff =
+            new java.util.concurrent.atomic.AtomicLong();
 
     void noteWorkerCompletion() {
         if (dispatcher instanceof ThreadPoolTaskDispatcher pool) {
-            Runnable head = pool.queueHead();
-            handoff = head == null ? null : new java.lang.ref.WeakReference<>(head);
+            handoff.accumulateAndGet(pool.lastRegistration(), Math::max);
         }
     }
 
     boolean awaitingWorkerHandoff() {
-        var previous = handoff;
-        if (previous == null) return false;
-        Runnable head = previous.get();
-        return head != null && ((ThreadPoolTaskDispatcher) dispatcher).queueHead() == head;
+        long boundary = handoff.get();
+        return boundary != 0
+                && dispatcher instanceof ThreadPoolTaskDispatcher pool
+                && pool.awaitingHandoff(boundary);
     }
 
     boolean dispatcherStopped() {

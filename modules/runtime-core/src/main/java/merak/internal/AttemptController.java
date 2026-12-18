@@ -119,7 +119,7 @@ final class AttemptController extends CellController<NodeCommand> {
                                             && !scope.dispatcherStopped()
                                             && !scope.isCancelled()
                                             && !cancelled.get()
-                                            && (handoff || continuation)) {
+                                            && (handoff || continuation || scope.awaitingWorkerHandoff())) {
                                         // Recheck the queue head on each retry. Only continuation
                                         // pressure persists after the competing task has drained.
                                         deferredForContinuation = continuation;

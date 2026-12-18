@@ -49,8 +49,12 @@ final class ThreadPoolTaskDispatcher implements TaskDispatcher {
                 executor::remove);
     }
 
-    Runnable queueHead() {
-        return executor.getQueue().peek();
+    long lastRegistration() {
+        return counters.lastRegistration();
+    }
+
+    boolean awaitingHandoff(long registration) {
+        return TaskSubmission.registeredBy(executor.getQueue().peek(), counters, registration);
     }
 
     @Override

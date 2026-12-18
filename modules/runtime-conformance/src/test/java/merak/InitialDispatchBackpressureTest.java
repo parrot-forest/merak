@@ -40,8 +40,14 @@ class InitialDispatchBackpressureTest {
         initialDispatchWaitsForCapacity("complete", true);
     }
 
-    @Test
-    void completedWorkerCanHandOffToTheNextNodeWhileAnotherJobIsQueued() throws Exception {
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void completedWorkerCanHandOffToTheNextNodeWhileAnotherJobIsQueued(boolean delayEnqueue)
+            throws Exception {
+        var submissions = new AtomicInteger();
+        var registering = new CountDownLatch(1);
+        var completing = new CountDownLatch(1);
+        var enqueued = new CountDownLatch(1);
         var entered = new CountDownLatch(1);
         var finish = new CountDownLatch(1);
         var dequeue = new CountDownLatch(1);
@@ -51,7 +57,7 @@ class InitialDispatchBackpressureTest {
                 new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, new ArrayBlockingQueue<>(1)) {
                     @Override
                     protected void afterExecute(Runnable task, Throwable failure) {
-                        // The result has reached the owner but the queue is still full.
+                        completing.countDown();
                         try {
                             dequeue.await(5, TimeUnit.SECONDS);
                         } catch (InterruptedException interrupted) {
@@ -61,8 +67,19 @@ class InitialDispatchBackpressureTest {
 
                     @Override
                     public void execute(Runnable task) {
+                        int index = submissions.incrementAndGet();
                         try {
+                            if (index == 2) {
+                                registering.countDown();
+                                if (delayEnqueue) assertTrue(completing.await(3, TimeUnit.SECONDS));
+                            } else if (index > 2) {
+                                assertTrue(enqueued.await(3, TimeUnit.SECONDS));
+                            }
                             super.execute(task);
+                            if (index == 2) enqueued.countDown();
+                        } catch (InterruptedException interrupted) {
+                            Thread.currentThread().interrupt();
+                            throw new AssertionError(interrupted);
                         } catch (RejectedExecutionException full) {
                             rejected.countDown();
                             throw full;
@@ -90,9 +107,10 @@ class InitialDispatchBackpressureTest {
             assertTrue(entered.await(3, TimeUnit.SECONDS));
             var small = engine.submit(MerakJob.of("small", ActorAgentGraph.builder()
                     .node("only", List.of(), () -> ctx -> assertEquals(0, calls.get())).build()));
-            assertTimeoutPreemptively(Duration.ofSeconds(3), () -> {
-                while (workers.getQueue().size() != 1) Thread.sleep(1);
-            });
+            assertTrue(registering.await(3, TimeUnit.SECONDS));
+            if (!delayEnqueue) assertTrue(enqueued.await(3, TimeUnit.SECONDS));
+            assertEquals(1, engine.queuedTaskCount());
+            assertEquals(delayEnqueue ? 0 : 1, workers.getQueue().size());
             finish.countDown();
             assertTrue(rejected.await(3, TimeUnit.SECONDS), () -> wide.nodeSnapshots().toString());
             assertEquals(NodeState.QUEUED, wide.nodeSnapshots().get("second").state());

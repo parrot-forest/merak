@@ -53,6 +53,13 @@ public final class TaskSubmission {
         }
     }
 
+    /** Only queued tickets from this dispatcher can participate in a worker handoff. */
+    public static boolean registeredBy(Runnable task, DispatchCounters counters, long registration) {
+        return task instanceof Ticket ticket
+                && ticket.counters == counters
+                && ticket.registration <= registration;
+    }
+
     private static final class Ticket extends FutureTask<Void> {
         private static final int QUEUED = 0;
         private static final int RUNNING = 1;
@@ -62,6 +69,7 @@ public final class TaskSubmission {
         private final Consumer<Future<?>> detached;
         private final Runnable exited;
         private final DispatchCounters counters;
+        private final long registration;
         private final Consumer<RunnableFuture<?>> evict;
         private volatile Thread submittingThread;
         private volatile boolean inlineAttempted;
@@ -78,6 +86,7 @@ public final class TaskSubmission {
             this.detached = detached;
             this.exited = exited;
             this.counters = counters;
+            this.registration = counters.register();
             this.evict = evict;
         }
 
