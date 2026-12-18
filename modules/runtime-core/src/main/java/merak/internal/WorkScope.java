@@ -94,6 +94,24 @@ final class WorkScope implements AutoCloseable {
         continuations.remove(ticket);
     }
 
+    // A completed node can notify its owner before its worker takes the next queued task.
+    // Never retain another run's task after it leaves the executor queue.
+    private volatile java.lang.ref.WeakReference<Runnable> handoff;
+
+    void noteWorkerCompletion() {
+        if (dispatcher instanceof ThreadPoolTaskDispatcher pool) {
+            Runnable head = pool.queueHead();
+            handoff = head == null ? null : new java.lang.ref.WeakReference<>(head);
+        }
+    }
+
+    boolean awaitingWorkerHandoff() {
+        var previous = handoff;
+        if (previous == null) return false;
+        Runnable head = previous.get();
+        return head != null && ((ThreadPoolTaskDispatcher) dispatcher).queueHead() == head;
+    }
+
     boolean dispatcherStopped() {
         return dispatcher.isShutdown();
     }

@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>io.github.parrot-forest</groupId>
   <artifactId>merak-parent</artifactId>
-  <version>2.0.0</version>
+  <version>2.0.1</version>
   <name>Merak (ActorAgentGraph)</name>
   <description>Unified task-graph and agent runtime with pluggable coordination backends, durable recovery, dynamic multi-agent teams, and distributed cluster execution.</description>
   <url>https://github.com/parrot-forest/merak</url>

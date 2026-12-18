@@ -5,7 +5,7 @@
 
 ## 模块与选择
 
-坐标前缀均为 `io.github.parrot-forest`，版本为 `2.0.0`。
+坐标前缀均为 `io.github.parrot-forest`，版本为 `2.0.1`。
 
 | artifactId | Java | 用途 | 生产依赖边界 |
 |---|---|---|---|
@@ -43,7 +43,7 @@ mvn -s .mvn/settings.xml -f adapters/consumer/pom.xml clean verify
     <dependency>
       <groupId>io.github.parrot-forest</groupId>
       <artifactId>merak-adapters</artifactId>
-      <version>2.0.0</version>
+      <version>2.0.1</version>
       <type>pom</type><scope>import</scope>
     </dependency>
   </dependencies>
@@ -52,7 +52,7 @@ mvn -s .mvn/settings.xml -f adapters/consumer/pom.xml clean verify
   <dependency>
     <groupId>io.github.parrot-forest</groupId>
     <artifactId>merak-spring-ai</artifactId>
-    <version>2.0.0</version>
+    <version>2.0.1</version>
   </dependency>
   <dependency>
     <groupId>io.github.parrot-forest</groupId>

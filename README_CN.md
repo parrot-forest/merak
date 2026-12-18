@@ -12,7 +12,7 @@
   <a href="https://central.sonatype.com/artifact/io.github.parrot-forest/merak-bom"><img src="https://img.shields.io/maven-central/v/io.github.parrot-forest/merak-bom?label=Maven%20Central&color=blue" alt="Maven Central" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-green.svg" alt="License: Apache-2.0" /></a>
   <img src="https://img.shields.io/badge/Java-17%20%7C%2021-orange.svg" alt="Java 17 | 21" />
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-2.0.0-informational.svg" alt="Version 2.0.0" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-2.0.1-informational.svg" alt="Version 2.0.1" /></a>
 </p>
 
 <p align="center">
@@ -70,7 +70,7 @@
     <dependency>
       <groupId>io.github.parrot-forest</groupId>
       <artifactId>merak-bom</artifactId>
-      <version>2.0.0</version>
+      <version>2.0.1</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>

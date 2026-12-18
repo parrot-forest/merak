@@ -49,6 +49,10 @@ final class ThreadPoolTaskDispatcher implements TaskDispatcher {
                 executor::remove);
     }
 
+    Runnable queueHead() {
+        return executor.getQueue().peek();
+    }
+
     @Override
     public Statistics statistics() {
         return counters.snapshot();

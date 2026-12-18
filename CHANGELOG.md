@@ -4,6 +4,12 @@ All notable changes to **Merak** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.0.1]
+
+- Preserve FIFO progress across worker handoff without changing overload rejection for new jobs.
+- Keep completed Parrot results visible while finalizing leases and verify approval checkpoints before crash tests.
+- Use Parrot Protocol JVM 0.1.1 for Java 17 compatibility.
+
 ## [2.0.0] - 2026-12-16
 
 ### Highlights

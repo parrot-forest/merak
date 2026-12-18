@@ -35,6 +35,49 @@ import org.junit.jupiter.api.io.TempDir;
 @Timeout(60)
 public class ClusterRealNetworkAndHardCrashTest {
 
+    public static final class FinishGate implements org.h2.api.Trigger {
+        static final CountDownLatch writing = new CountDownLatch(1);
+        static final CountDownLatch release = new CountDownLatch(1);
+
+        @Override
+        public void fire(java.sql.Connection connection, Object[] previous, Object[] next)
+                throws java.sql.SQLException {
+            if (!Arrays.asList(next).contains("SUCCEEDED")) return;
+            writing.countDown();
+            try {
+                if (!release.await(5, TimeUnit.SECONDS)) throw new java.sql.SQLException("Gate timeout");
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+                throw new java.sql.SQLException(interrupted);
+            }
+        }
+    }
+
+    @Test
+    void resultRemainsVisibleWhileTheLeaseIsBeingFinalized() throws Exception {
+        var ds = new JdbcDataSource();
+        ds.setURL("jdbc:h2:mem:" + UUID.randomUUID());
+        try (var keepAlive = ds.getConnection();
+                var store = new JdbcRunStore(ds);
+                var node = new ParrotClusterCoordinator("owner", 0, new JdbcRunLeaseStore(ds),
+                        store, approvalGraph(), Duration.ofSeconds(20), Duration.ofSeconds(1));
+                var statement = keepAlive.createStatement();
+                AutoCloseable unblock = FinishGate.release::countDown) {
+            statement.execute("CREATE TRIGGER finish_gate BEFORE UPDATE ON merak_run_leases "
+                    + "FOR EACH ROW CALL '" + FinishGate.class.getName() + "'");
+            String id = node.submit("handoff", "chaos-approval", "1", Map.of())
+                    .toCompletableFuture().get(5, TimeUnit.SECONDS).runId();
+            assertTrue(node.awaitWaitingCheckpoint(id, "approval.ok", store, Duration.ofSeconds(5)));
+            var receipt = node.routeEvent(id, "approval.ok", Map.of("approvedBy", "during-write"));
+            assertTrue(FinishGate.writing.await(5, TimeUnit.SECONDS));
+            var status = node.status(id).toCompletableFuture().get(2, TimeUnit.SECONDS);
+            assertEquals(RunLease.Status.SUCCEEDED, status.status());
+            assertEquals("during-write", status.result().get("approvedBy"));
+            FinishGate.release.countDown();
+            assertTrue(receipt.toCompletableFuture().get(5, TimeUnit.SECONDS));
+        }
+    }
+
     static GraphRegistry approvalGraph() {
         var waitDesc =
                 new TaskDescriptor(

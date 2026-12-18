@@ -40,6 +40,75 @@ class InitialDispatchBackpressureTest {
         initialDispatchWaitsForCapacity("complete", true);
     }
 
+    @Test
+    void completedWorkerCanHandOffToTheNextNodeWhileAnotherJobIsQueued() throws Exception {
+        var entered = new CountDownLatch(1);
+        var finish = new CountDownLatch(1);
+        var dequeue = new CountDownLatch(1);
+        var rejected = new CountDownLatch(2);
+        var calls = new AtomicInteger();
+        var workers =
+                new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, new ArrayBlockingQueue<>(1)) {
+                    @Override
+                    protected void afterExecute(Runnable task, Throwable failure) {
+                        // The result has reached the owner but the queue is still full.
+                        try {
+                            dequeue.await(5, TimeUnit.SECONDS);
+                        } catch (InterruptedException interrupted) {
+                            Thread.currentThread().interrupt();
+                        }
+                    }
+
+                    @Override
+                    public void execute(Runnable task) {
+                        try {
+                            super.execute(task);
+                        } catch (RejectedExecutionException full) {
+                            rejected.countDown();
+                            throw full;
+                        }
+                    }
+                };
+        try (var engine =
+                        MerakEngine.createAndStart(
+                                RuntimeTestConfiguration.platformBuilder()
+                                        .workerThreads(1)
+                                        .queueCapacity(1)
+                                        .maxActiveJobs(4)
+                                        .workerExecutor(workers)
+                                        .build());
+                AutoCloseable unblock = dequeue::countDown) {
+            var graph =
+                    ActorAgentGraph.builder()
+                            .node("first", List.of(), () -> ctx -> {
+                                entered.countDown();
+                                finish.await();
+                            })
+                            .node("second", List.of(), () -> ctx -> calls.incrementAndGet())
+                            .build();
+            var wide = engine.submit(MerakJob.of("wide", graph));
+            assertTrue(entered.await(3, TimeUnit.SECONDS));
+            var small = engine.submit(MerakJob.of("small", ActorAgentGraph.builder()
+                    .node("only", List.of(), () -> ctx -> assertEquals(0, calls.get())).build()));
+            assertTimeoutPreemptively(Duration.ofSeconds(3), () -> {
+                while (workers.getQueue().size() != 1) Thread.sleep(1);
+            });
+            finish.countDown();
+            assertTrue(rejected.await(3, TimeUnit.SECONDS), () -> wide.nodeSnapshots().toString());
+            assertEquals(NodeState.QUEUED, wide.nodeSnapshots().get("second").state());
+            dequeue.countDown();
+            assertTrue(small.await().isSucceed());
+            assertTrue(wide.await().isSucceed());
+            assertEquals(1, calls.get());
+            assertEquals(1, wide.nodeSnapshots().get("second").attemptsStarted());
+        } finally {
+            finish.countDown();
+            dequeue.countDown();
+            workers.shutdownNow();
+            assertTrue(workers.awaitTermination(5, TimeUnit.SECONDS));
+        }
+    }
+
     private void initialDispatchWaitsForCapacity(String ending, boolean drainBeforeRejection)
             throws Exception {
         var rejected = new CountDownLatch(1);

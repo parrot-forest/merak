@@ -46,7 +46,12 @@ public final class ParrotClusterCoordinator implements RunClusterCoordinator {
             String logicalRunId,
             UUID merakJobId,
             long generation,
-            JobHandle handle) {}
+            JobHandle handle,
+            CompletableFuture<MerakJobResult> completion) {
+        OwnedRun(String runId, UUID id, long generation, JobHandle handle) {
+            this(runId, id, generation, handle, handle.completion().toCompletableFuture());
+        }
+    }
 
     private final String nodeId;
     private final String endpoint;
@@ -220,42 +225,48 @@ public final class ParrotClusterCoordinator implements RunClusterCoordinator {
                         });
     }
 
-    /**
-     * Blocks until the owned run is durably recorded as {@link merak.api.RunState#WAITING} in
-     * {@code runStore}, or the timeout elapses. Callers that must survive an abrupt crash (for example a
-     * chaos test about to SIGKILL this process) use this instead of sleeping for a fixed interval: the
-     * in-memory {@code waitSnapshots()} is published before the run state is committed, and a crash in
-     * between leaves recovered peers with no wait to resume, so the later event payload is silently lost.
-     * The durable {@code WAITING} state is exactly what a cold-recovered peer reads back.
-     *
-     * @return {@code true} once the run is persisted as {@code WAITING} with a matching in-memory wait;
-     *     {@code false} on timeout, an unknown run, or interruption (the interrupt flag is restored).
-     */
+    /** Wait for the matching event wait in the committed view and in the recovery store. */
     public boolean awaitWaitingCheckpoint(
-            String runId, String eventKey, merak.store.JdbcRunStore runStore, Duration timeout) {
+            String runId, String eventKey, JdbcRunStore runStore, Duration timeout) {
         Objects.requireNonNull(eventKey, "eventKey");
         Objects.requireNonNull(runStore, "runStore");
         Objects.requireNonNull(timeout, "timeout");
-        OwnedRun local = localRuns.get(logicalToMerakUuid.getOrDefault(runId, runId));
-        if (local == null) return false;
-        long deadline = System.nanoTime() + timeout.toNanos();
+        String key = logicalToMerakUuid.getOrDefault(runId, runId);
+        OwnedRun local = localRuns.get(key);
+        if (local == null || timeout.isNegative()) return false;
+        long budget = TimeUnit.NANOSECONDS.convert(timeout);
+        long started = System.nanoTime();
         try {
-            while (true) {
-                boolean waiting = local.handle().waitSnapshots().values().stream()
-                        .anyMatch(w -> w.phase() == WaitSnapshot.Phase.WAITING
-                                && eventKey.equals(w.request().key()));
-                // Only the committed run state is visible to a cold-recovered peer; trust just that.
-                boolean persisted = waiting && runStore.load(local.merakJobId())
-                        .map(stored -> stored.state() == merak.api.RunState.WAITING)
-                        .orElse(false);
-                if (persisted) return true;
-                if (System.nanoTime() >= deadline) return false;
-                Thread.sleep(25);
+            while (!closed && localRuns.get(key) == local) {
+                var waiting = local.handle().waitSnapshots().values().stream()
+                        .filter(w -> w.phase() == WaitSnapshot.Phase.WAITING
+                                && eventKey.equals(w.request().key()))
+                        .findFirst();
+                if (waiting.isPresent() && runStore.load(local.merakJobId())
+                        .filter(stored -> stored.state() == RunState.WAITING && !stored.suspended())
+                        .filter(stored -> hasPersistedWait(stored.checkpoint(), waiting.get().waitId()))
+                        .isPresent()) return true;
+                long remaining = budget - (System.nanoTime() - started);
+                if (remaining <= 0) return false;
+                TimeUnit.NANOSECONDS.sleep(Math.min(remaining, TimeUnit.MILLISECONDS.toNanos(25)));
             }
+            return false;
         } catch (InterruptedException interrupted) {
             Thread.currentThread().interrupt();
             return false;
         }
+    }
+
+    private static boolean hasPersistedWait(Values checkpoint, UUID waitId) {
+        Object rawOwner = checkpoint.get("owner").orElse(null);
+        if (!(rawOwner instanceof Map<?, ?> owner)) return false;
+        Object rawWaits = owner.get("waits");
+        if (!(rawWaits instanceof Iterable<?> waits)) return false;
+        for (Object rawWait : waits) {
+            if (!(rawWait instanceof Map<?, ?> row)) continue;
+            if (waitId.toString().equals(row.get("waitId"))) return true;
+        }
+        return false;
     }
 
     @Override
@@ -306,12 +317,12 @@ public final class ParrotClusterCoordinator implements RunClusterCoordinator {
         String key = logicalToMerakUuid.getOrDefault(runId, runId);
         OwnedRun local = localRuns.get(key);
         if (local != null) {
-            local.handle().cancel();
-            leaseStore.markFinished(key, nodeId, local.generation(), RunLease.Status.CANCELLED);
-            localRuns.remove(key, local);
-            terminalCache.put(
-                    key,
-                    new ClusterRunStatus(key, nodeId, local.generation(), RunLease.Status.CANCELLED, Map.of(), ""));
+            if (!local.handle().cancel()) return CompletableFuture.completedStage(false);
+            if (leaseStore.markFinished(key, nodeId, local.generation(), RunLease.Status.CANCELLED)) {
+                terminalCache.put(key, new ClusterRunStatus(
+                        key, nodeId, local.generation(), RunLease.Status.CANCELLED, Map.of(), ""));
+                localRuns.remove(key, local);
+            }
             return CompletableFuture.completedStage(true);
         }
         Optional<RunLease> lease = leaseStore.find(key);
@@ -325,7 +336,7 @@ public final class ParrotClusterCoordinator implements RunClusterCoordinator {
         String key = logicalToMerakUuid.getOrDefault(runId, runId);
         OwnedRun local = localRuns.get(key);
         if (local != null) {
-            CompletableFuture<MerakJobResult> cf = local.handle().completion().toCompletableFuture();
+            CompletableFuture<MerakJobResult> cf = local.completion();
             MerakJobResult done = cf.isDone() && !cf.isCompletedExceptionally() ? cf.getNow(null) : null;
             RunLease.Status st =
                     done == null
@@ -429,10 +440,10 @@ public final class ParrotClusterCoordinator implements RunClusterCoordinator {
     private void renewOwnedLeases() {
         if (closed) return;
         for (OwnedRun run : List.copyOf(localRuns.values())) {
-            if (!run.handle().completion().toCompletableFuture().isDone()) {
+            if (!run.completion().isDone()) {
                 boolean renewed =
                         leaseStore.renew(run.logicalRunId(), nodeId, run.generation(), leaseDuration);
-                if (!renewed) {
+                if (!renewed && !run.completion().isDone()) {
                     // Fenced out! IMMEDIATELY halt local execution so zero split-brain work continues!
                     localRuns.remove(run.logicalRunId(), run);
                     try {
@@ -490,12 +501,13 @@ public final class ParrotClusterCoordinator implements RunClusterCoordinator {
     }
 
     private void watchCompletion(OwnedRun owned) {
-        owned.handle()
-                .completion()
+        owned.completion()
                 .whenComplete(
                         (res, err) -> {
-                            localRuns.remove(owned.logicalRunId(), owned);
-                            if (closed) return;
+                            if (closed) {
+                                localRuns.remove(owned.logicalRunId(), owned);
+                                return;
+                            }
                             RunLease.Status term;
                             Map<String, Object> resultMap = Map.of();
                             String errMsg = "";
@@ -511,6 +523,8 @@ public final class ParrotClusterCoordinator implements RunClusterCoordinator {
                                 term = RunLease.Status.FAILED;
                                 errMsg = res.cause() != null ? String.valueOf(res.cause().getMessage()) : "failed";
                             }
+                            // The lease stores only the status. Keep the local handle visible
+                            // until a reader can obtain the result from the terminal cache.
                             if (leaseStore.markFinished(owned.logicalRunId(), nodeId, owned.generation(), term)) {
                                 terminalCache.put(
                                         owned.logicalRunId(),
@@ -522,6 +536,7 @@ public final class ParrotClusterCoordinator implements RunClusterCoordinator {
                                                 resultMap,
                                                 errMsg));
                             }
+                            localRuns.remove(owned.logicalRunId(), owned);
                         });
     }
 

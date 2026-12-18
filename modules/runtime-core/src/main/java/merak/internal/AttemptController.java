@@ -107,20 +107,22 @@ final class AttemptController extends CellController<NodeCommand> {
                                 if (pipeline == null) {
                                     pipeline = new Pipeline(message, System.nanoTime());
                                 }
+                                boolean handoff = scope.awaitingWorkerHandoff();
                                 long pressureGeneration = scope.continuationPressureGeneration();
                                 try {
                                     work = scope.submit(pipeline::start);
                                 } catch (RuntimeException | Error e) {
+                                    boolean continuation = deferredForContinuation
+                                            || (e instanceof java.util.concurrent.RejectedExecutionException
+                                                    && scope.hadContinuationPressureSince(pressureGeneration));
                                     if (e instanceof java.util.concurrent.RejectedExecutionException
                                             && !scope.dispatcherStopped()
                                             && !scope.isCancelled()
                                             && !cancelled.get()
-                                            && (deferredForContinuation
-                                                    || scope.hadContinuationPressureSince(
-                                                            pressureGeneration))) {
-                                        // 异步续跑与新节点共用有界worker队列；暂满时仍保持QUEUED。
-                                        // 重投同一次派发，不创建新attempt，也不在Actor线程执行用户代码。
-                                        deferredForContinuation = true;
+                                            && (handoff || continuation)) {
+                                        // Recheck the queue head on each retry. Only continuation
+                                        // pressure persists after the competing task has drained.
+                                        deferredForContinuation = continuation;
                                         dispatchRetry =
                                                 context()
                                                         .scheduleOnce(
@@ -701,6 +703,7 @@ final class AttemptController extends CellController<NodeCommand> {
                     failure == null ? dynamic ? "child-control-requested" : "completed" : "failed",
                     elapsed);
             dispatchLease.finish();
+            scope.noteWorkerCompletion();
             notifications.completed(
                     new NodeCompleted(
                             UUID.randomUUID(),

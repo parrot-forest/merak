@@ -127,13 +127,7 @@ class ParrotClusterComprehensiveTest {
             assertEquals(RunLease.Status.RUNNING, forwardedStatus.status());
 
             // 3. Wait deterministically until 'wait' node is parked in EVENT_WAIT, then crash Node A
-            long parkDeadline = System.currentTimeMillis() + 5000;
-            while (System.currentTimeMillis() < parkDeadline) {
-                var st = nodeA.status(runId).toCompletableFuture().get(5, TimeUnit.SECONDS);
-                if (st.status() == RunLease.Status.RUNNING) break;
-                Thread.sleep(50);
-            }
-            Thread.sleep(250);
+            assertTrue(nodeA.awaitWaitingCheckpoint(runId, "approval.ok", runStore, Duration.ofSeconds(5)));
             nodeA.simulateCrash();
 
             // 4. Wait for Node B or Node C to detect expired lease and atomically claim generation 2!
@@ -155,7 +149,6 @@ class ParrotClusterComprehensiveTest {
             assertFalse(leaseStore.renew(runId, "node-A", 1L, Duration.ofSeconds(5)));
 
             // 6. Deliver approval event to Node C -> routed to new authoritative owner -> completes!
-            Thread.sleep(300);
             boolean delivered = false;
             for (int i = 0; i < 10 && !delivered; i++) {
                 delivered =
