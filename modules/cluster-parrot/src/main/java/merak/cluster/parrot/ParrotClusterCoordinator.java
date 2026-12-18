@@ -220,6 +220,44 @@ public final class ParrotClusterCoordinator implements RunClusterCoordinator {
                         });
     }
 
+    /**
+     * Blocks until the owned run is durably recorded as {@link merak.api.RunState#WAITING} in
+     * {@code runStore}, or the timeout elapses. Callers that must survive an abrupt crash (for example a
+     * chaos test about to SIGKILL this process) use this instead of sleeping for a fixed interval: the
+     * in-memory {@code waitSnapshots()} is published before the run state is committed, and a crash in
+     * between leaves recovered peers with no wait to resume, so the later event payload is silently lost.
+     * The durable {@code WAITING} state is exactly what a cold-recovered peer reads back.
+     *
+     * @return {@code true} once the run is persisted as {@code WAITING} with a matching in-memory wait;
+     *     {@code false} on timeout, an unknown run, or interruption (the interrupt flag is restored).
+     */
+    public boolean awaitWaitingCheckpoint(
+            String runId, String eventKey, merak.store.JdbcRunStore runStore, Duration timeout) {
+        Objects.requireNonNull(eventKey, "eventKey");
+        Objects.requireNonNull(runStore, "runStore");
+        Objects.requireNonNull(timeout, "timeout");
+        OwnedRun local = localRuns.get(logicalToMerakUuid.getOrDefault(runId, runId));
+        if (local == null) return false;
+        long deadline = System.nanoTime() + timeout.toNanos();
+        try {
+            while (true) {
+                boolean waiting = local.handle().waitSnapshots().values().stream()
+                        .anyMatch(w -> w.phase() == WaitSnapshot.Phase.WAITING
+                                && eventKey.equals(w.request().key()));
+                // Only the committed run state is visible to a cold-recovered peer; trust just that.
+                boolean persisted = waiting && runStore.load(local.merakJobId())
+                        .map(stored -> stored.state() == merak.api.RunState.WAITING)
+                        .orElse(false);
+                if (persisted) return true;
+                if (System.nanoTime() >= deadline) return false;
+                Thread.sleep(25);
+            }
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            return false;
+        }
+    }
+
     @Override
     public CompletionStage<Boolean> routeEvent(
             String runId, String eventKey, Map<String, Object> payload) {

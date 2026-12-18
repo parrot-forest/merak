@@ -129,8 +129,12 @@ public class ClusterRealNetworkAndHardCrashTest {
                     nodeA.submit("sigkill-run", "chaos-approval", "1", Map.of())
                             .toCompletableFuture()
                             .get(10, TimeUnit.SECONDS);
-            // Wait briefly so wait node commits its WAITING checkpoint to JDBC before parent SIGKILLs us
-            Thread.sleep(400);
+            // Only report READY once the wait node's WAITING checkpoint is actually visible. A fixed
+            // sleep is not enough on slow CI hosts: if the parent SIGKILLs us before that checkpoint
+            // is durable, the recovered run has no wait to resume and the later event payload is lost.
+            if (!nodeA.awaitWaitingCheckpoint(
+                    submitted.runId(), "approval.ok", runStore, Duration.ofSeconds(20)))
+                throw new IllegalStateException("WAITING checkpoint was not published before READY");
             System.out.println("READY:" + submitted.runId());
             System.out.flush();
             // Sleep indefinitely until parent executes Process.destroyForcibly() (SIGKILL)
